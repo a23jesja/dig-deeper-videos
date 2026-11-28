@@ -77,7 +77,7 @@ export const talkOf = (ids: string[], T: number) => { for (const v of VOICE) if 
 export type { Actor };
 
 /** a teapot held at h, tipped by a degrees (pouring from its spout to the left of the hand) */
-export const teapot = (p: Pen, h: P2, a = 0) => { const g = p.g; g.save(); g.translate(h[0], h[1] - 20); g.rotate((a * Math.PI) / 180); g.scale(0.62, 0.62);
+export const teapot = (p: Pen, h: P2, a = 0, flip = 1) => { const g = p.g; g.save(); g.translate(h[0], h[1] - 20); g.rotate((a * Math.PI) / 180); g.scale(0.62 * flip, 0.62);
   p.poly([[-66, -10], [-96, -40], [-104, -36], [-74, 6]], "#f2efe6", 5); p.ell(0, 0, 56, 46, "#f2efe6", 6); p.ell(0, -46, 30, 9, "#f2efe6", 5); p.ell(0, -56, 9, 7, "#c42a2e", 4);
   p.arc(58, 0, 24, 28, -80, 80, 7, "#f2efe6"); p.stroke([[-40, 8], [40, 8]], 5, "#c42a2e"); g.restore(); };
 /** the articles: a parchment unrolled to u (0-1) between two rolls, its title and lines; (cx, cy) its middle, w its width in px */
@@ -90,10 +90,19 @@ export const articles = (g: CanvasRenderingContext2D, cx: number, cy: number, w:
     if (mark > 0) { g.strokeStyle = "#c42a2e"; g.lineWidth = 9; g.globalAlpha = mark; g.beginPath(); g.ellipse(cx, cy + h * 0.18, w * 0.47, w * 0.09, 0, 0, 7); g.stroke(); } }
   g.restore(); };
 /** the 1724 book (Johnson, A General History of the Pyrates) lying on the deck at (cx, cy), its cover open by u, pages fluttering */
-export const book = (g: CanvasRenderingContext2D, cx: number, cy: number, w: number, open: number, t: number) => { g.save(); g.translate(cx, cy); g.lineWidth = 9; g.strokeStyle = INK;
-  g.fillStyle = "#5a2a1a"; g.beginPath(); g.rect(-w / 2, -w * 0.33, w, w * 0.66); g.fill(); g.stroke();
-  g.fillStyle = "#f1e6c8"; for (let i = 0; i < 4; i++) { const f = Math.sin(t * 18 + i * 1.3) * 0.5 + 0.5, x = -w * 0.02 - f * w * 0.42 * open; g.beginPath(); g.moveTo(0, -w * 0.3); g.quadraticCurveTo(x, -w * 0.36 - 10 * f, x, -w * 0.3); g.lineTo(x, w * 0.3); g.quadraticCurveTo(x / 2, w * 0.36, 0, w * 0.3); g.closePath(); g.fill(); g.stroke(); }
-  g.fillStyle = "#e9b93a"; g.textAlign = "center"; g.font = `900 ${Math.round(w * 0.075)}px Georgia, serif`; g.fillText("A GENERAL HISTORY", w * 0.24, -w * 0.08); g.fillText("OF THE PYRATES", w * 0.24, w * 0.02); g.font = `900 ${Math.round(w * 0.1)}px Georgia, serif`; g.fillText("1724", w * 0.24, w * 0.18);
+/** the book seen from above: closed, its front cover with the title (the cover only, its spine at the left); opening (open 0-1), the cover turns over
+ *  to the left about the spine, showing the pages; open, its pages turn one after another (each the same, so the next one starts where the last
+ *  began: no jump). The title is on the cover only, never over a page (the reviewer 28 Nov: the title was drawn over the turning pages) */
+export const book = (g: CanvasRenderingContext2D, cx: number, cy: number, w: number, open: number, t: number) => { const hw = w / 2, hh = w * 0.33;
+  g.save(); g.translate(cx - (hw / 2) * (1 - open), cy); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = "round";
+  const lines = (x0: number, x1: number) => { g.save(); g.strokeStyle = "rgba(90,70,50,0.45)"; g.lineWidth = 5; for (let k = 0; k < 6; k++) { const y = -hh * 0.6 + k * hh * 0.24; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); } g.restore(); };
+  const leaf = (x: number, col: string) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, -hh); g.lineTo(x, -hh); g.lineTo(x, hh); g.lineTo(0, hh); g.closePath(); g.fill(); g.stroke(); };
+  if (open > 0) { leaf(hw * 0.96, "#f1e6c8"); lines(hw * 0.12, hw * 0.84); }      // (the page block under the cover)
+  const c = Math.cos(Math.PI * Math.min(1, open));
+  if (open >= 1) { leaf(-hw * 0.96, "#f1e6c8"); lines(-hw * 0.84, -hw * 0.12);      // (the cover turned over: its inside lies under the left page)
+    const pg = (t * 1.1) % 1, pc = Math.cos(Math.PI * pg); leaf(pc * hw * 0.96, "#f6eed8"); lines(pc * hw * 0.12, pc * hw * 0.84); }
+  else { leaf(c * hw, c > 0 ? "#5a2a1a" : "#f1e6c8"); if (c > 0.05) { g.save(); g.scale(c, 1); g.fillStyle = "#e9b93a"; g.textAlign = "center"; g.font = `900 ${Math.round(w * 0.075)}px Georgia, serif`;
+      g.fillText("A GENERAL HISTORY", hw * 0.5, -w * 0.08); g.fillText("OF THE PYRATES", hw * 0.5, w * 0.02); g.font = `900 ${Math.round(w * 0.1)}px Georgia, serif`; g.fillText("1724", hw * 0.5, w * 0.18); g.restore(); } }
   g.restore(); };
 /** an hourglass held at h, turned by a degrees, its sand running by s (0-1) */
 export const hourglass = (p: Pen, h: P2, a: number, s: number) => { const g = p.g; g.save(); g.translate(h[0], h[1] - 40); g.rotate((a * Math.PI) / 180);

@@ -638,7 +638,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else arms.push({ pts: hang(1, sw), front: false });
   }
   // (a hand aimed at a point (design space), opts.reachL / reachR: the elbow bowed out and down from the line, Roberts' bedtime's props)
-  for (const [i, tgt] of [[0, opts.reachL], [1, opts.reachR]] as [number, P2 | undefined][]) if (tgt && arms[i]) { const S = arms[i].pts[0], side = i ? 1 : -1, mx = (S[0] + tgt[0]) / 2 + side * 10 * u, my = (S[1] + tgt[1]) / 2 + 12 * u; arms[i] = { pts: [S, [mx, my], tgt], front: !!opts.reachFront }; }
+  for (const [i, tgt] of [[0, opts.reachL], [1, opts.reachR]] as [number, P2 | undefined][]) if (tgt && arms[i]) { const S = arms[i].pts[0], side = i ? 1 : -1, mx = (S[0] + tgt[0]) / 2 + side * 10 * u, my = (S[1] + tgt[1]) / 2 + 12 * u; arms[i] = { pts: [S, [mx, my], tgt], front: opts.reachFront ?? (Math.abs(tgt[0] - tcx) < 1.45 * T.a && tgt[1] > S[1]) }; }      // (a hand over the body is in front of it: behind it, the arm was hidden and the prop in the hand floated, the reviewer 28 Nov)
   LAST_HANDS = arms.map((a) => a.pts[2]);
   const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
   // behind the body: rifle, sword, arms
@@ -706,6 +706,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   // in front of the body: hands holding props
   for (const a of arms) if (a.front) {
+    p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 9 * u, "#e9e6f2");      // (a pale edge so an arm across the body reads against the jacket: the reviewer 28 Nov saw no arms on Roberts)
     drawArm(a);
     const [hx, hy] = a.pts[2];
     if (prop === "icecream") {

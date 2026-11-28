@@ -101,8 +101,9 @@ export const book = (g: CanvasRenderingContext2D, cx: number, cy: number, w: num
   const c = Math.cos(Math.PI * Math.min(1, open));
   if (open >= 1) { leaf(-hw * 0.96, "#f1e6c8"); lines(-hw * 0.84, -hw * 0.12);      // (the cover turned over: its inside lies under the left page)
     const pg = (t * 1.1) % 1, pc = Math.cos(Math.PI * pg); leaf(pc * hw * 0.96, "#f6eed8"); lines(pc * hw * 0.12, pc * hw * 0.84); }
-  else { leaf(c * hw, c > 0 ? "#5a2a1a" : "#f1e6c8"); if (c > 0.05) { g.save(); g.scale(c, 1); g.fillStyle = "#e9b93a"; g.textAlign = "center"; g.font = `900 ${Math.round(w * 0.075)}px Georgia, serif`;
-      g.fillText("A GENERAL HISTORY", hw * 0.5, -w * 0.08); g.fillText("OF THE PYRATES", hw * 0.5, w * 0.02); g.font = `900 ${Math.round(w * 0.1)}px Georgia, serif`; g.fillText("1724", hw * 0.5, w * 0.18); g.restore(); } }
+  else { leaf(c * hw, c > 0 ? "#5a2a1a" : "#f1e6c8"); if (c <= 0) lines(c * hw * 0.12, c * hw * 0.84);
+    if (c > 0.05) { g.save(); g.beginPath(); g.rect(0, -hh, c * hw, 2 * hh); g.clip(); g.scale(c, 1); g.fillStyle = "#e9b93a"; g.textAlign = "center"; g.font = `900 ${Math.round(w * 0.04)}px Georgia, serif`;
+      g.fillText("A GENERAL HISTORY", hw * 0.5, -w * 0.08); g.fillText("OF THE PYRATES", hw * 0.5, w * 0.02); g.font = `900 ${Math.round(w * 0.07)}px Georgia, serif`; g.fillText("1724", hw * 0.5, w * 0.18); g.restore(); } }
   g.restore(); };
 /** an hourglass held at h, turned by a degrees, its sand running by s (0-1) */
 export const hourglass = (p: Pen, h: P2, a: number, s: number) => { const g = p.g; g.save(); g.translate(h[0], h[1] - 40); g.rotate((a * Math.PI) / 180);

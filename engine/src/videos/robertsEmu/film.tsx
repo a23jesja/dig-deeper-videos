@@ -155,7 +155,7 @@ const b7: Shot = { id: "b7", blur: 2.5, focus: 3.0, drift: [1.0, 1.06, 0, 0], ca
 // ---- b8 (18.9-20.6): a thick book thumps onto the deck in a puff of dust; its cover opens and its pages turn ----
 const b8: Shot = { id: "b8", blur: 2, drift: [1.0, 1.04, 0, 0], capY: 1600, tint: "rgba(8,14,40,0.10)", moon: true, actors: [],
   over: (g, t) => { const q = proj("b8", [1.6, -0.5, 0]), fall = ease(t / 0.3), y = lerp(-400, q[1], fall) - (t > 0.3 && t < 0.45 ? 40 * Math.sin(((t - 0.3) / 0.15) * Math.PI) : 0);
-    book(g, q[0], y, 620, ease(clamp((t - 0.45) / 0.35)), t); if (t > 0.3 && t < 0.9) { g.save(); g.translate(q[0], q[1] + 120); const p = new Pen(g); g.scale(1.4, 1.0); fxPuffC(p, (t - 0.3) / 0.6); g.restore(); } } };
+    book(g, q[0], y, 620, ease(clamp((t - 0.45) / 0.35)), t); if (t > 0.3 && t < 0.9) { g.save(); g.translate(q[0], q[1] + 230); const p = new Pen(g); g.scale(1.4, 1.0); fxPuffC(p, (t - 0.3) / 0.6); g.restore(); } } };
 
 // ---- b9 (20.6-22.0): Roberts clasps his hands and looks hopeful; little stars twinkle round his head ----
 const b9: Shot = { id: "b3", blur: 3, focus: 1.8, drift: [1.04, 1.1, 0, -20], capY: 1600, tint: "rgba(8,14,40,0.12)", moon: true,
@@ -222,7 +222,7 @@ const c3: Shot = { ...c1, drift: [1.08, 1.0, 0, 0],
 //  swung down onto the lid it hits; the rum pirate's mug in his other hand and the gunner's in his all through (the reviewer 28 Nov: the keg
 //  jumped from his arms to the deck, the pin crossed his face, the bang came without a touch, the pin turned into a mug, a mug appeared))
 const C4B = frameOf("c4", -0.15, 0.7, 1.48), C4R = frameOf("c4", -0.25, 0.2, 1.62);
-const c4keg = (t: number): P2 => [300, t < 0.5 ? 760 : t < 0.62 ? lerp(760, 900, ease((t - 0.5) / 0.12)) : lerp(900, 1060, clamp((t - 0.62) / 0.08) ** 2)];
+const c4keg = (t: number): P2 => [300, t < 0.62 ? 900 : lerp(900, 1060, clamp((t - 0.62) / 0.08) ** 2)];      // (carried low at his hips, below his face (v4 check: at chest height it covered his mouth))
 const C4LID: P2 = [300, 1060 - 0.9 * 220];
 const c4pin = (t: number): { h: P2; a: number } => { const lid = toDes(C4R, toPic(C4B, C4LID)), A = 110, R = (A * Math.PI) / 180, hit: P2 = [lid[0] - 130 * Math.sin(R), lid[1] + 130 * Math.cos(R)], rest: P2 = [330, 680];
   if (t < 0.7) return { h: rest, a: 40 }; if (t < 0.8) { const u = ease((t - 0.7) / 0.1); return { h: [lerp(rest[0], hit[0], u), lerp(rest[1], hit[1], u)], a: lerp(40, A, u) }; } return { h: hit, a: A }; };

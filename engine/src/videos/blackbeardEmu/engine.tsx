@@ -44,9 +44,10 @@ const drawActor = (g: CanvasRenderingContext2D, id: string, a: Actor, t: number,
   const k = (ft[1] - hd[1]) / TALL, blur = a.sharp ? 0 : Math.min(6, Math.abs(ft[2] - focus) * 1.1);
   // (every figure's contact with the deck: a soft dark pool under its feet on the deck itself, smaller and fainter as it lifts; the cloud
   //  session on still B: in the dark they seemed to float)
+  const cl0 = a.clip?.(t); g.save(); if (cl0) { g.beginPath(); cl0.forEach(([x2, y2], i) => (i ? g.lineTo(x2, y2) : g.moveTo(x2, y2))); g.closePath(); g.clip(); }      /* (a clipped figure's shadow clipped with it) */
   { const fl = a.floor?.(t) ?? 0, g0 = proj(id, [x, y, fl]), up = Math.max(0, z0 - fl), kk = (g0[1] - proj(id, [x, y, a.h])[1]) / TALL, rx = 150 * kk * (1 - Math.min(0.6, up * 1.2)), ry = rx * 0.28, al = 0.55 * (1 - Math.min(0.8, up * 1.6));
     if (z0 > fl - 0.3) { g.save(); g.translate(g0[0], g0[1]); g.scale(1, ry / rx); const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, `rgba(5,4,10,${al})`); gr.addColorStop(0.6, `rgba(5,4,10,${al * 0.55})`); gr.addColorStop(1, "rgba(5,4,10,0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore(); } }
-  g.save(); const cl = a.clip?.(t); if (cl) { g.beginPath(); cl.forEach(([x2, y2], i) => (i ? g.lineTo(x2, y2) : g.moveTo(x2, y2))); g.closePath(); g.clip(); }
+  g.restore(); g.save(); const cl = a.clip?.(t); if (cl) { g.beginPath(); cl.forEach(([x2, y2], i) => (i ? g.lineTo(x2, y2) : g.moveTo(x2, y2))); g.closePath(); g.clip(); }
   g.translate(ft[0], ft[1]); if (a.rot) g.rotate((a.rot(t) * Math.PI) / 180); g.scale(k, k); g.translate(-300, -SOLE);
   if (blur > 0.4) g.filter = `blur(${blur / k}px)`;
   setTalk(a.talk?.(t) ?? 0); setMatchT(t); const p = new Pen(g); bodyFront(p, a.o, { seed: a.seed ?? 1, ...a.f(t) }); setTalk(0);

@@ -517,7 +517,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       const b0 = R([[cx + sd * 0.5 * W, yb - 0.22 * HH]])[0], b1 = R([[cx + sd * 0.6 * W, yb - 0.4 * HH]])[0];
       LAST_TIPS.push([b1[0], b1[1]]); p.stroke([b0, b1], 5 * u, INK); p.stroke([b0, b1], 3 * u, "#8a7a5a"); p.dot(b1[0], b1[1], 4.2 * u, "#ff7a1a"); p.dot(b1[0], b1[1], 2.2 * u, "#ffe08a");
       for (let i = 0; i < 4; i++) { const age = (((MATCH_T * 0.7 + i / 4 + (sd > 0 ? 0.13 : 0)) % 1) + 1) % 1, r = (3 + 9 * age) * u;
-        p.ell(b1[0] + sd * 4 * u * age + 5 * u * Math.sin(6 * age + i), b1[1] - 0.06 * HH - 0.75 * HH * age, r, r, `rgba(205,205,212,${(0.85 * (1 - age) * Math.min(1, age * 6)).toFixed(3)})`, 0); }
+        p.ell(b1[0] + sd * 4 * u * age + 5 * u * Math.sin(6 * age + i), b1[1] - 6 * u - 0.75 * HH * age, r, r, `rgba(205,205,212,${(0.85 * (1 - age) * Math.min(1, age * 6)).toFixed(3)})`, 0); }
     }
   } else if (o.hat === "bandana") {
     // (the rum pirate's red bandana with white dots, knotted at the back)
@@ -591,6 +591,8 @@ export let LAST_HANDS: P2[] = [];
 /** Short 2: where the last bodyFront drew the head (centre, half width, half height) and the slow matches' glowing tips (design space, before any head tilt) */
 export let LAST_HEAD = { x: 300, y: 0, a: 0, b: 0 };
 export let LAST_TIPS: P2[] = [];
+/** Short 2: each arm's shoulder, elbow and hand as the last bodyFront drew them (design space) */
+export let LAST_ARMS: P2[][] = [];
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
     light = DEF_LIGHT, facing = 0, seed = 1, point, cheer, shrug } = opts;
@@ -686,7 +688,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   // (a hand aimed at a point (design space), opts.reachL / reachR: the elbow bowed out and down from the line, Roberts' bedtime's props)
   for (const [i, tgt] of [[0, opts.reachL], [1, opts.reachR]] as [number, P2 | undefined][]) if (tgt && arms[i]) { const S = arms[i].pts[0], side = i ? 1 : -1, mx = (S[0] + tgt[0]) / 2 + side * 10 * u, my = (S[1] + tgt[1]) / 2 + 12 * u; arms[i] = { pts: [S, [mx, my], tgt], front: opts.reachFront ?? (Math.abs(tgt[0] - tcx) < 1.45 * T.a && tgt[1] > S[1]) }; }      // (a hand over the body is in front of it: behind it, the arm was hidden and the prop in the hand floated, the reviewer 28 Nov)
-  LAST_HANDS = arms.map((a) => a.pts[2]);
+  LAST_HANDS = arms.map((a) => a.pts[2]); LAST_ARMS = arms.map((a) => a.pts.map((q) => [q[0], q[1]] as P2));
   const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
   // behind the body: rifle, sword, arms
   if (rifle) {

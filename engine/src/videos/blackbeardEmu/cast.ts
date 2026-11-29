@@ -96,7 +96,7 @@ export const stamp = (p: Pen, h: P2, s = 1) => rot(p, h, 0, s, () => { p.poly([[
 /** the medicine chest: wooden, iron bands, the green leaf on its front; base centre c, w wide; lid open 0-1; bottles inside shown when open */
 export const medChest = (g: CanvasRenderingContext2D, c: P2, w: number, open: number, leaf = true) => { const h = w * 0.55, p = new Pen(g); g.save(); g.translate(c[0], c[1]);
   { const lh = h * (0.3 + 0.35 * open); p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * (1 - 0.04 * open), -h - lh], [-w / 2 * (1 - 0.04 * open), -h - lh]], open > 0.5 ? WOOD_D : WOOD, 7); }      // (the lid: a slab on top, turning up behind as it opens)
-  if (open > 0.3) { g.save(); g.globalAlpha = Math.min(1, (open - 0.3) / 0.4); for (let i = 0; i < 5; i++) { const x = -w * 0.36 + i * w * 0.18, b = -h + 4, tp = -h - w * 0.12 * Math.min(1, (open - 0.3) / 0.4);
+  if (open > 0.55) { g.save(); g.globalAlpha = Math.min(1, (open - 0.55) / 0.3); for (let i = 0; i < 5; i++) { const x = -w * 0.36 + i * w * 0.18, b = -h + 4, tp = -h - w * 0.12 * Math.min(1, (open - 0.55) / 0.3);
     p.poly([[x - w * 0.06, b], [x + w * 0.06, b], [x + w * 0.05, tp], [x - w * 0.05, tp]], i % 2 ? "#3f7a5a" : "#7a4a2a", 5); p.poly([[x - w * 0.025, tp], [x + w * 0.025, tp], [x + w * 0.025, tp - w * 0.05], [x - w * 0.025, tp - w * 0.05]], "#c9a06a", 4); } g.restore(); }
   p.poly([[-w / 2, 0], [w / 2, 0], [w / 2, -h], [-w / 2, -h]], WOOD, 8); for (const x of [-0.32, 0.32]) p.poly([[x * w - w * 0.04, 0], [x * w + w * 0.04, 0], [x * w + w * 0.04, -h], [x * w - w * 0.04, -h]], IRON, 5);
   if (leaf) { g.fillStyle = "#f4ecd6"; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.arc(0, -h * 0.5, w * 0.13, 0, 7); g.fill(); g.stroke(); leafMark(p, 0, -h * 0.5, w * 0.1); }
@@ -104,7 +104,7 @@ export const medChest = (g: CanvasRenderingContext2D, c: P2, w: number, open: nu
 /** a small iron strongbox: base centre c, w wide, lid open 0-1, coins and a gold watch inside */
 export const strongbox = (g: CanvasRenderingContext2D, c: P2, w: number, open: number, t: number) => { const h = w * 0.5, p = new Pen(g); g.save(); g.translate(c[0], c[1]);
   p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * 0.95, -h - h * (0.25 + 0.55 * open)], [-w / 2 * 0.95, -h - h * (0.25 + 0.55 * open)]], open > 0.5 ? "#3a3a44" : "#55555f", 7);      // (the lid turning up)
-  if (open > 0.3) { g.save(); g.globalAlpha = Math.min(1, (open - 0.3) / 0.4);
+  if (open > 0.55) { g.save(); g.globalAlpha = Math.min(1, (open - 0.55) / 0.3);
     for (let i = 0; i < 7; i++) p.ell(-w * 0.32 + i * w * 0.1, -h - 4 - (i % 2) * 10, w * 0.06, w * 0.03, GOLD, 4); p.ell(w * 0.18, -h - 18, w * 0.08, w * 0.08, GOLD, 5); p.ell(w * 0.18, -h - 18, w * 0.055, w * 0.055, "#fbf6e6", 3);
     const gl = Math.max(0, Math.sin(t * 9)); if (gl > 0.3) { g.globalAlpha *= gl; p.stroke([[-w * 0.1, -h - 60], [-w * 0.1, -h - 20]], 4, "#fff6c8"); p.stroke([[-w * 0.1 - 20, -h - 40], [-w * 0.1 + 20, -h - 40]], 4, "#fff6c8"); } g.restore(); }
   p.poly([[-w / 2, 0], [w / 2, 0], [w / 2, -h], [-w / 2, -h]], "#55555f", 8); p.poly([[-w * 0.08, -h * 0.75], [w * 0.08, -h * 0.75], [w * 0.08, -h * 0.4], [-w * 0.08, -h * 0.4]], GOLD, 4);

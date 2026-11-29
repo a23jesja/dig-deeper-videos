@@ -1,0 +1,99 @@
+pre-count: 51 characters x 3 takes = 153 (cap 153)
+character_count before: 5020 of 40000
+character_count after: 5020 (used 0)
+take0: 'Blackbeard blockaded a city.  His ransom?  Medicine.' word errors 0.00
+take1: 'Blackbeard blockaded a city.  His ransom?  Medicine?' word errors 0.00
+take2: 'Blackbeard blockaded a city, his ransom, medicine.' word errors 0.00
+picked take0
+pre-count: 100 characters x 3 takes = 300 (cap 300)
+character_count before: 5080 of 40000
+character_count after: 5080 (used 0)
+take0: 'In May 1718, his pirate ship sat outside the harbour of Charleston for about a week.' word errors 0.18
+take1: 'In May 1718, his pirate ship sat outside the harbour of Charleston for about a week.' word errors 0.18
+take2: 'In May 1718, his pirate ship sat outside the harbor of Charleston for about a week.' word errors 0.24
+picked take0
+pre-count: 48 characters x 3 takes = 144 (cap 144)
+character_count before: 5200 of 40000
+character_count after: 5200 (used 0)
+take0: 'ships trying to come in or get out were seized.' word errors 0.00
+take1: 'Ships trying to come in or get out were seized.' word errors 0.00
+take2: 'Ships trying to come in or get out were seized.' word errors 0.00
+picked take0
+pre-count: 22 characters x 3 takes = 66 (cap 66)
+character_count before: 5200 of 40000
+character_count after: 5200 (used 0)
+take0: 'Another one, Captain.' word errors 0.00
+take1: 'Another one, Captain!' word errors 0.00
+take2: 'Another one, Captain!' word errors 0.00
+picked take0
+pre-count: 44 characters x 3 takes = 132 (cap 132)
+character_count before: 5284 of 40000
+character_count after: 5284 (used 0)
+take0: 'He took hostages and held them for ransom.' word errors 0.00
+take1: 'He took hostages and held them for ransom.' word errors 0.00
+take2: 'He took hostages and held them for ransom.' word errors 0.00
+picked take0
+pre-count: 32 characters x 3 takes = 96 (cap 96)
+character_count before: 5284 of 40000
+character_count after: 5284 (used 0)
+take0: 'Then he sent his demand ashore.' word errors 0.00
+take1: 'Then he sent his demand ashore.' word errors 0.00
+take2: 'Then he sent his demand ashore.' word errors 0.00
+picked take0
+pre-count: 51 characters x 3 takes = 153 (cap 153)
+character_count before: 5377 of 40000
+character_count after: 5377 (used 0)
+take0: 'His price for the hostages, one chest of medicine.' word errors 0.00
+take1: 'His price for the hostages, one chest of medicine.' word errors 0.00
+take2: 'His price for the hostages, one chest of medicine.' word errors 0.00
+picked take0
+pre-count: 13 characters x 3 takes = 39 (cap 39)
+character_count before: 5377 of 40000
+character_count after: 5377 (used 0)
+take0: 'Medicine.' word errors 0.00
+take1: 'Medicine' word errors 0.00
+take2: 'Medicine.' word errors 0.00
+picked take0
+pre-count: 47 characters x 3 takes = 141 (cap 141)
+character_count before: 5452 of 40000
+character_count after: 5452 (used 0)
+take0: "If it didn't come, he threatened to kill them." word errors 0.00
+take1: "If it didn't come, he threatened to kill them." word errors 0.00
+take2: "If it didn't come, he threatened to kill them." word errors 0.00
+picked take0
+pre-count: 41 characters x 3 takes = 123 (cap 123)
+character_count before: 5452 of 40000
+character_count after: 5452 (used 0)
+take0: 'The town gave in and sent the medicine.' word errors 0.00
+take1: 'The town gave in and sent the medicine.' word errors 0.00
+take2: 'The town gave in and sent the medicine.' word errors 0.00
+picked take0
+pre-count: 29 characters x 3 takes = 87 (cap 87)
+character_count before: 5452 of 40000
+character_count after: 5452 (used 0)
+take0: 'Then he let the hostages go.' word errors 0.00
+take1: 'Then he let the hostages go.' word errors 0.00
+take2: 'Then he let the hostages go.' word errors 0.00
+picked take0
+pre-count: 60 characters x 3 takes = 180 (cap 180)
+character_count before: 5593 of 40000
+character_count after: 5593 (used 0)
+take0: 'He had also plundered the ships for supplies and valuables.' word errors 0.00
+take1: 'He had also plundered the ships for supplies and valuables.' word errors 0.00
+take2: 'He had also plundered the ships for supplies and valuables.' word errors 0.00
+picked take0
+pre-count: 13 characters x 3 takes = 39 (cap 39)
+character_count before: 5665 of 40000
+character_count after: 5665 (used 0)
+take0: 'fits nicely.' word errors 0.00
+take1: 'fits nicely.' word errors 0.00
+take2: 'fits nicely.' word errors 0.00
+picked take0
+pre-count: 39 characters x 3 takes = 117 (cap 117)
+character_count before: 5680 of 40000
+character_count after: 5680 (used 0)
+take0: 'but the ransom, one chest of medicine.' word errors 0.00
+take1: 'but the ransom, one chest of medicine.' word errors 0.00
+take2: 'But the ransom, one chest of medicine.' word errors 0.00
+picked take0
+all done

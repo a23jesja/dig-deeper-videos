@@ -1,0 +1,24 @@
+{
+ "line": "Another one, Captain!\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Another",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "one,",
+   "a": 0.26,
+   "b": 0.46
+  },
+  {
+   "w": "Captain.",
+   "a": 0.62,
+   "b": 0.72
+  }
+ ],
+ "character_count_before": 5200,
+ "character_count_after": 5200
+}

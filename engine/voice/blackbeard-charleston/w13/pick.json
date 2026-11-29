@@ -1,0 +1,19 @@
+{
+ "line": "Fits nicely.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "fits",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "nicely.",
+   "a": 0.22,
+   "b": 0.7
+  }
+ ],
+ "character_count_before": 5665,
+ "character_count_after": 5665
+}

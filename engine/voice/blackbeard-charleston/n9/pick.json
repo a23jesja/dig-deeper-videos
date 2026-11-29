@@ -1,0 +1,54 @@
+{
+ "line": "If it didn't come, he threatened to kill them.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "If",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "it",
+   "a": 0.16,
+   "b": 0.28
+  },
+  {
+   "w": "didn't",
+   "a": 0.28,
+   "b": 0.6
+  },
+  {
+   "w": "come,",
+   "a": 0.6,
+   "b": 0.84
+  },
+  {
+   "w": "he",
+   "a": 1.1,
+   "b": 1.2
+  },
+  {
+   "w": "threatened",
+   "a": 1.2,
+   "b": 1.42
+  },
+  {
+   "w": "to",
+   "a": 1.42,
+   "b": 1.7
+  },
+  {
+   "w": "kill",
+   "a": 1.7,
+   "b": 1.86
+  },
+  {
+   "w": "them.",
+   "a": 1.86,
+   "b": 2.08
+  }
+ ],
+ "character_count_before": 5452,
+ "character_count_after": 5452
+}

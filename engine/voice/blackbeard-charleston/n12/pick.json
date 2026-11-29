@@ -1,0 +1,59 @@
+{
+ "line": "He had also plundered the ships for supplies and valuables.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "had",
+   "a": 0.2,
+   "b": 0.28
+  },
+  {
+   "w": "also",
+   "a": 0.28,
+   "b": 0.6
+  },
+  {
+   "w": "plundered",
+   "a": 0.6,
+   "b": 1.0
+  },
+  {
+   "w": "the",
+   "a": 1.0,
+   "b": 1.18
+  },
+  {
+   "w": "ships",
+   "a": 1.18,
+   "b": 1.38
+  },
+  {
+   "w": "for",
+   "a": 1.38,
+   "b": 1.64
+  },
+  {
+   "w": "supplies",
+   "a": 1.64,
+   "b": 2.1
+  },
+  {
+   "w": "and",
+   "a": 2.1,
+   "b": 2.36
+  },
+  {
+   "w": "valuables.",
+   "a": 2.36,
+   "b": 2.92
+  }
+ ],
+ "character_count_before": 5593,
+ "character_count_after": 5593
+}

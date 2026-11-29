@@ -1,0 +1,76 @@
+{
+ "voices": [
+  {
+   "id": "n1",
+   "start": 0.05,
+   "dur": 3.47
+  },
+  {
+   "id": "n2",
+   "start": 3.87,
+   "dur": 5.11
+  },
+  {
+   "id": "n3",
+   "start": 9.33,
+   "dur": 2.23
+  },
+  {
+   "id": "w4",
+   "start": 11.91,
+   "dur": 0.77
+  },
+  {
+   "id": "n5",
+   "start": 13.03,
+   "dur": 2.15
+  },
+  {
+   "id": "n6",
+   "start": 15.53,
+   "dur": 1.59
+  },
+  {
+   "id": "n7",
+   "start": 17.47,
+   "dur": 2.63
+  },
+  {
+   "id": "d8",
+   "start": 20.45,
+   "dur": 0.65
+  },
+  {
+   "id": "n9",
+   "start": 21.45,
+   "dur": 2.13
+  },
+  {
+   "id": "n10",
+   "start": 23.93,
+   "dur": 1.85
+  },
+  {
+   "id": "n11",
+   "start": 26.13,
+   "dur": 1.47
+  },
+  {
+   "id": "n12",
+   "start": 27.95,
+   "dur": 2.97
+  },
+  {
+   "id": "w13",
+   "start": 31.27,
+   "dur": 0.75
+  },
+  {
+   "id": "n14",
+   "start": 32.37,
+   "dur": 1.99
+  }
+ ],
+ "gap": 0.35,
+ "_why": "Short 2 (Blackbeard, Charleston): each line's picked take, 0.35 s apart"
+}

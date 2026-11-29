@@ -1,0 +1,59 @@
+{
+ "line": "Ships trying to come in or get out were seized.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "ships",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "trying",
+   "a": 0.32,
+   "b": 0.62
+  },
+  {
+   "w": "to",
+   "a": 0.62,
+   "b": 0.78
+  },
+  {
+   "w": "come",
+   "a": 0.78,
+   "b": 0.94
+  },
+  {
+   "w": "in",
+   "a": 0.94,
+   "b": 1.12
+  },
+  {
+   "w": "or",
+   "a": 1.12,
+   "b": 1.26
+  },
+  {
+   "w": "get",
+   "a": 1.26,
+   "b": 1.4
+  },
+  {
+   "w": "out",
+   "a": 1.4,
+   "b": 1.66
+  },
+  {
+   "w": "were",
+   "a": 1.66,
+   "b": 1.84
+  },
+  {
+   "w": "seized.",
+   "a": 1.84,
+   "b": 2.18
+  }
+ ],
+ "character_count_before": 5200,
+ "character_count_after": 5200
+}

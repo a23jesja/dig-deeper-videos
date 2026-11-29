@@ -1,0 +1,44 @@
+{
+ "line": "Blackbeard blockaded a city. His ransom? Medicine.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Blackbeard",
+   "a": 0.0,
+   "b": 0.56
+  },
+  {
+   "w": "blockaded",
+   "a": 0.56,
+   "b": 1.12
+  },
+  {
+   "w": "a",
+   "a": 1.12,
+   "b": 1.28
+  },
+  {
+   "w": "city.",
+   "a": 1.28,
+   "b": 1.56
+  },
+  {
+   "w": "His",
+   "a": 1.98,
+   "b": 2.08
+  },
+  {
+   "w": "ransom?",
+   "a": 2.08,
+   "b": 2.46
+  },
+  {
+   "w": "Medicine.",
+   "a": 3.22,
+   "b": 3.42
+  }
+ ],
+ "character_count_before": 5020,
+ "character_count_after": 5020
+}

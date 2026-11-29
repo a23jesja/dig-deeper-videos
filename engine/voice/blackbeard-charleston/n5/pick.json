@@ -1,0 +1,49 @@
+{
+ "line": "He took hostages, and held them for ransom.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "took",
+   "a": 0.18,
+   "b": 0.36
+  },
+  {
+   "w": "hostages",
+   "a": 0.36,
+   "b": 0.78
+  },
+  {
+   "w": "and",
+   "a": 0.78,
+   "b": 1.2
+  },
+  {
+   "w": "held",
+   "a": 1.2,
+   "b": 1.4
+  },
+  {
+   "w": "them",
+   "a": 1.4,
+   "b": 1.6
+  },
+  {
+   "w": "for",
+   "a": 1.6,
+   "b": 1.78
+  },
+  {
+   "w": "ransom.",
+   "a": 1.78,
+   "b": 2.1
+  }
+ ],
+ "character_count_before": 5284,
+ "character_count_after": 5284
+}

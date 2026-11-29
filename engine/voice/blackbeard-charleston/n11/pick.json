@@ -1,0 +1,39 @@
+{
+ "line": "Then he let the hostages go.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Then",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "he",
+   "a": 0.22,
+   "b": 0.36
+  },
+  {
+   "w": "let",
+   "a": 0.36,
+   "b": 0.48
+  },
+  {
+   "w": "the",
+   "a": 0.48,
+   "b": 0.64
+  },
+  {
+   "w": "hostages",
+   "a": 0.64,
+   "b": 0.96
+  },
+  {
+   "w": "go.",
+   "a": 0.96,
+   "b": 1.42
+  }
+ ],
+ "character_count_before": 5452,
+ "character_count_after": 5452
+}

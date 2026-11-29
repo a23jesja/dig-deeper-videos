@@ -1,0 +1,14 @@
+{
+ "line": "...Medicine?\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Medicine.",
+   "a": 0.0,
+   "b": 0.6
+  }
+ ],
+ "character_count_before": 5377,
+ "character_count_after": 5377
+}

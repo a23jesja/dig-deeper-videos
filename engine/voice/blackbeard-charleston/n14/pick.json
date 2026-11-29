@@ -1,0 +1,44 @@
+{
+ "line": "But the ransom? One chest of medicine.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "the",
+   "a": 0.18,
+   "b": 0.32
+  },
+  {
+   "w": "ransom,",
+   "a": 0.32,
+   "b": 0.68
+  },
+  {
+   "w": "one",
+   "a": 1.06,
+   "b": 1.22
+  },
+  {
+   "w": "chest",
+   "a": 1.22,
+   "b": 1.46
+  },
+  {
+   "w": "of",
+   "a": 1.46,
+   "b": 1.66
+  },
+  {
+   "w": "medicine.",
+   "a": 1.66,
+   "b": 1.94
+  }
+ ],
+ "character_count_before": 5680,
+ "character_count_after": 5680
+}

@@ -1,0 +1,39 @@
+{
+ "line": "Then he sent his demand ashore.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Then",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "he",
+   "a": 0.26,
+   "b": 0.42
+  },
+  {
+   "w": "sent",
+   "a": 0.42,
+   "b": 0.62
+  },
+  {
+   "w": "his",
+   "a": 0.62,
+   "b": 0.8
+  },
+  {
+   "w": "demand",
+   "a": 0.8,
+   "b": 1.14
+  },
+  {
+   "w": "ashore.",
+   "a": 1.14,
+   "b": 1.54
+  }
+ ],
+ "character_count_before": 5284,
+ "character_count_after": 5284
+}

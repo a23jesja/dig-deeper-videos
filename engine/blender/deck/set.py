@@ -30,14 +30,15 @@ sc.render.engine = "CYCLES"; sc.cycles.samples = 16 if DRAFT else 64; sc.cycles.
 pr = bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type = "HIP"; pr.get_devices()
 for d in pr.devices: d.use = d.type == "HIP"
 sc.cycles.device = "GPU" if any(d.use for d in pr.devices) else "CPU"
-sc.view_settings.view_transform = "AgX"; sc.view_settings.exposure = 1.6 if LOOK == "night" else 0.7
+sc.view_settings.view_transform = "AgX"; sc.view_settings.exposure = 1.6 if LOOK == "night" else 0.7 if LOOK == "dawn" else 0.35      # (day: Short 2, Blackbeard at Charleston, May 1718: sun and sky)
 sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 94
 world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True; wn = world.node_tree.nodes; wl = world.node_tree.links; bg = wn["Background"]
 # the sky: a gradient from the horizon up (night: deep blue over a lighter blue haze, with stars; dawn: a warm band at the horizon under grey)
 tc = wn.new("ShaderNodeTexCoord"); sep = wn.new("ShaderNodeSeparateXYZ"); wl.new(tc.outputs["Generated"], sep.inputs[0])
 ramp = wn.new("ShaderNodeValToRGB"); wl.new(sep.outputs["Z"], ramp.inputs["Fac"]); el = ramp.color_ramp.elements
 if LOOK == "night": el[0].position = 0.0; el[0].color = hexc("#243a66"); el[1].position = 0.35; el[1].color = hexc("#070d1e")
-else: el[0].position = 0.0; el[0].color = hexc("#e6b48a"); el[1].position = 0.22; el[1].color = hexc("#9aa3b0"); e2 = el.new(0.06); e2.color = hexc("#d8b8a0")
+elif LOOK == "dawn": el[0].position = 0.0; el[0].color = hexc("#e6b48a"); el[1].position = 0.22; el[1].color = hexc("#9aa3b0"); e2 = el.new(0.06); e2.color = hexc("#d8b8a0")
+else: el[0].position = 0.0; el[0].color = hexc("#d6e6f2"); el[1].position = 0.4; el[1].color = hexc("#3f78bf"); e2 = el.new(0.08); e2.color = hexc("#a9cbe8")      # (day: a pale haze at the horizon, a clear blue above)
 sky = ramp.outputs["Color"]
 if LOOK == "night":      # (stars: small bright points where a Voronoi cell's distance is tiny, above the horizon only)
     vo = wn.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 260.0; wl.new(tc.outputs["Generated"], vo.inputs["Vector"])
@@ -113,6 +114,37 @@ for side, y in (("port", Y0 + 0.1), ("starboard", Y1 - 0.1)):
 # things on deck (Poly Haven CC0)
 imp("wine_barrel_01", (-3.2, 1.6, 0), 0, 1.0); imp("wine_barrel_01", (-3.7, 1.2, 0), 40, 0.95); imp("wine_barrel_01", (-0.34, -1.74, 0), 15, 1.0)
 imp("wooden_crate_01", (3.6, 1.7, 0), 10, 1.0); imp("wine_barrel_01", (-2.6, 1.75, 0), 20, 0.9); imp("wine_barrel_01", (4.6, -1.6, 0), 70, 1.0); imp("wooden_crate_01", (-5.0, 1.5, 0), 30, 1.0); imp("wooden_crate_01", (3.6, 1.7, 0.36), 70, 0.9)
+# (day only, Short 2: the hull's side below the port rail down to the sea, a longboat of our own lying under it, and the governor's office,
+#  a closed room of our own far off the ship at x = 100; none of it exists in the night or dawn sets, so Roberts' plates cannot change)
+if LOOK == "day":
+    box("port hull", X0, X1, Y0 - 0.12, Y0 - 0.02, -1.6, 0.0, DARK); box("starboard hull", X0, X1, Y1 + 0.02, Y1 + 0.12, -1.6, 0.0, DARK)
+    for k, z in enumerate((-0.5, -1.0)): box(f"wale{k}", X0, X1, Y0 - 0.16, Y0 - 0.1, z - 0.05, z + 0.05, RAIL)
+    def longboat(name, cx, cy, rotz=0.0):      # (a rowing boat from a stretched, halved sphere: the hull, its gunwale, three thwarts and two oars, our own)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(cx, cy, -1.4), segments=32, ring_count=16); hb = bpy.context.active_object; hb.name = name; hb.scale = (1.9, 0.68, 0.5)
+        bpy.ops.object.mode_set(mode="EDIT"); import bmesh; bm = bmesh.from_edit_mesh(hb.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > 0.0001], context="VERTS"); bmesh.update_edit_mesh(hb.data); bpy.ops.object.mode_set(mode="OBJECT")
+        # (the lower half kept: a bowl open upward, its rim 0.42 m over the water)
+        hb.rotation_euler = (0, 0, math.radians(rotz)); hb.location.z = -1.4 + 0.42; hb.data.materials.append(flat("boat wood", "#6a4628", 0.75)); mod = hb.modifiers.new("t", "SOLIDIFY"); mod.thickness = 0.05; OBJ[name] = "boat"
+        bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=0.04, location=(cx, cy, -0.98)); gw = bpy.context.active_object; gw.name = name + " gunwale"; gw.scale = (1.9, 0.68, 1); gw.rotation_euler = (0, 0, math.radians(rotz)); gw.data.materials.append(RAIL); OBJ[gw.name] = "boat"
+        for k, dx in enumerate((-0.9, 0.0, 0.9)):
+            c, sn = math.cos(math.radians(rotz)), math.sin(math.radians(rotz)); box(f"{name} thwart{k}", cx + c * dx - 0.08, cx + c * dx + 0.08, cy + sn * dx - 0.56, cy + sn * dx + 0.56, -1.12, -1.07, RAIL, "boat")
+        # (its oars are drawn by the film, in the rower's hands)
+    longboat("longboat", 0.2, Y0 - 1.25)
+    # the governor's office: 4.4 x 3.6 m, plastered walls over panelling, a window in the back wall with the day sky in it, a desk, a shelf, a chair
+    OX, OY = 100.0, 0.0; WALLP = flat("plaster", "#e6dcc8", 0.85); PANEL = pbr("beam_wall_01", 1.0, "#a07a5a")
+    box("office floor", OX - 2.2, OX + 2.2, OY - 1.8, OY + 1.8, -0.12, 0.0, PLANK, "floor"); box("office ceiling", OX - 2.2, OX + 2.2, OY - 1.8, OY + 1.8, 3.0, 3.1, WALLP, "wall")
+    for nm, a in (("office left", (OX - 2.3, OX - 2.2, OY - 1.8, OY + 1.8)), ("office right", (OX + 2.2, OX + 2.3, OY - 1.8, OY + 1.8))):
+        box(nm, *a, 0.0, 3.0, WALLP, "wall"); box(nm + " panel", a[0] - 0.01 if "right" in nm else a[0] + 0.1, a[1] - 0.1 if "right" in nm else a[1] + 0.01, a[2], a[3], 0.0, 1.0, PANEL, "wall")
+    WX0, WX1, WZ0, WZ1 = OX - 0.7, OX + 0.7, 1.0, 2.4
+    for nm, a in (("back l", (OX - 2.2, WX0)), ("back r", (WX1, OX + 2.2))): box("office " + nm, a[0], a[1], OY + 1.8, OY + 1.9, 0.0, 3.0, WALLP, "wall")
+    box("office back low", WX0, WX1, OY + 1.8, OY + 1.9, 0.0, WZ0, WALLP, "wall"); box("office back high", WX0, WX1, OY + 1.8, OY + 1.9, WZ1, 3.0, WALLP, "wall")
+    box("office back panel", OX - 2.2, OX + 2.2, OY + 1.7, OY + 1.8, 0.0, 1.0, PANEL, "wall")
+    for k, zz in enumerate((WZ0 + 0.47, WZ0 + 0.94)): box(f"office mull h{k}", WX0, WX1, OY + 1.82, OY + 1.86, zz - 0.02, zz + 0.02, RAIL, "wall")
+    box("office mull v", OX - 0.02, OX + 0.02, OY + 1.82, OY + 1.86, WZ0, WZ1, RAIL, "wall"); box("office sill", WX0 - 0.1, WX1 + 0.1, OY + 1.65, OY + 1.8, WZ0 - 0.05, WZ0, RAIL, "wall")
+    box("office front", OX - 2.2, OX + 2.2, OY - 1.9, OY - 1.8, 0.0, 3.0, WALLP, "wall")
+    # (the desk is drawn by the film in toon style in front of the governor (a plate's table would stand in front of a drawn figure); the room keeps a shelf and a stool)
+    imp("wooden_bookshelf_worn", (OX - 1.55, OY + 1.5, 0), 180, 1.0); imp("wooden_bookshelf_worn", (OX + 1.55, OY + 1.5, 0), 180, 1.0); imp("wooden_stool_01", (OX + 1.7, OY + 0.6, 0), 20, 1.0)
+    win = bpy.data.lights.new("office sun", "AREA"); win.energy = 900; win.size = 1.4; win.color = hexc("#fff4e0")[:3]; wo = bpy.data.objects.new("office sun", win); sc.collection.objects.link(wo); wo.location = (OX, OY + 2.6, 2.0); wo.rotation_euler = (math.radians(-70), 0, 0)
+    fill = bpy.data.lights.new("office fill", "AREA"); fill.energy = 220; fill.size = 3.0; fill.color = hexc("#dfe8ff")[:3]; fo = bpy.data.objects.new("office fill", fill); sc.collection.objects.link(fo); fo.location = (OX, OY - 1.5, 2.9); fo.rotation_euler = (0, 0, 0)
 LAMPS = []
 BARREL_LAMP = (-0.34, -1.74, 0.9)      # (Roberts' lantern on the barrel, shots 1 and 21: the barrel's lid at 0.9 m; its pool offset toward the deck)
 for k, xyz in enumerate(((-4.2, Y0), (-1.8, Y0), (1.2, Y0), (3.6, Y0), (-3.0, Y1), (0.0, Y1), (3.0, Y1), BARREL_LAMP)):      # the lanterns along both rails and on the barrel (night: lit)
@@ -133,7 +165,7 @@ for k, xyz in enumerate(((-4.2, Y0), (-1.8, Y0), (1.2, Y0), (3.6, Y0), (-3.0, Y1
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=(x, y, 0.98 + dz)); gl = bpy.context.active_object; gl.name = f"flame{k}"; gl.data.materials.append(flat(f"flame{k}", "#ffb060", emit="#ffa040", estr=40.0)); gl.visible_shadow = False
         LAMPS.append({"k": k, "lights": [L, sp], "flame": gl, "glows": GLOWS})      # (to put a lantern out for a shot's later plates: shots.json "lamps")
 # the sea all round and the far horizon
-sea = bpy.data.materials.new("sea"); sea.use_nodes = True; sn = sea.node_tree.nodes; sb = sn["Principled BSDF"]; sb.inputs["Base Color"].default_value = hexc("#0a1a2c" if LOOK == "night" else "#5a6a78"); sb.inputs["Roughness"].default_value = 0.12
+sea = bpy.data.materials.new("sea"); sea.use_nodes = True; sn = sea.node_tree.nodes; sb = sn["Principled BSDF"]; sb.inputs["Base Color"].default_value = hexc("#0a1a2c" if LOOK == "night" else "#5a6a78" if LOOK == "dawn" else "#2c5f80"); sb.inputs["Roughness"].default_value = 0.12
 nz = sn.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 18.0; bm = sn.new("ShaderNodeBump"); bm.inputs["Strength"].default_value = 0.25; sea.node_tree.links.new(nz.outputs["Fac"], bm.inputs["Height"]); sea.node_tree.links.new(bm.outputs["Normal"], sb.inputs["Normal"])
 bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, -1.4)); bpy.context.active_object.data.materials.append(sea); bpy.context.active_object.name = "sea"
 # the light
@@ -141,11 +173,33 @@ if LOOK == "night":
     moon = bpy.data.lights.new("moon", "SUN"); moon.color = hexc("#9fb8ff")[:3]; moon.energy = 0.9; moon.angle = math.radians(1.0)
     mo = bpy.data.objects.new("moon", moon); sc.collection.objects.link(mo); mo.rotation_euler = (-MOON).to_track_quat("-Z", "Y").to_euler()
     bpy.ops.mesh.primitive_uv_sphere_add(radius=4, location=tuple(MOON)); m = bpy.context.active_object; m.name = "moon disc"; m.data.materials.append(flat("moonlight", "#f4eed8", emit="#f4eed8", estr=2.5)); m.visible_shadow = False
-else:
+elif LOOK == "dawn":
     mist = bpy.data.materials.new("mist"); mist.use_nodes = True; mn = mist.node_tree.nodes; mn.remove(mn["Principled BSDF"]); vs = mn.new("ShaderNodeVolumePrincipled"); vs.inputs["Density"].default_value = 0.012; vs.inputs["Color"].default_value = hexc("#d6cfc8")
     mist.node_tree.links.new(vs.outputs[0], mn["Material Output"].inputs["Volume"]); bpy.ops.mesh.primitive_cube_add(size=1, location=(60, 0, 3)); mb = bpy.context.active_object; mb.name = "mist"; mb.scale = (100, 140, 10); mb.data.materials.append(mist)
     dawn = bpy.data.lights.new("dawn", "SUN"); dawn.color = hexc("#d9c8b8")[:3]; dawn.energy = 1.6; dawn.angle = math.radians(6)
     do = bpy.data.objects.new("dawn", dawn); sc.collection.objects.link(do); do.rotation_euler = Vector((-0.3, -1.0, -0.15)).to_track_quat("-Z", "Y").to_euler()
+else:      # (day: a high spring sun from the south-west, warm white, crisp shadows; the sky's blue fills the shade)
+    sun = bpy.data.lights.new("sun", "SUN"); sun.color = hexc("#fff1dc")[:3]; sun.energy = 4.2; sun.angle = math.radians(1.5)
+    so = bpy.data.objects.new("sun", sun); sc.collection.objects.link(so); so.rotation_euler = Vector((-0.45, 0.35, -0.82)).to_track_quat("-Z", "Y").to_euler()
+# a town across the water (Short 2's Charleston, May 1718), only for a shot that asks for one (shots.json "town": {"at": [x, y], "rot": deg,
+#  "n": houses}): rows of plain houses with pitched roofs, a church tower with a spire and a low stone quay, our own boxes; built per shot and removed
+TOWN_COLS = ["#efe8d8", "#e3c99a", "#d9a38a", "#c9c2b0", "#b9806a", "#f2efe6"]; ROOF_COLS = ["#5a4a44", "#7a3a2a", "#4a4a52"]
+def build_town(T):
+    import random; rng = random.Random(1718); made = []; cx, cy = T["at"]; ang = math.radians(T.get("rot", 0)); ux, uy = math.cos(ang), math.sin(ang); vx, vy = -uy, ux
+    def put(o): made.append(o); OBJ[o.name.split(".")[0]] = "town"
+    qw = T.get("len", 160)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(cx, cy, -0.4)); q = bpy.context.active_object; q.name = "quay"; q.location.z = -1.2; q.scale = (qw, 8, 2.4); q.rotation_euler = (0, 0, ang); q.data.materials.append(PLANK); put(q)      # (a wooden wharf)
+    x = -qw / 2 + 4
+    while x < qw / 2 - 4:
+        w = rng.uniform(6, 10); h = rng.uniform(7, 15); d = rng.uniform(6, 9); back = rng.uniform(7, 22)
+        px, py = cx + ux * x + vx * back, cy + uy * x + vy * back
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(px, py, h / 2)); b = bpy.context.active_object; b.name = "house"; b.scale = (w, d, h); b.rotation_euler = (0, 0, ang); b.data.materials.append(flat(f"wall{rng.randrange(9)}", rng.choice(TOWN_COLS), 0.85)); put(b)
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.71, depth=1, location=(px, py, h + 1.4)); r = bpy.context.active_object; r.name = "roof"; r.scale = (w * 1.02, d * 1.02, 2.8); r.rotation_euler = (0, 0, ang + math.pi / 4); r.data.materials.append(flat(f"roof{rng.randrange(9)}", rng.choice(ROOF_COLS), 0.8)); put(r)
+        x += w + rng.uniform(0.3, 2.0)
+    sx, sy = cx + vx * 16, cy + vy * 16
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(sx, sy, 11)); t = bpy.context.active_object; t.name = "tower"; t.scale = (5, 5, 22); t.data.materials.append(flat("tower", "#f2efe6", 0.85)); put(t)
+    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=3.2, depth=12, location=(sx, sy, 22 + 6)); sp = bpy.context.active_object; sp.name = "spire"; sp.data.materials.append(flat("spire", "#4a4a52", 0.7)); put(sp)
+    return made
 # the look camera: from aft, port side, over the hatch toward the mast and the bell
 camd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", camd); sc.collection.objects.link(cam); sc.camera = cam; camd.sensor_fit = "VERTICAL"; camd.sensor_height = 24.0; camd.lens = 18
 cam.location = (-5.2, -1.3, 1.6); tg = bpy.data.objects.new("tg", None); sc.collection.objects.link(tg); tg.location = (1.2, 0.5, 1.5)
@@ -177,17 +231,18 @@ if SHOTS_MODE:
         C = shot["cam"]; cam.location = Vector(C["from"][0]); tg.location = Vector(C["at"]); camd.lens = C["lens"]; bpy.context.view_layer.update()
         n = int(math.floor((shot["t1"] - shot["t0"]) * RSPEC["fps"] + 0.5)); P, Mwc = projection(); t0 = time.time()
         camdir = os.path.join(ENGINE, SPEC_DIR, "cam"); os.makedirs(camdir, exist_ok=True); json.dump({"id": shot["id"], "frames": [P] * n}, open(os.path.join(camdir, shot["id"] + ".json"), "w"))
-        if CAMS_ONLY: print("CAMS", shot["id"], flush=True); continue
+        if CAMS_ONLY or "plate" in shot: print("CAMS", shot["id"], flush=True); continue      # (a shot on another shot's plate: its camera only)
         outp = os.path.join(ENGINE, "public", PLATES, shot["id"]); outd = os.path.join(ENGINE, "out", PLATES, shot["id"]); os.makedirs(outp, exist_ok=True); os.makedirs(outd, exist_ok=True)
         dep, kin, kinds = ray_map(Mwc); np.savez_compressed(os.path.join(outd, "map.npz"), depth=np.stack([dep]), kind=np.stack([kin]), kinds=np.array(kinds))
         # (a shot's own changes to the set: "hide" objects the film draws itself (shot 2's bell rope, hauled), "dark" lanterns already out
         #  at its start (shot 2 opens with the barrel's lantern out: Roberts blew it out in shot 1))
         # (a shot's ships: shots.json "ships" [{"at": [x, y, z], "rot": deg, "s": scale}]: the captured prize alongside, the warship in the mist;
         #  imported for this shot and removed after it)
-        shipObjs = []
+        shipObjs = build_town(shot["town"]) if "town" in shot else []
         for sp in shot.get("ships", []):
             before = set(sc.objects); imp("dutch_ship_medium", tuple(sp["at"]), sp.get("rot", 0), sp.get("s", 1.0)); shipObjs += [o for o in sc.objects if o not in before]
         hidden = [o for o in sc.objects if o.name.split(".")[0] in shot.get("hide", [])]
+        if shot.get("no_ship"): hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.matrix_world.translation.length < 30 and o not in shipObjs and o.name not in ("sea",)]      # (the quay's view: our own ship's deck is not there)
         for o in hidden: o.hide_render = True
         def lamps_out(ks):
             for lp in LAMPS:

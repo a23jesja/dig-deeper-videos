@@ -1,0 +1,49 @@
+{
+ "line": "The town gave in, and sent the medicine.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "town",
+   "a": 0.18,
+   "b": 0.42
+  },
+  {
+   "w": "gave",
+   "a": 0.42,
+   "b": 0.66
+  },
+  {
+   "w": "in",
+   "a": 0.66,
+   "b": 0.92
+  },
+  {
+   "w": "and",
+   "a": 0.92,
+   "b": 1.14
+  },
+  {
+   "w": "sent",
+   "a": 1.14,
+   "b": 1.32
+  },
+  {
+   "w": "the",
+   "a": 1.32,
+   "b": 1.48
+  },
+  {
+   "w": "medicine.",
+   "a": 1.48,
+   "b": 1.8
+  }
+ ],
+ "character_count_before": 5452,
+ "character_count_after": 5452
+}

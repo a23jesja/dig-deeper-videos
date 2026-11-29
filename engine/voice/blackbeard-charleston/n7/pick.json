@@ -1,0 +1,54 @@
+{
+ "line": "His price for the hostages: one chest of medicine.\r",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "His",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "price",
+   "a": 0.2,
+   "b": 0.44
+  },
+  {
+   "w": "for",
+   "a": 0.44,
+   "b": 0.66
+  },
+  {
+   "w": "the",
+   "a": 0.66,
+   "b": 0.76
+  },
+  {
+   "w": "hostages,",
+   "a": 0.76,
+   "b": 1.16
+  },
+  {
+   "w": "one",
+   "a": 1.66,
+   "b": 1.82
+  },
+  {
+   "w": "chest",
+   "a": 1.82,
+   "b": 2.1
+  },
+  {
+   "w": "of",
+   "a": 2.1,
+   "b": 2.3
+  },
+  {
+   "w": "medicine.",
+   "a": 2.3,
+   "b": 2.58
+  }
+ ],
+ "character_count_before": 5377,
+ "character_count_after": 5377
+}

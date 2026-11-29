@@ -24,6 +24,10 @@ export type Outfit = {
   sir?: boolean;
   /** a full beard over the chin and the jaw (Roberts' bedtime: the rum pirate's ginger beard); the mouth drawn over it */
   beard?: string;
+  /** Short 2 (Blackbeard, Charleston 1718), all opt-in: the beard plaited in two tails tied with ribbons (this colour); slow matches tucked
+   *  in the hat band, their tips glowing and smoking upward over the hat (setMatchT drives the smoke); two pistol butts in the sash;
+   *  the tricorn without Roberts' red feather */
+  braids?: string; matches?: boolean; pistols?: boolean; feather?: boolean;
 };
 type P2 = [number, number];
 
@@ -79,6 +83,9 @@ export const townsfolk = (v = 0): Outfit => {
 let SIR = false, TALK = 0, BACK = false;
 /** 0..1 mouth opening for lip-sync (overrides the expression's mouth while > 0.12) */
 export const setTalk = (t: number) => { TALK = t; };
+let MATCH_T = 0;
+/** the time the slow matches' smoke is drawn at (seconds; Short 2) */
+export const setMatchT = (t: number) => { MATCH_T = t; };
 export const TWEED = "#9a7748", TWEED_DARK = "#6f5236", GOLD = "#e9b93a";
 export const SIR_DIGSWORTH: Outfit = { jacket: TWEED, pants: "#4d4756", boots: INK, hat: "cap", cap: "#8b6b47", moustache: "#5a3a20", buttons: GOLD, sir: true };
 
@@ -240,7 +247,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick";
+  | "pained" | "smile" | "smile_closed" | "lick" | "yawn" | "sniff" | "doubt";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -259,6 +266,10 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
+  // (Short 2: a yawn, a sniff with closed eyes, a doubting look with the brows up)
+  yawn: { eye: ["squeeze", "squeeze"], brow: [-2, 2], mouth: "O" },
+  sniff: { eye: ["dash", "dash"], brow: [-2, -4], mouth: "smirk" },
+  doubt: { eye: ["dot", "lid"], brow: [-7, 1], mouth: "dash" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -387,6 +398,12 @@ const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: nu
 const BONNET = "#e9cf8f", BONNET_BRIM = "#d6b46a";
 /** parts of a hat that sit behind the head (bonnet) */
 const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: number, thick: number, ow: number, side: boolean) => {
+  if (o.hat === "tiewig" || o.hat === "fullwig") {      // (Short 2: the governor's white tie-wig, two rolls over each ear; the passenger's brown full-bottomed wig, curls to the shoulders)
+    const full = o.hat === "fullwig", col = o.hair ?? (full ? "#6a4226" : "#eeeae2"), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
+    for (const sd of side ? [-1] : [-1, 1]) for (let i = 0; i < (full ? 5 : 2); i++) {
+      const x = cx + sd * H.a * (full ? 0.98 + 0.05 * (i % 2) : 0.96), y = hc - (full ? 0.18 : 0.06) * HH + i * (full ? 0.2 : 0.15) * HH, r = (full ? 0.2 : 0.15) * W;
+      p.ell(x, y, r, r * 0.9, col, ow * 0.8); p.arc(x - sd * 2 * u, y, r * 0.5, r * 0.4, 200, 340, 1.4 * u, mix(col, "#000000", 0.35)); }
+    return; }
   if (o.hat !== "bonnet") return;
   const bb = blobPts(cx - (side ? 12 : 0) * (H.a / 50), hc - 0.07 * 2 * H.b, { ...H, a: H.a * 1.17, b: H.b * 1.13, asym: 0, egg: 0.04, seed: H.seed + 3 });
   p.shadedFill(bb, BONNET, mul(BONNET, SH_CLOTH), light, H.a * 1.17);
@@ -495,7 +512,13 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(brimPts, null, ow);
     p.stroke(R([[cx - 0.72 * W, yb - 0.2 * HH], [cx - 0.42 * W, yb - 0.29 * HH], [cx + f * 0.04 * W, yb - 0.23 * HH], [cx + 0.42 * W, yb - 0.29 * HH], [cx + 0.72 * W, yb - 0.2 * HH]]), 3 * u, GOLD);
     const fb = R([[cx + 0.4 * W, yb - 0.28 * HH], [cx + 0.55 * W, yb - 0.6 * HH], [cx + 0.75 * W, yb - 0.85 * HH], [cx + 0.66 * W, yb - 0.52 * HH], [cx + 0.48 * W, yb - 0.25 * HH]]);
-    p.poly(fb, "#d0262f", ow * 0.8);
+    if (o.feather !== false) p.poly(fb, "#d0262f", ow * 0.8);
+    if (o.matches) for (const sd of [-1, 1]) {      // (Short 2: a slow match tucked in each side of the band, its glowing tip above the brim, the smoke rising straight up over the hat, never down over the face)
+      const b0 = R([[cx + sd * 0.5 * W, yb - 0.22 * HH]])[0], b1 = R([[cx + sd * 0.6 * W, yb - 0.4 * HH]])[0];
+      LAST_TIPS.push([b1[0], b1[1]]); p.stroke([b0, b1], 5 * u, INK); p.stroke([b0, b1], 3 * u, "#8a7a5a"); p.dot(b1[0], b1[1], 4.2 * u, "#ff7a1a"); p.dot(b1[0], b1[1], 2.2 * u, "#ffe08a");
+      for (let i = 0; i < 4; i++) { const age = (((MATCH_T * 0.7 + i / 4 + (sd > 0 ? 0.13 : 0)) % 1) + 1) % 1, r = (3 + 9 * age) * u;
+        p.ell(b1[0] + sd * 4 * u * age + 5 * u * Math.sin(6 * age + i), b1[1] - 0.06 * HH - 0.75 * HH * age, r, r, `rgba(205,205,212,${(0.85 * (1 - age) * Math.min(1, age * 6)).toFixed(3)})`, 0); }
+    }
   } else if (o.hat === "bandana") {
     // (the rum pirate's red bandana with white dots, knotted at the back)
     const cut = crown + 0.36 * HH, col = o.cap ?? "#c42a2e";
@@ -505,6 +528,22 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     for (let i = 0; i < 9; i++) { const [dx, dy] = R([[cx + (rnd(seed, 40 + i) - 0.5) * 1.5 * H.a, crown + 0.08 * HH + rnd(seed, 60 + i) * 0.22 * HH]])[0]; p.ell(dx, dy, 3 * u, 3 * u, "#f4efe4", 0); }
     const [kx, ky] = R([[cx - (facing || 1) * 0.98 * H.a, cut - 0.02 * HH]])[0];
     p.poly([[kx, ky], [kx - (facing || 1) * 16 * u, ky + 10 * u], [kx - (facing || 1) * 12 * u, ky + 22 * u]], col, ow * 0.8);
+  } else if (o.hat === "tiewig" || o.hat === "fullwig" || o.hat === "beanie") {
+    // (Short 2: a wig's top, curled at its edge, a parting for the full wig; the young pirate's red knitted cap with a ribbed turn-up)
+    const wig = o.hat !== "beanie", col = o.hat === "beanie" ? (o.cap ?? "#c42a2e") : (o.hair ?? (o.hat === "fullwig" ? "#6a4226" : "#eeeae2"));
+    const cut = crown + (wig ? 0.3 : 0.31) * HH;
+    const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.04 * Math.cos(t), cut + (cut - crown + 3 * u) * Math.sin(t)]; }));
+    p.shadedFill(top, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(top, null, ow);
+    if (wig) {      // (the curled edge over the brow: a row of small rolls)
+      for (let i = 0; i < 7; i++) { const [x, y] = R([[cx - 0.86 * H.a + (1.72 * H.a * i) / 6, cut - 1 * u]])[0]; p.ell(x, y, 0.08 * W, 0.05 * HH, col, 2 * u); }
+      if (o.hat === "fullwig") p.stroke(R([[cx, crown + 2 * u], [cx + 2 * u, cut - 6 * u]]), 1.6 * u, mix(col, "#000000", 0.4));
+      if (o.hat === "tiewig" && !side) for (const sd of [-1, 1]) { const [x, y] = R([[cx + sd * 0.98 * H.a, cut + 0.08 * HH]])[0]; p.ell(x, y, 0.11 * W, 0.07 * HH, col, 2 * u); }
+    } else {
+      const band = R([[cx - 1.06 * H.a, cut - 0.07 * HH], [cx + 1.06 * H.a, cut - 0.07 * HH], [cx + 1.08 * H.a, cut + 0.05 * HH], [cx - 1.08 * H.a, cut + 0.05 * HH]]);
+      p.shadedFill(band, shade(col, 0.88), mul(col, SH_FELT), light, H.a, 0.35); p.poly(band, null, ow * 0.9);
+      for (let i = 1; i < 9; i++) { const x = cx - 1.06 * H.a + (2.12 * H.a * i) / 9; p.stroke(R([[x, cut - 0.06 * HH], [x, cut + 0.04 * HH]]), 1.3 * u, shade(col, 0.6)); }
+      const [kx, ky] = R([[cx, crown - 2 * u]])[0]; p.ell(kx, ky, 0.07 * W, 0.04 * HH, shade(col, 0.9), 2 * u);
+    }
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
@@ -538,6 +577,8 @@ export type FrontOpts = {
   sitK?: number;
   /** aim a hand at a point in the 600 x 1000 design space (a held prop); reachFront draws the arm over the body */
   reachL?: [number, number]; reachR?: [number, number]; reachFront?: boolean;
+  /** Short 2: the hat or wig pushed off its place by (dx, dy) design units and turned by deg about the head's centre (a wig slipping) */
+  hatOff?: [number, number, number];
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -547,10 +588,13 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 /** where the last bodyFront drew each hand (design space: [screen-left arm, screen-right arm]), for a prop held in it */
 export let LAST_HANDS: P2[] = [];
+/** Short 2: where the last bodyFront drew the head (centre, half width, half height) and the slow matches' glowing tips (design space, before any head tilt) */
+export let LAST_HEAD = { x: 300, y: 0, a: 0, b: 0 };
+export let LAST_TIPS: P2[] = [];
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
     light = DEF_LIGHT, facing = 0, seed = 1, point, cheer, shrug } = opts;
-  SIR = !!o.sir; BACK = !!opts.back;
+  SIR = !!o.sir; BACK = !!opts.back; LAST_TIPS = [];
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -696,6 +740,10 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.poly([[tcx - 5 * u, torsoBot - 0.385 * HH], [tcx + 5 * u, torsoBot - 0.385 * HH], [tcx + 5 * u, torsoBot - 0.275 * HH], [tcx - 5 * u, torsoBot - 0.275 * HH]], "#e2bb4c", 1.6 * u);
       }
       if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
+      if (o.pistols && !BACK) for (const sd of [-1, 1]) {      // (Short 2: two pistol butts standing up out of the sash, a brass cap on each)
+        const x = tcx + sd * 0.42 * T.a, y = torsoBot - 0.36 * HH;
+        p.poly([[x - 4 * u, y + 4 * u], [x + 4 * u, y + 4 * u], [x + sd * 7 * u, y - 0.2 * HH], [x + sd * 7 * u - 9 * u, y - 0.21 * HH]], "#5a3a22", 2 * u);
+        const [bx, by] = [x + sd * 7 * u - 4.5 * u, y - 0.21 * HH]; p.ell(bx, by, 6 * u, 4 * u, "#d9a441", 2 * u); }
       for (let i = 0; i < (o.sir || BACK ? 0 : 4); i++) {      // (no buttons on a back view: the reviewer 29 Nov)
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
@@ -733,17 +781,23 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // ---- head: rotates with the body, plus its own tilt about the chin ----
   const Ah = A + headTilt, [cpx, cpy] = rotAbout([300, chin], rad(A), [300, hipY]);
   p.rot = Ah ? [rad(Ah), 300, chin, cpx - 300, cpy - chin] : null;
-  hatBehind(p, o, H, 300, hc, light, thick, ow, false);
-  const hp = blobPts(300, hc, H);
+  const ho = opts.hatOff, hatAt = (f: () => void) => { if (!ho) return f(); const g = p.g; g.save(); g.translate(300 + ho[0], hc + ho[1]); g.rotate(rad(ho[2])); g.translate(-300, -hc); f(); g.restore(); };
+  hatAt(() => hatBehind(p, o, H, 300, hc, light, thick, ow, false));
+  const hp = blobPts(300, hc, H); LAST_HEAD = { x: 300, y: hc, a: H.a, b: H.b };
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
-  hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
+  if (!ho) hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "bandana";
   if (o.beard && !BACK) { const u = W / 100, fx = 300 + 7 * u * facing, top = hc + 6 * u;      // (a full beard: from cheek to cheek under the eyes, down past the chin in a rounded point; its own ink and two strands)
     const bp: P2[] = [[fx - 0.9 * H.a, top], ...curve([fx - 0.95 * H.a, top + 0.35 * H.b], [fx - 0.55 * H.a, hc + 1.45 * H.b], [fx, hc + 1.62 * H.b], 10), ...curve([fx, hc + 1.62 * H.b], [fx + 0.55 * H.a, hc + 1.45 * H.b], [fx + 0.95 * H.a, top + 0.35 * H.b], 10), [fx + 0.9 * H.a, top], [fx + 0.4 * H.a, top + 0.5 * H.b], [fx - 0.4 * H.a, top + 0.5 * H.b]];
     p.shadedFill(bp, o.beard, mul(o.beard, SH_SKIN), light, H.a); p.inkRing(bp, ow, thick);
     for (const sd of [-0.35, 0.35]) p.stroke(curve([fx + sd * H.a, hc + 0.85 * H.b], [fx + sd * 1.1 * H.a, hc + 1.15 * H.b], [fx + sd * 0.7 * H.a, hc + 1.4 * H.b], 8), 2.5 * u, mix(o.beard, "#ffffff", 0.3)); }
+  if (o.beard && o.braids && !BACK) { const u = W / 100, fx = 300 + 7 * u * facing;      // (Short 2: Blackbeard's beard ends in two plaited tails, each tied with a ribbon)
+    for (const sd of [-1, 1]) { const x0 = fx + sd * 0.32 * H.a, y0 = hc + 1.38 * H.b;
+      for (let i = 0; i < 5; i++) p.ell(x0 + sd * 1.5 * u * i, y0 + i * 0.09 * HH, 6.5 * u, 0.055 * HH, o.beard, 2 * u, 0, 360, sd * (i % 2 ? 25 : -25));
+      const bx = x0 + sd * 7.5 * u, by = y0 + 0.47 * HH; p.poly([[bx, by], [bx - 10 * u, by - 6 * u], [bx - 10 * u, by + 6 * u]], o.braids, 1.6 * u); p.poly([[bx, by], [bx + 10 * u, by - 6 * u], [bx + 10 * u, by + 6 * u]], o.braids, 1.6 * u); p.dot(bx, by, 3 * u, o.braids); } }
   if (!BACK) faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  if (ho) hatAt(() => hatOn(p, o, hp, H, 300, hc, light, seed, facing, false));      // (a slipped hat or wig: drawn over the face, where it slid)
   BACK = false;
   p.rot = null;
 };

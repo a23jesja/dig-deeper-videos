@@ -124,21 +124,19 @@ const a6: Shot = { id: "a6", blur: 3, focus: 2.7, drift: [1.0, 1.05, 0, 10], cap
       else if (t >= 1.12) p.ell(A6_NOSE[0], A6_NOSE[1], 10, 8, "#b0682a", 3); } }] };
 
 // ---- a7 (7.4-8.8): in the dark two pirates walk into each other; one drops his mug, it flies glinting in the moonlight ----
-const A7HAND: P2 = [370, 120], A7F = frameOf("a7", -2.9, 0.57, 1.7);      // (the brown pirate's raised mug hand, and his design space at the bump)
+const A7HAND: P2 = [125, 160], A7F = frameOf("a7", -2.9, 0.57, 1.7);      // (the brown pirate's raised mug hand, on his outer side clear of both heads; his design space at the bump)
 const a7: Shot = { id: "a7", blur: 2.5, focus: 3.2, drift: [1.02, 1.06, 0, 0], capY: 1500, tint: "rgba(8,14,40,0.30)", moon: true,
   // (they walk into each other body to body, bounce back a step and sit down hard on the deck, stars round their heads)
   actors: ([[[-3.35, 0.15], [-2.9, 0.57], [-2.98, 0.49], 1], [[-1.95, 1.3], [-2.41, 0.92], [-2.33, 0.99], -1]] as [[number, number], [number, number], [number, number], 1 | -1][]).map(([s0, s1, s2, fc], i): Actor => ({
     o: crew(70 + i), h: i ? 1.75 : 1.7, sharp: true,
     at: (t) => (t < 0.6 ? [lerp(s0[0], s1[0], ease(t / 0.6)), lerp(s0[1], s1[1], ease(t / 0.6))] : [lerp(s1[0], s2[0], ease((t - 0.6) / 0.2)), lerp(s1[1], s2[1], ease((t - 0.6) / 0.2))]),
-    f: (t) => (t < 0.6 ? stand({ mode: "march", phase: t * 3 + 0.075, lift: 60 * (1 - ease((t - 0.42) / 0.16)), expr: "nervous", facing: fc,
-      reachR: i ? undefined : [lerp(470, A7HAND[0], ease((t - 0.4) / 0.18)), lerp(520, A7HAND[1], ease((t - 0.4) / 0.18))] }) : stand({ mode: "sit", sitK: ease((t - 0.62) / 0.3),      // (they sink to the deck over 9 frames, no hop on top: the hop and the sink together dropped them 60-80 px in a frame)
-      expr: t < 0.75 ? "shock" : "dazed", facing: fc })),
-    hold: (p, h, t) => { if (!i && t < 0.6) { mug(p, h[1], -25 * ease((t - 0.4) / 0.18), true, 0.7); fist(p, h[1]); } } /* (raised for the toast, in his hand till the bump) */, fx: (p, t) => { if (t > 0.8) { p.g.save(); p.g.globalAlpha = clamp((t - 0.8) / 0.12); p.g.translate(0, 300); fxStars(p, (t - 0.8) * 2); p.g.restore(); } } })),
-  under: (g, t) => { if (t > 0.6 && t < 0.75) { const a = proj("a7", [-2.7, 0.75, 1.1]); g.save(); g.translate(a[0], a[1]); const p = new Pen(g); g.scale(0.42, 0.42); fxBurstC(p, (t - 0.6) / 0.15); g.restore(); } },      // (behind them)
-  over: (g, t) => { if (t < 0.6) return; const k = A7F.k, a = toPic(A7F, A7HAND), at = (tt: number) => { const u = clamp((tt - 0.6) / 0.8); return { x: a[0] + 40 * u, y: a[1] - 1050 * u, r: (-25 * Math.PI) / 180 + u * 9 }; };
-    const m = at(t); g.save(); g.translate(m.x, m.y - 18 * k); g.rotate(m.r); g.scale(k, k); mug(new Pen(g), [0, 18], 0, t < 0.68, 0.9); g.restore();      // (out of his hand, from where his hand held it)
-    for (let n = 0; n < 6; n++) { const ts = 0.6 + 0.02 * n; if (t < ts) continue; const dt = t - ts; if (dt > 0.5) continue; const m0 = at(ts), mx = m0.x + Math.sin(m0.r) * 64 * k, my = m0.y - 18 * k - Math.cos(m0.r) * 64 * k;
-      g.save(); g.globalAlpha = 1 - dt / 0.5; g.fillStyle = "#b0682a"; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.ellipse(mx + (n - 2.5) * 30 * dt, my + 2600 * dt * dt - 200 * dt, 7 * k, 9 * k, 0, 0, 7); g.fill(); g.stroke(); g.restore(); } } };      // (the rum spilling out of it, falling)
+    f: (t) => { if (t < 0.6) return stand({ mode: "march", phase: t * 3 + 0.075, lift: 60 * (1 - ease((t - 0.42) / 0.16)), expr: "nervous", facing: fc,
+        reachL: i ? undefined : [lerp(150, A7HAND[0], ease((t - 0.4) / 0.18)), lerp(560, A7HAND[1], ease((t - 0.4) / 0.18))] });
+      const o = stand({ mode: "sit", sitK: ease((t - 0.62) / 0.3), expr: t < 0.75 ? "shock" : "dazed", facing: fc }); if (i) return o;
+      const rest = handsOf(crew(70), o)[0], d = ease((t - 0.6) / 0.18); return { ...o, reachL: [lerp(A7HAND[0], rest[0], d), lerp(A7HAND[1], rest[1], d)] as P2 }; },
+    hold: (p, h, t) => { if (!i && t < 0.6) { mug(p, h[0], 25 * ease((t - 0.4) / 0.18), true, 0.7); fist(p, h[0]); } } /* (in his hand, raised for the toast, till the bump) */, fx: (p, t) => { if (t > 0.8) { p.g.save(); p.g.globalAlpha = clamp((t - 0.8) / 0.12); p.g.translate(0, 300); fxStars(p, (t - 0.8) * 2); p.g.restore(); } } })),
+  over: (g, t) => { if (t < 0.6) return; const k = A7F.k, a = toPic(A7F, A7HAND), u = clamp((t - 0.6) / 0.8), x = a[0] - 30 * u, y = a[1] - 700 * u - 900 * u * u, r = (25 * Math.PI) / 180 + u * 2.5;
+    g.save(); g.translate(x, y - 18 * k); g.rotate(r); g.scale(k, k); mug(new Pen(g), [0, 18], 0, true, 0.9); g.restore(); } };      // (out of his hand from where it was, full, up and out of the top)
 
 // ---- b1 (8.8-10.3): the articles unrolled with a snap; Roberts' finger taps rule IV and it is ringed in red ----
 const b1: Shot = { id: "b1", blur: 9, drift: [1.0, 1.05, 0, 0], tint: "rgba(8,14,40,0.35)", capY: 1560, actors: [],
@@ -369,7 +367,7 @@ const c10: Shot = { id: "c10", blur: 2.5, focus: 2.4, drift: [1.0, 1.05, -10, 0]
       f: (t) => (t < 0.7 + 0.1 * i ? stand({ mode: "fall", expr: "smile_closed", facing: 1 }) : stand({ mode: "sit", expr: "shock", facing: 1 })) }))],
   // (he tosses the telescope aside: it flies out of the picture to the right, turning; it never lies cut by the picture's edge)
   over: (g, t) => { if (t < 0.2 || t > 0.6) return; const a = toPic(C10Y, [440, 330]), dt = t - 0.2, u = dt / 0.4, x = a[0] + 600 * dt, y = a[1] - 4200 * dt + 1500 * dt * dt;      /* (tossed up and out through the top, seen over 5-6 frames, never coming back in) */
-    g.save(); g.translate(x, y); g.scale(C10Y.k, C10Y.k); telescope(new Pen(g), [0, 0], -20 + 400 * u); g.restore(); } };
+    if (y < 0) return; g.save(); g.translate(x, y); g.scale(C10Y.k, C10Y.k); telescope(new Pen(g), [0, 0], -20 + 50 * u); g.restore(); } };      /* (nose up all the way: out is out) */
 
 // ---- c11 (39.7-41.6): low: Roberts pulls down his hat brim, sets his teacup on the rail beside him, draws his cutlass ----
 // (the cup goes from his left hand onto the rail where his hand puts it, the same size; the right hand from the brim down, then to the hilt

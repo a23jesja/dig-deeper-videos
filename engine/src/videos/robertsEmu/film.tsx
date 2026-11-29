@@ -129,8 +129,8 @@ const a7: Shot = { id: "a7", blur: 2.5, focus: 3.2, drift: [1.02, 1.06, 0, 0], c
   actors: ([[[-3.35, 0.15], [-2.9, 0.57], [-2.98, 0.49], 1], [[-1.95, 1.3], [-2.41, 0.92], [-2.33, 0.99], -1]] as [[number, number], [number, number], [number, number], 1 | -1][]).map(([s0, s1, s2, fc], i): Actor => ({
     o: crew(70 + i), h: i ? 1.75 : 1.7, sharp: true,
     at: (t) => (t < 0.6 ? [lerp(s0[0], s1[0], ease(t / 0.6)), lerp(s0[1], s1[1], ease(t / 0.6))] : [lerp(s1[0], s2[0], ease((t - 0.6) / 0.2)), lerp(s1[1], s2[1], ease((t - 0.6) / 0.2))]),
-    lift: (t) => (t > 0.62 && t < 0.82 ? 0.1 * Math.sin(((t - 0.62) / 0.2) * Math.PI) : 0),
-    f: (t) => (t < 0.6 ? stand({ mode: "march", phase: t * 3, expr: "nervous", facing: fc, reachR: i ? undefined : [470, 520] }) : stand({ mode: "sit", sitK: ease((t - 0.62) / 0.2), expr: t < 0.75 ? "shock" : "dazed", facing: fc })),
+    f: (t) => (t < 0.6 ? stand({ mode: "march", phase: t * 3, expr: "nervous", facing: fc, reachR: i ? undefined : [470, 520] }) : stand({ mode: "sit", sitK: ease((t - 0.62) / 0.3),      // (they sink to the deck over 9 frames, no hop on top: the hop and the sink together dropped them 60-80 px in a frame)
+      expr: t < 0.75 ? "shock" : "dazed", facing: fc })),
     hold: (p, h, t) => { if (!i && t < 0.6) mug(p, h[1], 0, true, 0.7); }, fx: (p, t) => { if (t > 0.8) { p.g.save(); p.g.globalAlpha = clamp((t - 0.8) / 0.12); p.g.translate(0, 300); fxStars(p, (t - 0.8) * 2); p.g.restore(); } } })),
   under: (g, t) => { if (t > 0.6 && t < 0.75) { const a = proj("a7", [-2.7, 0.75, 1.1]); g.save(); g.translate(a[0], a[1]); const p = new Pen(g); g.scale(0.42, 0.42); fxBurstC(p, (t - 0.6) / 0.15); g.restore(); } },      // (behind them)
   over: (g, t) => { if (t < 0.6) return; const u = clamp((t - 0.6) / 0.8), a = proj("a7", [-2.7, 0.75, 1.1]), x = a[0] + 30 * u, y = a[1] - 1050 * u;
@@ -361,7 +361,7 @@ const c10: Shot = { id: "c10", blur: 2.5, focus: 2.4, drift: [1.0, 1.05, -10, 0]
       const b = c10b(toD), hand = t < 0.45 ? null : h[0], end = b[1] + C10L + (hand ? hand[1] - (b[1] + 200) : 0);
       const pts: P2[] = [b, [b[0], end]]; p.stroke(pts, 16, INK); p.stroke(pts, 9, "#c9b48a"); if (hand) fist(p, hand); },
     fx: (p, t, toD) => { if (t < 0.45) return; const b = c10b(toD), u = ((t - 0.45) * 14 / Math.PI) % 2; if (u > 0.6 && u < 1.6) { const v = (u - 0.6); p.g.globalAlpha = Math.sin(Math.PI * v); for (const r of [90, 140]) p.arc(b[0], b[1] - 40, r + 40 * v, r + 40 * v, 200, 340, 9, "#ffe9a8"); p.g.globalAlpha = 1; } } },
-    ...([[1.0, -0.6], [0.2, 0.2], [1.6, 0.6], [-0.4, -0.9]] as [number, number][]).map((q, i): Actor => ({ o: crew(190 + i), h: 1.65, at: () => q, rot: (t) => (t < 0.7 + 0.1 * i ? 80 : 80 * (1 - ease((t - 0.7 - 0.1 * i) / 0.15))),
+    ...([[1.0, -0.4], [0.2, 0.2], [1.6, 0.6], [-0.4, -0.66]] as [number, number][]).map((q, i): Actor => ({ o: crew(190 + i), h: 1.65,      /* (all out of the picture: two sat up with half a face at the right edge) */ at: () => q, rot: (t) => (t < 0.7 + 0.1 * i ? 80 : 80 * (1 - ease((t - 0.7 - 0.1 * i) / 0.15))),
       f: (t) => (t < 0.7 + 0.1 * i ? stand({ mode: "fall", expr: "smile_closed", facing: 1 }) : stand({ mode: "sit", expr: "shock", facing: 1 })) }))],
   // (he tosses the telescope aside: it flies out of the picture to the right, turning; it never lies cut by the picture's edge)
   over: (g, t) => { if (t < 0.2 || t > 0.6) return; const a = toPic(C10Y, [440, 330]), u = (t - 0.2) / 0.3, x = a[0] + 700 * u, y = a[1] - 300 * u + 500 * u * u;

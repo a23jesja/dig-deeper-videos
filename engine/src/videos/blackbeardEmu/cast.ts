@@ -4,7 +4,7 @@ import { Pen, INK, GOLD } from "../emu/toon";
 import type { P2, Word } from "./engine";
 import TL from "../../../voice/blackbeard-charleston/timeline.json";
 import N1 from "../../../voice/blackbeard-charleston/n1/pick.json";
-import N2 from "../../../voice/blackbeard-charleston/n2/pick.json";
+import N2B from "../../../voice/blackbeard-charleston/n2b/pick.json";      // (line 2 re-recorded 30 Nov: take 2, where Whisper hears "ships")
 import N3 from "../../../voice/blackbeard-charleston/n3/pick.json";
 import W4 from "../../../voice/blackbeard-charleston/w4/pick.json";
 import N5 from "../../../voice/blackbeard-charleston/n5/pick.json";
@@ -19,7 +19,7 @@ import W13 from "../../../voice/blackbeard-charleston/w13/pick.json";
 import N14 from "../../../voice/blackbeard-charleston/n14/pick.json";
 
 // ---- the voice: each line's words on the timeline; "1718" (whisper's digits) shown as spoken, a year ----
-const PICKS: Record<string, { words: Word[] }> = { n1: N1, n2: N2, n3: N3, w4: W4, n5: N5, n6: N6, n7: N7, d8: D8, n9: N9, n10: N10, n11: N11, n12: N12, w13: W13, n14: N14 } as never;
+const PICKS: Record<string, { words: Word[] }> = { n1: N1, n2b: N2B, n3: N3, w4: W4, n5: N5, n6: N6, n7: N7, d8: D8, n9: N9, n10: N10, n11: N11, n12: N12, w13: W13, n14: N14 } as never;
 export const VOICE = (TL as { voices: { id: string; start: number }[] }).voices.map((v) => ({ id: v.id, at: v.start, words: PICKS[v.id].words }));
 export const WORDS: Word[] = VOICE.flatMap((v) => v.words.map((w, i, ws) => ({ w: w.w, a: w.a + v.at, b: Math.min(w.b + v.at + 0.25, (ws[i + 1]?.a ?? w.b + 0.4) + v.at) })));
 /** a speaker's mouth (0-1) at film time T: open while one of their words is spoken */
@@ -95,22 +95,22 @@ export const quill = (p: Pen, h: P2, a = 0, s = 1) => rot(p, h, a, s, () => { p.
 export const stamp = (p: Pen, h: P2, s = 1) => rot(p, h, 0, s, () => { p.poly([[-18, 10], [18, 10], [14, -10], [-14, -10]], GOLD, 5); p.ell(0, -50, 16, 40, "#6a3a1a", 5); });
 /** the medicine chest: wooden, iron bands, the green leaf on its front; base centre c, w wide; lid open 0-1; bottles inside shown when open */
 export const medChest = (g: CanvasRenderingContext2D, c: P2, w: number, open: number, leaf = true) => { const h = w * 0.55, p = new Pen(g); g.save(); g.translate(c[0], c[1]);
-  { const lh = -chestLidTop(w, open) - h, lw = w / 2 * (1 - 0.04 * open); p.poly([[-w / 2, -h], [w / 2, -h], [lw, -h - lh], [-lw, -h - lh]], "#a0703e", 7);      // (the lid, hinged at the back: its front edge rises as it opens, its inside showing)
-    if (open > 0.15) { const m = Math.min(1, (open - 0.15) / 0.3); p.poly([[-lw * 0.8, -h - lh * 0.12], [lw * 0.8, -h - lh * 0.12], [lw * 0.8, -h - lh * (0.12 + 0.76 * m)], [-lw * 0.8, -h - lh * (0.12 + 0.76 * m)]], WOOD_D, 4); }
-    for (const x of [-0.32, 0.32]) p.poly([[x * w - w * 0.04, -h], [x * w + w * 0.04, -h], [x * w * (1 - 0.04 * open) + w * 0.04, -h - lh], [x * w * (1 - 0.04 * open) - w * 0.04, -h - lh]], IRON, 4); }      // (the lid: a slab on top, turning up behind as it opens)
-  if (open > 0.55) { g.save(); g.globalAlpha = Math.min(1, (open - 0.55) / 0.3); for (let i = 0; i < 5; i++) { const x = -w * 0.36 + i * w * 0.18, b = -h + 4, tp = -h - w * 0.12 * Math.min(1, (open - 0.55) / 0.3);
+  { const inner = h * 0.9 * open, lw = w / 2 * (1 - 0.04 * open); if (inner > 1) { p.poly([[-w / 2, -h], [w / 2, -h], [lw, -h - inner], [-lw, -h - inner]], "#a0703e", 7); p.poly([[-lw * 0.8, -h - inner * 0.12], [lw * 0.8, -h - inner * 0.12], [lw * 0.8, -h - inner * 0.88], [-lw * 0.8, -h - inner * 0.88]], WOOD_D, 4); } }      // (the lid's inside, rising behind as it opens)
+  if (open > 0.01) { g.save(); for (let i = 0; i < 5; i++) { const x = -w * 0.36 + i * w * 0.18, b = -h + 4, tp = -h - w * 0.12;
     p.poly([[x - w * 0.06, b], [x + w * 0.06, b], [x + w * 0.05, tp], [x - w * 0.05, tp]], i % 2 ? "#3f7a5a" : "#7a4a2a", 5); p.poly([[x - w * 0.025, tp], [x + w * 0.025, tp], [x + w * 0.025, tp - w * 0.05], [x - w * 0.025, tp - w * 0.05]], "#c9a06a", 4); } g.restore(); }
+  { const slab = h * 0.3 * (1 - open), lw = w / 2 * (1 - 0.04 * open); if (slab > 1) { p.poly([[-w / 2, -h], [w / 2, -h], [lw, -h - slab], [-lw, -h - slab]], "#a0703e", 7); for (const x of [-0.32, 0.32]) p.poly([[x * w - w * 0.04, -h], [x * w + w * 0.04, -h], [x * w * (1 - 0.04 * open) + w * 0.04, -h - slab], [x * w * (1 - 0.04 * open) - w * 0.04, -h - slab]], IRON, 4); } }      /* (closed, exactly the lid of v10: s21's chest unchanged) */      // (the lid's front, lifting away: it covers what is inside till it opens)
   p.poly([[-w / 2, 0], [w / 2, 0], [w / 2, -h], [-w / 2, -h]], WOOD, 8); for (const x of [-0.32, 0.32]) p.poly([[x * w - w * 0.04, 0], [x * w + w * 0.04, 0], [x * w + w * 0.04, -h], [x * w - w * 0.04, -h]], IRON, 5);
   if (leaf) { g.fillStyle = "#f4ecd6"; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.arc(0, -h * 0.5, w * 0.13, 0, 7); g.fill(); g.stroke(); leafMark(p, 0, -h * 0.5, w * 0.1); }
   g.restore(); };
 /** the medicine chest's lid's front edge (its top) above the chest's base, for open 0-1 (negative: up), w the chest's width */
-export const chestLidTop = (w: number, open: number) => -w * 0.55 * (1.3 + 0.6 * open);
+export const chestLidTop = (w: number, open: number) => -w * 0.55 * (1 + Math.max(0.3 * (1 - open), 0.9 * open));
 /** a small iron strongbox: base centre c, w wide, lid open 0-1, coins and a gold watch inside */
 export const strongbox = (g: CanvasRenderingContext2D, c: P2, w: number, open: number, t: number) => { const h = w * 0.5, p = new Pen(g); g.save(); g.translate(c[0], c[1]);
-  p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * 0.95, -h - h * (0.25 + 0.55 * open)], [-w / 2 * 0.95, -h - h * (0.25 + 0.55 * open)]], open > 0.5 ? "#3a3a44" : "#55555f", 7);      // (the lid turning up)
-  if (open > 0.55) { g.save(); g.globalAlpha = Math.min(1, (open - 0.55) / 0.3);
+  if (open > 0.01) p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * 0.95, -h - h * 0.8 * open], [-w / 2 * 0.95, -h - h * 0.8 * open]], "#3a3a44", 7);      // (the lid's inside, rising behind)
+  { g.save();
     for (let i = 0; i < 7; i++) p.ell(-w * 0.32 + i * w * 0.1, -h - 4 - (i % 2) * 10, w * 0.06, w * 0.03, GOLD, 4); p.ell(w * 0.18, -h - 18, w * 0.08, w * 0.08, GOLD, 5); p.ell(w * 0.18, -h - 18, w * 0.055, w * 0.055, "#fbf6e6", 3);
     const gl = Math.max(0, Math.sin(t * 9)); if (gl > 0.3) { g.globalAlpha *= gl; p.stroke([[-w * 0.1, -h - 60], [-w * 0.1, -h - 20]], 4, "#fff6c8"); p.stroke([[-w * 0.1 - 20, -h - 40], [-w * 0.1 + 20, -h - 40]], 4, "#fff6c8"); } g.restore(); }
+  { const slab = h * 0.25 * (1 - open); if (slab > 1) p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * 0.95, -h - slab], [-w / 2 * 0.95, -h - slab]], "#55555f", 7); }      // (the lid's front, lifting away from the coins)
   p.poly([[-w / 2, 0], [w / 2, 0], [w / 2, -h], [-w / 2, -h]], "#55555f", 8); p.poly([[-w * 0.08, -h * 0.75], [w * 0.08, -h * 0.75], [w * 0.08, -h * 0.4], [-w * 0.08, -h * 0.4]], GOLD, 4);
   g.restore(); };
 /** a gold coin held at h, a glint at times */

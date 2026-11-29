@@ -31,7 +31,7 @@ const handsOf = (o: Outfit, f: FrontOpts): P2[] => { if (!SCR) { const cv = type
 const headOf = (o: Outfit, f: FrontOpts) => { handsOf(o, f); return { ...LAST_HEAD, tips: LAST_TIPS.map((q) => [q[0], q[1]] as P2) }; };
 const mixP = (a: P2, b: P2, u: number): P2 => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
 /** a puff of grey smoke at (x, y), u its life 0-1, r its size */
-const smoke = (g: CanvasRenderingContext2D, x: number, y: number, u: number, r: number) => { for (let i = 0; i < 9; i++) { const a = (i / 9) * 6.28, d = r * u * (0.6 + 0.4 * Math.sin(i * 7)); g.fillStyle = `rgba(232,232,236,${(0.8 * (1 - u * 0.75)).toFixed(3)})`; g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6 - 40 * u, r * (0.35 + 0.4 * u), 0, 7); g.fill(); } };
+const smoke = (g: CanvasRenderingContext2D, x: number, y: number, u: number, r: number, toNothing = false) => { for (let i = 0; i < 9; i++) { const a = (i / 9) * 6.28, d = r * u * (0.6 + 0.4 * Math.sin(i * 7)); g.fillStyle = `rgba(232,232,236,${(0.8 * (toNothing ? 1 - u : 1 - u * 0.75)).toFixed(3)})`; g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6 - 40 * u, r * (0.35 + 0.4 * u), 0, 7); g.fill(); } };
 /** a cannonball's splash on the water at (x, y), u its life, s its size */
 const splash = (g: CanvasRenderingContext2D, x: number, y: number, u: number, s = 1) => { const hgt = 230 * s * Math.sin(Math.PI * Math.min(1, u * 1.2)), a = 1 - Math.max(0, u - 0.7) / 0.3;
   g.save(); g.globalAlpha = a; g.lineWidth = 5 * s; g.strokeStyle = "#5d7690"; g.fillStyle = "#f2f7fb"; g.beginPath(); g.ellipse(x, y, 70 * s, 14 * s, 0, 0, 7); g.fill(); g.stroke();
@@ -152,7 +152,9 @@ const s8: Shot = { id: "s8", blur: 1.5, focus: 2.6, drift: [1.0, 1.05, 0, 0],
 const s9: Shot = { id: "s9", blur: 0.8, focus: 60, drift: [1.0, 1.03, 0, 0], actors: [],
   over: (g, t) => { g.save(); g.strokeStyle = "#2a2a30"; g.lineWidth = 4; g.beginPath(); g.moveTo(596, 1262); g.lineTo(596, 600); g.stroke(); g.restore();      // (the halyard)
     const up = ease(t / 0.5), q: P2 = [598, lerp(1080, 620, up)]; whiteFlag(g, q, 150, t);
-    const k = 0.34; g.save(); g.beginPath(); g.rect(0, 0, 1080, 1262); g.clip(); g.translate(330, 1330); g.scale(k, k); g.translate(-300, -985); bodyFront(new Pen(g), MERCHCAPT, stand({ facing: 1, expr: "shock", cheer: lerp(0.2, 1, ease((t - 0.15) / 0.2)), seed: 149 })); g.restore(); } };
+    const k = 0.34, cx = 520, line = 300 + (596 - cx) / k, haul = t < 0.5, ph = t * 9, hu = ease((t - 0.5) / 0.15);
+    const hl: P2 = mixP([line - 8, 330 + 120 * (0.5 + 0.5 * Math.sin(ph))], [140, 120], hu), hr: P2 = mixP([line + 8, 330 + 120 * (0.5 - 0.5 * Math.sin(ph))], [460, 120], hu);      // (hand over hand on the halyard, then both hands up)
+    g.save(); g.beginPath(); g.rect(0, 0, 1080, 1262); g.clip(); g.translate(cx, 1330); g.scale(k, k); g.translate(-300, -985); const pc = new Pen(g); bodyFront(pc, MERCHCAPT, stand({ facing: 1, expr: haul ? "pained" : "shock", seed: 149, reachL: hl, reachR: hr, reachFront: true })); if (haul) { fist(pc, hl); fist(pc, hr); } g.restore(); } };
 
 // ---- s10 (11.15-11.9): "seized": grappling hooks fly over the merchant's rail alongside and the ropes go taut ----
 const S10P: [number, number][] = [[1.5, 1.55], [2.35, 1.45]];
@@ -168,12 +170,13 @@ const s10: Shot = { id: "s10", blur: 1.5, focus: 2, drift: [1.0, 1.05, 0, 0],
 
 // ---- s11 (11.9-13.0): "Another one, Captain!": the lad spins round from his slate, beaming, chalk up ----
 const s11: Shot = { id: "s11", blur: 2, focus: 1.3, drift: [1.0, 1.06, 0, 0],
+  under: (g) => { const c = proj("s11", S7SL), w = pxm("s11", S7SL) * 0.5; slate(g, [c[0], c[1]], w, 7, 1); },      /* (the slate on the mast, as in s7, all seven marks on it) */
   actors: [LADA(still(0.2, -0.15), (t) => stand({ facing: t < 0.12 ? 1 : t < 0.24 ? 0 : -1, expr: t < 0.12 ? "neutral" : t < 0.24 ? "grin" : "laugh", reachR: mixP([470, 600], [470, 170], ease((t - 0.08) / 0.25)), headTilt: 6 * Math.sin(t * 10) * ease((t - 0.2) / 0.15) }),
     { talk: (t) => talkOf(["w4"], t + 11.9), hold: (p, h, t) => { if (t >= 0.15) { p.poly([[h[1][0] - 6, h[1][1] - 30], [h[1][0] + 6, h[1][1] - 30], [h[1][0] + 6, h[1][1]], [h[1][0] - 6, h[1][1]]], "#f4f2ea", 3); } fist(p, h[1]); },
       rot: (t) => (t < 0.2 ? 14 * Math.sin((t / 0.2) * Math.PI) : 0) })] };
 
 // ---- s12 (13.0-14.2): "He took hostages and ...": the passenger and two sailors, hands up; Blackbeard leans in and looks them over ----
-const s12: Shot = { id: "s12", blur: 1.5, focus: 2.6, drift: [1.0, 1.05, 0, 0],
+const s12: Shot = { id: "s12", blur: 1.5, focus: 2.6, drift: [1.0, 1.04, -30, 0],
   actors: [
     { o: SAILOR1, h: 1.72, seed: 53, sharp: true, at: still(-1.42, 1.62), f: (t) => stand({ facing: 1, expr: "nervous", reachL: [140, 10 + 10 * Math.sin(t * 8)], reachR: [460, 10 + 10 * Math.sin(t * 8 + 1)] }) },
     { o: SAILOR2, h: 1.7, seed: 67, sharp: true, at: still(-0.49, 0.92), f: (t) => stand({ facing: 1, expr: "shock", reachL: [215, 0 + 10 * Math.sin(t * 7)], reachR: [385, 0 + 10 * Math.sin(t * 7 + 2)] }) },
@@ -190,9 +193,9 @@ const s13: Shot = { id: "s13", blur: 1.5, focus: 2, drift: [1.0, 1.05, 0, 0],
   under: (g) => { const c = proj("s13", S13C), r = pxm("s13", S13C) * 0.34; ropeCoil(g, [c[0], c[1]], r, r * 0.3); },
   actors: [PAS(still(-1.0, 1.2), (t) => { const slip = clamp((t - 0.16) / 0.1) * (1 - ease((t - 0.8) / 0.25)), push = t > 0.7 && t < 1.1;
     return { mode: "sit", sitK: s13sit(t), light: L0, facing: 1, expr: t < 0.16 ? "shock" : t < 0.8 ? "dazed" : "nervous", hatOff: slip > 0.001 ? [30 * slip, 20 * slip, 16 * slip] : undefined,      /* (the wig over his right eye only) */
-      reachL: push ? mixP([150, 700], s13Wig(t), Math.sin(Math.PI * clamp((t - 0.7) / 0.4))) : undefined }; },
-    { hold: (p, h, t) => { if (t > 0.7 && t < 1.1) { const A = LAST_ARMS[0]; if (A) { const c = curve(A[0], A[1], A[2]); p.stroke(c, 17, INK); p.stroke(c, 10, PASSENGER.jacket); } fist(p, h[0]); } },      /* (his arm over the curls, shoulder to hand) */      /* (his hand drawn over the wig's curls while it pushes the wig back) */
-      fx: (p, t) => { if (t > 0.12 && t < 0.7) { p.g.save(); p.g.translate(0, LAST_HEAD.y - LAST_HEAD.b - 120); fxStars(p, (t - 0.12) / 0.58); p.g.restore(); } } })] };
+      reachL: mixP(handsOf(PASSENGER, { mode: "sit", sitK: s13sit(t), light: L0, facing: 1 })[0], s13Wig(t), ease((t - 0.66) / 0.18) * (1 - ease((t - 0.98) / 0.18))), reachFront: false }; },      /* (always the same arm: from where it hangs, up to the wig and back) */
+    { hold: (p, h) => { const A = LAST_ARMS[0]; if (A) { const c = curve(A[0], A[1], A[2]); p.stroke(c, 17, INK); p.stroke(c, 10, PASSENGER.jacket); } fist(p, h[0]); },      /* (his left arm drawn over the wig's curls all through the shot) */      /* (his arm over the curls, shoulder to hand) */      /* (his hand drawn over the wig's curls while it pushes the wig back) */
+      fx: (p, t) => { if (t > 0.12 && t < 0.85) { const f = 1 - clamp((t - 0.6) / 0.25); p.g.save(); p.g.globalAlpha = f; p.g.translate(0, LAST_HEAD.y - LAST_HEAD.b - 120 - 60 * (1 - f)); fxStars(p, Math.min(1, (t - 0.12) / 0.58)); p.g.restore(); } } })] };      /* (the stars float up and fade) */
 
 // ---- s14 (15.5-16.35): "Then he sent his ...": hands: a quill writes the demand, a seal presses the wax, the note is rolled ----
 const S14W = 820, S14L: [number, number, number][] = [[0, 0.0, 0.16], [1, 0.2, 0.24], [2, 0.27, 0.42]];      // (line, from, to: the pen's times per line; between them it travels)
@@ -202,20 +205,20 @@ const s14Nib = (g: CanvasRenderingContext2D, t: number): P2 => { const n = NOTE_
       return noteNib(g, S14W, i, Math.round(n[i] * clamp((t - a) / (b - a)))); } }
   return noteNib(g, S14W, 2, n[2]); };
 const S14Q: P2 = [90, -125];      // (his hand on the quill, a third of the way up from its nib)
-const S14QREST: P2 = [540 - 0.3 * 820, 960 + 0.27 * 820], S14SEAL: P2 = [540 + 0.32 * 820, 960 + 0.22 * 820], S14STAMP: P2 = [540 + 0.47 * 820, 960 + 0.33 * 820];      // (the quill laid at the right margin; the seal's place; the stamp standing beside the note)
-const s14Ends = (t: number): [P2, P2] => { const roll = 1 - ease((t - 0.64) / 0.2) * 0.94, hh = (820 * 0.7 / 2) * Math.max(0.06, roll); return [[540 - 0.3 * 820, 960 + hh], [540 + 0.3 * 820, 960 + hh]]; };
+const S14QREST: P2 = [540 + 0.08 * 820, 960 + 0.33 * 820], S14SEAL: P2 = [540 + 0.32 * 820, 960 + 0.22 * 820], S14STAMP: P2 = [540 + 0.47 * 820, 960 + 0.33 * 820];      // (the quill laid at the right margin; the seal's place; the stamp standing beside the note)
+const s14Ends = (t: number): [P2, P2] => { const roll = 1 - ease((t - 0.69) / 0.15) * 0.94, hh = (820 * 0.7 / 2) * Math.max(0.06, roll); return [[540 - 0.3 * 820, 960 + hh], [540 + 0.3 * 820, 960 + hh]]; };
 const s14: Shot = { id: "s14", blur: 1.5, focus: 1, drift: [1.02, 1.0, 0, 0], actors: [], extraZones: () => [[100, 520, 980, 1480]],
-  over: (g, t) => { const roll = 1 - ease((t - 0.64) / 0.2) * 0.94; note(g, 540, 960, S14W, roll, s14Ink(t), t > 0.55);
+  over: (g, t) => { const roll = 1 - ease((t - 0.69) / 0.15) * 0.94; note(g, 540, 960, S14W, roll, s14Ink(t), t > 0.61);
     const p = new Pen(g), sleeve = (h: P2, ang = -28) => sleeveHand(g, h, 1990 - h[1], ang), nibAt = (tt: number): P2 => { const nb = s14Nib(g, Math.min(tt, 0.42)); return [540 + nb[0], 960 + nb[1] + 8]; };
     // (the quill: in his hand while he writes, carried to the margin and laid there)
-    const lay = ease((t - 0.42) / 0.05), qp: P2 = t < 0.42 ? nibAt(t) : mixP(nibAt(0.42), S14QREST, lay); quill(p, qp, lerp(25, -75, lay), 3.2);      /* (laid flat on the note, pointing left) */
+    const lay = ease((t - 0.42) / 0.1), qa = lerp(25, -75, lay), qp: P2 = t < 0.42 ? nibAt(t) : mixP(nibAt(0.42), S14QREST, lay); quill(p, qp, qa, 3.2);      /* (laid flat on the note, pointing left) */
     // (the stamp: standing beside the note till he takes it; pressed on the seal; back beside the note)
-    const stampAt: P2 = t < 0.5 ? S14STAMP : t < 0.56 ? mixP(S14STAMP, S14SEAL, ease((t - 0.5) / 0.03)) : mixP(S14SEAL, S14STAMP, ease((t - 0.57) / 0.04)), lift = t > 0.5 && t < 0.6 ? 60 * (1 - Math.sin(Math.PI * clamp((t - 0.5) / 0.1))) : 0;
+    const stampAt: P2 = t < 0.55 ? S14STAMP : t < 0.61 ? mixP(S14STAMP, S14SEAL, ease((t - 0.55) / 0.05)) : mixP(S14SEAL, S14STAMP, ease((t - 0.62) / 0.05)), lift = t > 0.55 && t < 0.67 ? 60 * (1 - Math.sin(Math.PI * clamp((t - 0.55) / 0.12))) : 0;
     const st: P2 = [stampAt[0], stampAt[1] - lift]; stamp(p, st, 2.6);
     // (his right hand along one path: on the quill, to the stamp's handle, back to the note's right end; his left hand comes in for the roll)
-    const qh = (pt: P2): P2 => [pt[0] + S14Q[0], pt[1] + S14Q[1]], handle = (pt: P2): P2 => [pt[0], pt[1] - 234], ends = s14Ends(t);
-    const rh: P2 = t < 0.42 ? qh(qp) : t < 0.47 ? mixP(qh(nibAt(0.42)), qh(S14QREST), lay) : t < 0.5 ? mixP(qh(S14QREST), handle(S14STAMP), ease((t - 0.47) / 0.03)) : t < 0.61 ? handle(st) : mixP(handle(S14STAMP), ends[1], ease((t - 0.61) / 0.04));
-    sleeve(rh); if (t > 0.56) { const lh = mixP([200, 2050], ends[0], ease((t - 0.56) / 0.08)); sleeve(lh, 28); } } };
+    const qh = (pt: P2, a = 25): P2 => { const r = ((a - 25) * Math.PI) / 180, c = Math.cos(r), sn = Math.sin(r); return [pt[0] + S14Q[0] * c - S14Q[1] * sn, pt[1] + S14Q[0] * sn + S14Q[1] * c]; },      /* (his grip on the quill, turning with it) */ handle = (pt: P2): P2 => [pt[0], pt[1] - 234], ends = s14Ends(t);
+    const rh: P2 = t < 0.52 ? qh(qp, qa) : t < 0.56 ? mixP(qh(S14QREST, -75), handle(S14STAMP), ease((t - 0.52) / 0.04)) : t < 0.67 ? handle(st) : mixP(handle(S14STAMP), ends[1], ease((t - 0.67) / 0.04));
+    sleeve(rh); if (t > 0.56) { const lh = mixP([330, 1700], ends[0], ease((t - 0.56) / 0.13)); sleeve(lh, 28); } } };      /* (the left hand comes in from the near edge over 4 frames) */
 
 // ---- s15 (16.35-17.5): "... demand ashore.": from the water: Blackbeard hands the rolled note down to the passenger in the cargo net, who is
 //      lowered to the longboat where a pirate rower waits ----
@@ -268,28 +271,32 @@ const s17: Shot = { id: "s17", blur: 1.5, focus: 1.2, drift: [1.0, 1.08, 0, 30],
 const S18M: P2 = [415, 610], S18AX: P2 = [0.25, 0.968];      // (the scabbard's axis, down and a little out; the hilt is drawn back along it: the blade stays straight)      // (at his right hip, just under the sash)
 const s18Draw = (p: Pen, hd: P2) => { const tip: P2 = [S18M[0] + S18AX[0] * 215, S18M[1] + S18AX[1] * 215]; p.stroke([[S18M[0] - 20, S18M[1] - 40], [S18M[0] + 4, S18M[1] + 30]], 14, "#2a1a10"); p.stroke([S18M, tip], 30, INK);      /* (a leather frog from the sash holds it) */ p.stroke([S18M, tip], 22, "#4a2e1a"); p.dot(tip[0], tip[1], 14, GOLD);
   const vx = S18M[0] - hd[0], vy = S18M[1] - hd[1], L = Math.hypot(vx, vy), ang = (Math.atan2(vx, -vy) * 180) / Math.PI; cutlass(p, hd, ang, Math.max(0.02, (L + 6) / 230)); p.ell(S18M[0], S18M[1], 18, 10, GOLD, 4); fist(p, hd); };      // (the scabbard, the drawn part of the blade, the brass mouth over its end, his fist on the hilt)
+/** the cutlass sheathed in its scabbard at his hip (s19: as he left it at the end of s18) */
+const s18Sheathed = (p: Pen) => { const tip: P2 = [S18M[0] + S18AX[0] * 215, S18M[1] + S18AX[1] * 215]; p.stroke([[S18M[0] - 20, S18M[1] - 40], [S18M[0] + 4, S18M[1] + 30]], 14, "#2a1a10"); p.stroke([S18M, tip], 30, INK); p.stroke([S18M, tip], 22, "#4a2e1a"); p.dot(tip[0], tip[1], 14, GOLD); cutlass(p, S18M, (Math.atan2(S18AX[0], -S18AX[1]) * 180) / Math.PI + 180, 0.02); p.ell(S18M[0], S18M[1], 18, 10, GOLD, 4); };
 // ---- s18 (21.4-22.6): "If it didn't come, he ...": low: Blackbeard half-draws his cutlass and glares at the town; the passenger beside him gulps ----
 const s18: Shot = { id: "s18", blur: 1.2, focus: 2.2, drift: [1.0, 1.05, 0, 0],
-  actors: [BB(still(-1.55, 0.95), (t) => stand({ facing: 1, expr: "stern", look: 1, reachR: mixP(S18M, [S18M[0] - S18AX[0] * 150, S18M[1] - S18AX[1] * 150], ease((t - 0.15) / 0.35)), reachFront: true }), { hold: (p, h) => { s18Draw(p, h[1]); } }),
-    PAS(still(-0.55, 1.35), (t) => stand({ facing: -1, expr: t > 0.5 && t < 0.75 ? "shock" : "nervous", look: -1, headTilt: -6 * Math.sin(Math.PI * clamp((t - 0.45) / 0.35)) }), { lift: (t) => 0.03 * Math.sin(Math.PI * clamp((t - 0.5) / 0.25)) })] };
+  actors: [BB(still(-1.55, 0.95), (t) => stand({ facing: 1, expr: "stern", look: 1, unlit: [0], reachR: mixP(S18M, [S18M[0] - S18AX[0] * 150, S18M[1] - S18AX[1] * 150], ease((t - 0.15) / 0.35) * (1 - ease((t - 0.85) / 0.25))), reachFront: true }),      /* (drawn half out, then slid home before the cut: s19 has it sheathed) */ { hold: (p, h) => { s18Draw(p, h[1]); } }),
+    { o: SAILOR1, h: 1.72, seed: 53, sharp: true, at: still(-0.5, 1.4), f: (t) => stand({ facing: -1, expr: t > 0.5 && t < 0.75 ? "shock" : "nervous", look: -1, headTilt: -6 * Math.sin(Math.PI * clamp((t - 0.45) / 0.35)) }), lift: (t) => 0.03 * Math.sin(Math.PI * clamp((t - 0.5) / 0.25)) }] };      /* (the sailor in white: the passenger went ashore with the note in s15) */
 
 // ---- s19 (22.6-23.85): "... threatened to kill them.": close: he lights a fresh slow match from a taper; it flares, the smoke rises over the hat ----
 const S19POSE = stand({ facing: -1, expr: "stern", look: -0.6 }), S19TIP = (): P2 => { const hd = headOf(BLACKBEARD, S19POSE); return hd.tips[0] ?? [150, 130]; };
 const S19HAND = (): P2 => { const tp = S19TIP(), a = (20 * Math.PI) / 180; return [tp[0] - 104 * Math.sin(a), tp[1] + 104 * Math.cos(a)]; };      // (the taper's flame, 104 along it at 20 degrees, on the tip)
 const s19: Shot = { id: "s19", blur: 2, focus: 1.3, drift: [1.0, 1.06, 0, 10],
   actors: [BB(still(-1.0, 1.4), (t) => stand({ facing: -1, expr: t < 0.45 ? "stern" : "grin", look: -0.6, unlit: t < 0.42 ? [0] : [], reachL: mixP([100, 660], S19HAND(), ease((t - 0.05) / 0.35)), reachFront: false }),
-    { hold: (p, h, t) => { taper(p, h[0], 20, t); fist(p, h[0]); const tp = S19TIP(); if (t > 0.42 && t < 0.75) { p.g.save(); p.g.translate(tp[0], tp[1]); p.g.scale(0.45, 0.45); fxBurstC(p, (t - 0.42) / 0.33, "#ffb040"); p.g.restore(); }
+    { hold: (p, h, t) => { s18Sheathed(p); taper(p, h[0], 20, t); fist(p, h[0]); const tp = S19TIP(); if (t > 0.42 && t < 0.75) { p.g.save(); p.g.translate(tp[0], tp[1]); p.g.scale(0.45, 0.45); fxBurstC(p, (t - 0.42) / 0.33, "#ffb040"); p.g.restore(); }
       if (t > 0.42) { const f = 1 + 0.2 * Math.sin(t * 40); p.ell(tp[0], tp[1] - 18 * f, 10 * f, 20 * f, "#ffb040", 3); p.ell(tp[0], tp[1] - 14, 4, 9, "#fff2a0", 0); } } })] };
 
 /** the desk top's back edge just to his right (the point his fist comes down on), in his design space */
-const S20DESK = (): P2 => { const q = proj("s20", [100.3, 0.33, 0.78]); return toDes(frameOf("s20", 100.0, 0.55, GOVH), [q[0], q[1]]); };
+const S20DESK = (): P2 => { const q = proj("s20", [100.3, 0.12, 0.78]); return toDes(frameOf("s20", 100.0, 0.55, GOVH), [q[0], q[1]]); };      // (on the desk's top, in front of its back edge)
 // ---- s20 (23.85-25.0): "The town gave in and ...": the governor thumps the desk, slumps, then points at the door ----
 const s20Rest = (): P2 => handsOf(GOVERNOR, stand({ facing: 0 }))[1];
 const s20Reach = (t: number): P2 => { const d = S20DESK(), r = s20Rest(); return t < 0.35 ? mixP([470, 380], d, ease((t - 0.08) / 0.17)) : t < 0.6 ? mixP(d, r, ease((t - 0.35) / 0.15)) : mixP(r, [470, 430], ease((t - 0.62) / 0.15)); };
 const s20: Shot = { id: "s20", blur: 1.2, focus: 2, drift: [1.0, 1.05, 0, 0],
   actors: [GOV(still(100.0, 0.55), (t) => stand({ facing: 0, expr: t < 0.3 ? "stern" : t < 0.65 ? "pained" : "neutral", headTilt: 10 * Math.sin(Math.PI * clamp((t - 0.3) / 0.4)), look: t > 0.65 ? 1 : 0, reachR: s20Reach(t), reachFront: true }),
     { fx: (p, t) => { if (t > 0.25 && t < 0.5) { const d = S20DESK(); p.g.save(); p.g.translate(d[0], d[1]); p.g.scale(0.6, 0.6); fxBurstC(p, (t - 0.25) / 0.25); p.g.restore(); } } })],
-  over: desk("s20") };
+  over: (g, t) => { desk("s20")(g); const on = ease((t - 0.08) / 0.17) * (1 - ease((t - 0.35) / 0.15)); if (on < 0.05) return;
+    const F = frameOf("s20", 100.0, 0.55, GOVH), pose = stand({ facing: 0, reachR: s20Reach(t), reachFront: true }); handsOf(GOVERNOR, pose); const A = LAST_ARMS[1]; if (!A) return;
+    const c = curve(A[0], A[1], A[2]).map((q) => toPic(F, q)), p = new Pen(g); g.save(); g.beginPath(); const dk = proj("s20", [100.3, 0.35, 0.78]); g.rect(0, dk[1] - 400, 1080, 2000); g.clip(); const u = (2 * LAST_HEAD.a) / 100; p.stroke(c, 9 * u * F.k, "#e9e6f2"); p.stroke(c, 5.2 * u * F.k, GOVERNOR.jacket); g.restore(); const hp = toPic(F, A[2]); p.dot(hp[0], hp[1], 5.5 * u * F.k); } };      /* (the toon's own arm width and hand size: no change in size as the hand comes back off the desk) */      /* (his forearm and fist over the desk's top while they are on it) */
 
 // ---- s21 (25.0-26.05): "... sent the medicine.": the chest is hoisted up over the rail on a rope and lands on the deck with a thud; two pirates haul ----
 const s21Chest = (t: number): V3 => { const up = ease(t / 0.45), over = ease((t - 0.45) / 0.3); return [0.18, lerp(-2.6, -1.85, over), lerp(-0.3, 1.6, up) - lerp(0, 1.6, ease((t - 0.55) / 0.2))]; };
@@ -334,23 +341,25 @@ const s23: Shot = { id: "s23", blur: 1.5, focus: 2.5, drift: [1.0, 1.04, 0, 0],
 const S24B: V3 = [1.86, 0.8, 0], S24F = frameOf("s24", 1.55, 1.2, 1.7);
 const s24Lid = (): P2 => { const lid = proj("s24", [S24B[0], S24B[1], 0.38]); return toDes(S24F, [lid[0], lid[1]]); };
 const s24Pose = (t: number): FrontOpts => { const ld = s24Lid(), up = ease((t - 0.15) / 0.25) * 70;
-  return { mode: "sit", sitK: 0.45, light: L0, facing: 0, expr: t < 0.55 ? "grin" : t < 0.9 ? "shock" : "laugh", look: t > 0.8 ? 0.8 : 0, reachL: t < 0.6 ? [ld[0] - 40, ld[1] - up] : mixP([ld[0] - 40, ld[1] - 70], [200, 700], ease((t - 0.6) / 0.2)), reachR: t < 0.6 ? [ld[0] + 40, ld[1] - up] : mixP([ld[0] + 40, ld[1] - 70], [500, 260], ease((t - 0.6) / 0.3)) }; };
+  return { mode: "sit", sitK: 0.45, light: L0, facing: 0, expr: t < 0.55 ? "grin" : t < 0.9 ? "shock" : "laugh", look: t > 0.8 ? 0.8 : 0, reachL: t < 0.6 ? [ld[0] - 40, ld[1] - up] : mixP([ld[0] - 40, ld[1] - 70], [200, 700], ease((t - 0.6) / 0.2)), reachR: t < 0.6 ? [ld[0] + 40, ld[1] - up] : mixP([ld[0] + 40, ld[1] - 70], [465, 330], ease((t - 0.6) / 0.3)), reachFront: true }; };
 const s24: Shot = { id: "s24", blur: 1.5, focus: 2, drift: [1.0, 1.06, 0, 0],
   actors: [{ o: hand(15), h: 1.7, seed: 191, sharp: true, at: still(1.55, 1.2), f: s24Pose, hold: (p, h, t) => { if (t > 0.6) { coin(p, h[1], t); fist(p, h[1]); } } }],
   over: (g, t) => { const c = proj("s24", S24B), w = pxm("s24", S24B) * 0.55; strongbox(g, [c[0], c[1]], w, ease((t - 0.15) / 0.25), t);
     if (t < 0.6) { const p = new Pen(g); for (const q of handsOf(hand(15), { ...s24Pose(t), seed: 191 })) { const a = toPic(S24F, q); g.save(); g.translate(a[0], a[1]); g.scale(S24F.k, S24F.k); fist(p, [0, 0]); g.restore(); } } } };      // (his hands on the lid, over it)
 
-/** the plumed hat's brim middle at t, and its left end where his hand holds it */
-const s25Hat = (t: number): P2 => { const hd = headOf(LAD, stand({})), on = hd.y - 0.55 * hd.b, eyes = hd.y - 0.12 * hd.b;
-  if (t < 0.05) return [470, 600]; if (t < 0.35) { const u = ease((t - 0.05) / 0.3); return u < 0.5 ? mixP([470, 600], [620, 150], u * 2) : mixP([620, 150], [300, on], (u - 0.5) * 2); }      // (up beside his head, then over onto it: never across his face)
-  return t < 0.47 ? [300, lerp(on, eyes, ease((t - 0.35) / 0.1))] : [300, lerp(eyes, on, ease((t - 0.47) / 0.15))]; };
-const s25Brim = (t: number): P2 => { const hd = headOf(LAD, stand({})), c = s25Hat(t); return [c[0] + 1.15 * hd.a, c[1] + 4]; };      // (its right end, in his right hand)
-// ---- s25 (31.1-32.3): "Fits nicely.": the lad puts on a plumed hat from the crate; it slides over his eyes; he pushes it up and turns side to side ----
+/** the plumed hat's brim middle at t: held just above his cap at the start, lowered on, slid over his eyes, pushed back up */
+const s25Hat = (t: number): P2 => { const hd = headOf(LAD, stand({})), pre = hd.y - 1.25 * hd.b, on = hd.y - 0.55 * hd.b, eyes = hd.y - 0.12 * hd.b;
+  return [300, t < 0.3 ? lerp(pre, on, ease((t - 0.05) / 0.22)) : t < 0.5 ? lerp(on, eyes, ease((t - 0.38) / 0.12)) : lerp(eyes, on, ease((t - 0.52) / 0.15))]; };
+/** his two hands on the brim's ends, beside his head (an arm's natural reach) */
+const s25Brims = (t: number): [P2, P2] => { const hd = headOf(LAD, stand({})), c = s25Hat(t); return [[c[0] - 1.45 * hd.a, c[1] + 6], [c[0] + 1.45 * hd.a, c[1] + 6]]; };
+const S25REST: [P2, P2] = [[150, 640], [450, 640]];
+const s25Hands = (t: number): [P2, P2] => { const b = s25Brims(Math.min(t, 0.67)), u = ease((t - 0.67) / 0.15); return [mixP(b[0], S25REST[0], u), mixP(b[1], S25REST[1], u)]; };
+// ---- s25 (31.1-32.3): "Fits nicely.": the lad puts on a plumed hat (from the crate behind him), both hands on its brim; it slides over his eyes; he pushes it up and turns side to side ----
 const s25: Shot = { id: "s25", blur: 1.5, focus: 1.6, drift: [1.0, 1.05, 0, 0],
   actors: [LADA(still(2.75, 1.05), (t) => stand({ facing: t < 0.68 ? 1 : Math.sin((t - 0.68) * 12) > 0 ? 1 : -1, expr: t < 0.35 ? "grin" : t < 0.5 ? "nervous" : "laugh",
-      reachR: t < 0.65 ? s25Brim(t) : mixP(s25Brim(0.65), [470, 620], ease((t - 0.65) / 0.15)), reachFront: false }),
-    { talk: (t) => talkOf(["w13"], t + 31.1), hold: (p, h, t) => { if (t < 0.65) fist(p, h[1]); },      /* (his hand on the brim, over it) */
-      fx: (p, t) => { const hd = headOf(LAD, stand({})); plumedHat(p.g, s25Hat(t), 2.5 * hd.a, t < 0.3 ? -20 : 0); if (t < 0.65) fist(p, s25Brim(t)); } })] };
+      reachL: s25Hands(t)[0], reachR: s25Hands(t)[1], reachFront: false }),
+    { talk: (t) => talkOf(["w13"], t + 31.1),
+      fx: (p, t) => { const hd = headOf(LAD, stand({})); plumedHat(p.g, s25Hat(t), 3.6 * hd.a, 0);      /* (a hat too big for him: its crown covers the cap whenever it is on) */ if (t < 0.67) { const b = s25Brims(t); fist(p, b[0]); fist(p, b[1]); } } })] };      /* (his fists over the brim's ends while he holds it) */
 
 // ---- s26 (32.3-33.4): "But the ransom,": Blackbeard kneels and opens the medicine chest: bottles and jars ----
 const S26C: V3 = [-1.6, 0.75, 0], S26F = frameOf("s26", -1.3, 1.05, BBH);
@@ -368,7 +377,7 @@ const s27: Shot = { id: "s27", blur: 2, focus: 1.3, drift: [1.0, 1.05, 0, 0],
     { hold: (p, h, t) => { medBottle(p, h[1], -6, 0.85, t > 0.3); fist(p, h[1]); if (t > 0.3) whiff(p.g, h[1][0] - 10, h[1][1] - 100, (t - 0.3) / 0.9, 0.9, 0); },
       fx: (p, t) => { if (t > 0.5 && t < 1.25) tears(p, t, Math.min(clamp((t - 0.5) / 0.1), 1 - clamp((t - 1.12) / 0.12))); } })],
   over: (g, t) => { const F = frameOf("s27", -1.37, 1.3, BBH); if (t > 0.3 && t < 0.7) corkFly(g, F, S3HAND, (t - 0.3) / 0.4);
-    if (t > 0.75 && t < 1.25) for (const tp of headOf(BLACKBEARD, S27POSE(t)).tips) { const q = toPic(F, tp); smoke(g, q[0], q[1] - 6 * F.k, (t - 0.75) / 0.5, 22 * F.k); } } };
+    if (t > 0.75 && t < 1.4) for (const tp of headOf(BLACKBEARD, S27POSE(t)).tips) { const q = toPic(F, tp), u = (t - 0.75) / 0.65; smoke(g, q[0], q[1] - 6 * F.k - 60 * u * F.k, u, 22 * F.k, true); } } };      /* (up and away to nothing) */
 
 const SHOTS: Shot[] = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s16b, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27];
 export const BLACKBEARD_S = 35.2;

@@ -1,0 +1,89 @@
+{
+ "line": "In May seventeen eighteen, his pirate ships sat outside the harbour of Charleston for about a week.",
+ "take": 2,
+ "word_errors": 0.11764705882352941,
+ "words": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "May",
+   "a": 0.22,
+   "b": 0.4
+  },
+  {
+   "w": "1718,",
+   "a": 0.4,
+   "b": 1.36
+  },
+  {
+   "w": "his",
+   "a": 1.68,
+   "b": 1.74
+  },
+  {
+   "w": "pirate",
+   "a": 1.74,
+   "b": 2.06
+  },
+  {
+   "w": "ships",
+   "a": 2.06,
+   "b": 2.4
+  },
+  {
+   "w": "sat",
+   "a": 2.4,
+   "b": 2.74
+  },
+  {
+   "w": "outside",
+   "a": 2.74,
+   "b": 3.16
+  },
+  {
+   "w": "the",
+   "a": 3.16,
+   "b": 3.36
+  },
+  {
+   "w": "harbour",
+   "a": 3.36,
+   "b": 3.56
+  },
+  {
+   "w": "of",
+   "a": 3.56,
+   "b": 3.82
+  },
+  {
+   "w": "Charleston",
+   "a": 3.82,
+   "b": 4.2
+  },
+  {
+   "w": "for",
+   "a": 4.2,
+   "b": 4.56
+  },
+  {
+   "w": "about",
+   "a": 4.56,
+   "b": 4.78
+  },
+  {
+   "w": "a",
+   "a": 4.78,
+   "b": 4.96
+  },
+  {
+   "w": "week.",
+   "a": 4.96,
+   "b": 5.18
+  }
+ ],
+ "character_count_before": 5728,
+ "character_count_after": 5728
+}

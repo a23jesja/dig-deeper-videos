@@ -531,7 +531,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
   } else if (o.hat === "tiewig" || o.hat === "fullwig" || o.hat === "beanie") {
     // (Short 2: a wig's top, curled at its edge, a parting for the full wig; the young pirate's red knitted cap with a ribbed turn-up)
     const wig = o.hat !== "beanie", col = o.hat === "beanie" ? (o.cap ?? "#c42a2e") : (o.hair ?? (o.hat === "fullwig" ? "#6a4226" : "#eeeae2"));
-    const cut = crown + (wig ? 0.26 : 0.27) * HH;      // (above the brows)
+    const cut = crown + (wig ? 0.21 : 0.24) * HH;      // (above the brows)
     const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.04 * Math.cos(t), cut + (cut - crown + 3 * u) * Math.sin(t)]; }));
     p.shadedFill(top, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(top, null, ow);
     if (wig) {      // (the curled edge over the brow: a row of small rolls)

@@ -35,28 +35,39 @@ const heart = (g: CanvasRenderingContext2D, x: number, y: number, s: number) => 
   g.fillStyle = "#e0505a"; g.strokeStyle = INK; g.lineWidth = 5 / s; g.fill(); g.stroke(); g.restore(); };
 /** a crowd's revellers whose raised mug (its zone in their own space, cheer up or down) would come over the face of anyone further back:
  *  they raise an empty hand instead (the reviewer 29 Nov: a raised mug covered the mouth of the man behind, b11) */
-const mugOverFace = (id: string, places: [number, number][], base: number, hOf = (i: number) => 1.55 + 0.3 * rnd(base + i, 5), extra: [number, number, number][] = []): number[] => {
+type Calm = { L: boolean; R: boolean };
+const segDist = (p: P2, a: P2, b: P2) => { const vx = b[0] - a[0], vy = b[1] - a[1], L = vx * vx + vy * vy || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L)); return Math.hypot(p[0] - a[0] - u * vx, p[1] - a[1] - u * vy); };
+/** per reveller and side: would that raised arm (shoulder to hand, sampled over its whole swing, read from the toon itself), or the mug in it,
+ *  come over the face of anyone further back (crowd or named figure); would the mug hand hide behind a nearer head */
+const crowdCalm = (id: string, places: [number, number][], base: number, hOf: (i: number) => number, oOf: (i: number) => Parameters<typeof bodyFront>[1], fOf: (i: number) => -1 | 1, extra: [number, number, number][] = []): Calm[] => {
   const F = places.map((q, i) => frameOf(id, q[0], q[1], hOf(i))), E = extra.map((q) => frameOf(id, q[0], q[1], q[2])), all = [...F, ...E];
-  return places.map((_, i) => i).filter((i) => { const zones = [[toPic(F[i], [395, 190]), toPic(F[i], [525, 470])], [toPic(F[i], [75, 190]), toPic(F[i], [205, 470])]], hands = [toPic(F[i], [460, 350]), toPic(F[i], [140, 350])];
-    return all.some((Fj, j) => { if (j === i) return false; const c = toPic(Fj, [300, 270]), r = 150 * Fj.k;
-      if (Fj.ft[2] > F[i].ft[2]) return zones.some(([a, b]) => c[0] > a[0] - r && c[0] < b[0] + r && c[1] > a[1] - r && c[1] < b[1] + r);      // (over a face behind)
-      return hands.some((hd) => Math.hypot(hd[0] - c[0], hd[1] - c[1]) < 1.15 * r); }); }); };      // (a hand hidden behind a nearer head)
+  return places.map((_, i) => { const poses = [0.1, 0.3, 0.5, 0.7, 0.85, 1].map((c) => handsOf(oOf(i), stand({ mode: "stand", cheer: c, facing: fOf(i) })));
+    const side = (sd: 0 | 1) => all.some((Fj, j) => { if (j === i) return false; const near = Fj.ft[2] <= F[i].ft[2];
+      return poses.some((hs) => { const hp = toPic(F[i], hs[sd]), sp = toPic(F[i], [300 + (sd ? 85 : -85), 450]);
+        if (near) { if (sd !== 1) return false; const c = toPic(Fj, [300, 270]); return Math.hypot(hp[0] - c[0], hp[1] - c[1]) < 118 * Fj.k; }      // (his mug hand hidden behind a nearer head)
+        const fc = toPic(Fj, [300, 300]), rf = 128 * Fj.k;      // (the face with its chin and beard) if (segDist(fc, sp, hp) < rf + 10 * F[i].k) return true;      // (the arm over a face behind)
+        if (sd !== 1) return false; const m = toPic(F[i], [hs[1][0] + 12, hs[1][1] - 22]); return Math.hypot(m[0] - fc[0], m[1] - fc[1]) < rf + 55 * F[i].k; }); });      // (the mug over it)
+    return { L: side(0), R: side(1) }; }); };
+/** a reveller's resting hands (where his arms hang), for the arm he keeps down */
+const restHands = (o: Parameters<typeof bodyFront>[1], facing: -1 | 1): P2[] => handsOf(o, stand({ mode: "stand", facing }));
 /** where a point of a prop lands: run the prop's own transform on the canvas and map the point back to the current space */
 const ptIn = (g: CanvasRenderingContext2D, place: () => void, q: P2): P2 => { const m0 = g.getTransform(); g.save(); place(); const r = g.getTransform().transformPoint({ x: q[0], y: q[1] }); g.restore();
   const b = m0.inverse().transformPoint(r); return [b.x, b.y]; };
 /** a parabola from a to b (a stream of tea or rum leaving a spout and falling) */
 const stream = (a: P2, b: P2, n = 8): P2[] => Array.from({ length: n }, (_, i) => { const v = i / (n - 1); return [lerp(a[0], b[0], v), lerp(a[1], b[1], v * v)] as P2; });
 /** a partying crew member: arms going up and down with a mug in the raised hand, a jig's bounce, laughing */
-const reveller = (i: number, at: [number, number], withMug = true, calm = false): Actor => { const sp = 5 + 3 * rnd(i, 3), ph = 6.28 * rnd(i, 4);
+const reveller = (i: number, at: [number, number], withMug = true, calm: Calm = { L: false, R: false }): Actor => { const sp = 5 + 3 * rnd(i, 3), ph = 6.28 * rnd(i, 4), fc: -1 | 1 = rnd(i, 7) < 0.5 ? -1 : 1;
+  let rest: P2[] | null = null; const R0 = () => (rest ??= restHands(crew(i), fc)), mugHand = withMug ? (!calm.R ? 1 : !calm.L ? 0 : -1) : -1;
   return { o: crew(i), h: 1.55 + 0.3 * rnd(i, 5), at: () => at, lift: (t) => 0.06 * Math.abs(Math.sin(t * sp + ph)),
-    f: (t) => stand({ mode: rnd(i, 6) < 0.4 ? "march" : "stand", phase: t * 1.6 + ph, cheer: calm ? 0 : 0.55 + 0.45 * Math.sin(t * sp * 0.5 + ph), expr: (["laugh", "grin", "laugh", "smile"] as const)[i % 4], facing: rnd(i, 7) < 0.5 ? -1 : 1 }),
-    hold: withMug && !calm ? (p, h, t) => mug(p, h[1], 10 * Math.sin(t * sp + ph)) : undefined }; };
+    f: (t) => stand({ mode: rnd(i, 6) < 0.4 ? "march" : "stand", phase: t * 1.6 + ph, cheer: calm.L && calm.R ? 0 : 0.55 + 0.45 * Math.sin(t * sp * 0.5 + ph), expr: (["laugh", "grin", "laugh", "smile"] as const)[i % 4], facing: fc,
+      reachL: calm.L && !calm.R ? R0()[0] : undefined, reachR: calm.R && !calm.L ? R0()[1] : undefined }),
+    hold: mugHand >= 0 ? (p, h, t) => mug(p, h[mugHand], 10 * Math.sin(t * sp + ph)) : undefined }; };
 
 // ---- a1 (0.0-1.2): wide, the deck full of partying pirates; a fiddle, a jig, mugs up ----
 const A1_PLACES = crowdPlaces(26, -4.6, 2.8, -1.85, 1.85, 11);
-const A1_NOMUG = mugOverFace("a1", A1_PLACES, 0, undefined, [[0.4, -0.9, 1.62], [1.6, -1.2, 1.48], [-0.6, 0.5, 1.78], [1.4, 0.9, 1.7]]);
+const A1_CALM = crowdCalm("a1", A1_PLACES, 0, (i) => 1.55 + 0.3 * rnd(i, 5), (i) => crew(i), (i) => (rnd(i, 7) < 0.5 ? -1 : 1), [[0.4, -0.9, 1.62], [1.6, -1.2, 1.48], [-0.6, 0.5, 1.78], [1.4, 0.9, 1.7]]);
 const a1: Shot = { id: "a1", blur: 2, focus: 5.5, drift: [1.06, 1.12, 0, -20], capY: 1460,
-  actors: [...A1_PLACES.map((q, i) => reveller(i, q, i % 5 !== 2, A1_NOMUG.includes(i))),
+  actors: [...A1_PLACES.map((q, i) => reveller(i, q, i % 5 !== 2, A1_CALM[i])),
     { o: crew(40), h: 1.7, at: still(1.4, 0.9), f: (t) => stand({ expr: "laugh", facing: -1, reachL: [230, 470], reachR: [380, 520] }), hold: (p, h, t) => fiddle(p, h[0], h[1], t) },
     { o: RUM, h: 1.62, at: still(0.4, -0.9), lift: (t) => 0.08 * Math.abs(Math.sin(t * 9)), f: (t) => stand({ mode: "march", phase: t * 3, cheer: 1, expr: "laugh", facing: 1 }), hold: (p, h, t) => mug(p, h[1], 15 * Math.sin(t * 9)), sharp: true },
     { o: YOUNG, h: 1.48, at: still(1.6, -1.2), lift: (t) => 0.1 * Math.abs(Math.sin(t * 10)), f: (t) => stand({ mode: "march", phase: t * 4, cheer: 0.5 + 0.5 * Math.sin(t * 10), expr: "grin", facing: -1 }), sharp: true },
@@ -203,9 +214,9 @@ const b10: Shot = { id: "b3", blur: 3, focus: 1.8, drift: [1.06, 1.02, 0, 0], ca
 // ---- b11 (23.3-24.3): smash cut: the moonlit deck partying wilder than before ----
 // (a slow push in; the jig's bounce smooth, not a hard knock at the bottom of each hop (the reviewer 28 Nov: the zoom jumped))
 const B11 = crowdPlaces(32, -4.8, 3.2, -1.9, 1.9, 51);
-const B11_NOMUG = mugOverFace("b11", B11, 100, undefined, [[0.4, -0.9, 1.62]]);
+const B11_CALM = crowdCalm("b11", B11, 100, (i) => 1.55 + 0.3 * rnd(100 + i, 5), (i) => crew(100 + i), (i) => (rnd(100 + i, 7) < 0.5 ? -1 : 1), [[0.4, -0.9, 1.62]]);
 const b11: Shot = { id: "b11", blur: 2, focus: 5.5, drift: [1.0, 1.06, 0, 0], capY: 1460, tint: "rgba(8,14,40,0.10)", moon: true,
-  actors: [...B11.map((q, i) => { const r = reveller(100 + i, q, (i % 4) !== 1, B11_NOMUG.includes(i)); return { ...r, lift: (t: number) => 0.06 * (1 - Math.cos(2 * (t * 6 + i))) }; }),
+  actors: [...B11.map((q, i) => { const r = reveller(100 + i, q, (i % 4) !== 1, B11_CALM[i]); return { ...r, lift: (t: number) => 0.06 * (1 - Math.cos(2 * (t * 6 + i))) }; }),
     { o: RUM, h: 1.62, at: still(0.4, -0.9), lift: (t) => 0.08 * (1 - Math.cos(t * 14)), sharp: true, f: (t) => stand({ mode: "march", phase: t * 3, cheer: 1, expr: "laugh", facing: 1 }), hold: (p, h, t) => mug(p, h[1], 20 * Math.sin(t * 7), true, 0.5) }] };
 
 // ---- small toon props and effects drawn in the picture or in a holder's design space ----
@@ -234,9 +245,9 @@ const splash = (g: CanvasRenderingContext2D, x: number, y: number, u: number) =>
 
 // ---- c1 (24.3-25.8): "To the captain!": a ring of mugs crash together, rum splashing; the young pirate raises a teacup and saucer ----
 const C1 = crowdPlaces(9, -3.0, -0.6, -1.8, 0.6, 71, [[-1.4, -0.9]]);
-const C1_NOMUG = mugOverFace("c1", C1, 0, (i) => 1.6 + 0.25 * rnd(i, 3), [[-1.4, -0.9, 1.62], [-0.75, -1.45, 1.48]]);
+const C1_CALM = crowdCalm("c1", C1, 0, (i) => 1.6 + 0.25 * rnd(i, 3), (i) => crew(120 + i), (i) => (C1[i][0] > -1.6 ? -1 : 1), [[-1.4, -0.9, 1.62], [-0.75, -1.45, 1.48]]);
 const c1: Shot = { id: "c1", blur: 2.5, focus: 2.8, drift: [1.0, 1.08, 0, 0], tint: DK, moon: true,
-  actors: [...C1.map((q, i): Actor => ({ o: crew(120 + i), h: 1.6 + 0.25 * rnd(i, 3), at: () => q, f: (t) => stand({ cheer: C1_NOMUG.includes(i) ? 0 : t < 0.45 ? ease(t / 0.45) : 1, expr: t > 0.45 ? "laugh" : "grin", facing: q[0] > -1.6 ? -1 : 1 }), hold: (p, h, t) => { if (!C1_NOMUG.includes(i)) mug(p, h[1], t > 0.45 ? 20 * Math.sin((t - 0.45) * 30) * Math.exp(-(t - 0.45) * 4) : 0, true, 0.5); } })),
+  actors: [...C1.map((q, i): Actor => ({ o: crew(120 + i), h: 1.6 + 0.25 * rnd(i, 3), at: () => q, f: (t) => { const c = C1_CALM[i], fc: -1 | 1 = q[0] > -1.6 ? -1 : 1, r = c.L !== c.R ? restHands(crew(120 + i), fc) : null; return stand({ cheer: c.L && c.R ? 0 : t < 0.45 ? ease(t / 0.45) : 1, reachL: r && c.L ? r[0] : undefined, reachR: r && c.R ? r[1] : undefined, expr: t > 0.45 ? "laugh" : "grin", facing: q[0] > -1.6 ? -1 : 1 }); }, hold: (p, h, t) => { const c = C1_CALM[i], mh = !c.R ? 1 : !c.L ? 0 : -1; if (mh >= 0) mug(p, h[mh], t > 0.45 ? 20 * Math.sin((t - 0.45) * 30) * Math.exp(-(t - 0.45) * 4) : 0, true, 0.5); } })),
     { o: RUM, h: 1.62, at: still(-1.4, -0.9), sharp: true, talk: (t) => talkOf(["d9"], t + 24.3), f: (t) => stand({ cheer: 1, expr: "laugh", facing: -1 }), hold: (p, h) => mug(p, h[1], 10, true, 0.7) },
     { o: YOUNG, h: 1.48, at: still(-0.75, -1.45), sharp: true, f: () => stand({ expr: "grin", facing: -1, reachL: [236, 740], reachR: [364, 740], reachFront: true }),      // (his cup and saucer held in front of him in both hands, below his chin, clear of the others' raised arms)
       hold: (p, h) => { p.g.save(); p.g.translate(300, 740); p.g.scale(1.45, 1.45); teacup(p, [0, 0], 0.8); p.g.restore(); fist(p, h[0]); fist(p, h[1]); } }],

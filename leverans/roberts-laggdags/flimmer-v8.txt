@@ -1,0 +1,1841 @@
+flicker check, new measure: out/remu/roberts-emu-v8.mp4
+frames checked: 1378
+the camera's movement taken out by its matrices: NO (no --cams given)
+a pixel flickers when it differs by more than 40 from the frame before and the frame after while those two differ by less than 16; it is movement when a steady step explains it: up to 12 px in eyes, text and outlines, up to 40 px elsewhere (the step before and after the same way, close in size); a jump out and back is never movement
+fails: more than 2000 flickering pixels in a frame, more than 40 in an eye's circle, more than 150 in a box of text
+largest: picture 36846 (frame 791), eye 0, text 0; raw: picture 42736, eye 0, text 0
+the face track (phase correlation round each eye): largest speed 0.0 px a frame (frame None), speed change 0.0 (frame None), out and back 0.0 (frame None); limits 12 px, speed change 4.5 px, out and back (outer changes over 1 px, middle over 2.5) never
+the loop: 92.0 % of the picture changes from the last frame to the first (95 % inside the shots 9.7 % or less)
+
+FAIL: 451 frames
+  frame 1 (0.03 s): 2079 pixels flicker in the picture (at most 2000)
+  frame 2 (0.07 s): 2628 pixels flicker in the picture (at most 2000)
+  frame 3 (0.10 s): 2729 pixels flicker in the picture (at most 2000)
+  frame 7 (0.23 s): 3353 pixels flicker in the picture (at most 2000)
+  frame 8 (0.27 s): 2206 pixels flicker in the picture (at most 2000)
+  frame 10 (0.33 s): 2120 pixels flicker in the picture (at most 2000)
+  frame 13 (0.43 s): 2672 pixels flicker in the picture (at most 2000)
+  frame 15 (0.50 s): 4282 pixels flicker in the picture (at most 2000)
+  frame 18 (0.60 s): 2109 pixels flicker in the picture (at most 2000)
+  frame 19 (0.63 s): 6155 pixels flicker in the picture (at most 2000)
+  frame 21 (0.70 s): 3399 pixels flicker in the picture (at most 2000)
+  frame 22 (0.73 s): 4251 pixels flicker in the picture (at most 2000)
+  frame 23 (0.77 s): 7167 pixels flicker in the picture (at most 2000)
+  frame 24 (0.80 s): 4219 pixels flicker in the picture (at most 2000)
+  frame 25 (0.83 s): 4435 pixels flicker in the picture (at most 2000)
+  frame 26 (0.87 s): 2737 pixels flicker in the picture (at most 2000)
+  frame 29 (0.97 s): 2275 pixels flicker in the picture (at most 2000)
+  frame 30 (1.00 s): 2305 pixels flicker in the picture (at most 2000)
+  frame 31 (1.03 s): 2655 pixels flicker in the picture (at most 2000)
+  frame 32 (1.07 s): 7008 pixels flicker in the picture (at most 2000)
+  frame 33 (1.10 s): 5995 pixels flicker in the picture (at most 2000)
+  frame 34 (1.13 s): 6845 pixels flicker in the picture (at most 2000)
+  frame 50 (1.67 s): 3669 pixels flicker in the picture (at most 2000)
+  frame 51 (1.70 s): 3289 pixels flicker in the picture (at most 2000)
+  frame 52 (1.73 s): 2099 pixels flicker in the picture (at most 2000)
+  frame 77 (2.57 s): 7395 pixels flicker in the picture (at most 2000)
+  frame 78 (2.60 s): 3848 pixels flicker in the picture (at most 2000)
+  frame 79 (2.63 s): 3379 pixels flicker in the picture (at most 2000)
+  frame 80 (2.67 s): 3805 pixels flicker in the picture (at most 2000)
+  frame 81 (2.70 s): 4229 pixels flicker in the picture (at most 2000)
+  frame 82 (2.73 s): 10501 pixels flicker in the picture (at most 2000)
+  frame 90 (3.00 s): 7221 pixels flicker in the picture (at most 2000)
+  frame 91 (3.03 s): 4143 pixels flicker in the picture (at most 2000)
+  frame 92 (3.07 s): 3898 pixels flicker in the picture (at most 2000)
+  frame 93 (3.10 s): 3625 pixels flicker in the picture (at most 2000)
+  frame 94 (3.13 s): 4274 pixels flicker in the picture (at most 2000)
+  frame 95 (3.17 s): 6367 pixels flicker in the picture (at most 2000)
+  frame 104 (3.47 s): 8251 pixels flicker in the picture (at most 2000)
+  frame 105 (3.50 s): 3824 pixels flicker in the picture (at most 2000)
+  frame 106 (3.53 s): 3747 pixels flicker in the picture (at most 2000)
+  frame 196 (6.53 s): 2221 pixels flicker in the picture (at most 2000)
+  frame 198 (6.60 s): 2125 pixels flicker in the picture (at most 2000)
+  frame 199 (6.63 s): 2474 pixels flicker in the picture (at most 2000)
+  frame 200 (6.67 s): 2224 pixels flicker in the picture (at most 2000)
+  frame 222 (7.40 s): 8714 pixels flicker in the picture (at most 2000)
+  frame 223 (7.43 s): 6561 pixels flicker in the picture (at most 2000)
+  frame 224 (7.47 s): 7216 pixels flicker in the picture (at most 2000)
+  frame 225 (7.50 s): 11338 pixels flicker in the picture (at most 2000)
+  frame 226 (7.53 s): 13475 pixels flicker in the picture (at most 2000)
+  frame 227 (7.57 s): 31378 pixels flicker in the picture (at most 2000)
+  frame 228 (7.60 s): 14843 pixels flicker in the picture (at most 2000)
+  frame 229 (7.63 s): 15598 pixels flicker in the picture (at most 2000)
+  frame 230 (7.67 s): 15443 pixels flicker in the picture (at most 2000)
+  frame 231 (7.70 s): 14327 pixels flicker in the picture (at most 2000)
+  frame 232 (7.73 s): 30838 pixels flicker in the picture (at most 2000)
+  frame 233 (7.77 s): 14815 pixels flicker in the picture (at most 2000)
+  frame 234 (7.80 s): 16007 pixels flicker in the picture (at most 2000)
+  frame 235 (7.83 s): 16990 pixels flicker in the picture (at most 2000)
+  frame 236 (7.87 s): 14377 pixels flicker in the picture (at most 2000)
+  frame 237 (7.90 s): 32128 pixels flicker in the picture (at most 2000)
+  frame 238 (7.93 s): 8541 pixels flicker in the picture (at most 2000)
+  frame 240 (8.00 s): 5016 pixels flicker in the picture (at most 2000)
+  frame 241 (8.03 s): 15238 pixels flicker in the picture (at most 2000)
+  frame 242 (8.07 s): 14710 pixels flicker in the picture (at most 2000)
+  frame 243 (8.10 s): 12466 pixels flicker in the picture (at most 2000)
+  frame 244 (8.13 s): 15882 pixels flicker in the picture (at most 2000)
+  frame 245 (8.17 s): 16023 pixels flicker in the picture (at most 2000)
+  frame 246 (8.20 s): 9885 pixels flicker in the picture (at most 2000)
+  frame 247 (8.23 s): 18174 pixels flicker in the picture (at most 2000)
+  frame 248 (8.27 s): 16848 pixels flicker in the picture (at most 2000)
+  frame 249 (8.30 s): 13329 pixels flicker in the picture (at most 2000)
+  frame 250 (8.33 s): 12055 pixels flicker in the picture (at most 2000)
+  frame 251 (8.37 s): 12950 pixels flicker in the picture (at most 2000)
+  frame 252 (8.40 s): 13086 pixels flicker in the picture (at most 2000)
+  frame 253 (8.43 s): 10034 pixels flicker in the picture (at most 2000)
+  frame 254 (8.47 s): 10059 pixels flicker in the picture (at most 2000)
+  frame 255 (8.50 s): 11277 pixels flicker in the picture (at most 2000)
+  frame 256 (8.53 s): 10970 pixels flicker in the picture (at most 2000)
+  frame 257 (8.57 s): 10884 pixels flicker in the picture (at most 2000)
+  frame 258 (8.60 s): 10620 pixels flicker in the picture (at most 2000)
+  frame 259 (8.63 s): 11239 pixels flicker in the picture (at most 2000)
+  frame 260 (8.67 s): 10847 pixels flicker in the picture (at most 2000)
+  frame 261 (8.70 s): 10963 pixels flicker in the picture (at most 2000)
+  frame 262 (8.73 s): 11556 pixels flicker in the picture (at most 2000)
+  frame 263 (8.77 s): 9143 pixels flicker in the picture (at most 2000)
+  frame 266 (8.87 s): 2924 pixels flicker in the picture (at most 2000)
+  frame 273 (9.10 s): 7436 pixels flicker in the picture (at most 2000)
+  frame 289 (9.63 s): 2496 pixels flicker in the picture (at most 2000)
+  frame 327 (10.90 s): 4623 pixels flicker in the picture (at most 2000)
+  frame 419 (13.97 s): 15099 pixels flicker in the picture (at most 2000)
+  frame 429 (14.30 s): 5390 pixels flicker in the picture (at most 2000)
+  frame 430 (14.33 s): 6943 pixels flicker in the picture (at most 2000)
+  frame 431 (14.37 s): 7611 pixels flicker in the picture (at most 2000)
+  frame 432 (14.40 s): 8737 pixels flicker in the picture (at most 2000)
+  frame 433 (14.43 s): 8747 pixels flicker in the picture (at most 2000)
+  frame 434 (14.47 s): 7280 pixels flicker in the picture (at most 2000)
+  frame 435 (14.50 s): 5152 pixels flicker in the picture (at most 2000)
+  frame 436 (14.53 s): 5064 pixels flicker in the picture (at most 2000)
+  frame 437 (14.57 s): 3006 pixels flicker in the picture (at most 2000)
+  frame 438 (14.60 s): 13150 pixels flicker in the picture (at most 2000)
+  frame 439 (14.63 s): 4066 pixels flicker in the picture (at most 2000)
+  frame 440 (14.67 s): 8259 pixels flicker in the picture (at most 2000)
+  frame 441 (14.70 s): 9627 pixels flicker in the picture (at most 2000)
+  frame 442 (14.73 s): 5418 pixels flicker in the picture (at most 2000)
+  frame 443 (14.77 s): 5498 pixels flicker in the picture (at most 2000)
+  frame 444 (14.80 s): 4704 pixels flicker in the picture (at most 2000)
+  frame 445 (14.83 s): 5287 pixels flicker in the picture (at most 2000)
+  frame 446 (14.87 s): 3455 pixels flicker in the picture (at most 2000)
+  frame 447 (14.90 s): 4584 pixels flicker in the picture (at most 2000)
+  frame 448 (14.93 s): 8618 pixels flicker in the picture (at most 2000)
+  frame 449 (14.97 s): 5112 pixels flicker in the picture (at most 2000)
+  frame 450 (15.00 s): 13036 pixels flicker in the picture (at most 2000)
+  frame 451 (15.03 s): 10448 pixels flicker in the picture (at most 2000)
+  frame 452 (15.07 s): 10243 pixels flicker in the picture (at most 2000)
+  frame 453 (15.10 s): 10765 pixels flicker in the picture (at most 2000)
+  frame 454 (15.13 s): 10802 pixels flicker in the picture (at most 2000)
+  frame 455 (15.17 s): 16111 pixels flicker in the picture (at most 2000)
+  frame 456 (15.20 s): 5503 pixels flicker in the picture (at most 2000)
+  frame 457 (15.23 s): 3568 pixels flicker in the picture (at most 2000)
+  frame 458 (15.27 s): 3466 pixels flicker in the picture (at most 2000)
+  frame 459 (15.30 s): 11873 pixels flicker in the picture (at most 2000)
+  frame 460 (15.33 s): 14784 pixels flicker in the picture (at most 2000)
+  frame 461 (15.37 s): 5619 pixels flicker in the picture (at most 2000)
+  frame 462 (15.40 s): 7689 pixels flicker in the picture (at most 2000)
+  frame 463 (15.43 s): 6551 pixels flicker in the picture (at most 2000)
+  frame 464 (15.47 s): 8092 pixels flicker in the picture (at most 2000)
+  frame 465 (15.50 s): 14020 pixels flicker in the picture (at most 2000)
+  frame 466 (15.53 s): 6598 pixels flicker in the picture (at most 2000)
+  frame 467 (15.57 s): 18302 pixels flicker in the picture (at most 2000)
+  frame 468 (15.60 s): 7791 pixels flicker in the picture (at most 2000)
+  frame 469 (15.63 s): 4743 pixels flicker in the picture (at most 2000)
+  frame 470 (15.67 s): 3760 pixels flicker in the picture (at most 2000)
+  frame 471 (15.70 s): 4693 pixels flicker in the picture (at most 2000)
+  frame 472 (15.73 s): 4740 pixels flicker in the picture (at most 2000)
+  frame 473 (15.77 s): 8148 pixels flicker in the picture (at most 2000)
+  frame 474 (15.80 s): 6395 pixels flicker in the picture (at most 2000)
+  frame 475 (15.83 s): 5537 pixels flicker in the picture (at most 2000)
+  frame 476 (15.87 s): 5026 pixels flicker in the picture (at most 2000)
+  frame 477 (15.90 s): 6237 pixels flicker in the picture (at most 2000)
+  frame 478 (15.93 s): 10326 pixels flicker in the picture (at most 2000)
+  frame 479 (15.97 s): 5317 pixels flicker in the picture (at most 2000)
+  frame 480 (16.00 s): 6375 pixels flicker in the picture (at most 2000)
+  frame 481 (16.03 s): 5454 pixels flicker in the picture (at most 2000)
+  frame 482 (16.07 s): 5147 pixels flicker in the picture (at most 2000)
+  frame 483 (16.10 s): 9143 pixels flicker in the picture (at most 2000)
+  frame 484 (16.13 s): 4254 pixels flicker in the picture (at most 2000)
+  frame 485 (16.17 s): 4281 pixels flicker in the picture (at most 2000)
+  frame 486 (16.20 s): 4186 pixels flicker in the picture (at most 2000)
+  frame 487 (16.23 s): 7346 pixels flicker in the picture (at most 2000)
+  frame 489 (16.30 s): 4249 pixels flicker in the picture (at most 2000)
+  frame 490 (16.33 s): 4263 pixels flicker in the picture (at most 2000)
+  frame 491 (16.37 s): 5315 pixels flicker in the picture (at most 2000)
+  frame 492 (16.40 s): 4873 pixels flicker in the picture (at most 2000)
+  frame 493 (16.43 s): 5215 pixels flicker in the picture (at most 2000)
+  frame 494 (16.47 s): 4930 pixels flicker in the picture (at most 2000)
+  frame 495 (16.50 s): 6441 pixels flicker in the picture (at most 2000)
+  frame 496 (16.53 s): 5611 pixels flicker in the picture (at most 2000)
+  frame 497 (16.57 s): 5231 pixels flicker in the picture (at most 2000)
+  frame 498 (16.60 s): 5672 pixels flicker in the picture (at most 2000)
+  frame 499 (16.63 s): 4270 pixels flicker in the picture (at most 2000)
+  frame 500 (16.67 s): 3202 pixels flicker in the picture (at most 2000)
+  frame 501 (16.70 s): 5553 pixels flicker in the picture (at most 2000)
+  frame 502 (16.73 s): 3885 pixels flicker in the picture (at most 2000)
+  frame 503 (16.77 s): 3215 pixels flicker in the picture (at most 2000)
+  frame 504 (16.80 s): 5671 pixels flicker in the picture (at most 2000)
+  frame 505 (16.83 s): 3045 pixels flicker in the picture (at most 2000)
+  frame 506 (16.87 s): 3762 pixels flicker in the picture (at most 2000)
+  frame 507 (16.90 s): 4040 pixels flicker in the picture (at most 2000)
+  frame 508 (16.93 s): 3315 pixels flicker in the picture (at most 2000)
+  frame 509 (16.97 s): 6217 pixels flicker in the picture (at most 2000)
+  frame 510 (17.00 s): 4643 pixels flicker in the picture (at most 2000)
+  frame 511 (17.03 s): 4180 pixels flicker in the picture (at most 2000)
+  frame 512 (17.07 s): 3950 pixels flicker in the picture (at most 2000)
+  frame 513 (17.10 s): 4802 pixels flicker in the picture (at most 2000)
+  frame 514 (17.13 s): 2890 pixels flicker in the picture (at most 2000)
+  frame 515 (17.17 s): 4626 pixels flicker in the picture (at most 2000)
+  frame 571 (19.03 s): 7835 pixels flicker in the picture (at most 2000)
+  frame 572 (19.07 s): 7628 pixels flicker in the picture (at most 2000)
+  frame 574 (19.13 s): 4900 pixels flicker in the picture (at most 2000)
+  frame 575 (19.17 s): 4599 pixels flicker in the picture (at most 2000)
+  frame 576 (19.20 s): 14929 pixels flicker in the picture (at most 2000)
+  frame 577 (19.23 s): 2923 pixels flicker in the picture (at most 2000)
+  frame 578 (19.27 s): 2922 pixels flicker in the picture (at most 2000)
+  frame 580 (19.33 s): 2885 pixels flicker in the picture (at most 2000)
+  frame 587 (19.57 s): 3648 pixels flicker in the picture (at most 2000)
+  frame 588 (19.60 s): 3295 pixels flicker in the picture (at most 2000)
+  frame 589 (19.63 s): 4048 pixels flicker in the picture (at most 2000)
+  frame 659 (21.97 s): 2682 pixels flicker in the picture (at most 2000)
+  frame 699 (23.30 s): 3000 pixels flicker in the picture (at most 2000)
+  frame 716 (23.87 s): 2412 pixels flicker in the picture (at most 2000)
+  frame 718 (23.93 s): 2541 pixels flicker in the picture (at most 2000)
+  frame 721 (24.03 s): 2242 pixels flicker in the picture (at most 2000)
+  frame 724 (24.13 s): 2870 pixels flicker in the picture (at most 2000)
+  frame 728 (24.27 s): 5008 pixels flicker in the picture (at most 2000)
+  frame 753 (25.10 s): 2021 pixels flicker in the picture (at most 2000)
+  frame 778 (25.93 s): 2681 pixels flicker in the picture (at most 2000)
+  frame 779 (25.97 s): 4469 pixels flicker in the picture (at most 2000)
+  frame 780 (26.00 s): 9494 pixels flicker in the picture (at most 2000)
+  frame 781 (26.03 s): 13766 pixels flicker in the picture (at most 2000)
+  frame 782 (26.07 s): 17407 pixels flicker in the picture (at most 2000)
+  frame 783 (26.10 s): 19970 pixels flicker in the picture (at most 2000)
+  frame 784 (26.13 s): 21668 pixels flicker in the picture (at most 2000)
+  frame 785 (26.17 s): 22890 pixels flicker in the picture (at most 2000)
+  frame 786 (26.20 s): 23507 pixels flicker in the picture (at most 2000)
+  frame 787 (26.23 s): 23190 pixels flicker in the picture (at most 2000)
+  frame 788 (26.27 s): 24254 pixels flicker in the picture (at most 2000)
+  frame 789 (26.30 s): 27022 pixels flicker in the picture (at most 2000)
+  frame 790 (26.33 s): 26560 pixels flicker in the picture (at most 2000)
+  frame 791 (26.37 s): 36846 pixels flicker in the picture (at most 2000)
+  frame 792 (26.40 s): 27511 pixels flicker in the picture (at most 2000)
+  frame 793 (26.43 s): 23691 pixels flicker in the picture (at most 2000)
+  frame 794 (26.47 s): 22914 pixels flicker in the picture (at most 2000)
+  frame 795 (26.50 s): 21704 pixels flicker in the picture (at most 2000)
+  frame 796 (26.53 s): 21986 pixels flicker in the picture (at most 2000)
+  frame 797 (26.57 s): 21846 pixels flicker in the picture (at most 2000)
+  frame 798 (26.60 s): 21422 pixels flicker in the picture (at most 2000)
+  frame 799 (26.63 s): 22034 pixels flicker in the picture (at most 2000)
+  frame 800 (26.67 s): 24683 pixels flicker in the picture (at most 2000)
+  frame 801 (26.70 s): 25053 pixels flicker in the picture (at most 2000)
+  frame 802 (26.73 s): 32081 pixels flicker in the picture (at most 2000)
+  frame 803 (26.77 s): 29669 pixels flicker in the picture (at most 2000)
+  frame 804 (26.80 s): 22645 pixels flicker in the picture (at most 2000)
+  frame 805 (26.83 s): 21086 pixels flicker in the picture (at most 2000)
+  frame 806 (26.87 s): 19841 pixels flicker in the picture (at most 2000)
+  frame 807 (26.90 s): 19181 pixels flicker in the picture (at most 2000)
+  frame 808 (26.93 s): 18419 pixels flicker in the picture (at most 2000)
+  frame 809 (26.97 s): 17470 pixels flicker in the picture (at most 2000)
+  frame 810 (27.00 s): 16577 pixels flicker in the picture (at most 2000)
+  frame 811 (27.03 s): 17816 pixels flicker in the picture (at most 2000)
+  frame 812 (27.07 s): 18709 pixels flicker in the picture (at most 2000)
+  frame 813 (27.10 s): 27269 pixels flicker in the picture (at most 2000)
+  frame 814 (27.13 s): 28579 pixels flicker in the picture (at most 2000)
+  frame 815 (27.17 s): 24998 pixels flicker in the picture (at most 2000)
+  frame 816 (27.20 s): 21108 pixels flicker in the picture (at most 2000)
+  frame 817 (27.23 s): 20959 pixels flicker in the picture (at most 2000)
+  frame 818 (27.27 s): 19646 pixels flicker in the picture (at most 2000)
+  frame 819 (27.30 s): 17135 pixels flicker in the picture (at most 2000)
+  frame 820 (27.33 s): 15082 pixels flicker in the picture (at most 2000)
+  frame 821 (27.37 s): 12920 pixels flicker in the picture (at most 2000)
+  frame 822 (27.40 s): 9859 pixels flicker in the picture (at most 2000)
+  frame 823 (27.43 s): 5017 pixels flicker in the picture (at most 2000)
+  frame 824 (27.47 s): 3382 pixels flicker in the picture (at most 2000)
+  frame 825 (27.50 s): 2298 pixels flicker in the picture (at most 2000)
+  frame 826 (27.53 s): 2297 pixels flicker in the picture (at most 2000)
+  frame 828 (27.60 s): 8187 pixels flicker in the picture (at most 2000)
+  frame 829 (27.63 s): 7909 pixels flicker in the picture (at most 2000)
+  frame 830 (27.67 s): 18204 pixels flicker in the picture (at most 2000)
+  frame 831 (27.70 s): 11458 pixels flicker in the picture (at most 2000)
+  frame 832 (27.73 s): 9901 pixels flicker in the picture (at most 2000)
+  frame 833 (27.77 s): 29293 pixels flicker in the picture (at most 2000)
+  frame 834 (27.80 s): 7474 pixels flicker in the picture (at most 2000)
+  frame 835 (27.83 s): 11535 pixels flicker in the picture (at most 2000)
+  frame 836 (27.87 s): 3772 pixels flicker in the picture (at most 2000)
+  frame 837 (27.90 s): 7280 pixels flicker in the picture (at most 2000)
+  frame 838 (27.93 s): 26552 pixels flicker in the picture (at most 2000)
+  frame 839 (27.97 s): 7291 pixels flicker in the picture (at most 2000)
+  frame 840 (28.00 s): 18473 pixels flicker in the picture (at most 2000)
+  frame 841 (28.03 s): 11982 pixels flicker in the picture (at most 2000)
+  frame 842 (28.07 s): 7200 pixels flicker in the picture (at most 2000)
+  frame 843 (28.10 s): 28584 pixels flicker in the picture (at most 2000)
+  frame 844 (28.13 s): 7296 pixels flicker in the picture (at most 2000)
+  frame 845 (28.17 s): 5534 pixels flicker in the picture (at most 2000)
+  frame 846 (28.20 s): 4630 pixels flicker in the picture (at most 2000)
+  frame 847 (28.23 s): 6409 pixels flicker in the picture (at most 2000)
+  frame 848 (28.27 s): 21164 pixels flicker in the picture (at most 2000)
+  frame 849 (28.30 s): 8271 pixels flicker in the picture (at most 2000)
+  frame 850 (28.33 s): 15213 pixels flicker in the picture (at most 2000)
+  frame 851 (28.37 s): 13938 pixels flicker in the picture (at most 2000)
+  frame 852 (28.40 s): 7632 pixels flicker in the picture (at most 2000)
+  frame 853 (28.43 s): 22856 pixels flicker in the picture (at most 2000)
+  frame 854 (28.47 s): 5811 pixels flicker in the picture (at most 2000)
+  frame 855 (28.50 s): 10856 pixels flicker in the picture (at most 2000)
+  frame 856 (28.53 s): 3019 pixels flicker in the picture (at most 2000)
+  frame 857 (28.57 s): 6454 pixels flicker in the picture (at most 2000)
+  frame 858 (28.60 s): 25579 pixels flicker in the picture (at most 2000)
+  frame 859 (28.63 s): 5854 pixels flicker in the picture (at most 2000)
+  frame 860 (28.67 s): 20572 pixels flicker in the picture (at most 2000)
+  frame 861 (28.70 s): 9548 pixels flicker in the picture (at most 2000)
+  frame 862 (28.73 s): 6589 pixels flicker in the picture (at most 2000)
+  frame 863 (28.77 s): 20744 pixels flicker in the picture (at most 2000)
+  frame 864 (28.80 s): 8464 pixels flicker in the picture (at most 2000)
+  frame 865 (28.83 s): 4871 pixels flicker in the picture (at most 2000)
+  frame 866 (28.87 s): 3521 pixels flicker in the picture (at most 2000)
+  frame 867 (28.90 s): 6556 pixels flicker in the picture (at most 2000)
+  frame 868 (28.93 s): 25598 pixels flicker in the picture (at most 2000)
+  frame 869 (28.97 s): 6552 pixels flicker in the picture (at most 2000)
+  frame 870 (29.00 s): 11020 pixels flicker in the picture (at most 2000)
+  frame 871 (29.03 s): 15361 pixels flicker in the picture (at most 2000)
+  frame 872 (29.07 s): 6024 pixels flicker in the picture (at most 2000)
+  frame 873 (29.10 s): 19620 pixels flicker in the picture (at most 2000)
+  frame 874 (29.13 s): 5310 pixels flicker in the picture (at most 2000)
+  frame 875 (29.17 s): 9397 pixels flicker in the picture (at most 2000)
+  frame 876 (29.20 s): 2314 pixels flicker in the picture (at most 2000)
+  frame 877 (29.23 s): 6215 pixels flicker in the picture (at most 2000)
+  frame 878 (29.27 s): 23901 pixels flicker in the picture (at most 2000)
+  frame 879 (29.30 s): 6732 pixels flicker in the picture (at most 2000)
+  frame 880 (29.33 s): 20577 pixels flicker in the picture (at most 2000)
+  frame 884 (29.47 s): 3172 pixels flicker in the picture (at most 2000)
+  frame 891 (29.70 s): 2537 pixels flicker in the picture (at most 2000)
+  frame 892 (29.73 s): 2682 pixels flicker in the picture (at most 2000)
+  frame 893 (29.77 s): 2374 pixels flicker in the picture (at most 2000)
+  frame 894 (29.80 s): 5400 pixels flicker in the picture (at most 2000)
+  frame 895 (29.83 s): 4095 pixels flicker in the picture (at most 2000)
+  frame 902 (30.07 s): 2363 pixels flicker in the picture (at most 2000)
+  frame 904 (30.13 s): 2379 pixels flicker in the picture (at most 2000)
+  frame 905 (30.17 s): 3225 pixels flicker in the picture (at most 2000)
+  frame 930 (31.00 s): 9462 pixels flicker in the picture (at most 2000)
+  frame 942 (31.40 s): 2267 pixels flicker in the picture (at most 2000)
+  frame 943 (31.43 s): 2264 pixels flicker in the picture (at most 2000)
+  frame 944 (31.47 s): 2821 pixels flicker in the picture (at most 2000)
+  frame 945 (31.50 s): 3374 pixels flicker in the picture (at most 2000)
+  frame 946 (31.53 s): 2976 pixels flicker in the picture (at most 2000)
+  frame 947 (31.57 s): 3857 pixels flicker in the picture (at most 2000)
+  frame 948 (31.60 s): 11868 pixels flicker in the picture (at most 2000)
+  frame 949 (31.63 s): 5238 pixels flicker in the picture (at most 2000)
+  frame 950 (31.67 s): 5350 pixels flicker in the picture (at most 2000)
+  frame 951 (31.70 s): 5173 pixels flicker in the picture (at most 2000)
+  frame 952 (31.73 s): 5798 pixels flicker in the picture (at most 2000)
+  frame 953 (31.77 s): 5847 pixels flicker in the picture (at most 2000)
+  frame 954 (31.80 s): 3859 pixels flicker in the picture (at most 2000)
+  frame 955 (31.83 s): 3008 pixels flicker in the picture (at most 2000)
+  frame 957 (31.90 s): 3818 pixels flicker in the picture (at most 2000)
+  frame 958 (31.93 s): 3091 pixels flicker in the picture (at most 2000)
+  frame 959 (31.97 s): 2731 pixels flicker in the picture (at most 2000)
+  frame 960 (32.00 s): 2182 pixels flicker in the picture (at most 2000)
+  frame 961 (32.03 s): 2010 pixels flicker in the picture (at most 2000)
+  frame 986 (32.87 s): 2265 pixels flicker in the picture (at most 2000)
+  frame 987 (32.90 s): 3031 pixels flicker in the picture (at most 2000)
+  frame 988 (32.93 s): 3590 pixels flicker in the picture (at most 2000)
+  frame 989 (32.97 s): 4366 pixels flicker in the picture (at most 2000)
+  frame 990 (33.00 s): 4953 pixels flicker in the picture (at most 2000)
+  frame 991 (33.03 s): 5334 pixels flicker in the picture (at most 2000)
+  frame 992 (33.07 s): 5102 pixels flicker in the picture (at most 2000)
+  frame 993 (33.10 s): 3776 pixels flicker in the picture (at most 2000)
+  frame 994 (33.13 s): 3269 pixels flicker in the picture (at most 2000)
+  frame 995 (33.17 s): 3958 pixels flicker in the picture (at most 2000)
+  frame 996 (33.20 s): 4860 pixels flicker in the picture (at most 2000)
+  frame 997 (33.23 s): 5213 pixels flicker in the picture (at most 2000)
+  frame 998 (33.27 s): 3564 pixels flicker in the picture (at most 2000)
+  frame 1098 (36.60 s): 4929 pixels flicker in the picture (at most 2000)
+  frame 1099 (36.63 s): 6639 pixels flicker in the picture (at most 2000)
+  frame 1100 (36.67 s): 7288 pixels flicker in the picture (at most 2000)
+  frame 1101 (36.70 s): 7236 pixels flicker in the picture (at most 2000)
+  frame 1102 (36.73 s): 4058 pixels flicker in the picture (at most 2000)
+  frame 1103 (36.77 s): 9832 pixels flicker in the picture (at most 2000)
+  frame 1104 (36.80 s): 4719 pixels flicker in the picture (at most 2000)
+  frame 1105 (36.83 s): 6956 pixels flicker in the picture (at most 2000)
+  frame 1106 (36.87 s): 7346 pixels flicker in the picture (at most 2000)
+  frame 1107 (36.90 s): 7252 pixels flicker in the picture (at most 2000)
+  frame 1108 (36.93 s): 9991 pixels flicker in the picture (at most 2000)
+  frame 1109 (36.97 s): 6535 pixels flicker in the picture (at most 2000)
+  frame 1110 (37.00 s): 7317 pixels flicker in the picture (at most 2000)
+  frame 1111 (37.03 s): 6766 pixels flicker in the picture (at most 2000)
+  frame 1112 (37.07 s): 3997 pixels flicker in the picture (at most 2000)
+  frame 1113 (37.10 s): 10902 pixels flicker in the picture (at most 2000)
+  frame 1114 (37.13 s): 3268 pixels flicker in the picture (at most 2000)
+  frame 1115 (37.17 s): 7003 pixels flicker in the picture (at most 2000)
+  frame 1116 (37.20 s): 6806 pixels flicker in the picture (at most 2000)
+  frame 1117 (37.23 s): 5310 pixels flicker in the picture (at most 2000)
+  frame 1118 (37.27 s): 4609 pixels flicker in the picture (at most 2000)
+  frame 1119 (37.30 s): 15042 pixels flicker in the picture (at most 2000)
+  frame 1120 (37.33 s): 2745 pixels flicker in the picture (at most 2000)
+  frame 1121 (37.37 s): 9955 pixels flicker in the picture (at most 2000)
+  frame 1122 (37.40 s): 25882 pixels flicker in the picture (at most 2000)
+  frame 1123 (37.43 s): 22387 pixels flicker in the picture (at most 2000)
+  frame 1124 (37.47 s): 21470 pixels flicker in the picture (at most 2000)
+  frame 1125 (37.50 s): 18387 pixels flicker in the picture (at most 2000)
+  frame 1126 (37.53 s): 20037 pixels flicker in the picture (at most 2000)
+  frame 1127 (37.57 s): 11846 pixels flicker in the picture (at most 2000)
+  frame 1128 (37.60 s): 5964 pixels flicker in the picture (at most 2000)
+  frame 1129 (37.63 s): 3413 pixels flicker in the picture (at most 2000)
+  frame 1130 (37.67 s): 4739 pixels flicker in the picture (at most 2000)
+  frame 1131 (37.70 s): 4310 pixels flicker in the picture (at most 2000)
+  frame 1132 (37.73 s): 3509 pixels flicker in the picture (at most 2000)
+  frame 1133 (37.77 s): 2334 pixels flicker in the picture (at most 2000)
+  frame 1139 (37.97 s): 4821 pixels flicker in the picture (at most 2000)
+  frame 1140 (38.00 s): 7357 pixels flicker in the picture (at most 2000)
+  frame 1141 (38.03 s): 6047 pixels flicker in the picture (at most 2000)
+  frame 1143 (38.10 s): 3281 pixels flicker in the picture (at most 2000)
+  frame 1144 (38.13 s): 4597 pixels flicker in the picture (at most 2000)
+  frame 1147 (38.23 s): 2016 pixels flicker in the picture (at most 2000)
+  frame 1156 (38.53 s): 3891 pixels flicker in the picture (at most 2000)
+  frame 1157 (38.57 s): 3505 pixels flicker in the picture (at most 2000)
+  frame 1158 (38.60 s): 3147 pixels flicker in the picture (at most 2000)
+  frame 1159 (38.63 s): 3858 pixels flicker in the picture (at most 2000)
+  frame 1160 (38.67 s): 5452 pixels flicker in the picture (at most 2000)
+  frame 1169 (38.97 s): 3789 pixels flicker in the picture (at most 2000)
+  frame 1170 (39.00 s): 3822 pixels flicker in the picture (at most 2000)
+  frame 1171 (39.03 s): 3312 pixels flicker in the picture (at most 2000)
+  frame 1172 (39.07 s): 3221 pixels flicker in the picture (at most 2000)
+  frame 1173 (39.10 s): 4438 pixels flicker in the picture (at most 2000)
+  frame 1174 (39.13 s): 3342 pixels flicker in the picture (at most 2000)
+  frame 1182 (39.40 s): 3128 pixels flicker in the picture (at most 2000)
+  frame 1183 (39.43 s): 4193 pixels flicker in the picture (at most 2000)
+  frame 1184 (39.47 s): 3823 pixels flicker in the picture (at most 2000)
+  frame 1185 (39.50 s): 3206 pixels flicker in the picture (at most 2000)
+  frame 1186 (39.53 s): 4158 pixels flicker in the picture (at most 2000)
+  frame 1187 (39.57 s): 4588 pixels flicker in the picture (at most 2000)
+  frame 1208 (40.27 s): 2330 pixels flicker in the picture (at most 2000)
+  frame 1209 (40.30 s): 7131 pixels flicker in the picture (at most 2000)
+  frame 1210 (40.33 s): 10120 pixels flicker in the picture (at most 2000)
+  frame 1211 (40.37 s): 8190 pixels flicker in the picture (at most 2000)
+  frame 1212 (40.40 s): 4286 pixels flicker in the picture (at most 2000)
+  frame 1227 (40.90 s): 2636 pixels flicker in the picture (at most 2000)
+  frame 1228 (40.93 s): 3719 pixels flicker in the picture (at most 2000)
+  frame 1229 (40.97 s): 4259 pixels flicker in the picture (at most 2000)
+  frame 1230 (41.00 s): 3273 pixels flicker in the picture (at most 2000)
+  frame 1262 (42.07 s): 2348 pixels flicker in the picture (at most 2000)
+  frame 1263 (42.10 s): 2394 pixels flicker in the picture (at most 2000)
+  frame 1264 (42.13 s): 2588 pixels flicker in the picture (at most 2000)
+  frame 1265 (42.17 s): 3941 pixels flicker in the picture (at most 2000)
+  frame 1266 (42.20 s): 4947 pixels flicker in the picture (at most 2000)
+  frame 1267 (42.23 s): 4384 pixels flicker in the picture (at most 2000)
+  frame 1268 (42.27 s): 5324 pixels flicker in the picture (at most 2000)
+  frame 1269 (42.30 s): 6375 pixels flicker in the picture (at most 2000)
+  frame 1270 (42.33 s): 5061 pixels flicker in the picture (at most 2000)
+  frame 1271 (42.37 s): 4834 pixels flicker in the picture (at most 2000)
+  frame 1272 (42.40 s): 5885 pixels flicker in the picture (at most 2000)
+  frame 1273 (42.43 s): 3324 pixels flicker in the picture (at most 2000)
+  frame 1274 (42.47 s): 3704 pixels flicker in the picture (at most 2000)
+  frame 1275 (42.50 s): 4307 pixels flicker in the picture (at most 2000)
+  frame 1276 (42.53 s): 2302 pixels flicker in the picture (at most 2000)
+  frame 1296 (43.20 s): 2797 pixels flicker in the picture (at most 2000)
+  frame 1297 (43.23 s): 3199 pixels flicker in the picture (at most 2000)
+  frame 1298 (43.27 s): 3928 pixels flicker in the picture (at most 2000)
+  frame 1299 (43.30 s): 2107 pixels flicker in the picture (at most 2000)
+  frame 1314 (43.80 s): 9016 pixels flicker in the picture (at most 2000)
+  frame 1315 (43.83 s): 2167 pixels flicker in the picture (at most 2000)
+  frame 1316 (43.87 s): 2873 pixels flicker in the picture (at most 2000)
+  frame 1317 (43.90 s): 2584 pixels flicker in the picture (at most 2000)
+  frame 1318 (43.93 s): 2536 pixels flicker in the picture (at most 2000)
+  frame 1321 (44.03 s): 3697 pixels flicker in the picture (at most 2000)
+  frame 1322 (44.07 s): 2459 pixels flicker in the picture (at most 2000)
+  frame 1324 (44.13 s): 2690 pixels flicker in the picture (at most 2000)
+  frame 1327 (44.23 s): 3395 pixels flicker in the picture (at most 2000)
+  frame 1329 (44.30 s): 4991 pixels flicker in the picture (at most 2000)
+  frame 1333 (44.43 s): 6250 pixels flicker in the picture (at most 2000)
+  frame 1334 (44.47 s): 2827 pixels flicker in the picture (at most 2000)
+  frame 1335 (44.50 s): 3790 pixels flicker in the picture (at most 2000)
+  frame 1336 (44.53 s): 4032 pixels flicker in the picture (at most 2000)
+  frame 1337 (44.57 s): 6624 pixels flicker in the picture (at most 2000)
+  frame 1338 (44.60 s): 4813 pixels flicker in the picture (at most 2000)
+  frame 1339 (44.63 s): 4647 pixels flicker in the picture (at most 2000)
+  frame 1340 (44.67 s): 2388 pixels flicker in the picture (at most 2000)
+  frame 1343 (44.77 s): 2109 pixels flicker in the picture (at most 2000)
+  frame 1344 (44.80 s): 2063 pixels flicker in the picture (at most 2000)
+  frame 1345 (44.83 s): 2607 pixels flicker in the picture (at most 2000)
+  frame 1346 (44.87 s): 6031 pixels flicker in the picture (at most 2000)
+  frame 1347 (44.90 s): 4077 pixels flicker in the picture (at most 2000)
+  frame 1348 (44.93 s): 5607 pixels flicker in the picture (at most 2000)
+  frame 1379 (45.97 s): the loop: 92.0 % of the picture changes from the last frame to the first (95 % of frame changes inside the shots are 9.7 % or less)
+
+every frame: frame, picture, eye, text, then the raw picture, eye, text
+1	2079	0	0	4995	0	0
+2	2628	0	0	4715	0	0
+3	2729	0	0	5575	0	0
+4	1929	0	0	4198	0	0
+5	1375	0	0	3722	0	0
+6	1284	0	0	3220	0	0
+7	3353	0	0	7585	0	0
+8	2206	0	0	4274	0	0
+9	1618	0	0	4125	0	0
+10	2120	0	0	4409	0	0
+11	1538	0	0	3650	0	0
+12	1734	0	0	3610	0	0
+13	2672	0	0	3842	0	0
+14	1128	0	0	2214	0	0
+15	4282	0	0	6956	0	0
+16	416	0	0	1520	0	0
+17	802	0	0	1578	0	0
+18	2109	0	0	3998	0	0
+19	6155	0	0	8125	0	0
+20	1990	0	0	4418	0	0
+21	3399	0	0	5991	0	0
+22	4251	0	0	6201	0	0
+23	7167	0	0	14837	0	0
+24	4219	0	0	8295	0	0
+25	4435	0	0	9520	0	0
+26	2737	0	0	6003	0	0
+27	1698	0	0	3834	0	0
+28	980	0	0	2782	0	0
+29	2275	0	0	5392	0	0
+30	2305	0	0	5183	0	0
+31	2655	0	0	5536	0	0
+32	7008	0	0	9333	0	0
+33	5995	0	0	12032	0	0
+34	6845	0	0	11277	0	0
+35	1545	0	0	1695	0	0
+36	79	0	0	79	0	0
+37	1	0	0	1	0	0
+38	0	0	0	1	0	0
+39	2	0	0	5	0	0
+40	0	0	0	7	0	0
+41	0	0	0	2	0	0
+42	1	0	0	3	0	0
+43	3	0	0	7	0	0
+44	3	0	0	6	0	0
+45	2	0	0	7	0	0
+46	0	0	0	1	0	0
+47	2	0	0	2	0	0
+48	273	0	0	650	0	0
+49	1008	0	0	1381	0	0
+50	3669	0	0	5004	0	0
+51	3289	0	0	4294	0	0
+52	2099	0	0	2341	0	0
+53	1670	0	0	1771	0	0
+54	257	0	0	317	0	0
+55	1286	0	0	1653	0	0
+56	1623	0	0	2220	0	0
+57	1165	0	0	1462	0	0
+58	960	0	0	1113	0	0
+59	507	0	0	657	0	0
+60	1827	0	0	2487	0	0
+61	1883	0	0	2978	0	0
+62	1283	0	0	2036	0	0
+63	1197	0	0	2050	0	0
+64	1275	0	0	1778	0	0
+65	1084	0	0	1738	0	0
+66	957	0	0	1539	0	0
+67	696	0	0	1149	0	0
+68	533	0	0	695	0	0
+69	214	0	0	272	0	0
+70	0	0	0	3	0	0
+71	78	0	0	83	0	0
+72	27	0	0	46	0	0
+73	0	0	0	3	0	0
+74	10	0	0	44	0	0
+75	90	0	0	107	0	0
+76	72	0	0	127	0	0
+77	7395	0	0	7414	0	0
+78	3848	0	0	3850	0	0
+79	3379	0	0	3400	0	0
+80	3805	0	0	3822	0	0
+81	4229	0	0	4266	0	0
+82	10501	0	0	10525	0	0
+83	61	0	0	85	0	0
+84	2	0	0	25	0	0
+85	2	0	0	2	0	0
+86	0	0	0	1	0	0
+87	0	0	0	14	0	0
+88	57	0	0	84	0	0
+89	106	0	0	134	0	0
+90	7221	0	0	7392	0	0
+91	4143	0	0	4147	0	0
+92	3898	0	0	3932	0	0
+93	3625	0	0	3637	0	0
+94	4274	0	0	4309	0	0
+95	6367	0	0	6380	0	0
+96	105	0	0	124	0	0
+97	13	0	0	46	0	0
+98	0	0	0	4	0	0
+99	223	0	0	317	0	0
+100	0	0	0	4	0	0
+101	20	0	0	49	0	0
+102	102	0	0	113	0	0
+103	73	0	0	86	0	0
+104	8251	0	0	8274	0	0
+105	3824	0	0	3826	0	0
+106	3747	0	0	3756	0	0
+107	323	0	0	327	0	0
+108	10	0	0	10	0	0
+109	0	0	0	0	0	0
+110	6	0	0	6	0	0
+111	0	0	0	0	0	0
+112	111	0	0	166	0	0
+113	143	0	0	174	0	0
+114	23	0	0	24	0	0
+115	4	0	0	5	0	0
+116	4	0	0	5	0	0
+117	3	0	0	3	0	0
+118	3	0	0	3	0	0
+119	8	0	0	8	0	0
+120	9	0	0	10	0	0
+121	3	0	0	3	0	0
+122	11	0	0	11	0	0
+123	135	0	0	169	0	0
+124	164	0	0	210	0	0
+125	11	0	0	11	0	0
+126	2	0	0	2	0	0
+127	2	0	0	2	0	0
+128	8	0	0	8	0	0
+129	5	0	0	5	0	0
+130	1	0	0	1	0	0
+131	6	0	0	6	0	0
+132	14	0	0	14	0	0
+133	88	0	0	118	0	0
+134	181	0	0	202	0	0
+135	4	0	0	10	0	0
+136	0	0	0	0	0	0
+137	1	0	0	2	0	0
+138	1	0	0	1	0	0
+139	1	0	0	1	0	0
+140	5	0	0	8	0	0
+141	0	0	0	0	0	0
+142	3	0	0	3	0	0
+143	0	0	0	0	0	0
+144	160	0	0	160	0	0
+145	16	0	0	16	0	0
+146	41	0	0	41	0	0
+147	45	0	0	45	0	0
+148	4	0	0	4	0	0
+149	13	0	0	13	0	0
+150	24	0	0	24	0	0
+151	97	0	0	97	0	0
+152	16	0	0	16	0	0
+153	7	0	0	7	0	0
+154	10	0	0	10	0	0
+155	19	0	0	19	0	0
+156	47	0	0	47	0	0
+157	6	0	0	6	0	0
+158	11	0	0	11	0	0
+159	11	0	0	11	0	0
+160	24	0	0	24	0	0
+161	18	0	0	18	0	0
+162	1	0	0	1	0	0
+163	8	0	0	9	0	0
+164	9	0	0	9	0	0
+165	81	0	0	81	0	0
+166	51	0	0	51	0	0
+167	3	0	0	3	0	0
+168	2	0	0	2	0	0
+169	40	0	0	40	0	0
+170	28	0	0	28	0	0
+171	37	0	0	37	0	0
+172	53	0	0	53	0	0
+173	92	0	0	92	0	0
+174	38	0	0	39	0	0
+175	2	0	0	4	0	0
+176	48	0	0	48	0	0
+177	76	0	0	76	0	0
+178	34	0	0	34	0	0
+179	228	0	0	228	0	0
+180	2	0	0	2	0	0
+181	0	0	0	4	0	0
+182	0	0	0	4	0	0
+183	190	0	0	199	0	0
+184	1	0	0	4	0	0
+185	4	0	0	12	0	0
+186	643	0	0	807	0	0
+187	0	0	0	3	0	0
+188	546	0	0	599	0	0
+189	9	0	0	14	0	0
+190	0	0	0	2	0	0
+191	16	0	0	19	0	0
+192	78	0	0	110	0	0
+193	2	0	0	8	0	0
+194	307	0	0	349	0	0
+195	631	0	0	774	0	0
+196	2221	0	0	2554	0	0
+197	1389	0	0	1491	0	0
+198	2125	0	0	2493	0	0
+199	2474	0	0	2913	0	0
+200	2224	0	0	3570	0	0
+201	1971	0	0	3394	0	0
+202	1646	0	0	2144	0	0
+203	1827	0	0	2454	0	0
+204	1770	0	0	2375	0	0
+205	878	0	0	1360	0	0
+206	330	0	0	495	0	0
+207	919	0	0	1183	0	0
+208	968	0	0	1033	0	0
+209	553	0	0	854	0	0
+210	456	0	0	706	0	0
+211	684	0	0	1077	0	0
+212	1424	0	0	1839	0	0
+213	565	0	0	715	0	0
+214	81	0	0	100	0	0
+215	2	0	0	32	0	0
+216	8	0	0	29	0	0
+217	765	0	0	1001	0	0
+218	610	0	0	691	0	0
+219	40	0	0	69	0	0
+220	0	0	0	9	0	0
+221	128	0	0	128	0	0
+222	8714	0	0	8772	0	0
+223	6561	0	0	9017	0	0
+224	7216	0	0	10587	0	0
+225	11338	0	0	17082	0	0
+226	13475	0	0	21364	0	0
+227	31378	0	0	37546	0	0
+228	14843	0	0	26090	0	0
+229	15598	0	0	24114	0	0
+230	15443	0	0	25264	0	0
+231	14327	0	0	25864	0	0
+232	30838	0	0	38206	0	0
+233	14815	0	0	25641	0	0
+234	16007	0	0	25743	0	0
+235	16990	0	0	26160	0	0
+236	14377	0	0	24271	0	0
+237	32128	0	0	37523	0	0
+238	8541	0	0	13485	0	0
+239	1652	0	0	2163	0	0
+240	5016	0	0	7265	0	0
+241	15238	0	0	20514	0	0
+242	14710	0	0	22018	0	0
+243	12466	0	0	18334	0	0
+244	15882	0	0	19762	0	0
+245	16023	0	0	20641	0	0
+246	9885	0	0	13884	0	0
+247	18174	0	0	18450	0	0
+248	16848	0	0	17170	0	0
+249	13329	0	0	13912	0	0
+250	12055	0	0	12994	0	0
+251	12950	0	0	15135	0	0
+252	13086	0	0	15694	0	0
+253	10034	0	0	10845	0	0
+254	10059	0	0	10649	0	0
+255	11277	0	0	13830	0	0
+256	10970	0	0	13059	0	0
+257	10884	0	0	11660	0	0
+258	10620	0	0	11526	0	0
+259	11239	0	0	14203	0	0
+260	10847	0	0	12574	0	0
+261	10963	0	0	11724	0	0
+262	11556	0	0	12864	0	0
+263	9143	0	0	9301	0	0
+264	0	0	0	0	0	0
+265	0	0	0	0	0	0
+266	2924	0	0	2934	0	0
+267	37	0	0	37	0	0
+268	42	0	0	42	0	0
+269	163	0	0	163	0	0
+270	72	0	0	74	0	0
+271	177	0	0	179	0	0
+272	659	0	0	662	0	0
+273	7436	0	0	7436	0	0
+274	321	0	0	322	0	0
+275	6	0	0	6	0	0
+276	0	0	0	0	0	0
+277	4	0	0	4	0	0
+278	0	0	0	0	0	0
+279	0	0	0	0	0	0
+280	1	0	0	1	0	0
+281	5	0	0	5	0	0
+282	74	0	0	74	0	0
+283	140	0	0	141	0	0
+284	214	0	0	237	0	0
+285	176	0	0	200	0	0
+286	634	0	0	701	0	0
+287	825	0	0	998	0	0
+288	863	0	0	1051	0	0
+289	2496	0	0	2915	0	0
+290	7	0	0	11	0	0
+291	3	0	0	3	0	0
+292	2	0	0	2	0	0
+293	7	0	0	9	0	0
+294	7	0	0	7	0	0
+295	0	0	0	1	0	0
+296	3	0	0	3	0	0
+297	0	0	0	0	0	0
+298	0	0	0	0	0	0
+299	2	0	0	2	0	0
+300	0	0	0	0	0	0
+301	2	0	0	2	0	0
+302	2	0	0	2	0	0
+303	1	0	0	1	0	0
+304	1	0	0	1	0	0
+305	10	0	0	10	0	0
+306	2	0	0	2	0	0
+307	0	0	0	0	0	0
+308	31	0	0	31	0	0
+309	1090	0	0	1107	0	0
+310	457	0	0	1744	0	0
+311	377	0	0	1652	0	0
+312	390	0	0	1749	0	0
+313	652	0	0	3421	0	0
+314	662	0	0	3482	0	0
+315	660	0	0	3409	0	0
+316	646	0	0	3616	0	0
+317	704	0	0	3471	0	0
+318	738	0	0	3529	0	0
+319	325	0	0	1965	0	0
+320	262	0	0	1898	0	0
+321	362	0	0	1925	0	0
+322	96	0	0	315	0	0
+323	51	0	0	269	0	0
+324	52	0	0	285	0	0
+325	78	0	0	305	0	0
+326	41	0	0	271	0	0
+327	4623	0	0	5531	0	0
+328	238	0	0	513	0	0
+329	3	0	0	6	0	0
+330	1	0	0	9	0	0
+331	0	0	0	8	0	0
+332	2	0	0	9	0	0
+333	0	0	0	3	0	0
+334	0	0	0	7	0	0
+335	2	0	0	6	0	0
+336	0	0	0	8	0	0
+337	0	0	0	7	0	0
+338	0	0	0	4	0	0
+339	0	0	0	6	0	0
+340	0	0	0	3	0	0
+341	0	0	0	2	0	0
+342	0	0	0	2	0	0
+343	1	0	0	4	0	0
+344	1	0	0	10	0	0
+345	2	0	0	8	0	0
+346	0	0	0	6	0	0
+347	0	0	0	3	0	0
+348	1	0	0	6	0	0
+349	1	0	0	7	0	0
+350	522	0	0	522	0	0
+351	12	0	0	12	0	0
+352	0	0	0	1	0	0
+353	3	0	0	7	0	0
+354	3	0	0	20	0	0
+355	14	0	0	51	0	0
+356	9	0	0	29	0	0
+357	13	0	0	40	0	0
+358	12	0	0	36	0	0
+359	12	0	0	40	0	0
+360	7	0	0	11	0	0
+361	4	0	0	6	0	0
+362	0	0	0	0	0	0
+363	0	0	0	1	0	0
+364	0	0	0	0	0	0
+365	0	0	0	0	0	0
+366	0	0	0	0	0	0
+367	3	0	0	17	0	0
+368	0	0	0	1	0	0
+369	0	0	0	0	0	0
+370	0	0	0	0	0	0
+371	0	0	0	0	0	0
+372	1	0	0	3	0	0
+373	0	0	0	0	0	0
+374	0	0	0	0	0	0
+375	2	0	0	3	0	0
+376	0	0	0	0	0	0
+377	0	0	0	0	0	0
+378	0	0	0	0	0	0
+379	0	0	0	32	0	0
+380	0	0	0	0	0	0
+381	0	0	0	0	0	0
+382	0	0	0	0	0	0
+383	0	0	0	1	0	0
+384	0	0	0	0	0	0
+385	0	0	0	0	0	0
+386	0	0	0	0	0	0
+387	0	0	0	0	0	0
+388	0	0	0	1	0	0
+389	28	0	0	28	0	0
+390	59	0	0	61	0	0
+391	0	0	0	3	0	0
+392	0	0	0	2	0	0
+393	0	0	0	0	0	0
+394	0	0	0	0	0	0
+395	0	0	0	1	0	0
+396	0	0	0	0	0	0
+397	0	0	0	0	0	0
+398	0	0	0	1	0	0
+399	0	0	0	0	0	0
+400	0	0	0	1	0	0
+401	0	0	0	0	0	0
+402	0	0	0	0	0	0
+403	0	0	0	3	0	0
+404	0	0	0	0	0	0
+405	0	0	0	2	0	0
+406	0	0	0	0	0	0
+407	0	0	0	0	0	0
+408	8	0	0	12	0	0
+409	10	0	0	11	0	0
+410	0	0	0	0	0	0
+411	0	0	0	1	0	0
+412	0	0	0	1	0	0
+413	0	0	0	0	0	0
+414	0	0	0	1	0	0
+415	0	0	0	0	0	0
+416	0	0	0	2	0	0
+417	0	0	0	1	0	0
+418	0	0	0	0	0	0
+419	15099	0	0	15099	0	0
+420	85	0	0	85	0	0
+421	0	0	0	0	0	0
+422	0	0	0	0	0	0
+423	0	0	0	0	0	0
+424	1	0	0	1	0	0
+425	46	0	0	46	0	0
+426	3	0	0	3	0	0
+427	596	0	0	699	0	0
+428	1912	0	0	2103	0	0
+429	5390	0	0	5628	0	0
+430	6943	0	0	7351	0	0
+431	7611	0	0	8002	0	0
+432	8737	0	0	9208	0	0
+433	8747	0	0	9671	0	0
+434	7280	0	0	8240	0	0
+435	5152	0	0	5930	0	0
+436	5064	0	0	6225	0	0
+437	3006	0	0	4759	0	0
+438	13150	0	0	14806	0	0
+439	4066	0	0	5418	0	0
+440	8259	0	0	10424	0	0
+441	9627	0	0	13503	0	0
+442	5418	0	0	9063	0	0
+443	5498	0	0	9024	0	0
+444	4704	0	0	8751	0	0
+445	5287	0	0	8334	0	0
+446	3455	0	0	6618	0	0
+447	4584	0	0	7340	0	0
+448	8618	0	0	12510	0	0
+449	5112	0	0	7185	0	0
+450	13036	0	0	15084	0	0
+451	10448	0	0	11624	0	0
+452	10243	0	0	10864	0	0
+453	10765	0	0	11374	0	0
+454	10802	0	0	12306	0	0
+455	16111	0	0	19264	0	0
+456	5503	0	0	7587	0	0
+457	3568	0	0	5215	0	0
+458	3466	0	0	4474	0	0
+459	11873	0	0	13676	0	0
+460	14784	0	0	19403	0	0
+461	5619	0	0	8339	0	0
+462	7689	0	0	11483	0	0
+463	6551	0	0	11181	0	0
+464	8092	0	0	13521	0	0
+465	14020	0	0	18635	0	0
+466	6598	0	0	9249	0	0
+467	18302	0	0	19540	0	0
+468	7791	0	0	8729	0	0
+469	4743	0	0	8339	0	0
+470	3760	0	0	7423	0	0
+471	4693	0	0	7287	0	0
+472	4740	0	0	8655	0	0
+473	8148	0	0	13747	0	0
+474	6395	0	0	10323	0	0
+475	5537	0	0	9893	0	0
+476	5026	0	0	9520	0	0
+477	6237	0	0	12096	0	0
+478	10326	0	0	15641	0	0
+479	5317	0	0	11178	0	0
+480	6375	0	0	11740	0	0
+481	5454	0	0	10890	0	0
+482	5147	0	0	9796	0	0
+483	9143	0	0	12565	0	0
+484	4254	0	0	6718	0	0
+485	4281	0	0	6352	0	0
+486	4186	0	0	6430	0	0
+487	7346	0	0	10664	0	0
+488	1928	0	0	3687	0	0
+489	4249	0	0	6714	0	0
+490	4263	0	0	8854	0	0
+491	5315	0	0	9171	0	0
+492	4873	0	0	7291	0	0
+493	5215	0	0	8316	0	0
+494	4930	0	0	8307	0	0
+495	6441	0	0	9456	0	0
+496	5611	0	0	9204	0	0
+497	5231	0	0	10841	0	0
+498	5672	0	0	9590	0	0
+499	4270	0	0	7645	0	0
+500	3202	0	0	6006	0	0
+501	5553	0	0	8213	0	0
+502	3885	0	0	6457	0	0
+503	3215	0	0	5072	0	0
+504	5671	0	0	8654	0	0
+505	3045	0	0	5494	0	0
+506	3762	0	0	6438	0	0
+507	4040	0	0	7096	0	0
+508	3315	0	0	5727	0	0
+509	6217	0	0	9316	0	0
+510	4643	0	0	7919	0	0
+511	4180	0	0	7391	0	0
+512	3950	0	0	6757	0	0
+513	4802	0	0	6986	0	0
+514	2890	0	0	5664	0	0
+515	4626	0	0	4982	0	0
+516	53	0	0	69	0	0
+517	86	0	0	94	0	0
+518	30	0	0	33	0	0
+519	6	0	0	10	0	0
+520	12	0	0	16	0	0
+521	5	0	0	7	0	0
+522	4	0	0	11	0	0
+523	3	0	0	24	0	0
+524	13	0	0	19	0	0
+525	33	0	0	36	0	0
+526	2	0	0	3	0	0
+527	80	0	0	82	0	0
+528	20	0	0	23	0	0
+529	3	0	0	8	0	0
+530	6	0	0	17	0	0
+531	9	0	0	14	0	0
+532	6	0	0	8	0	0
+533	2	0	0	15	0	0
+534	7	0	0	10	0	0
+535	31	0	0	31	0	0
+536	1	0	0	7	0	0
+537	81	0	0	88	0	0
+538	18	0	0	21	0	0
+539	5	0	0	10	0	0
+540	4	0	0	7	0	0
+541	4	0	0	7	0	0
+542	4	0	0	10	0	0
+543	1	0	0	23	0	0
+544	7	0	0	15	0	0
+545	41	0	0	49	0	0
+546	0	0	0	4	0	0
+547	83	0	0	96	0	0
+548	18	0	0	24	0	0
+549	4	0	0	15	0	0
+550	11	0	0	19	0	0
+551	8	0	0	13	0	0
+552	4	0	0	14	0	0
+553	3	0	0	25	0	0
+554	10	0	0	15	0	0
+555	45	0	0	47	0	0
+556	2	0	0	6	0	0
+557	73	0	0	76	0	0
+558	17	0	0	23	0	0
+559	11	0	0	16	0	0
+560	9	0	0	11	0	0
+561	8	0	0	11	0	0
+562	4	0	0	6	0	0
+563	2	0	0	15	0	0
+564	8	0	0	11	0	0
+565	46	0	0	48	0	0
+566	167	0	0	167	0	0
+567	0	0	0	0	0	0
+568	0	0	0	0	0	0
+569	0	0	0	0	0	0
+570	0	0	0	0	0	0
+571	7835	0	0	9958	0	0
+572	7628	0	0	8287	0	0
+573	0	0	0	0	0	0
+574	4900	0	0	4901	0	0
+575	4599	0	0	4646	0	0
+576	14929	0	0	15259	0	0
+577	2923	0	0	4277	0	0
+578	2922	0	0	3176	0	0
+579	1613	0	0	1782	0	0
+580	2885	0	0	3881	0	0
+581	1423	0	0	1604	0	0
+582	615	0	0	1104	0	0
+583	409	0	0	562	0	0
+584	251	0	0	326	0	0
+585	0	0	0	0	0	0
+586	1	0	0	1	0	0
+587	3648	0	0	4050	0	0
+588	3295	0	0	4075	0	0
+589	4048	0	0	4061	0	0
+590	476	0	0	477	0	0
+591	305	0	0	379	0	0
+592	1608	0	0	1624	0	0
+593	0	0	0	0	0	0
+594	3	0	0	8	0	0
+595	0	0	0	0	0	0
+596	413	0	0	417	0	0
+597	54	0	0	73	0	0
+598	109	0	0	113	0	0
+599	133	0	0	154	0	0
+600	275	0	0	298	0	0
+601	341	0	0	341	0	0
+602	533	0	0	622	0	0
+603	593	0	0	673	0	0
+604	528	0	0	596	0	0
+605	456	0	0	559	0	0
+606	488	0	0	488	0	0
+607	257	0	0	257	0	0
+608	487	0	0	492	0	0
+609	342	0	0	342	0	0
+610	485	0	0	496	0	0
+611	420	0	0	493	0	0
+612	602	0	0	690	0	0
+613	772	0	0	868	0	0
+614	445	0	0	547	0	0
+615	393	0	0	393	0	0
+616	577	0	0	577	0	0
+617	16	0	0	16	0	0
+618	307	0	0	308	0	0
+619	5	0	0	146	0	0
+620	10	0	0	121	0	0
+621	12	0	0	129	0	0
+622	19	0	0	105	0	0
+623	8	0	0	96	0	0
+624	3	0	0	90	0	0
+625	27	0	0	98	0	0
+626	58	0	0	154	0	0
+627	27	0	0	245	0	0
+628	21	0	0	197	0	0
+629	10	0	0	87	0	0
+630	14	0	0	78	0	0
+631	2	0	0	79	0	0
+632	5	0	0	91	0	0
+633	8	0	0	92	0	0
+634	6	0	0	83	0	0
+635	7	0	0	87	0	0
+636	21	0	0	86	0	0
+637	17	0	0	83	0	0
+638	10	0	0	80	0	0
+639	6	0	0	96	0	0
+640	9	0	0	101	0	0
+641	7	0	0	113	0	0
+642	13	0	0	124	0	0
+643	9	0	0	137	0	0
+644	5	0	0	135	0	0
+645	8	0	0	147	0	0
+646	13	0	0	141	0	0
+647	13	0	0	128	0	0
+648	34	0	0	132	0	0
+649	3	0	0	116	0	0
+650	14	0	0	104	0	0
+651	22	0	0	111	0	0
+652	3	0	0	96	0	0
+653	24	0	0	111	0	0
+654	15	0	0	118	0	0
+655	11	0	0	128	0	0
+656	2	0	0	137	0	0
+657	4	0	0	157	0	0
+658	5	0	0	168	0	0
+659	2682	0	0	2701	0	0
+660	218	0	0	241	0	0
+661	98	0	0	169	0	0
+662	245	0	0	615	0	0
+663	328	0	0	633	0	0
+664	538	0	0	956	0	0
+665	503	0	0	997	0	0
+666	797	0	0	1067	0	0
+667	653	0	0	1120	0	0
+668	538	0	0	1113	0	0
+669	489	0	0	783	0	0
+670	363	0	0	668	0	0
+671	156	0	0	233	0	0
+672	3	0	0	43	0	0
+673	0	0	0	0	0	0
+674	0	0	0	1	0	0
+675	0	0	0	0	0	0
+676	0	0	0	0	0	0
+677	0	0	0	1	0	0
+678	0	0	0	0	0	0
+679	0	0	0	1	0	0
+680	0	0	0	0	0	0
+681	0	0	0	1	0	0
+682	0	0	0	2	0	0
+683	0	0	0	0	0	0
+684	0	0	0	1	0	0
+685	0	0	0	0	0	0
+686	2	0	0	2	0	0
+687	0	0	0	0	0	0
+688	0	0	0	0	0	0
+689	0	0	0	0	0	0
+690	0	0	0	0	0	0
+691	0	0	0	1	0	0
+692	0	0	0	1	0	0
+693	0	0	0	0	0	0
+694	0	0	0	2	0	0
+695	0	0	0	0	0	0
+696	0	0	0	0	0	0
+697	0	0	0	0	0	0
+698	30	0	0	30	0	0
+699	3000	0	0	3250	0	0
+700	964	0	0	4495	0	0
+701	1280	0	0	5544	0	0
+702	1091	0	0	5436	0	0
+703	1082	0	0	4972	0	0
+704	1088	0	0	4392	0	0
+705	1257	0	0	5072	0	0
+706	1022	0	0	4041	0	0
+707	1215	0	0	3932	0	0
+708	1467	0	0	4820	0	0
+709	721	0	0	4540	0	0
+710	1608	0	0	6334	0	0
+711	1113	0	0	5412	0	0
+712	1677	0	0	5595	0	0
+713	1764	0	0	5175	0	0
+714	1711	0	0	5242	0	0
+715	985	0	0	5108	0	0
+716	2412	0	0	7568	0	0
+717	1534	0	0	6071	0	0
+718	2541	0	0	7572	0	0
+719	1800	0	0	6316	0	0
+720	1692	0	0	5311	0	0
+721	2242	0	0	5543	0	0
+722	1221	0	0	4273	0	0
+723	944	0	0	3454	0	0
+724	2870	0	0	9058	0	0
+725	1223	0	0	5413	0	0
+726	1494	0	0	5759	0	0
+727	1786	0	0	5437	0	0
+728	5008	0	0	5475	0	0
+729	179	0	0	189	0	0
+730	2	0	0	6	0	0
+731	55	0	0	66	0	0
+732	24	0	0	196	0	0
+733	75	0	0	284	0	0
+734	207	0	0	449	0	0
+735	254	0	0	545	0	0
+736	245	0	0	520	0	0
+737	212	0	0	578	0	0
+738	149	0	0	460	0	0
+739	103	0	0	363	0	0
+740	58	0	0	205	0	0
+741	63	0	0	113	0	0
+742	296	0	0	491	0	0
+743	72	0	0	243	0	0
+744	814	0	0	1097	0	0
+745	186	0	0	314	0	0
+746	892	0	0	1095	0	0
+747	1096	0	0	2370	0	0
+748	1087	0	0	2521	0	0
+749	1309	0	0	3221	0	0
+750	1577	0	0	3549	0	0
+751	1156	0	0	3246	0	0
+752	1455	0	0	3441	0	0
+753	2021	0	0	3081	0	0
+754	1755	0	0	2598	0	0
+755	1144	0	0	2239	0	0
+756	1545	0	0	2087	0	0
+757	15	0	0	30	0	0
+758	6	0	0	18	0	0
+759	6	0	0	8	0	0
+760	15	0	0	38	0	0
+761	3	0	0	12	0	0
+762	3	0	0	6	0	0
+763	4	0	0	8	0	0
+764	3	0	0	6	0	0
+765	6	0	0	9	0	0
+766	2	0	0	19	0	0
+767	3	0	0	10	0	0
+768	0	0	0	2	0	0
+769	3	0	0	8	0	0
+770	2	0	0	8	0	0
+771	1	0	0	3	0	0
+772	2	0	0	7	0	0
+773	251	0	0	251	0	0
+774	398	0	0	438	0	0
+775	599	0	0	895	0	0
+776	1142	0	0	4757	0	0
+777	1558	0	0	6058	0	0
+778	2681	0	0	7035	0	0
+779	4469	0	0	8438	0	0
+780	9494	0	0	14116	0	0
+781	13766	0	0	17895	0	0
+782	17407	0	0	20694	0	0
+783	19970	0	0	23666	0	0
+784	21668	0	0	24638	0	0
+785	22890	0	0	28158	0	0
+786	23507	0	0	29742	0	0
+787	23190	0	0	30072	0	0
+788	24254	0	0	30744	0	0
+789	27022	0	0	33305	0	0
+790	26560	0	0	32427	0	0
+791	36846	0	0	42736	0	0
+792	27511	0	0	33443	0	0
+793	23691	0	0	29805	0	0
+794	22914	0	0	30013	0	0
+795	21704	0	0	30083	0	0
+796	21986	0	0	30683	0	0
+797	21846	0	0	30542	0	0
+798	21422	0	0	30182	0	0
+799	22034	0	0	29544	0	0
+800	24683	0	0	30909	0	0
+801	25053	0	0	30911	0	0
+802	32081	0	0	38179	0	0
+803	29669	0	0	36081	0	0
+804	22645	0	0	29484	0	0
+805	21086	0	0	28873	0	0
+806	19841	0	0	28530	0	0
+807	19181	0	0	27828	0	0
+808	18419	0	0	26489	0	0
+809	17470	0	0	23641	0	0
+810	16577	0	0	22293	0	0
+811	17816	0	0	23990	0	0
+812	18709	0	0	25248	0	0
+813	27269	0	0	34338	0	0
+814	28579	0	0	36063	0	0
+815	24998	0	0	33176	0	0
+816	21108	0	0	30136	0	0
+817	20959	0	0	29091	0	0
+818	19646	0	0	24211	0	0
+819	17135	0	0	20351	0	0
+820	15082	0	0	18575	0	0
+821	12920	0	0	16791	0	0
+822	9859	0	0	14481	0	0
+823	5017	0	0	9731	0	0
+824	3382	0	0	8788	0	0
+825	2298	0	0	8370	0	0
+826	2297	0	0	7348	0	0
+827	1215	0	0	1337	0	0
+828	8187	0	0	8358	0	0
+829	7909	0	0	14259	0	0
+830	18204	0	0	25602	0	0
+831	11458	0	0	15554	0	0
+832	9901	0	0	18704	0	0
+833	29293	0	0	39965	0	0
+834	7474	0	0	13968	0	0
+835	11535	0	0	17989	0	0
+836	3772	0	0	5840	0	0
+837	7280	0	0	13342	0	0
+838	26552	0	0	38041	0	0
+839	7291	0	0	13317	0	0
+840	18473	0	0	24948	0	0
+841	11982	0	0	17315	0	0
+842	7200	0	0	13189	0	0
+843	28584	0	0	39151	0	0
+844	7296	0	0	15025	0	0
+845	5534	0	0	7899	0	0
+846	4630	0	0	7449	0	0
+847	6409	0	0	13082	0	0
+848	21164	0	0	29336	0	0
+849	8271	0	0	14673	0	0
+850	15213	0	0	21438	0	0
+851	13938	0	0	18802	0	0
+852	7632	0	0	15310	0	0
+853	22856	0	0	32249	0	0
+854	5811	0	0	11655	0	0
+855	10856	0	0	16757	0	0
+856	3019	0	0	4811	0	0
+857	6454	0	0	12387	0	0
+858	25579	0	0	35164	0	0
+859	5854	0	0	11073	0	0
+860	20572	0	0	27787	0	0
+861	9548	0	0	13948	0	0
+862	6589	0	0	12063	0	0
+863	20744	0	0	30305	0	0
+864	8464	0	0	15854	0	0
+865	4871	0	0	7118	0	0
+866	3521	0	0	6028	0	0
+867	6556	0	0	13218	0	0
+868	25598	0	0	34724	0	0
+869	6552	0	0	12983	0	0
+870	11020	0	0	15789	0	0
+871	15361	0	0	20870	0	0
+872	6024	0	0	13313	0	0
+873	19620	0	0	28344	0	0
+874	5310	0	0	10484	0	0
+875	9397	0	0	16297	0	0
+876	2314	0	0	4177	0	0
+877	6215	0	0	12251	0	0
+878	23901	0	0	31615	0	0
+879	6732	0	0	11755	0	0
+880	20577	0	0	28805	0	0
+881	1964	0	0	2032	0	0
+882	226	0	0	254	0	0
+883	917	0	0	1368	0	0
+884	3172	0	0	4152	0	0
+885	1661	0	0	2583	0	0
+886	1809	0	0	2437	0	0
+887	1576	0	0	2076	0	0
+888	962	0	0	1378	0	0
+889	1383	0	0	1668	0	0
+890	1628	0	0	2073	0	0
+891	2537	0	0	3065	0	0
+892	2682	0	0	3330	0	0
+893	2374	0	0	3140	0	0
+894	5400	0	0	6940	0	0
+895	4095	0	0	5632	0	0
+896	1046	0	0	1468	0	0
+897	274	0	0	904	0	0
+898	1489	0	0	1600	0	0
+899	1378	0	0	1725	0	0
+900	1622	0	0	2058	0	0
+901	1283	0	0	1850	0	0
+902	2363	0	0	2718	0	0
+903	505	0	0	909	0	0
+904	2379	0	0	3010	0	0
+905	3225	0	0	3551	0	0
+906	469	0	0	586	0	0
+907	22	0	0	43	0	0
+908	5	0	0	20	0	0
+909	25	0	0	33	0	0
+910	75	0	0	99	0	0
+911	27	0	0	52	0	0
+912	0	0	0	18	0	0
+913	0	0	0	11	0	0
+914	0	0	0	12	0	0
+915	0	0	0	13	0	0
+916	0	0	0	22	0	0
+917	0	0	0	24	0	0
+918	1	0	0	11	0	0
+919	0	0	0	12	0	0
+920	0	0	0	10	0	0
+921	0	0	0	17	0	0
+922	1	0	0	16	0	0
+923	0	0	0	8	0	0
+924	0	0	0	13	0	0
+925	1	0	0	16	0	0
+926	0	0	0	18	0	0
+927	0	0	0	21	0	0
+928	0	0	0	18	0	0
+929	224	0	0	224	0	0
+930	9462	0	0	10123	0	0
+931	979	0	0	3352	0	0
+932	958	0	0	3345	0	0
+933	830	0	0	3133	0	0
+934	844	0	0	3559	0	0
+935	933	0	0	3468	0	0
+936	1025	0	0	3897	0	0
+937	1259	0	0	4541	0	0
+938	1084	0	0	4648	0	0
+939	1250	0	0	5045	0	0
+940	1505	0	0	5326	0	0
+941	1889	0	0	5911	0	0
+942	2267	0	0	7437	0	0
+943	2264	0	0	7038	0	0
+944	2821	0	0	8054	0	0
+945	3374	0	0	7966	0	0
+946	2976	0	0	7372	0	0
+947	3857	0	0	8613	0	0
+948	11868	0	0	17049	0	0
+949	5238	0	0	8998	0	0
+950	5350	0	0	10360	0	0
+951	5173	0	0	9779	0	0
+952	5798	0	0	9897	0	0
+953	5847	0	0	10237	0	0
+954	3859	0	0	7047	0	0
+955	3008	0	0	5922	0	0
+956	1257	0	0	3980	0	0
+957	3818	0	0	6321	0	0
+958	3091	0	0	5531	0	0
+959	2731	0	0	6216	0	0
+960	2182	0	0	4715	0	0
+961	2010	0	0	3791	0	0
+962	1354	0	0	3401	0	0
+963	1543	0	0	3058	0	0
+964	1653	0	0	2301	0	0
+965	280	0	0	630	0	0
+966	39	0	0	411	0	0
+967	12	0	0	226	0	0
+968	58	0	0	160	0	0
+969	13	0	0	22	0	0
+970	12	0	0	20	0	0
+971	20	0	0	30	0	0
+972	21	0	0	30	0	0
+973	16	0	0	25	0	0
+974	17	0	0	21	0	0
+975	31	0	0	43	0	0
+976	27	0	0	34	0	0
+977	317	0	0	318	0	0
+978	139	0	0	140	0	0
+979	245	0	0	338	0	0
+980	150	0	0	305	0	0
+981	235	0	0	457	0	0
+982	652	0	0	988	0	0
+983	872	0	0	1113	0	0
+984	1093	0	0	1274	0	0
+985	1602	0	0	1789	0	0
+986	2265	0	0	2495	0	0
+987	3031	0	0	3235	0	0
+988	3590	0	0	3803	0	0
+989	4366	0	0	4474	0	0
+990	4953	0	0	5095	0	0
+991	5334	0	0	5509	0	0
+992	5102	0	0	5380	0	0
+993	3776	0	0	4069	0	0
+994	3269	0	0	3504	0	0
+995	3958	0	0	4186	0	0
+996	4860	0	0	5030	0	0
+997	5213	0	0	5330	0	0
+998	3564	0	0	3761	0	0
+999	1906	0	0	2145	0	0
+1000	727	0	0	1082	0	0
+1001	522	0	0	708	0	0
+1002	250	0	0	550	0	0
+1003	101	0	0	368	0	0
+1004	98	0	0	434	0	0
+1005	76	0	0	375	0	0
+1006	81	0	0	327	0	0
+1007	105	0	0	237	0	0
+1008	79	0	0	197	0	0
+1009	96	0	0	230	0	0
+1010	77	0	0	248	0	0
+1011	66	0	0	171	0	0
+1012	84	0	0	220	0	0
+1013	71	0	0	295	0	0
+1014	106	0	0	421	0	0
+1015	54	0	0	428	0	0
+1016	48	0	0	344	0	0
+1017	91	0	0	348	0	0
+1018	97	0	0	262	0	0
+1019	201	0	0	201	0	0
+1020	53	0	0	53	0	0
+1021	0	0	0	0	0	0
+1022	0	0	0	3	0	0
+1023	0	0	0	0	0	0
+1024	0	0	0	0	0	0
+1025	0	0	0	0	0	0
+1026	0	0	0	0	0	0
+1027	0	0	0	0	0	0
+1028	0	0	0	0	0	0
+1029	0	0	0	0	0	0
+1030	0	0	0	3	0	0
+1031	0	0	0	6	0	0
+1032	0	0	0	7	0	0
+1033	0	0	0	4	0	0
+1034	0	0	0	6	0	0
+1035	0	0	0	4	0	0
+1036	0	0	0	16	0	0
+1037	0	0	0	13	0	0
+1038	0	0	0	18	0	0
+1039	0	0	0	7	0	0
+1040	0	0	0	64	0	0
+1041	0	0	0	44	0	0
+1042	0	0	0	50	0	0
+1043	0	0	0	69	0	0
+1044	0	0	0	186	0	0
+1045	0	0	0	141	0	0
+1046	0	0	0	140	0	0
+1047	0	0	0	172	0	0
+1048	0	0	0	233	0	0
+1049	0	0	0	237	0	0
+1050	0	0	0	237	0	0
+1051	0	0	0	224	0	0
+1052	0	0	0	262	0	0
+1053	0	0	0	258	0	0
+1054	0	0	0	275	0	0
+1055	1318	0	0	1333	0	0
+1056	85	0	0	85	0	0
+1057	8	0	0	8	0	0
+1058	12	0	0	13	0	0
+1059	7	0	0	9	0	0
+1060	10	0	0	11	0	0
+1061	11	0	0	11	0	0
+1062	13	0	0	13	0	0
+1063	10	0	0	12	0	0
+1064	11	0	0	15	0	0
+1065	10	0	0	10	0	0
+1066	13	0	0	14	0	0
+1067	3	0	0	4	0	0
+1068	5	0	0	6	0	0
+1069	9	0	0	9	0	0
+1070	13	0	0	15	0	0
+1071	13	0	0	14	0	0
+1072	14	0	0	19	0	0
+1073	12	0	0	15	0	0
+1074	29	0	0	36	0	0
+1075	987	0	0	1078	0	0
+1076	75	0	0	92	0	0
+1077	58	0	0	70	0	0
+1078	42	0	0	49	0	0
+1079	13	0	0	21	0	0
+1080	24	0	0	26	0	0
+1081	19	0	0	33	0	0
+1082	17	0	0	24	0	0
+1083	25	0	0	29	0	0
+1084	25	0	0	31	0	0
+1085	42	0	0	49	0	0
+1086	88	0	0	99	0	0
+1087	104	0	0	135	0	0
+1088	149	0	0	182	0	0
+1089	138	0	0	172	0	0
+1090	155	0	0	202	0	0
+1091	112	0	0	152	0	0
+1092	135	0	0	177	0	0
+1093	90	0	0	105	0	0
+1094	72	0	0	83	0	0
+1095	39	0	0	49	0	0
+1096	20	0	0	22	0	0
+1097	92	0	0	92	0	0
+1098	4929	0	0	5117	0	0
+1099	6639	0	0	7977	0	0
+1100	7288	0	0	8092	0	0
+1101	7236	0	0	8252	0	0
+1102	4058	0	0	5316	0	0
+1103	9832	0	0	10715	0	0
+1104	4719	0	0	6200	0	0
+1105	6956	0	0	8047	0	0
+1106	7346	0	0	8612	0	0
+1107	7252	0	0	8839	0	0
+1108	9991	0	0	11521	0	0
+1109	6535	0	0	8531	0	0
+1110	7317	0	0	8394	0	0
+1111	6766	0	0	7468	0	0
+1112	3997	0	0	4756	0	0
+1113	10902	0	0	12149	0	0
+1114	3268	0	0	4334	0	0
+1115	7003	0	0	7823	0	0
+1116	6806	0	0	7626	0	0
+1117	5310	0	0	6695	0	0
+1118	4609	0	0	5027	0	0
+1119	15042	0	0	15571	0	0
+1120	2745	0	0	2864	0	0
+1121	9955	0	0	10403	0	0
+1122	25882	0	0	26395	0	0
+1123	22387	0	0	23088	0	0
+1124	21470	0	0	21940	0	0
+1125	18387	0	0	19375	0	0
+1126	20037	0	0	20579	0	0
+1127	11846	0	0	12461	0	0
+1128	5964	0	0	6636	0	0
+1129	3413	0	0	3939	0	0
+1130	4739	0	0	5184	0	0
+1131	4310	0	0	4644	0	0
+1132	3509	0	0	3641	0	0
+1133	2334	0	0	2516	0	0
+1134	1196	0	0	1376	0	0
+1135	1325	0	0	1396	0	0
+1136	760	0	0	824	0	0
+1137	599	0	0	692	0	0
+1138	1402	0	0	1902	0	0
+1139	4821	0	0	5673	0	0
+1140	7357	0	0	8034	0	0
+1141	6047	0	0	6642	0	0
+1142	1006	0	0	1424	0	0
+1143	3281	0	0	3624	0	0
+1144	4597	0	0	4640	0	0
+1145	719	0	0	781	0	0
+1146	1276	0	0	1565	0	0
+1147	2016	0	0	2592	0	0
+1148	1800	0	0	2436	0	0
+1149	696	0	0	906	0	0
+1150	21	0	0	60	0	0
+1151	235	0	0	267	0	0
+1152	12	0	0	27	0	0
+1153	77	0	0	91	0	0
+1154	105	0	0	125	0	0
+1155	1162	0	0	1229	0	0
+1156	3891	0	0	4077	0	0
+1157	3505	0	0	3661	0	0
+1158	3147	0	0	3238	0	0
+1159	3858	0	0	3957	0	0
+1160	5452	0	0	5621	0	0
+1161	144	0	0	157	0	0
+1162	145	0	0	164	0	0
+1163	0	0	0	5	0	0
+1164	313	0	0	361	0	0
+1165	1	0	0	8	0	0
+1166	41	0	0	64	0	0
+1167	98	0	0	121	0	0
+1168	91	0	0	105	0	0
+1169	3789	0	0	3996	0	0
+1170	3822	0	0	3853	0	0
+1171	3312	0	0	3536	0	0
+1172	3221	0	0	3453	0	0
+1173	4438	0	0	4690	0	0
+1174	3342	0	0	3489	0	0
+1175	74	0	0	102	0	0
+1176	10	0	0	22	0	0
+1177	16	0	0	16	0	0
+1178	0	0	0	0	0	0
+1179	9	0	0	30	0	0
+1180	88	0	0	105	0	0
+1181	111	0	0	129	0	0
+1182	3128	0	0	3378	0	0
+1183	4193	0	0	4366	0	0
+1184	3823	0	0	3987	0	0
+1185	3206	0	0	3465	0	0
+1186	4158	0	0	4244	0	0
+1187	4588	0	0	4755	0	0
+1188	122	0	0	139	0	0
+1189	32	0	0	52	0	0
+1190	563	0	0	606	0	0
+1191	438	0	0	445	0	0
+1192	1	0	0	2	0	0
+1193	1	0	0	1	0	0
+1194	3	0	0	3	0	0
+1195	6	0	0	15	0	0
+1196	1	0	0	1	0	0
+1197	0	0	0	0	0	0
+1198	1	0	0	3	0	0
+1199	2	0	0	4	0	0
+1200	2	0	0	2	0	0
+1201	0	0	0	3	0	0
+1202	0	0	0	1	0	0
+1203	3	0	0	5	0	0
+1204	9	0	0	364	0	0
+1205	79	0	0	127	0	0
+1206	116	0	0	279	0	0
+1207	254	0	0	581	0	0
+1208	2330	0	0	2918	0	0
+1209	7131	0	0	7976	0	0
+1210	10120	0	0	10539	0	0
+1211	8190	0	0	8557	0	0
+1212	4286	0	0	5173	0	0
+1213	1797	0	0	3008	0	0
+1214	92	0	0	245	0	0
+1215	0	0	0	1	0	0
+1216	2	0	0	2	0	0
+1217	2	0	0	11	0	0
+1218	3	0	0	41	0	0
+1219	0	0	0	9	0	0
+1220	1	0	0	16	0	0
+1221	2	0	0	2	0	0
+1222	1	0	0	4	0	0
+1223	0	0	0	0	0	0
+1224	7	0	0	42	0	0
+1225	40	0	0	52	0	0
+1226	702	0	0	797	0	0
+1227	2636	0	0	3054	0	0
+1228	3719	0	0	4001	0	0
+1229	4259	0	0	4289	0	0
+1230	3273	0	0	3356	0	0
+1231	1488	0	0	1626	0	0
+1232	647	0	0	663	0	0
+1233	6	0	0	13	0	0
+1234	1	0	0	40	0	0
+1235	8	0	0	23	0	0
+1236	1	0	0	4	0	0
+1237	3	0	0	3	0	0
+1238	1	0	0	1	0	0
+1239	1	0	0	1	0	0
+1240	2	0	0	4	0	0
+1241	0	0	0	0	0	0
+1242	2	0	0	5	0	0
+1243	1	0	0	2	0	0
+1244	2	0	0	2	0	0
+1245	1	0	0	1	0	0
+1246	3	0	0	6	0	0
+1247	295	0	0	325	0	0
+1248	1836	0	0	1870	0	0
+1249	310	0	0	311	0	0
+1250	409	0	0	412	0	0
+1251	29	0	0	33	0	0
+1252	61	0	0	70	0	0
+1253	427	0	0	439	0	0
+1254	57	0	0	73	0	0
+1255	240	0	0	244	0	0
+1256	64	0	0	73	0	0
+1257	403	0	0	406	0	0
+1258	427	0	0	446	0	0
+1259	654	0	0	694	0	0
+1260	1803	0	0	2234	0	0
+1261	1869	0	0	2827	0	0
+1262	2348	0	0	3157	0	0
+1263	2394	0	0	3106	0	0
+1264	2588	0	0	3942	0	0
+1265	3941	0	0	5460	0	0
+1266	4947	0	0	6124	0	0
+1267	4384	0	0	5778	0	0
+1268	5324	0	0	6628	0	0
+1269	6375	0	0	7587	0	0
+1270	5061	0	0	6627	0	0
+1271	4834	0	0	6570	0	0
+1272	5885	0	0	6937	0	0
+1273	3324	0	0	4171	0	0
+1274	3704	0	0	4812	0	0
+1275	4307	0	0	4956	0	0
+1276	2302	0	0	2416	0	0
+1277	811	0	0	861	0	0
+1278	858	0	0	885	0	0
+1279	0	0	0	6	0	0
+1280	84	0	0	84	0	0
+1281	535	0	0	545	0	0
+1282	5	0	0	8	0	0
+1283	8	0	0	12	0	0
+1284	3	0	0	8	0	0
+1285	9	0	0	13	0	0
+1286	5	0	0	7	0	0
+1287	9	0	0	12	0	0
+1288	6	0	0	9	0	0
+1289	11	0	0	13	0	0
+1290	8	0	0	10	0	0
+1291	4	0	0	14	0	0
+1292	7	0	0	10	0	0
+1293	5	0	0	9	0	0
+1294	385	0	0	527	0	0
+1295	999	0	0	1316	0	0
+1296	2797	0	0	3169	0	0
+1297	3199	0	0	3603	0	0
+1298	3928	0	0	4275	0	0
+1299	2107	0	0	2732	0	0
+1300	1974	0	0	2395	0	0
+1301	1533	0	0	1790	0	0
+1302	14	0	0	28	0	0
+1303	0	0	0	0	0	0
+1304	0	0	0	0	0	0
+1305	0	0	0	0	0	0
+1306	2	0	0	2	0	0
+1307	0	0	0	0	0	0
+1308	0	0	0	1	0	0
+1309	0	0	0	0	0	0
+1310	0	0	0	0	0	0
+1311	0	0	0	0	0	0
+1312	4	0	0	4	0	0
+1313	85	0	0	88	0	0
+1314	9016	0	0	9316	0	0
+1315	2167	0	0	5216	0	0
+1316	2873	0	0	5286	0	0
+1317	2584	0	0	5814	0	0
+1318	2536	0	0	5173	0	0
+1319	1997	0	0	4808	0	0
+1320	1114	0	0	3197	0	0
+1321	3697	0	0	8945	0	0
+1322	2459	0	0	4543	0	0
+1323	713	0	0	2246	0	0
+1324	2690	0	0	5527	0	0
+1325	1617	0	0	3885	0	0
+1326	1607	0	0	3396	0	0
+1327	3395	0	0	4876	0	0
+1328	1227	0	0	2452	0	0
+1329	4991	0	0	7825	0	0
+1330	542	0	0	1402	0	0
+1331	1596	0	0	3291	0	0
+1332	1957	0	0	3590	0	0
+1333	6250	0	0	8607	0	0
+1334	2827	0	0	7111	0	0
+1335	3790	0	0	6422	0	0
+1336	4032	0	0	5918	0	0
+1337	6624	0	0	13704	0	0
+1338	4813	0	0	9397	0	0
+1339	4647	0	0	10081	0	0
+1340	2388	0	0	5136	0	0
+1341	1666	0	0	3246	0	0
+1342	793	0	0	2136	0	0
+1343	2109	0	0	5343	0	0
+1344	2063	0	0	4963	0	0
+1345	2607	0	0	5311	0	0
+1346	6031	0	0	8046	0	0
+1347	4077	0	0	9984	0	0
+1348	5607	0	0	8399	0	0
+1349	1705	0	0	1949	0	0
+1350	439	0	0	510	0	0
+1351	28	0	0	78	0	0
+1352	35	0	0	93	0	0
+1353	39	0	0	69	0	0
+1354	37	0	0	92	0	0
+1355	42	0	0	76	0	0
+1356	39	0	0	77	0	0
+1357	35	0	0	88	0	0
+1358	29	0	0	70	0	0
+1359	39	0	0	71	0	0
+1360	47	0	0	96	0	0
+1361	37	0	0	71	0	0
+1362	46	0	0	85	0	0
+1363	24	0	0	66	0	0
+1364	37	0	0	78	0	0
+1365	38	0	0	82	0	0
+1366	266	0	0	315	0	0
+1367	26	0	0	71	0	0
+1368	22	0	0	67	0	0
+1369	24	0	0	75	0	0
+1370	26	0	0	76	0	0
+1371	22	0	0	82	0	0
+1372	27	0	0	77	0	0
+1373	21	0	0	56	0	0
+1374	374	0	0	452	0	0
+1375	167	0	0	215	0	0
+1376	32	0	0	80	0	0
+1377	35	0	0	81	0	0
+1378	37	0	0	83	0	0

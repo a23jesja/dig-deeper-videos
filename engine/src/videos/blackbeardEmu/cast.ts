@@ -80,7 +80,7 @@ export const ropeCoil = (g: CanvasRenderingContext2D, c: P2, rx: number, hgt: nu
 export const note = (g: CanvasRenderingContext2D, cx: number, cy: number, w: number, u: number, ink = 1, sealed = true) => { const hh = (w * 0.7 / 2) * Math.max(0.06, u), hw = w / 2;
   g.save(); g.translate(cx, cy); g.fillStyle = PAPER; g.strokeStyle = INK; g.lineWidth = Math.max(4, w * 0.02); g.beginPath(); g.rect(-hw, -hh, w, 2 * hh); g.fill(); g.stroke();
   for (const sy of [-1, 1]) { g.fillStyle = "#e2d0a6"; g.beginPath(); g.ellipse(0, sy * hh, hw + w * 0.02, w * 0.045, 0, 0, 7); g.fill(); g.stroke(); }
-  if (u > 0.6) { g.save(); g.beginPath(); g.rect(-hw, -hh, w, 2 * hh); g.clip(); g.globalAlpha = Math.min(1, (u - 0.6) / 0.3); g.fillStyle = "#2a1a10"; g.textAlign = "center"; g.font = `900 ${Math.round(w * 0.1)}px Georgia, serif`;
+  if (u > 0.1) { g.save(); g.beginPath(); g.rect(-hw, -hh, w, 2 * hh); g.clip();      /* (the writing and seal stay on the paper; the shrinking paper hides them as it rolls) */ g.fillStyle = "#2a1a10"; g.textAlign = "center"; g.font = `900 ${Math.round(w * 0.1)}px Georgia, serif`;
     g.textAlign = "left"; const lines = NOTE_LINES, total = lines.join("").length; let left = Math.round(total * ink);
     lines.forEach((l, i) => { const show = l.slice(0, Math.max(0, Math.min(l.length, left))); left -= l.length; g.fillText(show, -g.measureText(l).width / 2, -w * 0.12 + i * w * 0.13); });
     if (sealed) { g.fillStyle = "#b8262c"; g.beginPath(); g.arc(w * 0.32, w * 0.22, w * 0.06, 0, 7); g.fill(); g.lineWidth = 4; g.stroke(); } g.restore(); }

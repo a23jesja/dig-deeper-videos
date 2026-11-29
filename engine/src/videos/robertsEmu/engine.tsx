@@ -25,12 +25,13 @@ export const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 export type Actor = {
   o: Outfit; h: number; at: (t: number) => [number, number]; f: (t: number) => FrontOpts;
   talk?: (t: number) => number; lift?: (t: number) => number;       // (metres off the deck: a jump, a fall)
+  floor?: (t: number) => number;                                    // (the height of what it stands on, its shadow drawn there: the hatch's coaming)
   hold?: (p: Pen, hands: P2[], t: number, toD: (q: P2) => P2) => void;      // drawn after the body, in its design space, the hands where bodyFront put them; toD: a picture point in that space
   fx?: (p: Pen, t: number, toD: (q: P2) => P2) => void; rot?: (t: number) => number;      // degrees about the feet (a fall, a wobble)
   sharp?: boolean;                                                  // in focus whatever its depth
   clip?: (t: number) => P2[] | null;                                // the picture region it may show in (one climbing out of the hatch: above its near rim)
 };
-export type Shot = { id: string; actors: Actor[]; drift?: [number, number, number, number]; blur?: number; focus?: number; tint?: string; black?: boolean;
+export type Shot = { id: string; actors: Actor[]; drift?: [number, number, number, number, number?, number?];      // (scale from, to; pan x, y reached by the end; a fixed pan x, y) blur?: number; focus?: number; tint?: string; black?: boolean;
   under?: (g: CanvasRenderingContext2D, t: number) => void; over?: (g: CanvasRenderingContext2D, t: number) => void; capY?: number;
   extraZones?: (t: number) => number[][];
   moon?: boolean;      // (a moonlit shot: each figure cooled a little and given a pale rim on the moon's side, the cloud session's point 8)      // (faces drawn in over(): the eyes in the dark, the parchment, the book)
@@ -43,8 +44,8 @@ const drawActor = (g: CanvasRenderingContext2D, id: string, a: Actor, t: number,
   const k = (ft[1] - hd[1]) / TALL, blur = a.sharp ? 0 : Math.min(6, Math.abs(ft[2] - focus) * 1.1);
   // (every figure's contact with the deck: a soft dark pool under its feet on the deck itself, smaller and fainter as it lifts; the cloud
   //  session on still B: in the dark they seemed to float)
-  { const g0 = proj(id, [x, y, 0]), up = Math.max(0, z0), kk = (g0[1] - proj(id, [x, y, a.h])[1]) / TALL, rx = 150 * kk * (1 - Math.min(0.6, up * 1.2)), ry = rx * 0.28, al = 0.55 * (1 - Math.min(0.8, up * 1.6));
-    if (z0 > -0.3) { g.save(); g.translate(g0[0], g0[1]); g.scale(1, ry / rx); const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, `rgba(5,4,10,${al})`); gr.addColorStop(0.6, `rgba(5,4,10,${al * 0.55})`); gr.addColorStop(1, "rgba(5,4,10,0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore(); } }
+  { const fl = a.floor?.(t) ?? 0, g0 = proj(id, [x, y, fl]), up = Math.max(0, z0 - fl), kk = (g0[1] - proj(id, [x, y, a.h])[1]) / TALL, rx = 150 * kk * (1 - Math.min(0.6, up * 1.2)), ry = rx * 0.28, al = 0.55 * (1 - Math.min(0.8, up * 1.6));
+    if (z0 > fl - 0.3) { g.save(); g.translate(g0[0], g0[1]); g.scale(1, ry / rx); const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, `rgba(5,4,10,${al})`); gr.addColorStop(0.6, `rgba(5,4,10,${al * 0.55})`); gr.addColorStop(1, "rgba(5,4,10,0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore(); } }
   g.save(); const cl = a.clip?.(t); if (cl) { g.beginPath(); cl.forEach(([x2, y2], i) => (i ? g.lineTo(x2, y2) : g.moveTo(x2, y2))); g.closePath(); g.clip(); }
   g.translate(ft[0], ft[1]); if (a.rot) g.rotate((a.rot(t) * Math.PI) / 180); g.scale(k, k); g.translate(-300, -SOLE);
   if (blur > 0.4) g.filter = `blur(${blur / k}px)`;
@@ -60,7 +61,7 @@ const plateMix = (s: ShotSpec, t: number): [number, number][] => { let out: [num
 /** the spoken words one at a time, as in the Emu Short (white, a dark outline), from the takes' word timings on the voice timeline */
 export type Word = { w: string; a: number; b: number };
 export const ShotView: React.FC<{ shot: Shot; spec: ShotSpec; t: number; words: Word[]; T: number }> = ({ shot, spec, t, words, T }) => {
-  const u = (t) / Math.max(0.1, spec.t1 - spec.t0), d = shot.drift ?? [1.04, 1.0, 0, 0], sc = lerp(d[0], d[1], u), dx = d[2] * u, dy = d[3] * u;
+  const u = (t) / Math.max(0.1, spec.t1 - spec.t0), d = shot.drift ?? [1.04, 1.0, 0, 0], sc = lerp(d[0], d[1], u), dx = d[2] * u + (d[4] ?? 0), dy = d[3] * u + (d[5] ?? 0);
   const focus = shot.focus ?? 3, word = words.find((w) => T >= w.a && T < w.b);
   // (words never over a face or a hand: each figure's head and arms zone, from its crown down to its hips and as wide as its arms reach, in the
   //  picture with the drift; the caption's band goes where none is, the lower places first)

@@ -534,6 +534,8 @@ export type FrontOpts = {
   light?: number; facing?: -1 | 0 | 1; seed?: number;
   /** seen from behind: no face */
   back?: boolean;
+  /** mode sit: how far down (0 standing, 1 seated; default 1) */
+  sitK?: number;
   /** aim a hand at a point in the 600 x 1000 design space (a held prop); reachFront draws the arm over the body */
   reachL?: [number, number]; reachR?: [number, number]; reachFront?: boolean;
 };
@@ -554,7 +556,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
   // body bob 5 % (march) / 3 % (stroll) of the height, lowest at contact (phase 0 and 0.5)
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
-  const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
+  const sitK = mode === "sit" ? Math.min(1, Math.max(0, opts.sitK ?? 1)) : 0;      // (a sit reached gradually: Roberts' bedtime's sleepers sink down)
+  const torsoBot = mode === "sit" ? sole - Bd.legs * HH + (Bd.legs * HH - 0.2 * HH) * sitK : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
   const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
@@ -563,7 +566,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.rot = null;
   if (mode === "sit") {
     for (const side of [-1, 1]) {
-      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.2 * HH], f: P2 = [300 + side * 44 * u, sole - 8 * u];
+      const fy0 = sole - 4 * u, h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * (20 + 16 * sitK) * u, (hipY + fy0) / 2 + ((hipY + 0.2 * HH) - (hipY + fy0) / 2) * sitK], f: P2 = [300 + side * (22 + 22 * sitK) * u, sole - (4 + 4 * sitK) * u];
       p.stroke(curve(h, k, f), legW, legCol);
       footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
     }

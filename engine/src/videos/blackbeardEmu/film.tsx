@@ -7,7 +7,7 @@ import { Audio, staticFile } from "remotion";
 import { Pen, fxPuff, fxStars, fxBurst, INK, GOLD, bodyFront, LAST_HANDS, LAST_HEAD, LAST_TIPS, LAST_ARMS, curve, type FrontOpts, type Outfit } from "../emu/toon";
 import { ShotView, SPECS, proj, clamp, ease, lerp, useT, type Shot, type Actor, type P2, type V3 } from "./engine";
 import { BLACKBEARD, GOVERNOR, PASSENGER, LAD, SAILOR1, SAILOR2, GUNNER2, hand } from "./looks";
-import { WORDS, talkOf, medBottle, whiff, cannon, chart, slate, whiteFlag, grapnel, ropeCoil, note, quill, stamp, medChest, strongbox, coin, sack, keg, plumedHat, cutlass, taper, sleeveHand, noteNib, NOTE_LINES } from "./cast";
+import { WORDS, talkOf, medBottle, whiff, cannon, chart, slate, whiteFlag, grapnel, ropeCoil, note, quill, stamp, medChest, strongbox, coin, sack, keg, plumedHat, cutlass, taper, sleeveHand, noteNib, NOTE_LINES, chestLidTop } from "./cast";
 
 const L0 = 2.3;      // (the key light's angle in the plates: the high sun over the port quarter)
 const stand = (o: Partial<FrontOpts> = {}): FrontOpts => ({ mode: "stand", light: L0, ...o });
@@ -46,7 +46,9 @@ const netBag = (g: CanvasRenderingContext2D, top: P2, bl: P2, br: P2) => { g.sav
     for (let j = 1; j <= 4; j++) { const v = 0.55 + j * 0.11; g.moveTo(lerp(top[0], bl[0], v), lerp(top[1], bl[1], v)); g.quadraticCurveTo((bl[0] + br[0]) / 2, lerp(top[1], bl[1], v) + 40, lerp(top[0], br[0], v), lerp(top[1], br[1], v)); }
     g.moveTo(bl[0], bl[1]); g.quadraticCurveTo((bl[0] + br[0]) / 2, bl[1] + 60, br[0], br[1]); g.stroke(); } g.restore(); };
 /** a cork popped from a bottle (scale 0.85) whose base is at hand (design) of the figure at F: up and out of the top, turning; never back in */
-const corkFly = (g: CanvasRenderingContext2D, F: Fr, hand: P2, u: number) => { const b = toPic(F, [hand[0] - 10, hand[1] - 112]), y = b[1] - 2600 * u * F.k; if (y < -60) return;
+const corkFly = (g: CanvasRenderingContext2D, F: Fr, hand: P2, u: number) => { const b = toPic(F, [hand[0] - 10, hand[1] - 112]), y = b[1] - 900 * u * F.k;
+  if (u < 0.3) { g.save(); g.translate(b[0], b[1]); g.scale(F.k * 0.35, F.k * 0.35); fxBurstC(new Pen(g), u / 0.3, "#f4f0e0"); g.restore(); }      // (the pop at the neck)
+  if (y < -60) return;
   g.save(); g.translate(b[0] + 120 * u * F.k, y); g.rotate(u * 6); g.scale(F.k, F.k); new Pen(g).poly([[-10, 0], [10, 0], [8, -22], [-8, -22]], "#c9a06a", 5); g.restore(); };
 /** the cargo net seen from the front: two ropes from the hook down beside the body to a rim at the waist, the mesh only below the rim and under the feet
  *  (its front is open: no rope ever crosses a face) */
@@ -271,7 +273,7 @@ const s18: Shot = { id: "s18", blur: 1.2, focus: 2.2, drift: [1.0, 1.05, 0, 0],
 const S19POSE = stand({ facing: -1, expr: "stern", look: -0.6 }), S19TIP = (): P2 => { const hd = headOf(BLACKBEARD, S19POSE); return hd.tips[0] ?? [150, 130]; };
 const S19HAND = (): P2 => { const tp = S19TIP(), a = (20 * Math.PI) / 180; return [tp[0] - 104 * Math.sin(a), tp[1] + 104 * Math.cos(a)]; };      // (the taper's flame, 104 along it at 20 degrees, on the tip)
 const s19: Shot = { id: "s19", blur: 2, focus: 1.3, drift: [1.0, 1.06, 0, 10],
-  actors: [BB(still(-1.0, 1.4), (t) => stand({ facing: -1, expr: t < 0.45 ? "stern" : "grin", look: -0.6, reachL: mixP([100, 660], S19HAND(), ease((t - 0.05) / 0.35)), reachFront: false }),
+  actors: [BB(still(-1.0, 1.4), (t) => stand({ facing: -1, expr: t < 0.45 ? "stern" : "grin", look: -0.6, unlit: t < 0.42 ? [0] : [], reachL: mixP([100, 660], S19HAND(), ease((t - 0.05) / 0.35)), reachFront: false }),
     { hold: (p, h, t) => { taper(p, h[0], 20, t); fist(p, h[0]); const tp = S19TIP(); if (t > 0.42 && t < 0.75) { p.g.save(); p.g.translate(tp[0], tp[1]); p.g.scale(0.45, 0.45); fxBurstC(p, (t - 0.42) / 0.33, "#ffb040"); p.g.restore(); }
       if (t > 0.42) { const f = 1 + 0.2 * Math.sin(t * 40); p.ell(tp[0], tp[1] - 18 * f, 10 * f, 20 * f, "#ffb040", 3); p.ell(tp[0], tp[1] - 14, 4, 9, "#fff2a0", 0); } } })] };
 
@@ -312,8 +314,13 @@ const s23Path = (): P2[] => [[-160, 1180], toPic(S23F[0], [110, 600]), ...S23F.m
 const s23Item = (k: number, t: number) => t * 3.0 - k * 2.3;      // (an item's place along the chain: 0 at the other ship's rail, i at the i-th man's hands)
 const s23Pos = (s: number): P2 | null => { const P = s23Path(); if (s < 0 || s > P.length - 1) return null; const i = Math.min(P.length - 2, Math.floor(s)), u = s - i, a = P[i], b = P[i + 1]; return [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - 50 * Math.sin(Math.PI * u)]; };
 /** which picture point (if any) man i is holding at t */
-const s23Hold = (i: number, t: number): P2 | null => { let best: P2 | null = null; for (let k = 0; k < 6; k++) { const s = s23Item(k, t); if (Math.abs(s - (i + 2)) < 0.6 || (i === 0 && Math.abs(s - 1) < 0.5)) { const ps = s23Pos(s); if (ps) best = ps; } } return best; };
-const s23Pose = (i: number, t: number): FrontOpts => { const b = s23Hold(i, t), d = b ? toDes(S23F[i], b) : null; return stand({ facing: -1, expr: d ? "grin" : "neutral", reachL: d ? [d[0] - 50, d[1] + 20] : [200, 640], reachR: d ? [d[0] + 50, d[1] + 20] : [400, 640], reachFront: true }); };
+/** man i's grip on the nearest item: how firmly (0 arms at rest, 1 holding) and where (picture); he holds along his stretch of the chain */
+const s23Grip = (i: number, t: number): { w: number; at: P2 | null } => { const a = i === 0 ? 1.0 : i + 1.5, b = i + 2.5; let w = 0, at: P2 | null = null;
+  for (let k = 0; k < 6; k++) { const s = s23Item(k, t), d = s < a ? a - s : s > b ? s - b : 0, ww = ease(1 - clamp(d / 0.4)); const ps = s23Pos(Math.min(Math.max(s, a), b)); if (ww > w && ps) { w = ww; at = ps; } }
+  return { w, at }; };
+const s23Hold = (i: number, t: number): P2 | null => { const gp = s23Grip(i, t); return gp.w > 0.85 ? gp.at : null; };
+const s23Pose = (i: number, t: number): FrontOpts => { const gp = s23Grip(i, t), d = gp.at ? toDes(S23F[i], gp.at) : [300, 600];
+  return stand({ facing: -1, expr: gp.w > 0.5 ? "grin" : "neutral", reachL: mixP([200, 640], [d[0] - 50, d[1] + 20], gp.w), reachR: mixP([400, 640], [d[0] + 50, d[1] + 20], gp.w), reachFront: true }); };
 const s23: Shot = { id: "s23", blur: 1.5, focus: 2.5, drift: [1.0, 1.04, 0, 0],
   actors: S23P.map((q, i): Actor => ({ o: hand(10 + i), h: 1.72, seed: 167 + 7 * i, sharp: true, at: still(q[0], q[1]), f: (t) => s23Pose(i, t) })),
   over: (g, t) => { const F0 = S23F[0], p = new Pen(g); for (let k = 0; k < 6; k++) { const ps = s23Pos(s23Item(k, t)); if (!ps) continue; g.save(); g.translate(ps[0], ps[1]); g.scale(F0.k * 1.1, F0.k * 1.1); if (k % 2) keg(p, [0, 0]); else sack(p, [0, 0]); g.restore(); }
@@ -343,7 +350,7 @@ const s25: Shot = { id: "s25", blur: 1.5, focus: 1.6, drift: [1.0, 1.05, 0, 0],
 
 // ---- s26 (32.3-33.4): "But the ransom,": Blackbeard kneels and opens the medicine chest: bottles and jars ----
 const S26C: V3 = [-1.6, 0.75, 0], S26F = frameOf("s26", -1.3, 1.05, BBH);
-const s26Pose = (t: number): FrontOpts => { const c = proj("s26", S26C), w = pxm("s26", S26C) * 0.7, lid = toDes(S26F, [c[0], c[1] - w * 0.68]), up = 120 * ease((t - 0.35) / 0.3);
+const s26Pose = (t: number): FrontOpts => { const c = proj("s26", S26C), w = pxm("s26", S26C) * 0.7, lid = toDes(S26F, [c[0], c[1] + chestLidTop(w, ease((t - 0.35) / 0.3))]), up = 0;
   return { mode: "sit", sitK: lerp(0.55, 0.9, ease(t / 0.2)), light: L0, facing: -1, expr: t < 0.5 ? "grin" : "relief", look: -0.5, reachL: [lid[0] - 70, lid[1] - up], reachR: [lid[0] + 70, lid[1] - up], reachFront: true }; };
 const s26: Shot = { id: "s26", blur: 1.5, focus: 1.8, drift: [1.0, 1.05, 0, 0],
   actors: [BB(still(-1.3, 1.05), s26Pose)],

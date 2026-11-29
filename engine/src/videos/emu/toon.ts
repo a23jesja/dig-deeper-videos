@@ -515,7 +515,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     if (o.feather !== false) p.poly(fb, "#d0262f", ow * 0.8);
     if (o.matches) for (const sd of [-1, 1]) {      // (Short 2: a slow match tucked in each side of the band, its glowing tip above the brim, the smoke rising straight up over the hat, never down over the face)
       const b0 = R([[cx + sd * 0.5 * W, yb - 0.22 * HH]])[0], b1 = R([[cx + sd * 0.6 * W, yb - 0.4 * HH]])[0];
-      LAST_TIPS.push([b1[0], b1[1]]); p.stroke([b0, b1], 5 * u, INK); p.stroke([b0, b1], 3 * u, "#8a7a5a"); p.dot(b1[0], b1[1], 4.2 * u, "#ff7a1a"); p.dot(b1[0], b1[1], 2.2 * u, "#ffe08a");
+      LAST_TIPS.push([b1[0], b1[1]]); p.stroke([b0, b1], 5 * u, INK); p.stroke([b0, b1], 3 * u, "#8a7a5a"); if (UNLIT.includes(sd < 0 ? 0 : 1)) { p.dot(b1[0], b1[1], 3.2 * u, "#3a3430"); continue; } p.dot(b1[0], b1[1], 4.2 * u, "#ff7a1a"); p.dot(b1[0], b1[1], 2.2 * u, "#ffe08a");
       for (let i = 0; i < 4; i++) { const age = (((MATCH_T * 0.7 + i / 4 + (sd > 0 ? 0.13 : 0)) % 1) + 1) % 1, r = (3 + 9 * age) * u;
         p.ell(b1[0] + sd * 4 * u * age + 5 * u * Math.sin(6 * age + i), b1[1] - 6 * u - 0.75 * HH * age, r, r, `rgba(205,205,212,${(0.85 * (1 - age) * Math.min(1, age * 6)).toFixed(3)})`, 0); }
     }
@@ -579,6 +579,8 @@ export type FrontOpts = {
   reachL?: [number, number]; reachR?: [number, number]; reachFront?: boolean;
   /** Short 2: the hat or wig pushed off its place by (dx, dy) design units and turned by deg about the head's centre (a wig slipping) */
   hatOff?: [number, number, number];
+  /** Short 2: which slow matches are not lit yet (0 the left one, 1 the right): no glow, no smoke */
+  unlit?: number[];
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -591,12 +593,13 @@ export let LAST_HANDS: P2[] = [];
 /** Short 2: where the last bodyFront drew the head (centre, half width, half height) and the slow matches' glowing tips (design space, before any head tilt) */
 export let LAST_HEAD = { x: 300, y: 0, a: 0, b: 0 };
 export let LAST_TIPS: P2[] = [];
+let UNLIT: number[] = [];
 /** Short 2: each arm's shoulder, elbow and hand as the last bodyFront drew them (design space) */
 export let LAST_ARMS: P2[][] = [];
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
     light = DEF_LIGHT, facing = 0, seed = 1, point, cheer, shrug } = opts;
-  SIR = !!o.sir; BACK = !!opts.back; LAST_TIPS = [];
+  SIR = !!o.sir; BACK = !!opts.back; LAST_TIPS = []; UNLIT = opts.unlit ?? [];
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;

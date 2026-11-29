@@ -2,10 +2,11 @@
 // 28 Nov with his one list): something new every 1-2 s, faces acting, the young pirate never with a drink.
 import React from "react";
 import { Audio, staticFile } from "remotion";
-import { Pen, fxPuff, fxStars, fxBurst, INK, bodyFront, type FrontOpts } from "../emu/toon";
+import { Pen, fxPuff, fxStars, fxBurst, INK, bodyFront, LAST_HANDS, type FrontOpts } from "../emu/toon";
 import { ShotView, SPECS, proj, clamp, ease, lerp, useT, W as W_, H as H_, type Shot, type Actor, type P2 } from "./engine";
 /** a swinging pirate on the prize-taking ropes (c2), drawn straight in the picture */
-const bodyFrontQuick = (p: Pen, i: number, t: number) => bodyFront(p, crew(200 + i), { mode: "fall", cheer: 1, expr: "laugh", facing: 1, light: 2.6, phase: t });
+const C2HOLD: P2 = [300, 112];      // (his hands together on the rope above his head, in his design space)
+const bodyFrontQuick = (p: Pen, i: number, t: number) => bodyFront(p, crew(200 + i), { mode: "fall", cheer: 1, expr: "laugh", facing: 1, light: 2.6, phase: t, reachL: [C2HOLD[0] - 16, C2HOLD[1]], reachR: [C2HOLD[0] + 16, C2HOLD[1]] });
 import { ROBERTS, RUM, YOUNG, GUNNER, crew, crowdPlaces, rnd, mug, bottle, watch, fiddle, teacup, teapot, articles, book, hourglass, WORDS, talkOf } from "./cast";
 
 const L0 = 2.6;      // (the key light's angle in the plates: the moon and lanterns over the port side)
@@ -21,6 +22,17 @@ const toDes = (F: Fr, q: P2): P2 => [(q[0] - F.ft[0]) / F.k + 300, (q[1] - F.ft[
  *  came beside the lid, not on it) */
 const fxBurstC = (p: Pen, u: number, col?: string) => { p.g.save(); p.g.translate(-250, -250); fxBurst(p, u, col); p.g.restore(); };
 const fxPuffC = (p: Pen, u: number) => { p.g.save(); p.g.translate(-150, -180); fxPuff(p, u); p.g.restore(); };
+/** a fist (the toon's hand: an ink dot) drawn over a thing held in it, so the hand is seen on the thing (the reviewer 29 Nov: a pin, a keg and
+ *  a mug held by no hand) */
+const FIST = 13;
+const fist = (p: Pen, h: P2) => p.dot(h[0], h[1], FIST);
+/** where a pose puts its hands, read by drawing it on a scratch canvas (design space) */
+let SCR: Pen | null = null;
+const handsOf = (o: Parameters<typeof bodyFront>[1], f: FrontOpts): P2[] => { if (!SCR) { const cv = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(600, 1000) : document.createElement("canvas"); SCR = new Pen(cv.getContext("2d") as CanvasRenderingContext2D); }
+  bodyFront(SCR, o, f); return LAST_HANDS.map((q) => [q[0], q[1]] as P2); };
+/** a small red heart (b9: Roberts' hope; stars mean drunk elsewhere in the film) */
+const heart = (g: CanvasRenderingContext2D, x: number, y: number, s: number) => { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(0, 14); g.bezierCurveTo(-30, -6, -18, -30, 0, -14); g.bezierCurveTo(18, -30, 30, -6, 0, 14); g.closePath();
+  g.fillStyle = "#e0505a"; g.strokeStyle = INK; g.lineWidth = 5 / s; g.fill(); g.stroke(); g.restore(); };
 /** a parabola from a to b (a stream of tea or rum leaving a spout and falling) */
 const stream = (a: P2, b: P2, n = 8): P2[] => Array.from({ length: n }, (_, i) => { const v = i / (n - 1); return [lerp(a[0], b[0], v), lerp(a[1], b[1], v * v)] as P2; });
 /** a partying crew member: arms going up and down with a mug in the raised hand, a jig's bounce, laughing */
@@ -77,9 +89,10 @@ const a5: Shot = { id: "a4", black: true, actors: [], capY: 1640,
 const A6_NOSE: P2 = [306, 392];      // (his nose: between his eyes and mouth in his own drawing, measured on the still)
 const a6: Shot = { id: "a6", blur: 3, focus: 2.7, drift: [1.0, 1.05, 0, 10], capY: 1560, tint: "rgba(10,18,50,0.25)", moon: true,
   actors: [{ o: RUM, h: 1.62, at: still(-2.62, 0.93), sharp: true, talk: (t) => talkOf(["d3"], t + 6.0),
-    f: (t) => { const u = ease((t - 0.45) / 0.35); return stand({ facing: 1, expr: t < 0.7 ? "nervous" : t < 1.05 ? "shock" : "dazed", look: 0.6, headTilt: t < 0.7 ? 10 : 2, reachR: [lerp(400, 470, u), lerp(640, 380, u)] }); },
-    hold: (p, h, t) => { mug(p, h[1], -150 * ease((t - 0.6) / 0.3), false, 0.6);
-      const s0: P2 = [h[1][0] - 25, h[1][1] + 25];
+    f: (t) => { const u = ease((t - 0.45) / 0.35); return stand({ facing: 1, expr: t < 0.7 ? "nervous" : t < 1.05 ? "shock" : "dazed", look: 0.6, headTilt: t < 0.7 ? 10 : 2, reachR: [lerp(445, 470, u), lerp(660, 380, u)], reachFront: false }); },
+    hold: (p, h, t) => { const a = (-150 * ease((t - 0.6) / 0.3) * Math.PI) / 180, g = p.g;      // (the mug hangs from the hand by its handle: the hand on the handle)
+      g.save(); g.translate(h[1][0], h[1][1]); g.rotate(a); mug(p, [-48, 28], 0, false, 0.6); g.restore(); fist(p, h[1]);
+      const s0: P2 = [h[1][0] + Math.cos(a) * -48 - Math.sin(a) * -36, h[1][1] + Math.sin(a) * -48 + Math.cos(a) * -36];
       if (t > 0.92 && t < 1.12) { const u = (t - 0.92) / 0.2; p.ell(lerp(s0[0], A6_NOSE[0], u), lerp(s0[1], A6_NOSE[1], u) - 60 * Math.sin(Math.PI * u), 9, 12, "#b0682a", 3); }
       else if (t >= 1.12) p.ell(A6_NOSE[0], A6_NOSE[1], 10, 8, "#b0682a", 3); } }] };
 
@@ -99,7 +112,7 @@ const a7: Shot = { id: "a7", blur: 2.5, focus: 3.2, drift: [1.02, 1.06, 0, 0], c
 // ---- b1 (8.8-10.3): the articles unrolled with a snap; Roberts' finger taps rule IV and it is ringed in red ----
 const b1: Shot = { id: "b1", blur: 9, drift: [1.0, 1.05, 0, 0], tint: "rgba(8,14,40,0.35)", capY: 1560, actors: [],
   over: (g, t) => { const u = ease(t / 0.35); articles(g, 540, 820, 700, u, clamp((t - 0.9) / 0.3));
-    if (t > 0.55) { const k = clamp((t - 0.55) / 0.3), x = lerp(1180, 600, ease(k)), y = lerp(1300, 1000, ease(k)) + (t > 0.85 && t < 1.0 ? 14 : 0);      // (Roberts' red sleeve and his finger coming in from the right)
+    if (t > 0.55) { const k = clamp((t - 0.55) / 0.3), x = lerp(1180, 880, ease(k)), y = lerp(1300, 1082, ease(k)) + (t > 0.85 && t < 1.0 ? 14 : 0);      // (Roberts' red sleeve and his finger coming in from the right)
       g.save(); g.lineCap = "round"; g.strokeStyle = "#241726"; g.lineWidth = 92; g.beginPath(); g.moveTo(1300, 1500); g.lineTo(x + 60, y + 40); g.stroke(); g.strokeStyle = "#a8262c"; g.lineWidth = 74; g.stroke();
       g.fillStyle = "#ffe2c2"; g.strokeStyle = "#241726"; g.lineWidth = 10; g.beginPath(); g.ellipse(x, y, 44, 40, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.ellipse(x - 60, y - 14, 40, 16, -0.3, 0, 7); g.fill(); g.stroke(); g.restore(); } } };
 
@@ -113,14 +126,14 @@ const b2: Shot = { id: "b2", blur: 2.5, focus: 2.8, drift: [1.0, 1.06, 0, -15], 
 // ---- b3/b4 (11.7-14.0): close: Roberts pours tea, little finger out; blows on it and smiles; behind him the rum pirate grimaces ----
 // (the teapot's spout toward the cup and a short stream from it into the cup; both hands on their arms in front of him (the reviewer 28 Nov:
 //  a long stick through the teapot and across his body, the saucer floating, the hat cut by the top: the camera now takes him whole))
-const teaShot = (blow: boolean): Shot => ({ id: "b3", blur: 3, focus: 1.8, drift: blow ? [1.03, 1.06, 0, 0] : [1.0, 1.04, 0, 0], capY: 1600, tint: "rgba(8,14,40,0.12)", moon: true,
+const teaShot = (blow: boolean): Shot => ({ id: "b3", blur: 3, focus: 1.8, drift: blow ? [1.36, 1.4, -40, 120] : [1.0, 1.04, 0, 0], capY: 1600, tint: "rgba(8,14,40,0.12)", moon: true,
   actors: [{ o: ROBERTS, h: 1.86, at: still(-0.96, -1.36), sharp: true, f: (t) => stand({ facing: 1, expr: blow ? (t < 0.6 ? "whistle" : "smile_closed") : "smile", look: 0.5, headTilt: blow ? 6 : 3, reachR: [400, 600], reachL: blow ? undefined : [240, 470] }),
     hold: (p, h, t) => { teacup(p, h[1], blow ? 1 - t : 0.4);
       if (!blow) { const a = 30 * ease(t / 0.4), r = (a * Math.PI) / 180; teapot(p, h[0], a, -1);
         if (t > 0.35) { const S: P2 = [h[0][0] + 64.5 * Math.cos(r) + 22.3 * Math.sin(r), h[0][1] - 20 + 64.5 * Math.sin(r) - 22.3 * Math.cos(r)], C: P2 = [h[1][0], h[1][1] - 40];
           p.stroke(stream(S, C), 7, "#9a5a2a"); }
         p.stroke([[h[1][0] + 20, h[1][1] - 10], [h[1][0] + 46, h[1][1] - 40]], 9, INK); p.stroke([[h[1][0] + 20, h[1][1] - 10], [h[1][0] + 46, h[1][1] - 40]], 5, "#ffe2c2"); } } },      // (his little finger out)
-    ...(blow ? [{ o: RUM, h: 1.62, at: still(-1.95, -1.78), f: (t: number) => stand({ facing: 1, expr: t < 0.4 ? "neutral" : "pained", headTilt: -6, reachR: [420, 600] }), hold: (p: Pen, h: P2[]) => mug(p, h[1], 0, true) } as Actor] : [])] });
+    ...(blow ? [{ o: RUM, h: 1.62, at: still(-1.95, -1.78), f: (t: number) => stand({ facing: 1, expr: t < 0.4 ? "neutral" : "pained", headTilt: -6, reachR: [395, 600] }), hold: (p: Pen, h: P2[]) => mug(p, h[1], 0, true) } as Actor] : [])] });
 const b3 = teaShot(false), b4 = teaShot(true);
 
 // ---- b5 (14.0-15.6): the hatch bangs open; the rum pirate climbs up with his mug, grinning; two more after him ----
@@ -160,7 +173,7 @@ const b8: Shot = { id: "b8", blur: 2, drift: [1.0, 1.04, 0, 0], capY: 1600, tint
 // ---- b9 (20.6-22.0): Roberts clasps his hands and looks hopeful; little stars twinkle round his head ----
 const b9: Shot = { id: "b3", blur: 3, focus: 1.8, drift: [1.04, 1.1, 0, -20], capY: 1600, tint: "rgba(8,14,40,0.12)", moon: true,
   actors: [{ o: ROBERTS, h: 1.86, at: still(-0.96, -1.36), sharp: true, f: (t) => stand({ facing: 1, expr: "relief", look: 0.3, headTilt: -6 + 3 * Math.sin(t * 4), reachL: [270, 560], reachR: [330, 560] }),
-    fx: (p, t) => { p.g.save(); p.g.translate(300, 120); fxStars(p, (t * 0.8) % 1); p.g.restore(); } }] };
+    fx: (p, t) => { for (let i = 0; i < 4; i++) { const v = (t * 0.7 + i / 4) % 1; p.g.globalAlpha = Math.sin(Math.PI * v); heart(p.g, 300 + Math.cos(i * 1.7 + t * 2) * 150, 40 - 140 * v, 1.5 + 0.4 * v); } p.g.globalAlpha = 1; } }] };
 
 // ---- b10 (22.0-23.3): Roberts turns an hourglass over in his hand; behind him two pirates glance at each other ----
 const b10: Shot = { id: "b3", blur: 3, focus: 1.8, drift: [1.06, 1.02, 0, 0], capY: 1600, tint: "rgba(8,14,40,0.12)", moon: true,
@@ -190,22 +203,30 @@ const gull = (g: CanvasRenderingContext2D, x: number, y: number, flap: number, s
   g.beginPath(); g.ellipse(0, 0, 38, 22, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.arc(30, -18, 16, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#e9a83a"; g.beginPath(); g.moveTo(44, -18); g.lineTo(64, -14); g.lineTo(44, -10); g.fill(); g.stroke();
   g.fillStyle = "#cfd3d6"; g.beginPath(); g.moveTo(-10, -6); g.lineTo(-40, -6 - 50 * flap); g.lineTo(20, -10); g.closePath(); g.fill(); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(34, -22, 3, 0, 7); g.fill(); g.restore(); };
 const DK = "rgba(8,14,40,0.12)";
+/** a cannonball's splash: a white column with fingers and flying drops, outlined like the figures, and a foam ring on the water */
+const splash = (g: CanvasRenderingContext2D, x: number, y: number, u: number) => { const hgt = 230 * Math.sin(Math.PI * Math.min(1, u * 1.2)), a = 1 - Math.max(0, u - 0.7) / 0.3;
+  g.save(); g.globalAlpha = a; g.lineWidth = 5; g.strokeStyle = "#5d7690"; g.fillStyle = "#f2f7fb";
+  g.beginPath(); g.ellipse(x, y, 70, 14, 0, 0, 7); g.fill(); g.stroke();
+  for (const [dx, sc] of [[-26, 0.75], [26, 0.8], [0, 1]] as [number, number][]) { const top = y - hgt * sc; g.beginPath(); g.moveTo(x + dx - 20, y); g.quadraticCurveTo(x + dx * 1.6 - 14, (y + top) / 2, x + dx * 1.8, top); g.quadraticCurveTo(x + dx * 1.6 + 14, (y + top) / 2, x + dx + 20, y); g.closePath(); g.fill(); g.stroke(); }
+  for (let k = 0; k < 6; k++) { const ang = -Math.PI / 2 + (k - 2.5) * 0.45, d = 60 + 180 * u; g.beginPath(); g.arc(x + Math.cos(ang) * d * 0.7, y - hgt * 0.7 + Math.sin(ang) * -d * -0.4 + 160 * u * u, 9, 0, 7); g.fill(); g.stroke(); }
+  g.restore(); };
 
 // ---- c1 (24.3-25.8): "To the captain!": a ring of mugs crash together, rum splashing; the young pirate raises a teacup and saucer ----
 const C1 = crowdPlaces(9, -3.0, -0.6, -1.8, 0.6, 71, [[-1.4, -0.9]]);
 const c1: Shot = { id: "c1", blur: 2.5, focus: 2.8, drift: [1.0, 1.08, 0, 0], tint: DK, moon: true,
   actors: [...C1.map((q, i): Actor => ({ o: crew(120 + i), h: 1.6 + 0.25 * rnd(i, 3), at: () => q, f: (t) => stand({ cheer: t < 0.45 ? ease(t / 0.45) : 1, expr: t > 0.45 ? "laugh" : "grin", facing: q[0] > -1.6 ? -1 : 1 }), hold: (p, h, t) => mug(p, h[1], t > 0.45 ? 20 * Math.sin((t - 0.45) * 30) * Math.exp(-(t - 0.45) * 4) : 0, true, 0.5) })),
     { o: RUM, h: 1.62, at: still(-1.4, -0.9), sharp: true, talk: (t) => talkOf(["d9"], t + 24.3), f: (t) => stand({ cheer: 1, expr: "laugh", facing: -1 }), hold: (p, h) => mug(p, h[1], 10, true, 0.7) },
-    { o: YOUNG, h: 1.48, at: still(-0.75, -1.45), sharp: true, f: () => stand({ expr: "grin", facing: -1, reachR: [440, 470] }), hold: (p, h) => teacup(p, h[1], 0.3) }],
+    { o: YOUNG, h: 1.48, at: still(-0.75, -1.45), sharp: true, f: () => stand({ expr: "grin", facing: -1, reachL: [236, 740], reachR: [364, 740], reachFront: true }),      // (his cup and saucer held in front of him in both hands, below his chin, clear of the others' raised arms)
+      hold: (p, h) => { p.g.save(); p.g.translate(300, 740); p.g.scale(1.45, 1.45); teacup(p, [0, 0], 0.8); p.g.restore(); fist(p, h[0]); fist(p, h[1]); } }],
   // (the splash and the clash's star behind the heads: drawn before the figures, never over a face (the reviewer 28 Nov))
   under: (g, t) => { if (t < 0.45 || t > 0.95) return; const q = proj("c1", [-1.9, -0.4, 2.1]), u = (t - 0.45) / 0.5; for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.28, d = 260 * u; g.fillStyle = "#b0682a"; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.ellipse(q[0] + Math.cos(a) * d, q[1] + Math.sin(a) * d * 0.6 + 200 * u * u, 10, 13, 0, 0, 7); g.fill(); g.stroke(); }
     g.save(); g.translate(q[0], q[1]); const p = new Pen(g); g.scale(0.9, 0.9); fxBurstC(p, u); g.restore(); } };
 
 // ---- c2 (25.8-27.6): a captured ship alongside in the moonlight; pirates swing across to it on ropes ----
 const c2: Shot = { id: "c2", blur: 1.5, drift: [1.0, 1.08, 0, -30], tint: DK, moon: true, actors: [],
-  over: (g, t) => { for (let i = 0; i < 4; i++) { const u = clamp((t - i * 0.3) / 0.9); if (u <= 0) continue; const top: P2 = [260 + i * 170, 120], ang = lerp(-0.9, 0.7, ease(u)), L = 900 + 60 * i, x = top[0] + Math.sin(ang) * L, y = top[1] + Math.cos(ang) * L;
-    g.strokeStyle = "#c9b48a"; g.lineWidth = 7; g.beginPath(); g.moveTo(top[0], top[1]); g.lineTo(x, y); g.stroke();
-    g.save(); g.translate(x, y + 330 * 0.45); g.rotate(-ang * 0.4); g.scale(0.45, 0.45); g.translate(-300, -985); const p = new Pen(g); bodyFrontQuick(p, i, t); g.restore(); } } };
+  over: (g, t) => { const sw = [0, 1, 2, 3].map((i) => { const u = clamp((t - (3 - i) * 0.3) / 0.9) /* (the right-hand rope first: the ropes never cross) */, top: P2 = [260 + i * 170, 120], ang = lerp(-0.9, 0.7, ease(u)), L = 900 + 60 * i; return { i, u, top, ang, x: top[0] + Math.sin(ang) * L, y: top[1] + Math.cos(ang) * L }; }).filter((q) => q.u > 0);
+    for (const q of sw) { g.strokeStyle = INK; g.lineWidth = 11; g.beginPath(); g.moveTo(q.top[0], q.top[1]); g.lineTo(q.x, q.y); g.stroke(); g.strokeStyle = "#c9b48a"; g.lineWidth = 6; g.stroke(); }      // (the ropes first: never over a face)
+    for (const q of sw) { g.save(); g.translate(q.x, q.y); g.rotate(-q.ang * 0.4); g.scale(0.45, 0.45); g.translate(-C2HOLD[0], -C2HOLD[1]); bodyFrontQuick(new Pen(g), q.i, t); g.restore(); } } };
 
 // ---- c3 (27.6-29.4): they cheer: hats flung into the air, pistols fired upwards with a bang and a puff ----
 // (the hats and the smoke behind the heads: drawn before the figures, so a hat flies over no eye (the reviewer 28 Nov))
@@ -224,14 +245,14 @@ const c3: Shot = { ...c1, drift: [1.08, 1.0, 0, 0],
 const C4B = frameOf("c4", -0.15, 0.7, 1.48), C4R = frameOf("c4", -0.25, 0.2, 1.62);
 const c4keg = (t: number): P2 => [300, t < 0.62 ? 900 : lerp(900, 1060, clamp((t - 0.62) / 0.08) ** 2)];      // (carried low at his hips, below his face (v4 check: at chest height it covered his mouth))
 const C4LID: P2 = [300, 1060 - 0.9 * 220];
-const c4pin = (t: number): { h: P2; a: number } => { const lid = toDes(C4R, toPic(C4B, C4LID)), A = 110, R = (A * Math.PI) / 180, hit: P2 = [lid[0] - 130 * Math.sin(R), lid[1] + 130 * Math.cos(R)], rest: P2 = [330, 680];
-  if (t < 0.7) return { h: rest, a: 40 }; if (t < 0.8) { const u = ease((t - 0.7) / 0.1); return { h: [lerp(rest[0], hit[0], u), lerp(rest[1], hit[1], u)], a: lerp(40, A, u) }; } return { h: hit, a: A }; };
+const c4pin = (t: number): { h: P2; a: number } => { const lid = toDes(C4R, toPic(C4B, C4LID)), A = 110, R = (A * Math.PI) / 180, hit: P2 = [lid[0] - 130 * Math.sin(R), lid[1] + 130 * Math.cos(R)], rest: P2 = [450, 690];
+  if (t < 0.7) return { h: rest, a: 15 }; if (t < 0.8) { const u = ease((t - 0.7) / 0.1); return { h: [lerp(rest[0], hit[0], u), lerp(rest[1], hit[1], u)], a: lerp(15, A, u) }; } return { h: hit, a: A }; };
 const c4: Shot = { id: "c4", blur: 2.5, focus: 2.3, drift: [1.0, 1.06, 0, 0], tint: DK, moon: true,
   actors: [{ o: YOUNG, h: 1.48, at: (t) => [lerp(-1.0, -0.15, ease(t / 0.5)), lerp(1.3, 0.7, ease(t / 0.5))], sharp: true, rot: (t) => (t < 0.5 ? 6 * Math.sin(t * 20) * (1 - ease(t / 0.5)) : 0),
-      f: (t) => { const k = c4keg(t), rel = ease((t - 0.62) / 0.13), L: P2 = [lerp(k[0] - 70, 210, rel), lerp(Math.min(k[1], 900) - 150, 700, rel)], Rr: P2 = [lerp(k[0] + 70, 390, rel), lerp(Math.min(k[1], 900) - 150, 700, rel)];
+      f: (t) => { const k = c4keg(t), rel = ease((t - 0.62) / 0.13), L: P2 = [lerp(k[0] - 116, 200, rel), lerp(Math.min(k[1], 900) - 100, 700, rel)], Rr: P2 = [lerp(k[0] + 116, 400, rel), lerp(Math.min(k[1], 900) - 100, 700, rel)];      // (on the keg's sides, at its widest)
         return stand({ mode: t < 0.5 ? "march" : "stand", phase: t * 4, expr: t < 0.62 ? "pained" : t > 0.8 && t < 0.95 ? "shock" : "relief", facing: -1, reachL: L, reachR: Rr, reachFront: true }); },
-      hold: (p, h, t) => keg(p, c4keg(t), 220, t > 0.8 ? 1 : 0) },
-    { o: RUM, h: 1.62, at: still(-0.25, 0.2), sharp: true, f: (t) => stand({ facing: 1, expr: t < 0.8 ? "grin" : "laugh", reachR: c4pin(t).h, reachL: [140, 560] }), hold: (p, h, t) => { pin(p, h[1], c4pin(t).a); mug(p, h[0], -20, true, 0.5); } },
+      hold: (p, h, t) => { keg(p, c4keg(t), 220, t > 0.8 ? 1 : 0); fist(p, h[0]); fist(p, h[1]); } },
+    { o: RUM, h: 1.62, at: still(-0.25, 0.2), sharp: true, f: (t) => stand({ facing: 1, expr: t < 0.8 ? "grin" : "laugh", reachR: c4pin(t).h, reachL: [140, 560] }), hold: (p, h, t) => { pin(p, h[1], c4pin(t).a); fist(p, h[1]); mug(p, h[0], -20, true, 0.5); } },
     { o: GUNNER, h: 1.78, at: still(0.8, 0.3), sharp: true, f: () => stand({ facing: -1, expr: "grin", reachL: [300, 600] }), hold: (p, h) => mug(p, h[0], -10, true, 0.5) }],
   over: (g, t) => { const lid = toPic(C4B, C4LID);
     if (t > 0.7 && t < 1.0) { const base = toPic(C4B, [300, 1060]); g.save(); g.translate(base[0], base[1]); const p = new Pen(g); g.scale(0.5, 0.35); fxPuffC(p, (t - 0.7) / 0.3); g.restore(); }
@@ -274,32 +295,41 @@ const c8: Shot = { id: "c8", blur: 2.5, focus: 1.9, drift: [1.04, 1.0, 0, 0],
 // (the barrel by the rail, its lantern out at dawn; the camera is level with its rim: below the rim he is inside it (the reviewer 28 Nov: a straight cut wider than the barrel, legs out of the right edge))
 const BAR9: [number, number] = [-0.34, -1.74], S9: [number, number] = [0.75, -1.75];
 const c9at = (t: number): [number, number] => [S9[0] + 0.1 * Math.sin(Math.min(t, 0.7) * 7), S9[1] - 0.06 + 0.06 * Math.cos(Math.min(t, 0.7) * 7)];
-const C9F0 = frameOf("c8", c9at(0.7)[0], c9at(0.7)[1], 1.7), C9RIM = proj("c8", [BAR9[0], BAR9[1], 0.9]), C9KB = frameOf("c8", BAR9[0], BAR9[1], 1.7).k;
-const c9: Shot = { id: "c8", blur: 2.5, focus: 2.2, drift: [1.0, 1.05, 0, 0],
+// (its own camera, c8's tipped up: in c8's the dive went out of the top of the picture; the barrel's inside measured on its plate)
+const C9F0 = frameOf("c9", c9at(0.7)[0], c9at(0.7)[1], 1.7), C9KB = frameOf("c9", BAR9[0], BAR9[1], 1.7).k, C9IN = { x0: 684, x1: 896, y: 1080, cx: 790 };
+const C9TIP: P2 = [300, 100];      // (his two hands together above his head: the point he dives about)
+const c9opts = (t: number, u: number, h0: P2[]): FrontOpts => stand({ mode: "march", phase: 2.1 + (t - 0.7) * 9, expr: "dazed", facing: 1, reachFront: false,
+  reachL: [lerp(h0[0][0], C9TIP[0] - 18, ease(u / 0.3)), lerp(h0[0][1], C9TIP[1], ease(u / 0.3))], reachR: [lerp(h0[1][0], C9TIP[0] + 18, ease(u / 0.3)), lerp(h0[1][1], C9TIP[1], ease(u / 0.3))] });
+const c9: Shot = { id: "c9", blur: 2.5, focus: 2.2, drift: [1.0, 1.05, 0, 0],
   actors: [{ o: crew(181), h: 1.7, sharp: true, at: (t) => c9at(t), lift: (t) => (t < 0.7 ? 0 : -1), rot: (t) => (t < 0.7 ? 14 * Math.sin(t * 9) : 0),
     clip: (t) => (t < 0.7 ? null : [[0, 0], [1, 0], [0, 1]]),      // (from 0.7 he is drawn by over(), on the dive's own path)
     f: (t) => stand({ mode: "march", phase: t * 3, expr: "dazed", facing: 1 }), fx: (p, t) => { if (t < 0.7) fxStars(p, t % 1); } }],
-  over: (g, t) => { if (t < 0.7) return; const u = ease((t - 0.7) / 0.3), sk = ease((t - 1.0) / 0.25), k = lerp(C9F0.k, C9KB, u), h0 = toPic(C9F0, [300, 609]);
-    const x = lerp(h0[0], C9RIM[0], u), y = lerp(h0[1], C9RIM[1] - 60 * C9KB, u) - 260 * k * Math.sin(Math.PI * u) + sk * 90 * C9KB;
-    g.save(); if (u > 0.6) { g.beginPath(); g.rect(-200, -400, 1480, C9RIM[1] + 400); g.clip(); }
-    g.translate(x, y); g.rotate((-180 * u * Math.PI) / 180); g.scale(k, k); g.translate(-300, -609);
-    bodyFront(new Pen(g), crew(181), stand({ mode: "march", phase: t * 9, expr: "dazed", facing: 1 })); g.restore(); } };
+  over: (g, t) => { if (t < 0.7) return; const u = ease((t - 0.7) / 0.3), sk = ease((t - 1.0) / 0.25), k = lerp(C9F0.k, C9KB, u), p0 = toPic(C9F0, C9TIP);
+    const h0 = handsOf(crew(181), stand({ mode: "march", phase: 2.1, expr: "dazed", facing: 1 }));
+    const x = lerp(p0[0], C9IN.cx, u), y = lerp(p0[1], C9IN.y, u) - 240 * k * Math.sin(Math.PI * u) + sk * 540 * C9KB;
+    g.save(); g.beginPath(); g.rect(-400, -400, 1880, 2720); g.rect(C9IN.x0, C9IN.y, C9IN.x1 - C9IN.x0, 2000); g.clip("evenodd");      // (hidden only inside the barrel)
+    g.translate(x, y); g.rotate((180 * u * Math.PI) / 180); g.scale(k, k); g.translate(-C9TIP[0], -C9TIP[1]);
+    bodyFront(new Pen(g), crew(181), c9opts(t, u, h0)); g.restore(); } };
 
 // ---- c10 (37.9-39.7): "Wake up! Warship!": the young pirate drops his telescope, jumps for the bell rope and rings it; everyone sits bolt upright ----
 // (the rope hangs from the bell all through; his hand goes up to it as the telescope falls to the deck, then he jumps and hangs on it (the
 //  reviewer 28 Nov: the telescope vanished, the rope appeared and he jumped 130 px, all on one frame))
-const C10Y = frameOf("c10", 2.38, -0.98, 1.48), C10GRAB: P2 = [430, 250];
-const c10: Shot = { id: "c10", blur: 2.5, focus: 2.4, drift: [1.04, 1.1, 0, 10],
-  actors: [{ o: YOUNG, h: 1.48, at: (t) => [2.38 + (t > 0.45 ? 0.12 * Math.sin((t - 0.45) * 8) : 0), -0.98], lift: (t) => (t < 0.45 ? 0 : 0.22 * ease((t - 0.45) / 0.15) + (t > 0.6 ? 0.08 * Math.sin((t - 0.6) * 8) : 0)), rot: (t) => (t > 0.45 ? 8 * Math.sin((t - 0.45) * 8) : 0), sharp: true, talk: (t) => talkOf(["w13"], t + 37.9),
-    f: (t) => { const u = ease((t - 0.3) / 0.15); return stand({ expr: "shock", facing: 1, cheer: u, reachR: [lerp(420, C10GRAB[0], u), lerp(400, C10GRAB[1], u)] }); },
-    hold: (p, h, t, toD) => { if (t < 0.3) telescope(p, h[1], -60 + 200 * ease(t / 0.3));
-      const q = proj("c10", BELL), b = toD([q[0], q[1]]), end: P2 = t < 0.45 ? toD(toPic(C10Y, C10GRAB)) : [h[1][0], h[1][1] + 6]; p.stroke([b, end, [end[0], end[1] + 60]], 16, INK); p.stroke([b, end, [end[0], end[1] + 60]], 9, "#c9b48a"); },
-    fx: (p, t, toD) => { if (t < 0.45) return; const q = proj("c10", BELL), b = toD([q[0], q[1]]), u = ((t - 0.45) * 8) % 2; if (u < 1) { p.g.globalAlpha = Math.sin(Math.PI * u); for (const r of [90, 140]) p.arc(b[0], b[1], r + 40 * u, r + 40 * u, 200, 340, 9, "#ffe9a8"); p.g.globalAlpha = 1; } } },
+const C10AT: [number, number] = [2.38, -0.8], C10Y = frameOf("c10", C10AT[0], C10AT[1], 1.48), C10BELL = proj("c10", BELL), C10L = 430;
+const c10b = (toD: (q: P2) => P2): P2 => toD([C10BELL[0], C10BELL[1]]);      // (the bell in his design space, as he bobs)
+const c10pull = (t: number) => (t < 0.45 ? 0 : 0.5 - 0.5 * Math.cos((t - 0.45) * 14));
+const c10: Shot = { id: "c10", blur: 2.5, focus: 2.4, drift: [1.0, 1.05, -10, 0],
+  actors: [{ o: YOUNG, h: 1.48, at: () => C10AT, sharp: true, talk: (t) => talkOf(["w13"], t + 37.9),
+    f: (t) => { const u = ease((t - 0.25) / 0.2), b = toDes(C10Y, [C10BELL[0], C10BELL[1]]), gy = b[1] + 200 + 70 * c10pull(t), v = ease((t - 0.2) / 0.25);
+      return stand({ expr: "shock", facing: 1, reachR: t < 0.2 ? [lerp(420, 440, ease(t / 0.2)), lerp(400, 330, ease(t / 0.2))] : [lerp(440, 400, v), lerp(330, 640, v)], reachL: [lerp(200, b[0], u), lerp(640, gy, u)], reachFront: false }); },
+    hold: (p, h, t, toD) => { if (t < 0.2) telescope(p, h[1], -60 + 40 * ease(t / 0.2));
+      const b = c10b(toD), hand = t < 0.45 ? null : h[0], end = b[1] + C10L + (hand ? hand[1] - (b[1] + 200) : 0);
+      const pts: P2[] = [b, [b[0], end]]; p.stroke(pts, 16, INK); p.stroke(pts, 9, "#c9b48a"); if (hand) fist(p, hand); },
+    fx: (p, t, toD) => { if (t < 0.45) return; const b = c10b(toD), u = ((t - 0.45) * 14 / Math.PI) % 2; if (u > 0.6 && u < 1.6) { const v = (u - 0.6); p.g.globalAlpha = Math.sin(Math.PI * v); for (const r of [90, 140]) p.arc(b[0], b[1] - 40, r + 40 * v, r + 40 * v, 200, 340, 9, "#ffe9a8"); p.g.globalAlpha = 1; } } },
     ...([[1.0, -0.6], [0.2, 0.2], [1.6, 0.6], [-0.4, -0.9]] as [number, number][]).map((q, i): Actor => ({ o: crew(190 + i), h: 1.65, at: () => q, rot: (t) => (t < 0.7 + 0.1 * i ? 80 : 80 * (1 - ease((t - 0.7 - 0.1 * i) / 0.15))),
       f: (t) => (t < 0.7 + 0.1 * i ? stand({ mode: "fall", expr: "smile_closed", facing: 1 }) : stand({ mode: "sit", expr: "shock", facing: 1 })) }))],
-  // (the telescope falls from where his hand let it go to the deck by his feet and lies there)
-  over: (g, t) => { if (t < 0.3) return; const a = toPic(C10Y, [420, 400]), u = clamp((t - 0.3) / 0.3), x = a[0] + 150 * u, y = lerp(a[1], C10Y.ft[1] + 10, u * u);
-    g.save(); g.translate(x, y); g.scale(C10Y.k, C10Y.k); telescope(new Pen(g), [0, 0], 140 + 130 * ease(u)); g.restore(); } };
+  // (he tosses the telescope aside: it flies out of the picture to the right, turning; it never lies cut by the picture's edge)
+  over: (g, t) => { if (t < 0.2 || t > 0.6) return; const a = toPic(C10Y, [440, 330]), u = (t - 0.2) / 0.3, x = a[0] + 700 * u, y = a[1] - 300 * u + 500 * u * u;
+    g.save(); g.translate(x, y); g.scale(C10Y.k, C10Y.k); telescope(new Pen(g), [0, 0], -20 + 400 * u); g.restore(); } };
 
 // ---- c11 (39.7-41.6): low: Roberts pulls down his hat brim, sets his teacup on the rail beside him, draws his cutlass ----
 // (the cup goes from his left hand onto the rail where his hand puts it, the same size; the right hand from the brim down, then to the hilt
@@ -307,16 +337,16 @@ const c10: Shot = { id: "c10", blur: 2.5, focus: 2.4, drift: [1.04, 1.1, 0, 10],
 const C11R = frameOf("c11", 1.2, -1.65, 1.86), C11RAIL = proj("c11", [1.3, -2.2, 0.8]), C11CUP: P2 = toDes(C11R, [C11RAIL[0], C11RAIL[1]]);
 const c11: Shot = { id: "c11", blur: 2, focus: 1.8, drift: [1.0, 1.08, 0, 30],
   actors: [{ o: ROBERTS, h: 1.86, at: still(1.2, -1.65), sharp: true, f: (t) => { const put = ease((t - 0.5) / 0.35), back = ease((t - 0.95) / 0.3), down = ease((t - 0.5) / 0.3), draw = ease((t - 1.1) / 0.35);
-      return stand({ facing: -1, expr: "stern", headTilt: t < 0.5 ? 8 : 0,
+      return stand({ facing: -1, expr: "stern", headTilt: 8 * (1 - ease((t - 0.42) / 0.3)),
         reachR: t < 1.1 ? [lerp(455, 470, down), lerp(265, 620, down)] : [lerp(470, 520, draw), lerp(620, 300, draw)],
-        reachL: t < 0.95 ? [lerp(230, C11CUP[0], put), lerp(640, C11CUP[1], put)] : [lerp(C11CUP[0], 220, back), lerp(C11CUP[1], 650, back)], reachFront: true }); },
+        reachL: t < 0.95 ? [lerp(230, C11CUP[0], put), lerp(520, C11CUP[1], put)] : [lerp(C11CUP[0], 220, back), lerp(C11CUP[1], 650, back)], reachFront: true }); },
     hold: (p, h, t) => { if (t < 0.95) teacup(p, h[0]); if (t > 1.1) cutlass(p, h[1], lerp(150, 20, ease((t - 1.1) / 0.35))); } }],
   over: (g, t) => { if (t >= 0.95) { g.save(); g.translate(C11RAIL[0], C11RAIL[1]); g.scale(C11R.k, C11R.k); teacup(new Pen(g), [0, 0], 0); g.restore(); } } };
 
 // ---- c12 (41.6-42.7): the warship's broadside: flashes along her side, smoke, splashes in the sea; no hit seen ----
 const c12: Shot = { id: "c7", blur: 0.8, drift: [1.12, 1.18, 0, 40], actors: [],
   over: (g, t) => { for (let i = 0; i < 6; i++) { const a = 0.08 * i, u = (t - a) / 0.6, x = 250 + i * 110, y = 980; if (u <= 0) continue; if (u < 0.15) { g.save(); g.translate(x, y); const p = new Pen(g); g.scale(0.6, 0.6); fxBurstC(p, u / 0.15, "#fff0b0"); g.restore(); } smoke(g, x, y - 30 * u, Math.min(1, u), 70); }
-    for (let i = 0; i < 4; i++) { const u = (t - 0.35 - 0.1 * i) / 0.4; if (u > 0 && u < 1) { g.fillStyle = "rgba(240,248,255,0.85)"; g.beginPath(); g.ellipse(180 + i * 230, 1340, 50 * u, 160 * Math.sin(Math.PI * u), 0, 0, 7); g.fill(); } } } };
+    for (let i = 0; i < 4; i++) { const u = (t - 0.35 - 0.1 * i) / 0.4; if (u > 0 && u < 1) splash(g, 180 + i * 230, 1340, u); } } };
 
 // ---- c13 (42.7-43.8): Roberts' silhouette in the smoke; his teacup on the rail rattles and falls ----
 const c13: Shot = { id: "c11", blur: 3, focus: 1.8, drift: [1.08, 1.12, 0, 30],

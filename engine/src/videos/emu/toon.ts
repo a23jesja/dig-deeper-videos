@@ -693,7 +693,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.poly([[tcx - 5 * u, torsoBot - 0.385 * HH], [tcx + 5 * u, torsoBot - 0.385 * HH], [tcx + 5 * u, torsoBot - 0.275 * HH], [tcx - 5 * u, torsoBot - 0.275 * HH]], "#e2bb4c", 1.6 * u);
       }
       if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
-      for (let i = 0; i < (o.sir ? 0 : 4); i++) {
+      for (let i = 0; i < (o.sir || BACK ? 0 : 4); i++) {      // (no buttons on a back view: the reviewer 29 Nov)
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));

@@ -736,6 +736,35 @@
    "t1": 1.5
   },
   {
+   "id": "c9",
+   "light": "dawn",
+   "cam": {
+    "from": [
+     [
+      2.9,
+      0.9,
+      0.9
+     ],
+     [
+      2.9,
+      0.9,
+      0.9
+     ]
+    ],
+    "at": [
+     1.6,
+     -0.6,
+     1.05
+    ],
+    "lens": 18,
+    "fstop": 4,
+    "focus": "none"
+   },
+   "what": "a pirate wobbles and dives head first into the barrel: the c8 camera tipped up, room above the barrel's rim for the dive",
+   "t0": 0,
+   "t1": 1.5
+  },
+  {
    "id": "c10",
    "light": "dawn",
    "cam": {

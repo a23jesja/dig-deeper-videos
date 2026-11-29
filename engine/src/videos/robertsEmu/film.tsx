@@ -44,9 +44,9 @@ const crowdCalm = (id: string, places: [number, number][], base: number, hOf: (i
   return places.map((_, i) => { const poses = [0.1, 0.3, 0.5, 0.7, 0.85, 1].map((c) => handsOf(oOf(i), stand({ mode: "stand", cheer: c, facing: fOf(i) })));
     const side = (sd: 0 | 1) => all.some((Fj, j) => { if (j === i) return false; const near = Fj.ft[2] <= F[i].ft[2];
       return poses.some((hs) => { const hp = toPic(F[i], hs[sd]), sp = toPic(F[i], [300 + (sd ? 85 : -85), 450]);
-        if (near) { if (sd !== 1) return false; const c = toPic(Fj, [300, 270]); return Math.hypot(hp[0] - c[0], hp[1] - c[1]) < 118 * Fj.k; }      // (his mug hand hidden behind a nearer head)
-        const fc = toPic(Fj, [300, 300]), rf = 128 * Fj.k;      // (the face with its chin and beard) if (segDist(fc, sp, hp) < rf + 10 * F[i].k) return true;      // (the arm over a face behind)
-        if (sd !== 1) return false; const m = toPic(F[i], [hs[1][0] + 12, hs[1][1] - 22]); return Math.hypot(m[0] - fc[0], m[1] - fc[1]) < rf + 55 * F[i].k; }); });      // (the mug over it)
+        if (near) { const c = toPic(Fj, [300, 270]); return Math.hypot(hp[0] - c[0], hp[1] - c[1]) < 135 * Fj.k; }      // (a hand behind a nearer head: it would peek out with no arm, or its mug float)
+        const fc = toPic(Fj, [300, 300]), rf = 138 * Fj.k;      // (the face with its chin and beard) if (segDist(fc, sp, hp) < rf + 10 * F[i].k) return true;      // (the arm over a face behind)
+        const m = toPic(F[i], [hs[sd][0] + (sd ? 12 : -12), hs[sd][1] - 22]); return Math.hypot(m[0] - fc[0], m[1] - fc[1]) < rf + 62 * F[i].k; }); });      // (a mug in that hand over it)
     return { L: side(0), R: side(1) }; }); };
 /** a reveller's resting hands (where his arms hang), for the arm he keeps down */
 const restHands = (o: Parameters<typeof bodyFront>[1], facing: -1 | 1): P2[] => handsOf(o, stand({ mode: "stand", facing }));
@@ -99,7 +99,7 @@ const A4_PLACES = crowdPlaces(12, -2.5, 4.5, -1.6, 1.2, 31);
 const a4: Shot = { id: "a4", blur: 2, focus: 5, drift: [1.04, 1.1, 0, 0], capY: 1480,
   actors: A4_PLACES.map((q, i): Actor => ({ o: crew(60 + i), h: 1.6 + 0.25 * rnd(i, 9), at: () => q,
     f: (t) => { const n = A4_AT.filter((a) => t > a).length; return stand({ expr: n === 0 ? "grin" : n < 3 ? "pained" : "nervous", shrug: n > 0 ? clamp((t - A4_AT[n - 1]) * 8) : 0, headTilt: 4 * n, facing: rnd(i, 3) < 0.5 ? -1 : 1 }); } })),
-  under: (g, t) => { A4_LAMPS.forEach((L, j) => { const u = (t - A4_AT[j]) / 0.35; if (u <= 0 || u >= 1) return; const q = proj("a4", L); g.save(); g.globalAlpha = clamp(u / 0.15); g.translate(q[0], q[1]); const p = new Pen(g); g.scale(0.5, 0.5); fxPuffC(p, u); g.restore(); }); } };      // (behind the crew, fading in)
+  under: (g, t) => { A4_LAMPS.forEach((L, j) => { const u = (t - A4_AT[j]) / 0.35; if (u <= 0 || u >= 1) return; const q = proj("a4", L); g.save(); g.globalAlpha = clamp(u / 0.15); g.translate(q[0], q[1]); const p = new Pen(g); g.scale(0.32, 0.32); fxPuffC(p, u); g.restore(); }); } };      // (behind the crew, fading in, small)
 
 // ---- a5 (4.8-6.0): pitch black, only eyes: 30 pairs blinking and looking about ----
 const EYES = (() => { const out: { x: number; y: number; s: number; b: number }[] = [];      // (no two pairs overlap: each pair's box clear of the others)
@@ -130,8 +130,8 @@ const a7: Shot = { id: "a7", blur: 2.5, focus: 3.2, drift: [1.02, 1.06, 0, 0], c
     o: crew(70 + i), h: i ? 1.75 : 1.7, sharp: true,
     at: (t) => (t < 0.6 ? [lerp(s0[0], s1[0], ease(t / 0.6)), lerp(s0[1], s1[1], ease(t / 0.6))] : [lerp(s1[0], s2[0], ease((t - 0.6) / 0.2)), lerp(s1[1], s2[1], ease((t - 0.6) / 0.2))]),
     lift: (t) => (t > 0.62 && t < 0.82 ? 0.1 * Math.sin(((t - 0.62) / 0.2) * Math.PI) : 0),
-    f: (t) => (t < 0.6 ? stand({ mode: "march", phase: t * 3, expr: "nervous", facing: fc, reachR: i ? undefined : [470, 520] }) : stand({ mode: t < 0.68 ? "stand" : "sit", expr: t < 0.75 ? "shock" : "dazed", facing: fc })),
-    hold: (p, h, t) => { if (!i && t < 0.6) mug(p, h[1], 0, true, 0.7); }, fx: (p, t) => { if (t > 0.8) { p.g.save(); p.g.translate(0, 300); fxStars(p, (t - 0.8) * 2); p.g.restore(); } } })),
+    f: (t) => (t < 0.6 ? stand({ mode: "march", phase: t * 3, expr: "nervous", facing: fc, reachR: i ? undefined : [470, 520] }) : stand({ mode: "sit", sitK: ease((t - 0.62) / 0.2), expr: t < 0.75 ? "shock" : "dazed", facing: fc })),
+    hold: (p, h, t) => { if (!i && t < 0.6) mug(p, h[1], 0, true, 0.7); }, fx: (p, t) => { if (t > 0.8) { p.g.save(); p.g.globalAlpha = clamp((t - 0.8) / 0.12); p.g.translate(0, 300); fxStars(p, (t - 0.8) * 2); p.g.restore(); } } })),
   under: (g, t) => { if (t > 0.6 && t < 0.75) { const a = proj("a7", [-2.7, 0.75, 1.1]); g.save(); g.translate(a[0], a[1]); const p = new Pen(g); g.scale(0.42, 0.42); fxBurstC(p, (t - 0.6) / 0.15); g.restore(); } },      // (behind them)
   over: (g, t) => { if (t < 0.6) return; const u = clamp((t - 0.6) / 0.8), a = proj("a7", [-2.7, 0.75, 1.1]), x = a[0] + 30 * u, y = a[1] - 1050 * u;
     g.save(); g.translate(x, y); g.rotate(u * 9); g.scale(0.9, 0.9); mug(new Pen(g), [0, 0], 0, false, 0.9); g.restore(); } };
@@ -148,7 +148,7 @@ const b1: Shot = { id: "b1", blur: 9, drift: [1.0, 1.05, 0, 0], tint: "rgba(8,14
 const b2: Shot = { id: "b2", blur: 2.5, focus: 2.8, drift: [1.0, 1.06, 0, -15], capY: 1560, tint: "rgba(8,14,40,0.15)", moon: true,
   actors: [{ o: ROBERTS, h: 1.86, at: still(-2.6, 1.75), lift: () => 0.81, sharp: true, f: (t) => stand({ facing: -1, expr: "stern", point: 1, headTilt: 8 * Math.sin(t * 6) * (t < 0.6 ? 1 : 0) }) },
     ...([[-2.12, 0.75], [-1.8, 1.6]] as [number, number][]).map((q, i): Actor => ({ o: crew(80 + i), h: 1.7, at: () => q, sharp: true,
-      f: (t) => stand({ expr: "nervous", shrug: clamp(t * 3 - i * 0.3), headTilt: 10, facing: q[0] < -2 ? 1 : -1 }), rot: (t) => (q[0] < -2 ? -8 : 8) * clamp(t * 3 - i * 0.3) }))] };
+      f: (t) => stand({ expr: "nervous", shrug: Math.max(0.03, clamp(t * 3 - i * 0.3)), headTilt: 10, facing: q[0] < -2 ? 1 : -1 }), rot: (t) => (q[0] < -2 ? -8 : 8) * clamp(t * 3 - i * 0.3) }))] };
 
 // ---- b3/b4 (11.7-14.0): close: Roberts pours tea, little finger out; blows on it and smiles; behind him the rum pirate grimaces ----
 // (the teapot's spout toward the cup and a short stream from it into the cup; both hands on their arms in front of him (the reviewer 28 Nov:
@@ -174,14 +174,14 @@ const climber = (o: typeof RUM, h: number, delay: number, x: number, out: [numbe
   hold: (p, h, t) => { if (mugIn) { mug(p, [h[1][0] - 48, h[1][1] + 28], 0, true, 0.5); fist(p, h[1]); } } });
 const b5: Shot = { id: "b5", blur: 2, focus: 2.6, drift: [1.0, 1.05, 0, 0], capY: 1600, tint: "rgba(8,14,40,0.15)", moon: true,
   actors: [climber(RUM, 1.62, 0.05, -1.75, [-3.05, 0.15], true, "grin"), climber(crew(90), 1.7, 0.75, -1.65, [-2.25, 0.9], true, "laugh", 0), climber(crew(91), 1.65, 1.25, -1.45, [-2.6, 0.9], false, "grin")],
-  under: (g, t) => { if (t < 0.25) { g.save(); const q = proj("b5", [-1.7, -0.05, 0.3]); g.translate(q[0], q[1]); const p = new Pen(g); g.scale(0.8, 0.8); fxBurstC(p, t / 0.25); g.restore(); } } };      // (behind the climber)
+  under: (g, t) => { if (t < 0.25) { g.save(); g.globalAlpha = 1 - clamp((t - 0.15) / 0.1); const q = proj("b5", [-1.7, -0.05, 1.0]); g.translate(q[0], q[1]); const p = new Pen(g); g.scale(0.5, 0.5); fxBurstC(p, t / 0.25); g.restore(); } } };      // (behind the climber)
 
 // ---- b6 (15.6-17.2): out on the moonlit deck they stumble; one sits down hard on his backside ----
 // (the one who sits down is to the left of the rum pirate's path, his face never behind him; his stars round his own head (the reviewer 28 Nov))
 const b6: Shot = { id: "b6", blur: 2, focus: 2.6, drift: [1.05, 1.0, 0, 0], capY: 1600, tint: "rgba(8,14,40,0.15)", moon: true,
   actors: [{ o: RUM, h: 1.62, at: (t) => [lerp(-1.0, -0.4, t / 1.6), lerp(0.9, 0.5, t / 1.6)], rot: (t) => 10 * Math.sin(t * 7), sharp: true, f: (t) => stand({ mode: "march", phase: t * 2.5, expr: "grin", facing: 1, reachR: [470, 560], reachFront: false }), hold: (p, h) => { mug(p, [h[1][0] - 48, h[1][1] + 28], 0, true, 0.5); fist(p, h[1]); } },
     { o: crew(90), h: 1.7, at: (t) => [lerp(-1.6, -1.95, ease(t / 0.6)), lerp(1.15, 0.95, ease(t / 0.6))], sharp: true, lift: (t) => (t > 0.6 && t < 0.8 ? 0.15 * Math.sin(((t - 0.6) / 0.2) * Math.PI) : 0),
-      f: (t) => (t < 0.6 ? stand({ mode: "march", phase: t * 3, expr: "laugh", facing: -1 }) : stand({ mode: "sit", expr: t < 0.9 ? "shock" : "dazed", facing: -1 })), fx: (p, t) => { if (t > 0.8) { p.g.save(); p.g.translate(0, 300); fxStars(p, (t - 0.8) * 1.5); p.g.restore(); } } },
+      f: (t) => (t < 0.6 ? stand({ mode: "march", phase: t * 3, expr: "laugh", facing: -1 }) : stand({ mode: "sit", sitK: ease((t - 0.6) / 0.2), expr: t < 0.9 ? "shock" : "dazed", facing: -1 })), fx: (p, t) => { if (t > 0.8) { p.g.save(); p.g.globalAlpha = clamp((t - 0.8) / 0.12); p.g.translate(0, 300); fxStars(p, (t - 0.8) * 1.5); p.g.restore(); } } },
     { o: crew(91), h: 1.65, at: (t) => [lerp(-2.78, -2.88, t / 1.6), lerp(0.36, 0.3, t / 1.6)], rot: (t) => -7 * Math.sin(t * 5 + 1), sharp: true, f: (t) => stand({ mode: "march", phase: t * 2.2, expr: "grin", facing: -1 }) }] };
 
 // ---- b7 (17.2-18.9): the gunner pours from his bottle into the rum pirate's mug, rum splashing; the young pirate tired behind, no mug ----
@@ -211,7 +211,7 @@ const b9: Shot = { id: "b3", blur: 3, focus: 1.8, drift: [1.04, 1.1, 0, -20], ca
 const b10: Shot = { id: "b3", blur: 3, focus: 1.8, drift: [1.06, 1.02, 0, 0], capY: 1600, tint: "rgba(8,14,40,0.12)", moon: true,
   actors: [{ o: ROBERTS, h: 1.86, at: still(-0.8, -1.5), sharp: true, f: () => stand({ facing: 1, expr: "stern", look: 0.6, reachR: [420, 640] }), hold: (p, h, t) => hourglass(p, h[1], 180 * ease(t / 0.4), clamp((t - 0.4) / 1.0)) },
     { o: crew(92), h: 1.7, at: still(-1.95, -1.65), f: (t) => stand({ facing: t < 0.6 ? 1 : -1, expr: "grin", look: t < 0.6 ? 0.8 : -0.8 }) },
-    { o: crew(93), h: 1.66, at: still(-2.5, -1.62), f: (t) => stand({ facing: t < 0.7 ? -1 : 1, expr: "grin", look: t < 0.7 ? -0.8 : 0.8 }) }] };
+    { o: crew(93), h: 1.66, at: still(-2.42, -1.78), f: (t) => stand({ facing: t < 0.7 ? -1 : 1, expr: "grin", look: t < 0.7 ? -0.8 : 0.8 }) }] };
 
 // ---- b11 (23.3-24.3): smash cut: the moonlit deck partying wilder than before ----
 // (a slow push in; the jig's bounce smooth, not a hard knock at the bottom of each hop (the reviewer 28 Nov: the zoom jumped))

@@ -78,7 +78,7 @@ export type { Actor };
 
 /** a teapot held at h, tipped by a degrees (pouring from its spout to the left of the hand) */
 export const teapot = (p: Pen, h: P2, a = 0, flip = 1) => { const g = p.g; g.save(); g.translate(h[0], h[1] - 20); g.rotate((a * Math.PI) / 180); g.scale(0.62 * flip, 0.62);
-  p.poly([[-66, -10], [-96, -40], [-104, -36], [-74, 6]], "#f2efe6", 5); p.ell(0, 0, 56, 46, "#f2efe6", 6); p.ell(0, -46, 30, 9, "#f2efe6", 5); p.ell(0, -56, 9, 7, "#c42a2e", 4);
+  p.poly([[-48, -14], [-96, -40], [-104, -36], [-52, 10]], "#f2efe6", 5); p.ell(0, 0, 56, 46, "#f2efe6", 6); p.ell(0, -46, 30, 9, "#f2efe6", 5); p.ell(0, -56, 9, 7, "#c42a2e", 4);
   p.arc(58, 0, 24, 28, -80, 80, 7, "#f2efe6"); p.stroke([[-40, 8], [40, 8]], 5, "#c42a2e"); g.restore(); };
 /** the articles: a parchment unrolled to u (0-1) between two rolls, its title and lines; (cx, cy) its middle, w its width in px */
 export const articles = (g: CanvasRenderingContext2D, cx: number, cy: number, w: number, u: number, mark: number) => { const hw = (w / 2) * Math.max(0.04, u), h = w * 1.25;

@@ -51,16 +51,16 @@ export const chart = (g: CanvasRenderingContext2D, cx: number, cy: number, w: nu
   g.fillStyle = "#d9c48a"; g.lineWidth = 6; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(sd * (w / 2 - 14), -h / 2 + 14); g.lineTo(sd * w * 0.06, -h / 2 + 14); g.quadraticCurveTo(sd * w * 0.28, -h * 0.1, sd * w * 0.1, h * 0.06); g.lineTo(sd * w * 0.36, h * 0.12); g.lineTo(sd * (w / 2 - 14), h * 0.1); g.closePath(); g.fill(); g.stroke(); }
   for (let i = 0; i < 9; i++) { g.fillStyle = "#f6f2e6"; g.fillRect(-w * 0.04 - 40 + (i % 3) * 30, -h * 0.4 + Math.floor(i / 3) * 26, 22, 18); g.strokeRect(-w * 0.04 - 40 + (i % 3) * 30, -h * 0.4 + Math.floor(i / 3) * 26, 22, 18); }
   g.fillStyle = "#3a2414"; g.textAlign = "center"; g.font = `900 ${Math.round(w * 0.075)}px Georgia, serif`; g.fillText("CHARLES TOWN", 0, -h * 0.43 + w * 0.32);
-  g.font = `900 ${Math.round(w * 0.07)}px Georgia, serif`; g.fillText("MAY 1718", w * 0.28, h * 0.44);
+  g.font = `900 ${Math.round(w * 0.07)}px Georgia, serif`; g.fillText("MAY 1718", w * 0.27, -h * 0.44);
   g.strokeStyle = "rgba(40,60,90,0.5)"; g.lineWidth = 4; g.setLineDash([12, 10]); g.beginPath(); g.moveTo(-w * 0.42, h * 0.2); g.lineTo(w * 0.42, h * 0.2); g.stroke(); g.setLineDash([]);
   for (const [tx, ty] of tokens) { g.save(); g.translate(tx * w, ty * h); g.fillStyle = "#1d1a20"; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(-34, 0); g.lineTo(34, 0); g.lineTo(24, 18); g.lineTo(-24, 18); g.closePath(); g.fill(); g.stroke();
     g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -46); g.stroke(); g.fillStyle = "#1d1a20"; g.beginPath(); g.moveTo(0, -46); g.lineTo(26, -38); g.lineTo(0, -28); g.closePath(); g.fill(); g.stroke(); g.restore(); }
   if (hand) sleeveHand(g, [hand[0] * w, hand[1] * h], 1200);
   g.restore(); };
 /** Blackbeard's hand from below the picture: his dark coat sleeve with a turned-back cuff, and the toon's round hand (an ink ring, skin) at h */
-export const sleeveHand = (g: CanvasRenderingContext2D, h: P2, len: number) => { const p = new Pen(g);
+export const sleeveHand = (g: CanvasRenderingContext2D, h0: P2, len: number, ang = -28) => { const p = new Pen(g), h: P2 = [0, 0]; g.save(); g.translate(h0[0], h0[1]); g.rotate((ang * Math.PI) / 180);      // (the forearm comes in from the lower right, at an angle: an arm, not a post)
   p.poly([[h[0] - 95, h[1] + len], [h[0] - 70, h[1] + 70], [h[0] + 70, h[1] + 70], [h[0] + 105, h[1] + len]], "#34303a", 9);
-  p.poly([[h[0] - 78, h[1] + 120], [h[0] - 70, h[1] + 52], [h[0] + 72, h[1] + 52], [h[0] + 82, h[1] + 120]], "#4a4452", 8); p.ell(h[0], h[1], 58, 52, "#ffdcbc", 9); };
+  p.poly([[h[0] - 78, h[1] + 120], [h[0] - 70, h[1] + 52], [h[0] + 72, h[1] + 52], [h[0] + 82, h[1] + 120]], "#4a4452", 8); p.ell(h[0], h[1], 58, 52, "#ffdcbc", 9); g.restore(); };
 /** a little slate board nailed to the mast (c: its centre), with n day marks chalked, the last one drawn up to u */
 export const slate = (g: CanvasRenderingContext2D, c: P2, w: number, n: number, u: number) => { const h = w * 0.62; g.save(); g.translate(c[0], c[1]); g.fillStyle = "#2a2e2c"; g.strokeStyle = "#7a5a32"; g.lineWidth = w * 0.06; g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.fill(); g.stroke();
   g.strokeStyle = INK; g.lineWidth = 5; g.strokeRect(-w / 2 - w * 0.03, -h / 2 - w * 0.03, w * 1.06, h + w * 0.06);
@@ -81,29 +81,33 @@ export const note = (g: CanvasRenderingContext2D, cx: number, cy: number, w: num
   g.save(); g.translate(cx, cy); g.fillStyle = PAPER; g.strokeStyle = INK; g.lineWidth = Math.max(4, w * 0.02); g.beginPath(); g.rect(-hw, -hh, w, 2 * hh); g.fill(); g.stroke();
   for (const sy of [-1, 1]) { g.fillStyle = "#e2d0a6"; g.beginPath(); g.ellipse(0, sy * hh, hw + w * 0.02, w * 0.045, 0, 0, 7); g.fill(); g.stroke(); }
   if (u > 0.6) { g.save(); g.beginPath(); g.rect(-hw, -hh, w, 2 * hh); g.clip(); g.globalAlpha = Math.min(1, (u - 0.6) / 0.3); g.fillStyle = "#2a1a10"; g.textAlign = "center"; g.font = `900 ${Math.round(w * 0.1)}px Georgia, serif`;
-    const lines = ["ONE CHEST", "OF", "MEDICINES"], total = lines.join("").length; let left = Math.round(total * ink);
-    lines.forEach((l, i) => { const show = l.slice(0, Math.max(0, Math.min(l.length, left))); left -= l.length; g.fillText(show, 0, -w * 0.12 + i * w * 0.13); });
+    g.textAlign = "left"; const lines = NOTE_LINES, total = lines.join("").length; let left = Math.round(total * ink);
+    lines.forEach((l, i) => { const show = l.slice(0, Math.max(0, Math.min(l.length, left))); left -= l.length; g.fillText(show, -g.measureText(l).width / 2, -w * 0.12 + i * w * 0.13); });
     if (sealed) { g.fillStyle = "#b8262c"; g.beginPath(); g.arc(w * 0.32, w * 0.22, w * 0.06, 0, 7); g.fill(); g.lineWidth = 4; g.stroke(); } g.restore(); }
   g.restore(); };
+export const NOTE_LINES = ["ONE CHEST", "OF", "MEDICINES"];
+/** the pen's point after the first n letters of line i of the note (w wide), from the note's middle */
+export const noteNib = (g: CanvasRenderingContext2D, w: number, i: number, n: number): P2 => { g.save(); g.font = `900 ${Math.round(w * 0.1)}px Georgia, serif`;
+  const l = NOTE_LINES[i], x0 = -g.measureText(l).width / 2, x = x0 + g.measureText(l.slice(0, n)).width; g.restore(); return [x, -w * 0.12 + i * w * 0.13]; };
 /** a quill held at h (its nib at h), the feather up and back */
 export const quill = (p: Pen, h: P2, a = 0, s = 1) => rot(p, h, a, s, () => { p.poly([[0, 0], [6, -20], [40, -150], [20, -170], [-4, -30]], "#f4f2ea", 5); p.stroke([[0, 0], [30, -160]], 4, "#b8b2a2"); });
 /** a seal stamp (a turned handle and a brass foot) held at h */
 export const stamp = (p: Pen, h: P2, s = 1) => rot(p, h, 0, s, () => { p.poly([[-18, 10], [18, 10], [14, -10], [-14, -10]], GOLD, 5); p.ell(0, -50, 16, 40, "#6a3a1a", 5); });
 /** the medicine chest: wooden, iron bands, the green leaf on its front; base centre c, w wide; lid open 0-1; bottles inside shown when open */
 export const medChest = (g: CanvasRenderingContext2D, c: P2, w: number, open: number, leaf = true) => { const h = w * 0.55, p = new Pen(g); g.save(); g.translate(c[0], c[1]);
-  if (open > 0.05) { const lh = h * 0.55 * open; p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * 0.96, -h - lh], [-w / 2 * 0.96, -h - lh]], WOOD_D, 7);
-    for (let i = 0; i < 5; i++) { const x = -w * 0.36 + i * w * 0.18; p.poly([[x - w * 0.06, -h + 4], [x + w * 0.06, -h + 4], [x + w * 0.05, -h - w * 0.12], [x - w * 0.05, -h - w * 0.12]], i % 2 ? "#3f7a5a" : "#7a4a2a", 5); p.poly([[x - w * 0.025, -h - w * 0.12], [x + w * 0.025, -h - w * 0.12], [x + w * 0.025, -h - w * 0.17], [x - w * 0.025, -h - w * 0.17]], "#c9a06a", 4); } }
+  { const lh = h * (0.3 + 0.35 * open); p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * (1 - 0.04 * open), -h - lh], [-w / 2 * (1 - 0.04 * open), -h - lh]], open > 0.5 ? WOOD_D : WOOD, 7); }      // (the lid: a slab on top, turning up behind as it opens)
+  if (open > 0.3) { g.save(); g.globalAlpha = Math.min(1, (open - 0.3) / 0.4); for (let i = 0; i < 5; i++) { const x = -w * 0.36 + i * w * 0.18, b = -h + 4, tp = -h - w * 0.12 * Math.min(1, (open - 0.3) / 0.4);
+    p.poly([[x - w * 0.06, b], [x + w * 0.06, b], [x + w * 0.05, tp], [x - w * 0.05, tp]], i % 2 ? "#3f7a5a" : "#7a4a2a", 5); p.poly([[x - w * 0.025, tp], [x + w * 0.025, tp], [x + w * 0.025, tp - w * 0.05], [x - w * 0.025, tp - w * 0.05]], "#c9a06a", 4); } g.restore(); }
   p.poly([[-w / 2, 0], [w / 2, 0], [w / 2, -h], [-w / 2, -h]], WOOD, 8); for (const x of [-0.32, 0.32]) p.poly([[x * w - w * 0.04, 0], [x * w + w * 0.04, 0], [x * w + w * 0.04, -h], [x * w - w * 0.04, -h]], IRON, 5);
-  if (open <= 0.05) { p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * 0.94, -h - h * 0.3], [-w / 2 * 0.94, -h - h * 0.3]], WOOD, 8); }
   if (leaf) { g.fillStyle = "#f4ecd6"; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.arc(0, -h * 0.5, w * 0.13, 0, 7); g.fill(); g.stroke(); leafMark(p, 0, -h * 0.5, w * 0.1); }
   g.restore(); };
 /** a small iron strongbox: base centre c, w wide, lid open 0-1, coins and a gold watch inside */
 export const strongbox = (g: CanvasRenderingContext2D, c: P2, w: number, open: number, t: number) => { const h = w * 0.5, p = new Pen(g); g.save(); g.translate(c[0], c[1]);
-  if (open > 0.05) { p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * 0.95, -h - h * 0.8 * open], [-w / 2 * 0.95, -h - h * 0.8 * open]], "#3a3a44", 7);
+  p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * 0.95, -h - h * (0.25 + 0.55 * open)], [-w / 2 * 0.95, -h - h * (0.25 + 0.55 * open)]], open > 0.5 ? "#3a3a44" : "#55555f", 7);      // (the lid turning up)
+  if (open > 0.3) { g.save(); g.globalAlpha = Math.min(1, (open - 0.3) / 0.4);
     for (let i = 0; i < 7; i++) p.ell(-w * 0.32 + i * w * 0.1, -h - 4 - (i % 2) * 10, w * 0.06, w * 0.03, GOLD, 4); p.ell(w * 0.18, -h - 18, w * 0.08, w * 0.08, GOLD, 5); p.ell(w * 0.18, -h - 18, w * 0.055, w * 0.055, "#fbf6e6", 3);
-    const gl = Math.max(0, Math.sin(t * 9)); if (gl > 0.3) { g.save(); g.globalAlpha = gl; p.stroke([[-w * 0.1, -h - 60], [-w * 0.1, -h - 20]], 4, "#fff6c8"); p.stroke([[-w * 0.1 - 20, -h - 40], [-w * 0.1 + 20, -h - 40]], 4, "#fff6c8"); g.restore(); } }
+    const gl = Math.max(0, Math.sin(t * 9)); if (gl > 0.3) { g.globalAlpha *= gl; p.stroke([[-w * 0.1, -h - 60], [-w * 0.1, -h - 20]], 4, "#fff6c8"); p.stroke([[-w * 0.1 - 20, -h - 40], [-w * 0.1 + 20, -h - 40]], 4, "#fff6c8"); } g.restore(); }
   p.poly([[-w / 2, 0], [w / 2, 0], [w / 2, -h], [-w / 2, -h]], "#55555f", 8); p.poly([[-w * 0.08, -h * 0.75], [w * 0.08, -h * 0.75], [w * 0.08, -h * 0.4], [-w * 0.08, -h * 0.4]], GOLD, 4);
-  if (open <= 0.05) p.poly([[-w / 2, -h], [w / 2, -h], [w / 2 * 0.95, -h - h * 0.25], [-w / 2 * 0.95, -h - h * 0.25]], "#55555f", 8);
   g.restore(); };
 /** a gold coin held at h, a glint at times */
 export const coin = (p: Pen, h: P2, t: number) => { p.ell(h[0], h[1] - 30, 22, 22, GOLD, 5); p.ell(h[0], h[1] - 30, 12, 12, null, 3); const gl = Math.max(0, Math.sin(t * 7)); if (gl > 0.4) { p.g.save(); p.g.globalAlpha = gl; p.stroke([[h[0] + 10, h[1] - 80], [h[0] + 10, h[1] - 40]], 4, "#fff6c8"); p.stroke([[h[0] - 10, h[1] - 60], [h[0] + 30, h[1] - 60]], 4, "#fff6c8"); p.g.restore(); } };
@@ -113,7 +117,9 @@ export const sack = (p: Pen, c: P2, s = 1) => rot(p, c, 0, s, () => { p.poly([[-
 export const keg = (p: Pen, c: P2, s = 1) => rot(p, c, 0, s, () => { p.poly([[-34, -46], [34, -46], [42, 0], [34, 46], [-34, 46], [-42, 0]], WOOD, 6); for (const y of [-26, 26]) p.stroke([[-38, y], [38, y]], 7, IRON); });
 /** a broad plumed hat (black felt, a white plume): its brim's middle at c, w wide, tipped a degrees */
 export const plumedHat = (g: CanvasRenderingContext2D, c: P2, w: number, a = 0) => { const p = new Pen(g); g.save(); g.translate(c[0], c[1]); g.rotate((a * Math.PI) / 180);
-  p.poly([[w * 0.1, -w * 0.18], [w * 0.36, -w * 0.62], [w * 0.62, -w * 0.5], [w * 0.4, -w * 0.12]], "#f6f4ee", 5);
+  { const P: P2[] = []; for (let i = 0; i <= 10; i++) { const v = i / 10; P.push([w * (0.1 + 0.42 * v) + Math.sin(v * 3) * w * 0.04, -w * (0.16 + 0.5 * v) - Math.sin(v * Math.PI) * w * 0.1]); }      // (a curling white plume: its two edges and its vanes)
+    const L = P.map(([x, y], i): P2 => [x - w * 0.09 * Math.sin((i / 10) * Math.PI), y - w * 0.04]), Rr = P.map(([x, y], i): P2 => [x + w * 0.09 * Math.sin((i / 10) * Math.PI), y + w * 0.06]);
+    p.poly([...L, ...Rr.reverse()], "#f6f4ee", 5); for (let i = 2; i < 10; i += 2) p.stroke([L[i], P[i]], 3, "#c9c5bb"); p.stroke(P, 3, "#bdb8ac"); }
   p.ell(0, -w * 0.18, w * 0.3, w * 0.22, "#2a2630", 6); p.ell(0, 0, w / 2, w * 0.1, "#2a2630", 6); p.stroke([[-w * 0.28, -w * 0.06], [w * 0.28, -w * 0.06]], 6, "#c9a23a"); g.restore(); };
 /** a cutlass from its grip at h, along angle a; out 0-1 how much of the blade shows (half-drawn from a scabbard at the hip) */
 export const cutlass = (p: Pen, h: P2, a: number, out = 1) => rot(p, h, a, 1, () => { const L = 230 * out; p.poly([[-6, -10], [6, -10], [16, -10 - L * 0.85], [-2, -10 - L], [-8, -10 - L * 0.85]], "#d8dde2", 6); p.poly([[-26, -10], [26, -10], [26, 4], [-26, 4]], GOLD, 5); p.poly([[-8, 4], [8, 4], [8, 40], [-8, 40]], "#3a2a1a", 4); });

@@ -176,9 +176,9 @@ const s11: Shot = { id: "s11", blur: 2, focus: 1.3, drift: [1.0, 1.06, 0, 0],
 const s12: Shot = { id: "s12", blur: 1.5, focus: 2.6, drift: [1.0, 1.05, 0, 0],
   actors: [
     { o: SAILOR1, h: 1.72, seed: 53, sharp: true, at: still(-1.42, 1.62), f: (t) => stand({ facing: 1, expr: "nervous", reachL: [140, 10 + 10 * Math.sin(t * 8)], reachR: [460, 10 + 10 * Math.sin(t * 8 + 1)] }) },
-    { o: SAILOR2, h: 1.7, seed: 67, sharp: true, at: still(-0.49, 0.92), f: (t) => stand({ facing: 1, expr: "shock", reachL: [170, 0 + 10 * Math.sin(t * 7)], reachR: [430, 0 + 10 * Math.sin(t * 7 + 2)] }) },
+    { o: SAILOR2, h: 1.7, seed: 67, sharp: true, at: still(-0.49, 0.92), f: (t) => stand({ facing: 1, expr: "shock", reachL: [215, 0 + 10 * Math.sin(t * 7)], reachR: [385, 0 + 10 * Math.sin(t * 7 + 2)] }) },
     PAS(still(-1.15, 1.1), (t) => stand({ facing: 1, expr: "nervous", look: t > 0.6 ? 1 : 0, reachL: [150, 40 + 10 * Math.sin(t * 9)], reachR: [450, 40 + 10 * Math.sin(t * 9 + 1)] })),
-    BB(still(0.05, 0.55), (t) => stand({ facing: -1, expr: "stern", look: -1, headTilt: lerp(0, -8, ease(t / 0.6)) }), { rot: (t) => -5 * ease(t / 0.6) }),
+    BB(still(0.05, 0.55), (t) => stand({ facing: -1, expr: "stern", look: -1 + 0.4 * Math.sin(t * 5), headTilt: lerp(0, -3, ease(t / 0.6)) })),      /* (he looks them up and down: his eyes, no lean into the sailor's arm) */
   ] };
 
 // ---- s13 (14.2-15.5): "... held them for ransom.": the passenger sits down hard on a coil of rope; his wig slips over one eye; he pushes it back ----
@@ -265,13 +265,13 @@ const s17: Shot = { id: "s17", blur: 1.5, focus: 1.2, drift: [1.0, 1.08, 0, 30],
     { talk: (t) => talkOf(["d8"], t + 20.35), hold: (p, h) => govNote(p, h, 1) })], over: desk("s17") };
 
 /** the scabbard's mouth at his right hip (design space): the scabbard hangs from it down and back; the blade shows only between the hilt and the mouth */
-const S18M: P2 = [440, 700];
-const s18Draw = (p: Pen, hd: P2) => { const tip: P2 = [S18M[0] + 20, S18M[1] + 210]; p.stroke([S18M, tip], 30, INK); p.stroke([S18M, tip], 22, "#4a2e1a"); p.dot(tip[0], tip[1], 14, GOLD);
+const S18M: P2 = [415, 610], S18AX: P2 = [0.25, 0.968];      // (the scabbard's axis, down and a little out; the hilt is drawn back along it: the blade stays straight)      // (at his right hip, just under the sash)
+const s18Draw = (p: Pen, hd: P2) => { const tip: P2 = [S18M[0] + S18AX[0] * 215, S18M[1] + S18AX[1] * 215]; p.stroke([[S18M[0] - 20, S18M[1] - 40], [S18M[0] + 4, S18M[1] + 30]], 14, "#2a1a10"); p.stroke([S18M, tip], 30, INK);      /* (a leather frog from the sash holds it) */ p.stroke([S18M, tip], 22, "#4a2e1a"); p.dot(tip[0], tip[1], 14, GOLD);
   const vx = S18M[0] - hd[0], vy = S18M[1] - hd[1], L = Math.hypot(vx, vy), ang = (Math.atan2(vx, -vy) * 180) / Math.PI; cutlass(p, hd, ang, Math.max(0.02, (L + 6) / 230)); p.ell(S18M[0], S18M[1], 18, 10, GOLD, 4); fist(p, hd); };      // (the scabbard, the drawn part of the blade, the brass mouth over its end, his fist on the hilt)
 // ---- s18 (21.4-22.6): "If it didn't come, he ...": low: Blackbeard half-draws his cutlass and glares at the town; the passenger beside him gulps ----
 const s18: Shot = { id: "s18", blur: 1.2, focus: 2.2, drift: [1.0, 1.05, 0, 0],
-  actors: [BB(still(-1.55, 0.95), (t) => stand({ facing: 1, expr: "stern", look: 1, reachR: mixP(S18M, [S18M[0] - 60, S18M[1] - 150], ease((t - 0.15) / 0.35)), reachFront: true }), { hold: (p, h) => { s18Draw(p, h[1]); } }),
-    PAS(still(-0.55, 1.35), (t) => stand({ facing: -1, expr: t > 0.5 && t < 0.75 ? "shock" : "nervous", look: -1, headTilt: t > 0.5 && t < 0.75 ? -6 : 0 }), { lift: (t) => (t > 0.5 && t < 0.75 ? 0.03 * Math.sin(Math.PI * (t - 0.5) / 0.25) : 0) })] };
+  actors: [BB(still(-1.55, 0.95), (t) => stand({ facing: 1, expr: "stern", look: 1, reachR: mixP(S18M, [S18M[0] - S18AX[0] * 150, S18M[1] - S18AX[1] * 150], ease((t - 0.15) / 0.35)), reachFront: true }), { hold: (p, h) => { s18Draw(p, h[1]); } }),
+    PAS(still(-0.55, 1.35), (t) => stand({ facing: -1, expr: t > 0.5 && t < 0.75 ? "shock" : "nervous", look: -1, headTilt: -6 * Math.sin(Math.PI * clamp((t - 0.45) / 0.35)) }), { lift: (t) => 0.03 * Math.sin(Math.PI * clamp((t - 0.5) / 0.25)) })] };
 
 // ---- s19 (22.6-23.85): "... threatened to kill them.": close: he lights a fresh slow match from a taper; it flares, the smoke rises over the hat ----
 const S19POSE = stand({ facing: -1, expr: "stern", look: -0.6 }), S19TIP = (): P2 => { const hd = headOf(BLACKBEARD, S19POSE); return hd.tips[0] ?? [150, 130]; };

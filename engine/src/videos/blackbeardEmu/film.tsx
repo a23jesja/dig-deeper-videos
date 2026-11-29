@@ -156,7 +156,7 @@ const s9: Shot = { id: "s9", blur: 0.8, focus: 60, drift: [1.0, 1.03, 0, 0], act
 
 // ---- s10 (11.15-11.9): "seized": grappling hooks fly over the merchant's rail alongside and the ropes go taut ----
 const S10P: [number, number][] = [[1.5, 1.55], [2.35, 1.45]];
-const S10T: P2[] = [[490, 935], [640, 940]];      // (the captured ship's gunwale in the plate, in the gap between the two)
+const S10T: P2[] = [[430, 845], [680, 850]];      // (the captured ship's gunwale in the plate, in the gap between the two)
 const S10T0 = [0.1, 0.2], S10UP: P2[] = [[540, 160], [60, 160]], S10WIND: P2[] = [[470, 330], [130, 330]], S10REST: P2[] = [[470, 560], [130, 560]];
 const s10Arm = (i: number, t: number): P2 => t < S10T0[i] ? mixP(S10WIND[i], S10UP[i], ease(t / S10T0[i])) : mixP(S10UP[i], S10REST[i], ease((t - S10T0[i] - 0.12) / 0.25));
 const s10: Shot = { id: "s10", blur: 1.5, focus: 2, drift: [1.0, 1.05, 0, 0],
@@ -223,7 +223,7 @@ const S15RAIL = (id: string) => proj(id, [0.8, -2.25, 0.8])[1];
 const railClip = (id: string) => (): P2[] => { const y = S15RAIL(id); return [[0, -200], [1080, -200], [1080, y], [0, y]]; };
 const netY = (t: number) => lerp(0.5, -1.4, ease((t - 0.32) / 0.65));
 /** the picture above the boat's near gunwale (a figure in the boat shows only above it) */
-const boatClip = (id: string) => (): P2[] => { const a = proj(id, [-2.0, -4.13, -0.98]), b = proj(id, [2.4, -4.13, -0.98]); return [[-200, -200], [1280, -200], [1280, b[1] + 10], [-200, a[1] + 10]]; };
+const boatClip = (id: string) => (): P2[] => { const a = proj(id, [-2.0, -4.13, -0.94]), b = proj(id, [2.4, -4.13, -0.94]); return [[-200, -200], [1280, -200], [1280, b[1] - 3], [-200, a[1] - 3]]; };      // (on the rim's top edge)
 const ROWER = (id: string): Actor => ({ o: hand(5), h: 1.68, seed: 151, sharp: true, at: still(-0.75, -3.45), lift: () => -1.17, floor: () => -1.17, clip: boatClip(id), f: (t) => ({ mode: "sit", light: L0, facing: 1, expr: "grin", look: Math.sin(t * 3), reachL: [200, 760], reachR: [400, 760], reachFront: true }),
   hold: (p, h) => { fist(p, h[0]); fist(p, h[1]); } });
 const netActor = (id: string, o: Outfit, seed: number, h: number, x: number, f: (t: number) => FrontOpts, lift: (t: number) => number, hold?: Actor["hold"]): Actor => ({ o, h, seed, sharp: true, at: still(x, -3.35), lift, floor: lift, f, hold, clip: () => boatClip(id)() });

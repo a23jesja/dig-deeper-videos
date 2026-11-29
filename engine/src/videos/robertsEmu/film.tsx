@@ -39,13 +39,13 @@ type Calm = { L: boolean; R: boolean };
 const segDist = (p: P2, a: P2, b: P2) => { const vx = b[0] - a[0], vy = b[1] - a[1], L = vx * vx + vy * vy || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L)); return Math.hypot(p[0] - a[0] - u * vx, p[1] - a[1] - u * vy); };
 /** per reveller and side: would that raised arm (shoulder to hand, sampled over its whole swing, read from the toon itself), or the mug in it,
  *  come over the face of anyone further back (crowd or named figure); would the mug hand hide behind a nearer head */
-const crowdCalm = (id: string, places: [number, number][], base: number, hOf: (i: number) => number, oOf: (i: number) => Parameters<typeof bodyFront>[1], fOf: (i: number) => -1 | 1, extra: [number, number, number][] = []): Calm[] => {
+const crowdCalm = (id: string, places: [number, number][], base: number, hOf: (i: number) => number, oOf: (i: number) => Parameters<typeof bodyFront>[1], fOf: (i: number) => -1 | 1, extra: [number, number, number][] = [], armTest = false): Calm[] => {      // (armTest: also keep down an arm that would cross a face behind; off for Roberts' approved crowds, which were drawn without it)
   const F = places.map((q, i) => frameOf(id, q[0], q[1], hOf(i))), E = extra.map((q) => frameOf(id, q[0], q[1], q[2])), all = [...F, ...E];
   return places.map((_, i) => { const poses = [0.1, 0.3, 0.5, 0.7, 0.85, 1].map((c) => handsOf(oOf(i), stand({ mode: "stand", cheer: c, facing: fOf(i) })));
     const side = (sd: 0 | 1) => all.some((Fj, j) => { if (j === i) return false; const near = Fj.ft[2] <= F[i].ft[2];
       return poses.some((hs) => { const hp = toPic(F[i], hs[sd]), sp = toPic(F[i], [300 + (sd ? 85 : -85), 450]);
         if (near) { const c = toPic(Fj, [300, 270]); return Math.hypot(hp[0] - c[0], hp[1] - c[1]) < 135 * Fj.k; }      // (a hand behind a nearer head: it would peek out with no arm, or its mug float)
-        const fc = toPic(Fj, [300, 300]), rf = 138 * Fj.k;      // (the face with its chin and beard) if (segDist(fc, sp, hp) < rf + 10 * F[i].k) return true;      // (the arm over a face behind)
+        const fc = toPic(Fj, [300, 300]), rf = 138 * Fj.k; /* (the face with its chin and beard) */ if (armTest && segDist(fc, sp, hp) < rf + 10 * F[i].k) return true; /* (the arm over a face behind) */
         const m = toPic(F[i], [hs[sd][0] + (sd ? 12 : -12), hs[sd][1] - 22]); return Math.hypot(m[0] - fc[0], m[1] - fc[1]) < rf + 62 * F[i].k; }); });      // (a mug in that hand over it)
     return { L: side(0), R: side(1) }; }); };
 /** a reveller's resting hands (where his arms hang), for the arm he keeps down */

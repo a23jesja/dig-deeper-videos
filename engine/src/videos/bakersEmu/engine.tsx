@@ -4,7 +4,7 @@
 // character his own face), the slow matches' smoke time, a shot may stand on another shot's plate.
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, getInputProps } from "remotion";
-import { Pen, bodyFront, setTalk, setMatchT, LAST_HANDS, LAST_ARMS, LAST_REST, curve, type Outfit, type FrontOpts } from "../emu/toon";
+import { Pen, bodyFront, setTalk, setMatchT, LAST_HANDS, LAST_ARMS, LAST_REST, LAST_HEAD, curve, type Outfit, type FrontOpts } from "../emu/toon";
 /** v13 measuring: with the render prop armlog, each figure's arms and each drawn hand are written to the console in picture px (no pixel changes) */
 const ARMLOG = (() => { try { return !!(getInputProps() as { armlog?: boolean }).armlog; } catch { return false; } })();
 let LOGCTX = { id: "", T: 0, sc: 1, dx: 0, dy: 0 };
@@ -36,7 +36,7 @@ export type Actor = {
   sharp?: boolean;                                                  // in focus whatever its depth
   clip?: (t: number) => P2[] | null;                                // the picture region it may show in (one climbing out of the hatch: above its near rim)
 };
-export type Shot = { id: string; actors: Actor[]; bright?: number; drift?: [number, number, number, number, number?, number?]; /* (scale from, to; pan x, y reached by the end; a fixed pan x, y) */ blur?: number; focus?: number; tint?: string; black?: boolean;
+export type Shot = { id: string; actors: Actor[]; bright?: number; /** the caption band's y, kept whatever the zones (Short 3) */ capForce?: number; drift?: [number, number, number, number, number?, number?]; /* (scale from, to; pan x, y reached by the end; a fixed pan x, y) */ blur?: number; focus?: number; tint?: string; black?: boolean;
   under?: (g: CanvasRenderingContext2D, t: number) => void; over?: (g: CanvasRenderingContext2D, t: number) => void; capY?: number;
   extraZones?: (t: number) => number[][];
   moon?: boolean;      // (a moonlit shot: each figure cooled a little and given a pale rim on the moon's side, the cloud session's point 8)      // (faces drawn in over(): the eyes in the dark, the parchment, the book)
@@ -59,6 +59,7 @@ const drawActor = (g: CanvasRenderingContext2D, id: string, a: Actor, t: number,
   const r = ((a.rot?.(t) ?? 0) * Math.PI) / 180, toD = (q: P2): P2 => { const dx = q[0] - ft[0], dy = q[1] - ft[1], c = Math.cos(-r), s = Math.sin(-r); return [(dx * c - dy * s) / k + 300, (dx * s + dy * c) / k + SOLE]; };
   const hands = LAST_HANDS.slice();
   if (ARMLOG) { const r0 = r, toC = (q: P2): [number, number] => { const ox = (q[0] - 300) * k, oy = (q[1] - SOLE) * k; return [ft[0] + ox * Math.cos(r0) - oy * Math.sin(r0), ft[1] + ox * Math.sin(r0) + oy * Math.cos(r0)]; };
+    { const hd = LAST_HEAD, w = Math.max(hd.a * 1.15, 140), box = [[300 - w, hd.y - hd.b * 1.15], [300 + w, hd.y - hd.b * 1.15], [300 + w, 985], [300 - w, 985]].map((q) => picOf(toC(q as P2))); console.log("ARMLOG " + JSON.stringify({ id: LOGCTX.id, T: LOGCTX.T, tag: "box" + (a.seed ?? 1), box: [Math.min(...box.map((q) => q[0])), Math.min(...box.map((q) => q[1])), Math.max(...box.map((q) => q[0])), Math.max(...box.map((q) => q[1]))], head: [picOf(toC([hd.x - hd.a, hd.y - hd.b]))[0], picOf(toC([hd.x - hd.a, hd.y - hd.b]))[1], picOf(toC([hd.x + hd.a, hd.y + hd.b]))[0], picOf(toC([hd.x + hd.a, hd.y + hd.b]))[1]] })); }
     console.log("ARMLOG " + JSON.stringify({ id: LOGCTX.id, T: LOGCTX.T, tag: "seed" + (a.seed ?? 1), arms: LAST_ARMS.map((A, i) => { const c = curve(A[0], A[1], A[2], 24).map(toC).map(picOf); let L = 0; for (let j = 1; j < c.length; j++) L += Math.hypot(c[j][0] - c[j - 1][0], c[j][1] - c[j - 1][1]); return { S: c[0], H: c[c.length - 1], L, rest: (LAST_REST[i] ?? 0) * k * LOGCTX.sc }; }) })); }
   if (a.hold) a.hold(p, hands, t, toD); if (a.fx) a.fx(p, t, toD);
   g.restore(); };
@@ -79,7 +80,7 @@ export const ShotView: React.FC<{ shot: Shot; spec: ShotSpec; t: number; words: 
     const X = (v: number) => (v - W / 2) * sc + W / 2 + dx, Y = (v: number) => (v - H * 0.6) * sc + H * 0.6 + dy; return [X(ft[0] - 230 * k), Y(ft[1] - 860 * k), X(ft[0] + 230 * k), Y(ft[1] - 380 * k)]; })
     .concat((shot.extraZones?.(t) ?? []));
   const band = (y: number) => [140, y, 940, y + 130], hit = (b: number[], z: number[]) => b[0] < z[2] && b[2] > z[0] && b[1] < z[3] && b[3] > z[1];
-  const capY = [shot.capY ?? 1460, 1600, 1720, 1460, 1320, 1180, 380, 260].find((y) => zones.every((z) => !hit(band(y), z))) ?? (shot.capY ?? 1460);
+  const capY = shot.capForce ?? [shot.capY ?? 1460, 1600, 1720, 1460, 1320, 1180, 380, 260].find((y) => zones.every((z) => !hit(band(y), z))) ?? (shot.capY ?? 1460);
   return <AbsoluteFill style={{ background: "#070a14", overflow: "hidden" }}>
     <AbsoluteFill style={{ transform: `translate(${dx}px, ${dy}px) scale(${sc})`, transformOrigin: "50% 60%" }}>
       {shot.black ? null : plateMix(spec, t).map(([n, op]) => <Img key={n} src={staticFile(`bkr/${spec.plate ?? spec.id}/${String(n).padStart(4, "0")}.jpg`)} style={{ position: "absolute", width: W, height: H, opacity: op, filter: `blur(${shot.blur ?? 2.5}px) brightness(${shot.bright ?? 1})` }} />)}

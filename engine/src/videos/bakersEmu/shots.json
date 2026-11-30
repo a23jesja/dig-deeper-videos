@@ -563,22 +563,22 @@
    "cam": {
     "from": [
      [
-      160.9,
+      166.0,
       0.3,
-      1.55
+      1.7
      ],
      [
-      160.9,
+      166.0,
       0.3,
-      1.55
+      1.7
      ]
     ],
     "at": [
      154.5,
      0.0,
-     1.25
+     1.5
     ],
-    "lens": 32
+    "lens": 40
    },
    "what": "the gate from inside: the baker outside with a bundle; the doors pushed shut"
   },

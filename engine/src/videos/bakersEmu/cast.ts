@@ -51,15 +51,15 @@ export const onTop = (q: P2[], u: number, v: number): P2 => { const [a, b, c, d]
  *  the far apron at yFar, the far legs; the hole with its sliding door at hole; returns the knob's point. The dough shows in the hole only while it
  *  is open, clipped to the hole (never over its frame) */
 export const tableUnderP = (g: CanvasRenderingContext2D, yFar: number, hole: P2, hw: number, open: number, withHole = true) => { const p = new Pen(g), xl = 60, xr = 1020;
-  p.poly([[-80, -80], [1160, -80], [xr, yFar], [xl, yFar]], WOOD_D, 6); for (let i = 1; i < 8; i++) { const u = i / 8; p.stroke([[-80 + 1240 * u, -80], [xl + (xr - xl) * u, yFar]], 3, "#4a2e16"); }
+  p.poly([[-80, -80], [1160, -80], [xr, yFar], [xl, yFar]], WOOD_D, 6); for (let i = 1; i < 7; i++) { const u = 1 - (1 - i / 7) ** 1.6, y = -80 + (yFar + 80) * u, x0 = -80 + (xl + 80) * u, x1 = 1160 + (xr - 1160) * u; p.stroke([[x0, y], [x1, y]], 4, "#4a2e16"); }      /* (boards across, closer together toward the far apron: a table seen from below) */
   p.poly([[xl - 10, yFar], [xr + 10, yFar], [xr + 10, yFar + 44], [xl - 10, yFar + 44]], WOOD, 6);      // (the far apron board)
   for (const x of [xl + 10, xr - 50]) p.poly([[x, yFar + 44], [x + 40, yFar + 44], [x + 44, 1960], [x - 4, 1960]], WOOD, 6);
   if (!withHole) return [0, 0] as P2;
   p.poly([[hole[0] - hw, hole[1] - hw * 0.6], [hole[0] + hw, hole[1] - hw * 0.6], [hole[0] + hw, hole[1] + hw * 0.6], [hole[0] - hw, hole[1] + hw * 0.6]], "#1a120c", 5);
   const vis = Math.min(1, open * 1.05); if (vis > 0.02) { g.save(); g.beginPath(); g.rect(hole[0] - hw + 5, hole[1] - hw * 0.6 + 5, 2 * hw - 10, hw * 1.2 - 10); g.clip(); p.ell(hole[0] + hw * 0.1, hole[1] + hw * 0.05, hw * 0.95, hw * 0.75, DOUGH, 4); p.arc(hole[0] - hw * 0.2, hole[1] - hw * 0.15, hw * 0.4, hw * 0.25, 200, 300, 3, "#fff8e6"); g.restore(); }
-  for (const dy of [-hw * 0.72, hw * 0.72]) p.stroke([[hole[0] - hw * 2.3, hole[1] + dy], [hole[0] + hw * 1.2, hole[1] + dy]], 7, "#3a2412");
-  const dx = -open * hw * 2.05; p.poly([[hole[0] - hw + dx, hole[1] - hw * 0.66], [hole[0] + hw + dx, hole[1] - hw * 0.66], [hole[0] + hw + dx, hole[1] + hw * 0.66], [hole[0] - hw + dx, hole[1] + hw * 0.66]], WOOD_L, 5);
-  p.dot(hole[0] + hw * 0.7 + dx, hole[1], 11, INK); p.dot(hole[0] + hw * 0.7 + dx, hole[1], 7, "#c9a23a"); return [hole[0] + hw * 0.7 + dx, hole[1]] as P2; };
+  for (const dy of [-hw * 0.72, hw * 0.72]) p.stroke([[hole[0] - hw * 1.2, hole[1] + dy], [hole[0] + hw * 3.3, hole[1] + dy]], 7, "#3a2412");
+  const dx = open * hw * 2.05;      /* (it slides to the right, away from his head) */ p.poly([[hole[0] - hw + dx, hole[1] - hw * 0.66], [hole[0] + hw + dx, hole[1] - hw * 0.66], [hole[0] + hw + dx, hole[1] + hw * 0.66], [hole[0] - hw + dx, hole[1] + hw * 0.66]], WOOD_L, 5);
+  p.dot(hole[0] - hw * 0.7 + dx, hole[1], 11, INK); p.dot(hole[0] - hw * 0.7 + dx, hole[1], 7, "#c9a23a"); return [hole[0] - hw * 0.7 + dx, hole[1]] as P2; };
 export const tableUnder = (g: CanvasRenderingContext2D, x0: number, x1: number, yTop: number, yBot: number, hole: P2, hw: number, open: number, sag: number, legs = true) => { const p = new Pen(g);
   p.poly([[x0, yTop], [x1, yTop], [x1, yBot], [x0, yBot]], WOOD_D, 6); for (let i = 1; i < 6; i++) { const x = x0 + ((x1 - x0) * i) / 6; p.stroke([[x, yTop], [x, yBot]], 3, "#4a2e16"); }
   if (legs) for (const x of [x0 + 30, x1 - 70]) p.poly([[x, yBot], [x + 40, yBot], [x + 46, 2200], [x - 6, 2200]], WOOD, 6);
@@ -70,15 +70,17 @@ export const tableUnder = (g: CanvasRenderingContext2D, x0: number, x1: number, 
   const dx = -open * hw * 2.05; p.poly([[hole[0] - hw + dx, hole[1] - hw * 0.66], [hole[0] + hw + dx, hole[1] - hw * 0.66], [hole[0] + hw + dx, hole[1] + hw * 0.66], [hole[0] - hw + dx, hole[1] + hw * 0.66]], WOOD_L, 5);
   p.dot(hole[0] + hw * 0.7 + dx, hole[1], 9, INK); p.dot(hole[0] + hw * 0.7 + dx, hole[1], 6, "#c9a23a"); return [hole[0] + hw * 0.7 + dx, hole[1]] as P2; };
 /** a wicker basket at c (its rim's centre), width w; fill: how many pieces of dough are in it (each drawn, so the count is exact) */
+/** where the i-th piece of dough sits in a basket at c, width w (the hand carries each piece to its own slot) */
+export const basketSlot = (c: P2, w: number, i: number): P2 => { const k = i % 6, row = Math.floor(i / 6); return [c[0] - w * 0.32 + (k * w * 0.64) / 5 + (row % 2) * w * 0.05, c[1] - 6 - row * w * 0.07]; };
 export const basket = (p: Pen, c: P2, w: number, fill: number) => { const h = w * 0.55;
   p.poly([[c[0] - w / 2, c[1]], [c[0] + w / 2, c[1]], [c[0] + w * 0.4, c[1] + h], [c[0] - w * 0.4, c[1] + h]], WICKER, 5);
   for (let i = 1; i < 4; i++) p.stroke([[c[0] - w * (0.5 - 0.1 * i / 4), c[1] + (h * i) / 4], [c[0] + w * (0.5 - 0.1 * i / 4), c[1] + (h * i) / 4]], 2.5, "#8a6430");
-  for (let i = 0; i < fill; i++) { const k = i % 6, row = Math.floor(i / 6); pinch(p, [c[0] - w * 0.32 + (k * w * 0.64) / 5 + (row % 2) * w * 0.05, c[1] - 6 - row * w * 0.07], w * 0.07); }
+  for (let i = 0; i < fill; i++) pinch(p, basketSlot(c, w, i), w * 0.07);
   p.ell(c[0], c[1], w / 2, w * 0.08, null, 5); };
 /** a cloth-covered bowl of dough, its rim's centre at c, width w (design or picture); cloth 0-1: 1 covered, 0 lifted off */
-export const bowl = (p: Pen, c: P2, w: number, cloth = 1) => { p.poly([[c[0] - w / 2, c[1]], [c[0] + w / 2, c[1]], [c[0] + w * 0.3, c[1] + w * 0.42], [c[0] - w * 0.3, c[1] + w * 0.42]], "#a8744a", 5);
+export const bowl = (p: Pen, c: P2, w: number, cloth = 1, empty = false) => { p.poly([[c[0] - w / 2, c[1]], [c[0] + w / 2, c[1]], [c[0] + w * 0.3, c[1] + w * 0.42], [c[0] - w * 0.3, c[1] + w * 0.42]], "#a8744a", 5);
   if (cloth > 0.02) p.poly([[c[0] - w * 0.55, c[1] + 4], [c[0] - w * 0.3, c[1] - w * 0.22 * cloth], [c[0] + w * 0.32, c[1] - w * 0.24 * cloth], [c[0] + w * 0.55, c[1] + 4], [c[0] + w * 0.4, c[1] + w * 0.12], [c[0] - w * 0.42, c[1] + w * 0.12]], CLOTH, 4);
-  else dough(p, [c[0], c[1] - w * 0.06], w * 0.34); };
+  else if (!empty) dough(p, [c[0], c[1] - w * 0.06], w * 0.34); };
 /** Sir's tiny loaf at c, s its scale (1 = about 60 design units long): always this size */
 export const tinyLoaf = (p: Pen, c: P2, s = 1) => rot(p, c, -8, s, () => { p.ell(0, 0, 30, 17, CRUST, 4); for (const x of [-12, 0, 12]) p.stroke([[x - 4, -10], [x + 4, -2]], 2.5, "#7a4a1a"); });
 /** a loaf on the peel */
@@ -101,9 +103,11 @@ export const bookLine = (c: P2, w: number, i: number, x = 0.5): P2 => { const h 
 export const cart = (g: CanvasRenderingContext2D, c: P2, w: number, n: number, lift?: { k: number; at: P2 }) => { const p = new Pen(g), h = w * 0.12;
   for (const x of [c[0] + w * 0.18, c[0] + w * 0.82]) { p.ell(x, c[1] + h + w * 0.12, w * 0.13, w * 0.13, WOOD_D, 6); p.dot(x, c[1] + h + w * 0.12, w * 0.025, IRON); }
   p.poly([[c[0], c[1]], [c[0] + w, c[1]], [c[0] + w, c[1] + h], [c[0], c[1] + h]], WOOD, 6); p.stroke([[c[0] + w, c[1] + h * 0.5], [c[0] + w * 1.35, c[1] + h * 0.2]], 10, WOOD_D);
-  for (let i = 0; i < n; i++) { const y = c[1] - i * w * 0.075, x = c[0] + w * 0.08 + ((i * 13) % 5) * 4; table1(p, [x, y], w * 0.84); }
+  for (let i = 0; i < n; i++) { const y = c[1] - i * w * 0.05, x = c[0] + w * 0.08 + ((i * 13) % 5) * 4; table1(p, [x, y], w * 0.84); }
   if (lift && lift.k < n) table1(p, lift.at, w * 0.84); };
-const table1 = (p: Pen, foot: P2, w: number) => { const t = w * 0.05; p.poly([[foot[0], foot[1] - t], [foot[0] + w, foot[1] - t], [foot[0] + w, foot[1]], [foot[0], foot[1]]], WOOD_L, 4); for (const x of [0.06, 0.9]) p.poly([[foot[0] + w * x, foot[1] - t], [foot[0] + w * x + 8, foot[1] - t], [foot[0] + w * x + 8, foot[1] - t - w * 0.04], [foot[0] + w * x, foot[1] - t - w * 0.04]], WOOD_D, 3); };
+/** a stacked table's end (picture) for table i on a cart at c, width w: where the serjeant's mace taps it */
+export const stackEdge = (c: P2, w: number, i: number): P2 => [c[0] + w * 0.08 + ((i * 13) % 5) * 4, c[1] - i * w * 0.05 - w * 0.011];
+const table1 = (p: Pen, foot: P2, w: number) => { const t = w * 0.022; p.poly([[foot[0], foot[1] - t], [foot[0] + w, foot[1] - t], [foot[0] + w, foot[1]], [foot[0], foot[1]]], WOOD_L, 4); for (const x of [0.04, 0.9]) p.poly([[foot[0] + w * x, foot[1] - t], [foot[0] + w * x + 9, foot[1] - t], [foot[0] + w * x + 9, foot[1] - t - w * 0.026], [foot[0] + w * x, foot[1] - t - w * 0.026]], WOOD_D, 3); };      /* (each table upside down on the one below, legs up: whole tables) */
 /** the pillory: a post from the ground at base up to the board at y, board width w; holes for the head (centre) and both hands. Drawn in two
  *  parts: post() behind the figure, board() over its neck and wrists */
 export const pilloryPost = (g: CanvasRenderingContext2D, base: P2, top: number, s: number) => new Pen(g).poly([[base[0] - 14 * s, base[1]], [base[0] + 14 * s, base[1]], [base[0] + 14 * s, top], [base[0] - 14 * s, top]], WOOD_D, 6 * s);
@@ -111,7 +115,8 @@ export const pilloryPost = (g: CanvasRenderingContext2D, base: P2, top: number, 
  *  ends down to the ground (y 985), clear of the body */
 export const pilloryFrame = (p: Pen, c: P2, w: number, hx: number) => { const h = 50; for (const sd of [-1, 1]) p.poly([[c[0] + sd * (w / 2 - 6), c[1]], [c[0] + sd * (w / 2 - 34), c[1]], [c[0] + sd * (w / 2 - 34), 985], [c[0] + sd * (w / 2 - 6), 985]], WOOD_D, 5);
   p.poly([[c[0] - w / 2, c[1] - h / 2], [c[0] + w / 2, c[1] - h / 2], [c[0] + w / 2, c[1] + h / 2], [c[0] - w / 2, c[1] + h / 2]], WOOD, 6); p.stroke([[c[0] - w / 2, c[1]], [c[0] + w / 2, c[1]]], 3, WOOD_D);
-  for (const sd of [-1, 1]) { p.ell(c[0] + sd * hx, c[1], 30, 26, "#d8b888", 4); p.dot(c[0] + sd * hx, c[1], 19, INK); } };
+  p.arc(c[0], c[1] - 4, 46, 30, 200, 340, 6, "#3a2412");      /* (the neck hole's rim round his neck) */
+  for (const sd of [-1, 1]) { p.ell(c[0] + sd * hx, c[1], 27, 23, "#d8b888", 4); p.dot(c[0] + sd * hx, c[1], 20, INK); } };
 export const pilloryBoard = (g: CanvasRenderingContext2D, c: P2, w: number, s: number) => { const p = new Pen(g), h = 46 * s;
   p.poly([[c[0] - w / 2, c[1] - h / 2], [c[0] + w / 2, c[1] - h / 2], [c[0] + w / 2, c[1] + h / 2], [c[0] - w / 2, c[1] + h / 2]], WOOD, 6 * s); p.stroke([[c[0] - w / 2, c[1]], [c[0] + w / 2, c[1]]], 3 * s, WOOD_D);
  };

@@ -616,6 +616,8 @@ export type FrontOpts = {
   monocleDrop?: number; monocleSwing?: number;
   /** Short 3: the monocle's chain hangs down from the ring to a waistcoat buttonhole (not up over the head) */
   chainDown?: boolean;
+  /** Short 3: false = Sir carries no cane (the bakers' film has none anywhere) */
+  cane?: boolean;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -748,7 +750,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const s0: P2 = [tcx - 0.75 * T.a, torsoBot - 0.2 * HH];
     p.band([s0, [s0[0] - Math.sin(rad(25)) * 0.8 * HH, s0[1] + Math.cos(rad(25)) * 0.8 * HH]], "#c9ccd2", 3 * u, 1.2 * u, "round");
   }
-  if (o.sir && mode !== "sit" && mode !== "fall" && !cheer && !shrug) { // walking cane in the left hand
+  if (o.sir && opts.cane !== false && mode !== "sit" && mode !== "fall" && !cheer && !shrug) { // walking cane in the left hand (Short 3: cane false, none)
     const [hx, hy] = arms[0].pts[2];
     p.band([[hx + 1 * u, hy - 5 * u], [hx - 5 * u, sole - 3 * u]], "#5a3a22", 3.4 * u, 1.5 * u, "round");
     p.ell(hx + 1 * u, hy - 7 * u, 4.6 * u, 4.6 * u, GOLD, 2 * u);

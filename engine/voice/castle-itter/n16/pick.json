@@ -1,0 +1,34 @@
+{
+ "line": "Two days later, Germany surrendered.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Two",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "days",
+   "a": 0.22,
+   "b": 0.44
+  },
+  {
+   "w": "later,",
+   "a": 0.44,
+   "b": 0.84
+  },
+  {
+   "w": "Germany",
+   "a": 1.14,
+   "b": 1.34
+  },
+  {
+   "w": "surrendered.",
+   "a": 1.34,
+   "b": 1.86
+  }
+ ],
+ "character_count_before": 7321,
+ "character_count_after": 7389
+}

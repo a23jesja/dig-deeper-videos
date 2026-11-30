@@ -1,0 +1,44 @@
+{
+ "line": "Americans and Germans, on the same wall.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Americans",
+   "a": 0.0,
+   "b": 0.54
+  },
+  {
+   "w": "and",
+   "a": 0.54,
+   "b": 0.82
+  },
+  {
+   "w": "Germans",
+   "a": 0.82,
+   "b": 1.12
+  },
+  {
+   "w": "on",
+   "a": 1.12,
+   "b": 1.52
+  },
+  {
+   "w": "the",
+   "a": 1.52,
+   "b": 1.64
+  },
+  {
+   "w": "same",
+   "a": 1.64,
+   "b": 1.86
+  },
+  {
+   "w": "wall.",
+   "a": 1.86,
+   "b": 2.18
+  }
+ ],
+ "character_count_before": 7389,
+ "character_count_after": 7389
+}

@@ -1,0 +1,29 @@
+{
+ "line": "Ammunition was running low.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "ammunition",
+   "a": 0.0,
+   "b": 0.38
+  },
+  {
+   "w": "was",
+   "a": 0.38,
+   "b": 0.72
+  },
+  {
+   "w": "running",
+   "a": 0.72,
+   "b": 0.98
+  },
+  {
+   "w": "low.",
+   "a": 0.98,
+   "b": 1.32
+  }
+ ],
+ "character_count_before": 7240,
+ "character_count_after": 7240
+}

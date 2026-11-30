@@ -1,0 +1,44 @@
+{
+ "line": "An 88 gun knocked out the Sherman.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "An",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "88",
+   "a": 0.16,
+   "b": 0.52
+  },
+  {
+   "w": "gun",
+   "a": 0.52,
+   "b": 0.86
+  },
+  {
+   "w": "knocked",
+   "a": 0.86,
+   "b": 1.26
+  },
+  {
+   "w": "out",
+   "a": 1.26,
+   "b": 1.46
+  },
+  {
+   "w": "the",
+   "a": 1.46,
+   "b": 1.62
+  },
+  {
+   "w": "Sherman.",
+   "a": 1.62,
+   "b": 1.88
+  }
+ ],
+ "character_count_before": 7048,
+ "character_count_after": 7048
+}

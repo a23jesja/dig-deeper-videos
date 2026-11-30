@@ -1,0 +1,24 @@
+{
+ "line": "Here they come!",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Here",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "they",
+   "a": 0.2,
+   "b": 0.34
+  },
+  {
+   "w": "come!",
+   "a": 0.34,
+   "b": 0.6
+  }
+ ],
+ "character_count_before": 7048,
+ "character_count_after": 7048
+}

@@ -1,0 +1,120 @@
+pre-count: 52 characters x 3 takes = 156 (cap 156)
+character_count before: 6625 of 40000
+character_count after: 6625 (used 0)
+take0: 'Americans and Germans side by side against the SS.' word errors 0.00
+take1: 'Americans and Germans side by side against the SS.' word errors 0.00
+take2: 'Americans and Germans side by side against the SS.' word errors 0.00
+picked take0
+pre-count: 32 characters x 3 takes = 96 (cap 96)
+character_count before: 6688 of 40000
+character_count after: 6688 (used 0)
+take0: 'Castle Itter, Austria, May 1945.' word errors 0.00
+take1: 'Castle Itter Austria, May 1945.' word errors 0.00
+take2: 'Castle Itter, Austria, May 1945.' word errors 0.00
+picked take0
+pre-count: 40 characters x 3 takes = 120 (cap 120)
+character_count before: 6688 of 40000
+character_count after: 6688 (used 0)
+take0: 'Inside were high-value French prisoners.' word errors 0.00
+take1: 'Inside were high-value French prisoners.' word errors 0.00
+take2: 'Inside were high-value French prisoners.' word errors 0.00
+picked take0
+pre-count: 23 characters x 3 takes = 69 (cap 69)
+character_count before: 6775 of 40000
+character_count after: 6775 (used 0)
+take0: "It's SS Guards and Fled." word errors 0.40
+take1: 'Its SS guards had fled.' word errors 0.00
+take2: 'Its SS guards had fled.' word errors 0.00
+picked take1
+pre-count: 67 characters x 3 takes = 201 (cap 201)
+character_count before: 6775 of 40000
+character_count after: 6775 (used 0)
+take0: 'An anti-Nazi German major went to the Americans under a white flag.' word errors 0.00
+take1: 'An anti-Nazi German major went to the Americans under a white flag.' word errors 0.00
+take2: 'an anti-Nazi German major went to the Americans under a white flag.' word errors 0.00
+picked take0
+pre-count: 69 characters x 3 takes = 207 (cap 207)
+character_count before: 6775 of 40000
+character_count after: 6775 (used 0)
+take0: 'Jack Lee came with one Sherman, a few Americans and German soldiers.' word errors 0.00
+take1: 'Jack Lee came with one Sherman, a few Americans, and German soldiers.' word errors 0.00
+take2: 'Jack Lee came with one Sherman, a few Americans and German soldiers.' word errors 0.00
+picked take0
+pre-count: 13 characters x 3 takes = 39 (cap 39)
+character_count before: 6967 of 40000
+character_count after: 6967 (used 0)
+take0: "That's it" word errors 0.00
+take1: "That's it?" word errors 0.00
+take2: "That's it" word errors 0.00
+picked take0
+pre-count: 55 characters x 3 takes = 165 (cap 165)
+character_count before: 6982 of 40000
+character_count after: 6982 (used 0)
+take0: 'That night the SS opened fire, at dawn they attacked.' word errors 0.00
+take1: 'That night the SS opened fire, at dawn they attacked.' word errors 0.00
+take2: 'That night the SS opened fire, at dawn they attacked.' word errors 0.00
+picked take0
+pre-count: 15 characters x 3 takes = 45 (cap 45)
+character_count before: 7048 of 40000
+character_count after: 7048 (used 0)
+take0: 'Here they come!' word errors 0.00
+take1: 'Here they come!' word errors 0.00
+take2: 'Here they come!' word errors 0.00
+picked take0
+pre-count: 34 characters x 3 takes = 102 (cap 102)
+character_count before: 7048 of 40000
+character_count after: 7048 (used 0)
+take0: 'An 88 gun knocked out the Sherman.' word errors 0.00
+take1: 'An 88 gun knocked out the Sherman.' word errors 0.00
+take2: 'An 88 gun knocked out the Sherman.' word errors 0.00
+picked take0
+pre-count: 33 characters x 3 takes = 99 (cap 99)
+character_count before: 7108 of 40000
+character_count after: 7108 (used 0)
+take0: 'Some French prisoners fought too.' word errors 0.00
+take1: 'Some French prisoners fought too.' word errors 0.00
+take2: 'Some French prisoners fought too.' word errors 0.00
+picked take0
+pre-count: 78 characters x 3 takes = 234 (cap 234)
+character_count before: 7108 of 40000
+character_count after: 7108 (used 0)
+take0: 'Historian Stephen Harding writes that the German major was killed by a sniper.' word errors 0.00
+take1: 'Historian Stephen Harding writes that the German Major was killed by a sniper.' word errors 0.00
+take2: 'Historian Steven Harding writes that the German major was killed by a sniper.' word errors 0.08
+picked take0
+pre-count: 27 characters x 3 takes = 81 (cap 81)
+character_count before: 7240 of 40000
+character_count after: 7240 (used 0)
+take0: 'ammunition was running low.' word errors 0.00
+take1: 'ammunition was running low.' word errors 0.00
+take2: 'ammunition was running low.' word errors 0.00
+picked take0
+pre-count: 39 characters x 3 takes = 117 (cap 117)
+character_count before: 7240 of 40000
+character_count after: 7240 (used 0)
+take0: 'so one man slipped out to run for help.' word errors 0.00
+take1: 'so one man slipped out to run for help.' word errors 0.00
+take2: 'so one man slipped out to run for help.' word errors 0.00
+picked take0
+pre-count: 46 characters x 3 takes = 138 (cap 138)
+character_count before: 7321 of 40000
+character_count after: 7321 (used 0)
+take0: 'Then American tanks arrived.  The SS fell back.' word errors 0.00
+take1: 'Then American tanks arrived, the SS fell back.' word errors 0.00
+take2: 'Then American tanks arrived, the SS fell back.' word errors 0.00
+picked take0
+pre-count: 36 characters x 3 takes = 108 (cap 108)
+character_count before: 7321 of 40000
+character_count after: 7389 (used 68)
+take0: 'Two days later, Germany surrendered.' word errors 0.00
+take1: 'Two days later, Germany surrendered.' word errors 0.00
+take2: 'Two days later, Germany surrendered.' word errors 0.00
+picked take0
+pre-count: 40 characters x 3 takes = 120 (cap 120)
+character_count before: 7389 of 40000
+character_count after: 7389 (used 0)
+take0: 'Americans and Germans on the same wall.' word errors 0.00
+take1: 'Americans and Germans on the same wall.' word errors 0.00
+take2: 'Americans and Germans on the same wall.' word errors 0.00
+picked take0
+all done

@@ -1,0 +1,39 @@
+{
+ "line": "Inside were high-value French prisoners.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Inside",
+   "a": 0.0,
+   "b": 0.42
+  },
+  {
+   "w": "were",
+   "a": 0.42,
+   "b": 0.66
+  },
+  {
+   "w": "high",
+   "a": 0.66,
+   "b": 0.9
+  },
+  {
+   "w": "-value",
+   "a": 0.9,
+   "b": 1.26
+  },
+  {
+   "w": "French",
+   "a": 1.26,
+   "b": 1.5
+  },
+  {
+   "w": "prisoners.",
+   "a": 1.5,
+   "b": 1.96
+  }
+ ],
+ "character_count_before": 6688,
+ "character_count_after": 6688
+}

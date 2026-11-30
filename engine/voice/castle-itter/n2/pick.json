@@ -1,0 +1,34 @@
+{
+ "line": "Castle Itter, Austria. May 1945.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Castle",
+   "a": 0.0,
+   "b": 0.4
+  },
+  {
+   "w": "Itter,",
+   "a": 0.4,
+   "b": 0.78
+  },
+  {
+   "w": "Austria,",
+   "a": 0.88,
+   "b": 1.24
+  },
+  {
+   "w": "May",
+   "a": 1.54,
+   "b": 1.62
+  },
+  {
+   "w": "1945.",
+   "a": 1.62,
+   "b": 2.34
+  }
+ ],
+ "character_count_before": 6688,
+ "character_count_after": 6688
+}

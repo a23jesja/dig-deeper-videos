@@ -1,0 +1,54 @@
+{
+ "line": "Americans and Germans, side by side, against the SS.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Americans",
+   "a": 0.0,
+   "b": 0.5
+  },
+  {
+   "w": "and",
+   "a": 0.5,
+   "b": 0.74
+  },
+  {
+   "w": "Germans",
+   "a": 0.74,
+   "b": 1.08
+  },
+  {
+   "w": "side",
+   "a": 1.08,
+   "b": 1.54
+  },
+  {
+   "w": "by",
+   "a": 1.54,
+   "b": 1.74
+  },
+  {
+   "w": "side",
+   "a": 1.74,
+   "b": 2.14
+  },
+  {
+   "w": "against",
+   "a": 2.14,
+   "b": 2.4
+  },
+  {
+   "w": "the",
+   "a": 2.4,
+   "b": 2.64
+  },
+  {
+   "w": "SS.",
+   "a": 2.64,
+   "b": 2.88
+  }
+ ],
+ "character_count_before": 6625,
+ "character_count_after": 6625
+}

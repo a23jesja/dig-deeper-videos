@@ -1,0 +1,19 @@
+{
+ "line": "...That's it?",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "That's",
+   "a": 0.0,
+   "b": 0.42
+  },
+  {
+   "w": "it",
+   "a": 0.42,
+   "b": 0.52
+  }
+ ],
+ "character_count_before": 6967,
+ "character_count_after": 6967
+}

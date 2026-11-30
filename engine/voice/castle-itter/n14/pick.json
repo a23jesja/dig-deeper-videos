@@ -1,0 +1,54 @@
+{
+ "line": "So one man slipped out to run for help.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "so",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "one",
+   "a": 0.2,
+   "b": 0.44
+  },
+  {
+   "w": "man",
+   "a": 0.44,
+   "b": 0.7
+  },
+  {
+   "w": "slipped",
+   "a": 0.7,
+   "b": 0.98
+  },
+  {
+   "w": "out",
+   "a": 0.98,
+   "b": 1.24
+  },
+  {
+   "w": "to",
+   "a": 1.24,
+   "b": 1.4
+  },
+  {
+   "w": "run",
+   "a": 1.4,
+   "b": 1.56
+  },
+  {
+   "w": "for",
+   "a": 1.56,
+   "b": 1.76
+  },
+  {
+   "w": "help.",
+   "a": 1.76,
+   "b": 2.02
+  }
+ ],
+ "character_count_before": 7240,
+ "character_count_after": 7240
+}

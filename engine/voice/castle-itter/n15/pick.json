@@ -1,0 +1,49 @@
+{
+ "line": "Then American tanks arrived. The SS fell back.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Then",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "American",
+   "a": 0.22,
+   "b": 0.6
+  },
+  {
+   "w": "tanks",
+   "a": 0.6,
+   "b": 0.96
+  },
+  {
+   "w": "arrived.",
+   "a": 0.96,
+   "b": 1.46
+  },
+  {
+   "w": "The",
+   "a": 1.92,
+   "b": 2.02
+  },
+  {
+   "w": "SS",
+   "a": 2.02,
+   "b": 2.38
+  },
+  {
+   "w": "fell",
+   "a": 2.38,
+   "b": 2.66
+  },
+  {
+   "w": "back.",
+   "a": 2.66,
+   "b": 3.04
+  }
+ ],
+ "character_count_before": 7321,
+ "character_count_after": 7321
+}

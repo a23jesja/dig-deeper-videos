@@ -1,0 +1,74 @@
+{
+ "line": "An anti-Nazi German major went to the Americans under a white flag.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "An",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "anti",
+   "a": 0.18,
+   "b": 0.44
+  },
+  {
+   "w": "-Nazi",
+   "a": 0.44,
+   "b": 0.76
+  },
+  {
+   "w": "German",
+   "a": 0.76,
+   "b": 1.14
+  },
+  {
+   "w": "major",
+   "a": 1.14,
+   "b": 1.64
+  },
+  {
+   "w": "went",
+   "a": 1.64,
+   "b": 2.02
+  },
+  {
+   "w": "to",
+   "a": 2.02,
+   "b": 2.18
+  },
+  {
+   "w": "the",
+   "a": 2.18,
+   "b": 2.28
+  },
+  {
+   "w": "Americans",
+   "a": 2.28,
+   "b": 2.68
+  },
+  {
+   "w": "under",
+   "a": 2.68,
+   "b": 3.0
+  },
+  {
+   "w": "a",
+   "a": 3.0,
+   "b": 3.18
+  },
+  {
+   "w": "white",
+   "a": 3.18,
+   "b": 3.36
+  },
+  {
+   "w": "flag.",
+   "a": 3.36,
+   "b": 3.78
+  }
+ ],
+ "character_count_before": 6775,
+ "character_count_after": 6775
+}

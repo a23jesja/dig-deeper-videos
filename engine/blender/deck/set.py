@@ -255,6 +255,98 @@ if BAKERS:
     for k in range(6):
         tx, ty = GX - rb.uniform(15, 60), SY + rb.uniform(-25, 25); cyl(f"tree trunk{k}", tx, ty, 0.0, 2.5, 0.25, BEAM); bpy.ops.mesh.primitive_ico_sphere_add(radius=rb.uniform(2.2, 3.4), location=(tx, ty, 4.2)); tr = bpy.context.active_object; tr.name = f"tree{k}"; tr.data.materials.append(flat("leaves", "#4a6a32", 0.9)); OBJ[f"tree{k}"] = "town"
 BK_OBJS = set(bpy.data.objects.keys()) - BK_BEFORE      # (Short 3's own objects: its shots render only these)
+# ---- Short 4 (Castle Itter, Tyrol, 4-5 May 1945; src/videos/itterEmu): the castle on its grassy mound (curtain walls with a crenellated walk,
+#  the gatehouse with an arched passage and a stone terrace on top, the white keep with a tiled roof, a round tower), the meadow, the road up,
+#  the conifer treeline, snowy peaks all round; the great hall's interior; a little Tyrolean square for Kufstein. Our own boxes, the same parts
+#  and stone as the bakers' gate. Only its own objects render in its shots ----
+ITTER = "itter" in SPEC_DIR.replace("\\", "/")
+IT_BEFORE = set(bpy.data.objects.keys())
+if ITTER:
+    import random, bmesh; ri = random.Random(1945)
+    ISTONE = pbr("castle_brick_02_white", 0.6, "#ece4d4"); IPLAST = pbr("white_rough_plaster", 0.5, "#efe9dc"); IEARTH = pbr("stony_dirt_path", 0.25, "#a89478"); IFLOOR = pbr("old_wooden_floor_02", 0.8, "#b08a64")
+    IPLANK = pbr("dark_wooden_planks", 0.7); GRASS = flat("itter grass", "#5d7a36", 0.95); TILE = flat("itter roof tiles", "#7a3a2c", 0.8); IGLASS = flat("itter pane", "#2a2c30", 0.35)
+    PINE = flat("pine", "#2e4a2a", 0.9); ROCK = flat("mountain rock", "#6a6c72", 0.95); SNOW = flat("snow", "#f2f4f6", 0.7); BEAMI = flat("itter beam", "#3a2a1e", 0.8)
+    def quads(name, verts, faces, mat, kind="wall"):
+        me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.update(); o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); o.data.materials.append(mat); OBJ[name] = kind; return o
+    def gable(name, x0, x1, y0, y1, zb, zt, mat, ridge_x=True):      # (a pitched roof over a box: the ridge along x or along y)
+        if ridge_x: ym = (y0 + y1) / 2; v = [(x0, y0, zb), (x1, y0, zb), (x1, ym, zt), (x0, ym, zt), (x0, y1, zb), (x1, y1, zb)]
+        else: xm = (x0 + x1) / 2; v = [(x0, y0, zb), (x0, y1, zb), (xm, y1, zt), (xm, y0, zt), (x1, y0, zb), (x1, y1, zb)]
+        return quads(name, v, [(0, 1, 2, 3), (4, 5, 2, 3), (0, 3, 4), (1, 2, 5)], mat)
+    def cone(name, x, y, z0, z1, r, mat, verts=24, rotz=0.0):
+        bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r, radius2=0.0, depth=z1 - z0, location=(x, y, (z0 + z1) / 2)); o = bpy.context.active_object; o.name = name; o.rotation_euler = (0, 0, rotz); o.data.materials.append(mat); OBJ[name] = "wall"; return o
+    def cut(o, cutter):      # (a boolean difference, applied; the cutter removed)
+        m = o.modifiers.new("cut", "BOOLEAN"); m.operation = "DIFFERENCE"; m.object = cutter; bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier="cut"); bpy.data.objects.remove(cutter, do_unlink=True)
+    CX, CY, Z0 = 500.0, 0.0, 8.0
+    # the meadow and the mound (top at Z0 under the castle)
+    box("itter meadow", -300, 1300, -900, 900, -0.1, 0.0, GRASS, "floor")
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1.0, location=(CX, CY, -6.0)); mo = bpy.context.active_object; mo.name = "itter mound"; mo.scale = (70, 60, 14); bpy.ops.object.transform_apply(scale=True); mo.data.materials.append(GRASS); OBJ["itter mound"] = "floor"
+    def moundZ(x, y): u = 1 - ((x - CX) / 70) ** 2 - ((y - CY) / 60) ** 2; return max(0.0, -6 + 14 * math.sqrt(max(0.0, u)))
+    # the road: from the gate west down the mound and across the meadow, following the ground
+    xs = [487 - 2.0 * k for k in range(60)]; v = []; f = []
+    for k, x in enumerate(xs): yy = 0.0 if x > 440 else (x - 440) * 0.25; v += [(x, yy - 2.2, moundZ(x, yy - 2.2) + 0.06), (x, yy + 2.2, moundZ(x, yy + 2.2) + 0.06)]
+    for k in range(len(xs) - 1): f.append((2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2))
+    quads("itter road", v, f, IEARTH, "floor")
+    # the courtyard and the curtain walls (2 m thick, the walk on top at Z0 + 7, a parapet of merlons on the outer edge)
+    box("itter yard", 486, 514, -11, 11, Z0 - 2.0, Z0, IEARTH, "floor"); box("itter footing", 484, 516, -13, 13, Z0 - 6.0, Z0 - 1.0, ISTONE, "wall")
+    WT = Z0 + 7.0
+    for nm, a in (("w", (485, 487, -12, -2)), ("w2", (485, 487, 2, 12)), ("e", (513, 515, -12, 12)), ("n", (485, 515, 10, 12)), ("s", (485, 515, -12, -10))): box(f"itter wall {nm}", a[0], a[1], a[2], a[3], Z0 - 1.0, WT, ISTONE, "wall")
+    def parapet(nm, x0, x1, y0, y1, z, along_x):
+        box(f"itter parapet {nm}", x0, x1, y0, y1, z, z + 1.0, ISTONE, "wall")
+        n = int(((x1 - x0) if along_x else (y1 - y0)) / 2.0)
+        for k in range(n):
+            if along_x: box(f"itter merlon {nm}{k}", x0 + 2.0 * k + 0.2, x0 + 2.0 * k + 1.2, y0, y1, z + 1.0, z + 1.75, ISTONE, "wall")
+            else: box(f"itter merlon {nm}{k}", x0, x1, y0 + 2.0 * k + 0.2, y0 + 2.0 * k + 1.2, z + 1.0, z + 1.75, ISTONE, "wall")
+    parapet("w", 484.6, 485.2, -12, 12, WT, False); parapet("e", 514.8, 515.4, -12, 12, WT, False); parapet("n", 485, 515, 11.8, 12.4, WT, True); parapet("s", 485, 515, -12.4, -11.8, WT, True)
+    # the gatehouse over the west wall: an arched passage through it, a stone terrace with merlons on top
+    gh = box("itter gatehouse", 482.5, 489.5, -4.5, 4.5, Z0 - 1.0, Z0 + 11.0, ISTONE, "wall")
+    c1 = box("itter cut a", 480, 492, -2.0, 2.0, Z0 - 0.5, Z0 + 3.2, ISTONE); cut(gh, c1)
+    bpy.ops.mesh.primitive_cylinder_add(radius=2.0, depth=12, location=(486, 0, Z0 + 3.2), rotation=(0, math.pi / 2, 0), vertices=32); c2 = bpy.context.active_object; cut(gh, c2)
+    parapet("gw", 482.0, 482.6, -4.5, 4.5, Z0 + 11.0, False); parapet("gn", 482.5, 489.5, 4.0, 4.6, Z0 + 11.0, True); parapet("gs", 482.5, 489.5, -4.6, -4.0, Z0 + 11.0, True)
+    for k, sd in enumerate((-1, 1)): box(f"itter gate leaf{k}", 487.3, 489.2, sd * 1.97 - 0.12, sd * 1.97 + 0.12, Z0, Z0 + 3.2, IPLANK, "prop")      # (the gate's two leaves, swung open flat against the passage walls)
+    # the keep: white plaster, a steep tiled roof, rows of dark windows on its west face (the hall window lower centre, larger)
+    box("itter keep", 499, 512, -8, 8, Z0 - 1.0, Z0 + 14.0, IPLAST, "wall"); gable("itter keep roof", 498.5, 512.5, -8.5, 8.5, Z0 + 14.0, Z0 + 20.0, TILE, ridge_x=False)
+    for r, zz in enumerate((Z0 + 4.0, Z0 + 8.0, Z0 + 11.5)):
+        for c, yy in enumerate((-5.5, -1.8, 1.8, 5.5)):
+            if r == 0 and c in (1, 2): continue
+            box(f"itter win{r}{c}", 498.9, 499.05, yy - 0.6, yy + 0.6, zz - 0.9, zz + 0.9, IGLASS, "prop")
+    box("itter hall window", 498.9, 499.05, -1.4, 1.4, Z0 + 2.6, Z0 + 5.4, IGLASS, "prop"); box("itter hall frame t", 498.7, 499.0, -1.7, 1.7, Z0 + 5.4, Z0 + 5.75, ISTONE, "wall"); box("itter hall frame l", 498.7, 499.0, -1.7, -1.4, Z0 + 2.6, Z0 + 5.4, ISTONE, "wall"); box("itter hall frame r", 498.7, 499.0, 1.4, 1.7, Z0 + 2.6, Z0 + 5.4, ISTONE, "wall"); box("itter hall sill", 498.4, 499.0, -1.6, 1.6, Z0 + 2.45, Z0 + 2.6, ISTONE, "wall")
+    # the round tower at the north-east corner
+    cyl("itter tower", 513.5, 10.5, Z0 - 1.0, Z0 + 19.0, 3.6, ISTONE); OBJ["itter tower"] = "wall"; cone("itter tower roof", 513.5, 10.5, Z0 + 19.0, Z0 + 26.0, 4.2, TILE)
+    for k, zz in enumerate((Z0 + 9.0, Z0 + 14.0)): box(f"itter slit{k}", 509.8, 510.0, 9.9, 10.4, zz, zz + 1.4, IGLASS, "prop")
+    # the conifer treeline across the meadow to the west and south, and the peaks all round (snow on top)
+    for k in range(70):
+        tx = 372 + ri.uniform(-10, 10) if k < 45 else ri.uniform(380, 470); ty = ri.uniform(-90, 90) if k < 45 else ri.choice((-1, 1)) * ri.uniform(70, 110); h = ri.uniform(9, 15)
+        cyl(f"itter trunk{k}", tx, ty, 0.0, 2.0, 0.3, BEAMI); cone(f"itter pine{k}", tx, ty, 1.5, 1.5 + h, h * 0.3, PINE, 10)
+    for k, (mx, my, mr, mh) in enumerate([(CX + ri.uniform(850, 1100) * math.cos(th), CY + ri.uniform(850, 1100) * math.sin(th), ri.uniform(420, 560), ri.uniform(330, 470)) for th in [math.radians(10 * q + ri.uniform(-4, 4)) for q in range(36)]]):      # (a range of peaks all round, far off, overlapping)
+        rz = ri.uniform(0, 3); cone(f"itter peak{k}", mx, my, -5.0, mh, mr, ROCK, 9, rz); cone(f"itter forest{k}", mx, my, -5.0, mh * 0.35, mr * 1.02, flat("far forest", "#3a5236", 0.95), 9, rz); cone(f"itter snow{k}", mx, my, mh * 0.78, mh + 0.5, mr * 0.22 + 1.0, SNOW, 9, rz)
+    # the great hall's interior, built apart at (600, 0): plank floor, stone walls, a tall window in the back (west) wall, beams, a long table
+    HX, HY = 600.0, 0.0
+    box("itter hall floor", HX - 6, HX + 6, HY - 5, HY + 5, -0.1, 0.0, IPLANK, "floor")
+    box("itter hall back a", HX - 6.4, HX - 6.0, HY - 5, HY - 1.2, 0.0, 5.0, ISTONE, "wall"); box("itter hall back b", HX - 6.4, HX - 6.0, HY + 1.2, HY + 5, 0.0, 5.0, ISTONE, "wall")
+    box("itter hall back c", HX - 6.4, HX - 6.0, HY - 1.2, HY + 1.2, 0.0, 1.0, ISTONE, "wall"); box("itter hall back d", HX - 6.4, HX - 6.0, HY - 1.2, HY + 1.2, 3.6, 5.0, ISTONE, "wall")
+    box("itter hall sill in", HX - 6.0, HX - 5.7, HY - 1.3, HY + 1.3, 0.92, 1.0, ISTONE, "wall")
+    for k, yy in enumerate((-0.4, 0.4)): box(f"itter hall mullion{k}", HX - 6.25, HX - 6.15, yy - 0.05, yy + 0.05, 1.0, 3.6, BEAMI, "prop")
+    box("itter hall left", HX - 6.4, HX + 6, HY - 5.4, HY - 5.0, 0.0, 5.0, ISTONE, "wall"); box("itter hall right", HX - 6.4, HX + 6, HY + 5.0, HY + 5.4, 0.0, 5.0, ISTONE, "wall")
+    box("itter hall ceiling", HX - 6.4, HX + 6, HY - 5.4, HY + 5.4, 5.0, 5.3, IPLANK, "wall")
+    for k in range(5): box(f"itter hall beam{k}", HX - 6.0 + 2.6 * k, HX - 5.7 + 2.6 * k, HY - 5.0, HY + 5.0, 4.7, 5.0, BEAMI, "wall")
+    box("itter hall door", HX - 3.0, HX - 1.8, HY + 4.95, HY + 5.0, 0.0, 2.3, IPLANK, "prop"); box("itter tapestry", HX - 0.5, HX + 2.5, HY - 4.98, HY - 4.95, 1.4, 3.8, flat("tapestry", "#7a2a2a", 0.95), "prop")
+    box("itter hall table", HX - 1.0, HX + 2.5, HY - 0.6, HY + 0.6, 0.72, 0.8, IPLANK, "prop")
+    for k, (dx, dy) in enumerate(((-0.9, -0.5), (2.4, -0.5), (-0.9, 0.5), (2.4, 0.5))): box(f"itter table leg{k}", HX + dx - 0.05, HX + dx + 0.05, HY + dy - 0.05, HY + dy + 0.05, 0.0, 0.72, BEAMI, "prop")
+    hl = bpy.data.lights.new("itter hall fill", "AREA"); hl.energy = 900; hl.size = 3.0; hl.color = (1.0, 0.95, 0.88); ho = bpy.data.objects.new("itter hall fill", hl); sc.collection.objects.link(ho); ho.location = (HX - 5.5, HY, 2.4); ho.rotation_euler = (0, math.radians(-90), 0)
+    # Kufstein's square at (700, 120): cobbles, plastered Tyrolean houses with pitched roofs and painted shutters, a church tower
+    KX, KY = 700.0, 120.0; box("kufstein square", KX - 40, KX + 40, KY - 40, KY + 40, -0.05, 0.02, IEARTH, "floor")
+    KCOL = ["#efe2c4", "#e9d2b0", "#d9e2df", "#f2e6d8", "#e8c9b8", "#dfe6cf"]
+    for k in range(8):
+        side = (k % 2) * 2 - 1; x0 = KX - 26 + 13 * (k // 2); y0 = KY + side * 14; d = 9.0; hgt = ri.uniform(9, 12); col = KCOL[k % len(KCOL)]
+        ya, yb = (y0, y0 + side * d) if side > 0 else (y0 + side * d, y0); ya, yb = min(ya, yb), max(ya, yb)
+        box(f"kuf house{k}", x0, x0 + 11.5, ya, yb, 0.0, hgt, flat(f"kuf plaster{k}", col, 0.9), "town"); gable(f"kuf roof{k}", x0 - 0.4, x0 + 11.9, ya - 0.4, yb + 0.4, hgt, hgt + 4.5, TILE, ridge_x=True)
+        face = ya - 0.02 if side > 0 else yb + 0.02
+        for r in range(2):
+            for c in range(3):
+                wx = x0 + 2.0 + 3.6 * c; wz = 3.2 + 3.4 * r; box(f"kuf win{k}{r}{c}", wx, wx + 1.2, face - 0.05, face + 0.05, wz, wz + 1.6, IGLASS, "prop")
+                box(f"kuf shut{k}{r}{c}", wx - 0.5, wx - 0.05, face - 0.06, face + 0.06, wz, wz + 1.6, flat("kuf shutter", "#3e6a3a", 0.8), "prop")
+    box("kuf church", KX + 30, KX + 36, KY - 3, KY + 3, 0.0, 22.0, flat("kuf church", "#f2ecdf", 0.9), "town"); cone("kuf spire", KX + 33, KY, 22.0, 30.0, 4.2, flat("kuf onion", "#4a5a4a", 0.6), 8)
+IT_OBJS = set(bpy.data.objects.keys()) - IT_BEFORE      # (Short 4's own objects: its shots render only these)
 LAMPS = []
 BARREL_LAMP = (-0.34, -1.74, 0.9)      # (Roberts' lantern on the barrel, shots 1 and 21: the barrel's lid at 0.9 m; its pool offset toward the deck)
 for k, xyz in enumerate(((-4.2, Y0), (-1.8, Y0), (1.2, Y0), (3.6, Y0), (-3.0, Y1), (0.0, Y1), (3.0, Y1), BARREL_LAMP)):      # the lanterns along both rails and on the barrel (night: lit)
@@ -356,7 +448,8 @@ if SHOTS_MODE:
             if not BAKERS or o.type != "MESH": return o.matrix_world.translation.length < 30
             cs = [o.matrix_world @ Vector(c) for c in o.bound_box]; return (sum(cs, Vector()) / 8).length < 30
         if shot.get("no_ship"): hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and _near(o) and o not in shipObjs and o.name not in ("sea",)]
-        if BAKERS: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in BK_OBJS and o not in hidden]      # (nothing of the ship or the office in the bakers' pictures)      # (the quay's view: our own ship's deck is not there)
+        if BAKERS: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in BK_OBJS and o not in hidden]
+        if ITTER: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in IT_OBJS and o not in hidden]      # (Short 4: nothing of the ship or the other films' sets)      # (nothing of the ship or the office in the bakers' pictures)      # (the quay's view: our own ship's deck is not there)
         for o in hidden: o.hide_render = True
         def lamps_out(ks):
             for lp in LAMPS:

@@ -1,0 +1,69 @@
+{
+ "line": "Jack Lee came with one Sherman, a few Americans, and German soldiers.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Jack",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "Lee",
+   "a": 0.28,
+   "b": 0.5
+  },
+  {
+   "w": "came",
+   "a": 0.5,
+   "b": 0.78
+  },
+  {
+   "w": "with",
+   "a": 0.78,
+   "b": 0.98
+  },
+  {
+   "w": "one",
+   "a": 0.98,
+   "b": 1.22
+  },
+  {
+   "w": "Sherman,",
+   "a": 1.22,
+   "b": 1.58
+  },
+  {
+   "w": "a",
+   "a": 1.94,
+   "b": 1.98
+  },
+  {
+   "w": "few",
+   "a": 1.98,
+   "b": 2.14
+  },
+  {
+   "w": "Americans",
+   "a": 2.14,
+   "b": 2.48
+  },
+  {
+   "w": "and",
+   "a": 2.48,
+   "b": 2.96
+  },
+  {
+   "w": "German",
+   "a": 2.96,
+   "b": 3.24
+  },
+  {
+   "w": "soldiers.",
+   "a": 3.24,
+   "b": 3.66
+  }
+ ],
+ "character_count_before": 6775,
+ "character_count_after": 6775
+}

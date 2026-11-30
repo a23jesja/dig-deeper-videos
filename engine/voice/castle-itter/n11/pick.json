@@ -1,0 +1,34 @@
+{
+ "line": "Some French prisoners fought too.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Some",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "French",
+   "a": 0.28,
+   "b": 0.58
+  },
+  {
+   "w": "prisoners",
+   "a": 0.58,
+   "b": 1.0
+  },
+  {
+   "w": "fought",
+   "a": 1.0,
+   "b": 1.3
+  },
+  {
+   "w": "too.",
+   "a": 1.3,
+   "b": 1.7
+  }
+ ],
+ "character_count_before": 7108,
+ "character_count_after": 7108
+}

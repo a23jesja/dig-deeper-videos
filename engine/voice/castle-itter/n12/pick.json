@@ -1,0 +1,74 @@
+{
+ "line": "Historian Stephen Harding writes that the German major was killed by a sniper.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Historian",
+   "a": 0.0,
+   "b": 0.56
+  },
+  {
+   "w": "Stephen",
+   "a": 0.56,
+   "b": 0.88
+  },
+  {
+   "w": "Harding",
+   "a": 0.88,
+   "b": 1.28
+  },
+  {
+   "w": "writes",
+   "a": 1.28,
+   "b": 1.62
+  },
+  {
+   "w": "that",
+   "a": 1.62,
+   "b": 1.92
+  },
+  {
+   "w": "the",
+   "a": 1.92,
+   "b": 2.06
+  },
+  {
+   "w": "German",
+   "a": 2.06,
+   "b": 2.34
+  },
+  {
+   "w": "major",
+   "a": 2.34,
+   "b": 2.7
+  },
+  {
+   "w": "was",
+   "a": 2.7,
+   "b": 2.94
+  },
+  {
+   "w": "killed",
+   "a": 2.94,
+   "b": 3.16
+  },
+  {
+   "w": "by",
+   "a": 3.16,
+   "b": 3.42
+  },
+  {
+   "w": "a",
+   "a": 3.42,
+   "b": 3.54
+  },
+  {
+   "w": "sniper.",
+   "a": 3.54,
+   "b": 3.84
+  }
+ ],
+ "character_count_before": 7108,
+ "character_count_after": 7108
+}

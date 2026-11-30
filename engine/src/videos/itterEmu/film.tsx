@@ -4,10 +4,10 @@
 // every effect comes after its cause. Shot 1 is built and swept first (the decision, change 1).
 import React from "react";
 import { Audio, staticFile } from "remotion";
-import { Pen, bodyFront, LAST_HANDS, LAST_ARMS, LAST_REST, LAST_HEAD, mix, INK, type FrontOpts, type Outfit } from "../emu/toon";
+import { Pen, bodyFront, setGlasses, LAST_HANDS, LAST_ARMS, LAST_REST, LAST_HEAD, mix, INK, type FrontOpts, type Outfit } from "../emu/toon";
 import { ShotView, SPECS, proj, clamp, ease, lerp, useT, armlog, type Shot, type Actor, type P2, type V3 } from "./engine";
-import { LEE, GERMAN, BERET } from "./looks";
-import { WORDS, rifle, pistol, flash, puff, chips, spark, tracer } from "./cast";
+import { LEE, GERMAN, BERET, GANGL, GI, ELDER, CREW, GLASSES_ELDER } from "./looks";
+import { WORDS, talkOf as talkOfIt, rifle, pistol, flash, puff, chips, spark, tracer, STONE, STONE_D, sherman, car, truck, whiteFlag, board, ammoBox, clip as clipProp, racket, lyingCap, keys, leaf, fire, stoneFall, hatchAt } from "./cast";
 
 const L0 = 2.3;
 const stand = (o: Partial<FrontOpts> = {}): FrontOpts => ({ mode: "stand", light: L0, armKeep: true, elbow: true, reachFront: true, ...o });
@@ -91,19 +91,20 @@ const pinned = (id: string, o: Outfit, y: number, hits: { t: number; side: 1 | -
 // ---- s1a (0-0.79, "Americans and"): Lee alone in his embrasure, pinned down: frame 1 already shows the first strike's spark on the stone beside
 //      him and his head jerking away; a second round comes in at 0.42 s, cause first ----
 const S1A_HITS: { t: number; side: 1 | -1 }[] = [{ t: -0.12, side: 1 }, { t: 0.36, side: -1 }];
-const S1A: Shot = { id: "s1a", blur: 1.0, focus: 4, drift: [1.0, 1.03, 0, 0], capY: 260, actors: [pinned("s1a", LEE, -8.3, S1A_HITS, 41)],
-  over: (g, t) => { const p = new Pen(g); S1A_HITS.forEach((h, k) => incoming(p, "s1a", [484.75, -8.3 + h.side * 0.2, 16.02], [484.35, -8.3 + h.side * 0.45, 15.95], t, h.t, h.side, 130, 3 + 7 * k));      /* (the rounds strike the sill just in front of him) */ } };
+const duckA = (t: number) => 0.5 * soft((t - 0.06) / 0.16) * (1 - soft((t - 0.32) / 0.25)) + 0.45 * soft((t - 0.5) / 0.14);      /* (he ducks after each strike, rises, ducks again) */
+const S1A: Shot = { id: "s1a", blur: 1.0, focus: 4, drift: [1.0, 1.03, 0, 0], capY: 260, actors: [{ ...pinned("s1a", LEE, -8.3, S1A_HITS, 41), lift: (t: number) => WT - duckA(t) }],
+  over: (g, t) => { const p = new Pen(g); S1A_HITS.forEach((h, k) => { incoming(p, "s1a", [484.62, -8.3 + h.side * 0.33, 16.45], [484.15, -8.3 + h.side * 0.5, 16.5], t, h.t, h.side, 150, 3 + 7 * k); const c = P("s1a", [484.62, -8.3 + h.side * 0.33, 16.45]); for (let q = 0; q < 4; q++) { const u = clamp((t - h.t - 0.09) / 0.5); if (u > 0 && u < 1) { const x = c[0] - h.side * (60 + 90 * q) * u, y = c[1] - 80 * u + 420 * u * u + 30 * q; p.poly([[x - 26, y - 18], [x + 22, y - 24], [x + 28, y + 14], [x - 20, y + 22]], q % 2 ? STONE : STONE_D, 0); } } });      /* (the merlon's edge splinters: big stone chunks fly off, away from his face) */      /* (the rounds strike the sill just in front of him) */ } };
 // ---- s1b (0.79-1.13, "Germans"): the older German in the same framing, mirrored, a round striking beside him ----
 const S1B_HITS: { t: number; side: 1 | -1 }[] = [{ t: -0.02, side: -1 }];
 const S1B: Shot = { id: "s1b", blur: 1.0, focus: 4, drift: [1.03, 1.05, 0, 0], capY: 260, flip: true, actors: [pinned("s1b", GERMAN, -10.3, S1B_HITS, 43, 0, false)],
-  over: (g, t) => { const p = new Pen(g); S1B_HITS.forEach((h, k) => incoming(p, "s1b", [484.75, -10.3 + h.side * 0.2, 16.02], [484.35, -10.3 + h.side * 0.45, 15.95], t, h.t, h.side, 130, 17 + k)); } };
+  over: (g, t) => { const p = new Pen(g); S1B_HITS.forEach((h, k) => incoming(p, "s1b", [484.75, -10.3 + h.side * 0.2, 16.02], [484.2, -10.3 + h.side * 0.45, 16.3], t, h.t, h.side, 130, 17 + k)); } };
 // ---- s2 (1.13-3.7, "side by side, against the SS."): both men side by side in one embrasure, seen from outside, pinned down: tracers fly over
 //      their heads from the treeline, rounds strike the merlons beside them; they flinch, then look at each other and shout ----
 const S2_OVER = [0.15, 0.6, 1.05, 1.5, 1.95, 2.35], S2_HITS: { t: number; side: 1 | -1 }[] = [{ t: 0.4, side: -1 }, { t: 1.3, side: 1 }, { t: 2.1, side: -1 }];
 const S2: Shot = { id: "s2", blur: 1.1, focus: 4, drift: [1.0, 1.04, 0, 0], capY: 260,
-  actors: [pinned("s2", GERMAN, -6.0, S2_HITS.filter((h) => h.side < 0), 43, 0, false, (t) => (t > 0.7 && t < 1.25) || t > 2.4 ? 1 : 0.2), pinned("s2", LEE, -6.62, S2_HITS.filter((h) => h.side > 0), 41, 0, false, (t) => (t > 0.75 && t < 1.25) || t > 2.45 ? -1 : -0.2)],
+  actors: [pinned("s2", GERMAN, -6.0, S2_HITS.filter((h) => h.side > 0), 43, 0, false, (t) => (t > 0.7 && t < 1.25) || t > 2.4 ? 1 : 0.2), pinned("s2", LEE, -6.62, S2_HITS.filter((h) => h.side < 0), 41, 0, false, (t) => (t > 0.75 && t < 1.25) || t > 2.45 ? -1 : -0.2)],
   over: (g, t) => { const p = new Pen(g); S2_OVER.forEach((t0, k) => { const yy = -6.3 + (k % 3 - 1) * 0.3; tracer(p, P("s2", [484.0, yy - 0.3, 17.25]), P("s2", [491.0, yy + 0.3, 18.6 + 0.2 * (k % 2)]), (t - t0) / 0.2, 0.4, 6); });      /* (well above their heads) */
-    S2_HITS.forEach((h, k) => incoming(p, "s2", [484.75, -6.3 + h.side * 0.32, 16.02], [484.0, -6.3 + h.side * 0.6, 15.9], t, h.t, h.side, 110, 29 + k)); } };
+    S2_HITS.forEach((h, k) => incoming(p, "s2", [484.75, -6.3 + h.side * 0.32, 16.02], [484.1, -6.3 + h.side * 0.6, 16.35], t, h.t, h.side, 110, 29 + k));      /* (the tracer comes in above the sill) */ } };
 // ---- s15a (31.1-32.3, "Some French prisoners fought too."): the keep's front from the courtyard: muzzle flashes from the lit windows, the
 //      prisoners small dark silhouettes in them (the reviewer: no gun aimed at the camera anywhere in the film) ----
 const WIN15 = [{ y: -5.5, z: Z0 + 4.0, t: [0.1, 0.65] }, { y: 0.0, z: Z0 + 3.4, t: [0.3, 0.9] }, { y: 5.5, z: Z0 + 4.0, t: [0.45, 1.0] }, { y: -1.8, z: Z0 + 8.0, t: [0.2, 0.8] }, { y: 1.8, z: Z0 + 8.0, t: [0.55, 1.1] }];
@@ -112,7 +113,7 @@ const S15A: Shot = { id: "s15a", blur: 1.2, focus: 8, drift: [1.0, 1.04, 0, 0], 
     const wc = P("s15a", [498.88, w.y, w.z]); if (w.z > Z0 + 5) p.poly([P("s15a", [498.86, w.y - 0.6, w.z - 0.9]), P("s15a", [498.86, w.y + 0.6, w.z - 0.9]), P("s15a", [498.86, w.y + 0.6, w.z + 0.9]), P("s15a", [498.86, w.y - 0.6, w.z + 0.9])], "#c8915a", 0); void wc;      /* (the window lit warm from inside) */
     const kick = w.t.reduce((m, t0) => Math.max(m, t >= t0 && t < t0 + 0.15 ? 1 - (t - t0) / 0.15 : 0), 0); g.save(); g.translate(0, -kick * 4);
     p.ell(c[0], c[1] - k * 0.15, k * 0.16, k * 0.2, "#16161a", 0); p.poly([[c[0] - k * 0.32, c[1] + k * 0.5], [c[0] + k * 0.32, c[1] + k * 0.5], [c[0] + k * 0.25, c[1] + k * 0.05], [c[0] - k * 0.25, c[1] + k * 0.05]], "#16161a", 0);      /* (a prisoner's head and shoulders, a dark silhouette in the window) */
-    const m = P("s15a", [498.1, w.y - 0.45, w.z - 0.15]); p.stroke([[c[0] + k * 0.05, c[1] + k * 0.12], m], Math.max(3, k * 0.05), "#16161a"); g.restore();      /* (his rifle out of the window: the flash comes from its muzzle) */
+    const m = P("s15a", [498.8, w.y - 0.7, w.z - 0.25]); p.stroke([[c[0] + k * 0.05, c[1] + k * 0.12], m], Math.max(3, k * 0.05), "#16161a"); g.restore();      /* (his rifle out of the window: the flash comes from its muzzle) */
     for (const t0 of w.t) { flash(p, m, k * 0.45, (t - t0) / 0.12, 180); puff(p, [m[0] - k * 0.35, m[1] + k * 0.05], k * 0.28, (t - t0 - 0.05) / 0.6); } } } };
 // ---- s15b (32.3-33.2): close on the hall window from the courtyard: the beret prisoner at the sill; a tracer comes in through the pane, the glass
 //      cracks where it struck, and he ducks down below the sill (cause, crack, duck) ----
@@ -120,15 +121,153 @@ const S15B_T = 0.18;
 const glassClip = (id: string): P2[] => { const a = P(id, [498.9, -1.4, Z0 + 2.6]), b = P(id, [498.9, 1.4, Z0 + 2.6]), c = P(id, [498.9, 1.4, Z0 + 5.4]), d = P(id, [498.9, -1.4, Z0 + 5.4]); return [a, b, c, d]; };
 const S15B: Shot = { id: "s15b", blur: 1.0, focus: 3, drift: [1.0, 1.03, 0, 0], capY: 260,
   actors: [{ o: BERET, h: MANH, seed: 47, sharp: true, at: () => [499.6, 0.25], clip: () => glassClip("s15b"),
-    lift: (t) => Z0 + 1.62 - 0.95 * soft((t - S15B_T - 0.16) / 0.22),      /* (he drops below the sill after the crack: his knees bend out of sight) */
+    lift: (t) => Z0 + 1.62 - 1.35 * soft((t - S15B_T - 0.16) / 0.22),      /* (down until even the beret is below the sill) */      /* (he drops below the sill after the crack: his knees bend out of sight) */
     f: (t) => stand({ facing: 0, expr: t < S15B_T + 0.1 ? "stern" : "shock", look: t < S15B_T + 0.1 ? -0.6 : 0, reachL: arcAt(BERET, stand({ facing: 0 }), 0, 95, 0.88), reachR: arcAt(BERET, stand({ facing: 0 }), 1, 85, 0.88), headTilt: t > S15B_T + 0.1 ? 8 : 0 }), talk: () => 0 }],
   over: (g, t) => { const p = new Pen(g), hit = P("s15b", [498.89, 0.55, Z0 + 4.4]), from = P("s15b", [493.0, -2.5, Z0 + 3.4]); tracer(p, from, hit, (t - S15B_T + 0.1) / 0.1, 0.5, 7);
     { const q = glassClip("s15b"); g.save(); g.globalAlpha = 0.22; p.poly(q, "#bcd6e6", 0); g.globalAlpha = 0.35; for (const u of [0.2, 0.55]) p.poly([[q[0][0] + (q[1][0] - q[0][0]) * u, q[0][1]], [q[0][0] + (q[1][0] - q[0][0]) * (u + 0.08), q[0][1]], [q[3][0] + (q[2][0] - q[3][0]) * (u + 0.2), q[3][1]], [q[3][0] + (q[2][0] - q[3][0]) * (u + 0.12), q[3][1]]], "#ffffff", 0); g.restore(); }      /* (glass: a cool tint and two reflections over him) */
     if (t >= S15B_T) { const k = clamp((t - S15B_T) / 0.08); for (let r = 0; r < 7; r++) { const a = r * 0.9 + 0.3, L = (40 + 30 * ((r * 37) % 5)) * k; p.stroke([hit, [hit[0] + Math.cos(a) * L, hit[1] + Math.sin(a) * L]], 3, "#f2f4f6"); } p.ell(hit[0], hit[1], 9, 9, "#1a1a1e", 2); } } };
 
+// ---- helpers for the remaining shots (choice B: simple shots of proven kinds, action every 1-2 s) ----
+const pxm = (id: string, q: V3) => P(id, q)[1] - P(id, [q[0], q[1], q[2] + 1])[1];
+const mz = (x: number, y: number) => { const u = 1 - ((x - 500) / 70) ** 2 - (y / 60) ** 2; return Math.max(0, -6 + 14 * Math.sqrt(Math.max(0, u))); };
+const HX = 600, HY = 0, KX = 700, KY = 120;
+const fig = (o: Outfit, x: number, y: number, z: number, f: (t: number) => FrontOpts, seed: number, extra: Partial<Actor> = {}): Actor => ({ o, h: MANH, seed, sharp: true, at: () => [x, y], lift: () => z, f, ...extra });
+/** round glasses over the elder's eyes, from the head just drawn (design units); facing as drawn */
+const glassesOn = (p: Pen, fc: number, low = 0) => { const hd = LAST_HEAD, u = hd.a / 50, fx = hd.x + 7 * u * fc, ex = 13 * u; for (const sd of [-1, 1]) p.ell(fx + sd * ex, hd.y + low * u, 9.5 * u, 8.5 * u, null, 2.4 * u); p.stroke([[fx - ex + 9.5 * u, hd.y + low * u - u], [fx + ex - 9.5 * u, hd.y + low * u - u]], 2.2 * u); };
+const glassOver = (g: CanvasRenderingContext2D, id: string) => { const p = new Pen(g), q = glassClip(id); g.save(); g.globalAlpha = 0.2; p.poly(q, "#bcd6e6", 0); g.globalAlpha = 0.4; for (const u of [0.15, 0.5]) p.poly([[q[0][0] + (q[1][0] - q[0][0]) * u, q[0][1]], [q[0][0] + (q[1][0] - q[0][0]) * (u + 0.07), q[0][1]], [q[3][0] + (q[2][0] - q[3][0]) * (u + 0.2), q[3][1]], [q[3][0] + (q[2][0] - q[3][0]) * (u + 0.13), q[3][1]]], "#ffffff", 0); g.restore();
+  const m = (a: P2, b: P2) => p.stroke([a, b], 7, "#4a3a2a"); m(mixP(q[0], q[1], 0.5), mixP(q[3], q[2], 0.5)); m(mixP(q[0], q[3], 0.68), mixP(q[1], q[2], 0.68)); };      /* (a pane: a cool tint, two reflections, its glazing bars) */
+const shermanAt = (g: CanvasRenderingContext2D, id: string, q: V3, f: 1 | -1, o: Parameters<typeof sherman>[4] = {}) => { const c = P(id, q), s = pxm(id, q); sherman(new Pen(g), c, s, f, o); return { c, s }; };
+
+// ---- s3 (3.7-6.9, "Castle Itter, Austria. May 1945."): the castle on its mound, a slow push; a painted board SCHLOSS ITTER by the gate, the
+//      MAI 1945 page under it flapping in the wind, a pennant on the tower and leaves blowing past (the wind's cause seen) ----
+const S3: Shot = { id: "s3", blur: 1.4, focus: 60, drift: [1.0, 1.08, 0, 0], capY: 260, actors: [],
+  over: (g, t) => { const p = new Pen(g), b = P("s3", [481.6, -3.6, Z0 + 2.2]), w = pxm("s3", [481.6, -3.6, Z0 + 2.2]) * 2.6; board(g, b, w, ["SCHLOSS ITTER"]); board(g, [b[0], b[1] + w * 0.55], w * 0.62, ["MAI", "1945"], 4 * Math.sin(t * 7));
+    const top = P("s3", [513.5, 10.5, Z0 + 26.0]), k = pxm("s3", [513.5, 10.5, Z0 + 26]); p.stroke([top, [top[0], top[1] - k * 3]], 3, "#3a2a1e"); const pts: P2[] = []; for (let i = 0; i <= 6; i++) pts.push([top[0] + i * k * 0.5, top[1] - k * 3 + Math.sin(t * 9 - i) * k * 0.15 * (i / 6)]); for (let i = 6; i >= 0; i--) pts.push([top[0] + i * k * 0.5 * 0.9, top[1] - k * 3 + k * (1.2 - 0.12 * i) + Math.sin(t * 9 - i) * k * 0.15 * (i / 6)]); p.poly(pts, "#d8d2c4", 2);
+    for (let i = 0; i < 5; i++) { const u = ((t * 0.45 + i * 0.21) % 1); leaf(p, [lerp(-60, 1140, u), 1500 - 300 * Math.sin(u * 3 + i) - i * 60], 2.2, t * 300 + i * 70); } } };
+
+// ---- s4 (6.9-9.7, "Inside were high-value French prisoners."): the hall: the elder (round glasses) by the table, hands clasped, looks round at the
+//      window; the beret prisoner turns a tennis racket over in his hand ----
+const S4: Shot = { id: "s4", blur: 1.2, focus: 4, drift: [1.0, 1.05, 0, 0], capY: 260,
+  actors: [fig(ELDER, HX + 1.3, HY - 1.4, 0, (t) => { const b = stand({ facing: 0 }); handsOf(ELDER, b); const S0 = LAST_ARMS[0][0], S1 = LAST_ARMS[1][0], L = LAST_REST[0], cx = (S0[0] + S1[0]) / 2; return stand({ facing: t > 1.3 ? -1 : 0, expr: "doubt", look: t > 1.3 ? -1 : 0, reachL: [cx - 0.12 * L, S0[1] + 0.55 * L], reachR: [cx + 0.12 * L, S0[1] + 0.55 * L], headTilt: 3 * Math.sin(t * 2) }); }, 53,
+      { hold: (p, _h, t) => glassesOn(p, t > 1.3 ? -1 : 0) }),
+    fig(BERET, HX + 2.9, HY + 1.4, 0, (t) => { const b = stand({ facing: 0 }); return stand({ facing: 0, expr: "smile", look: -0.4, reachR: arcAt(BERET, b, 1, 60 + 6 * Math.sin(t * 4), 0.8), reachL: arcAt(BERET, b, 0, 100, 0.88) }); }, 47,
+      { hold: (p, h, t) => racket(p, h[1], -20 + 160 * soft(((t * 0.8) % 1.4) / 0.5), 1.2) })] };
+
+// ---- s5 (9.7-11.8, "Its SS guards had fled."): the empty gatehouse: the leaves open; a guard's cap lying still; leaves blow in through the gate,
+//      then the keys in the lock sway (the wind seen first) ----
+const S5: Shot = { id: "s5", blur: 1.2, focus: 3, drift: [1.0, 1.06, 0, 0], capY: 260, actors: [],
+  over: (g, t) => { const p = new Pen(g), cp = P("s5", [488.3, 0.7, Z0]); lyingCap(p, cp, pxm("s5", [488.3, 0.7, Z0]) * 0.32, "#4a4c48");
+    for (let i = 0; i < 4; i++) { const u = clamp((t - 0.2 - i * 0.12) / 1.0); if (u > 0 && u < 1) leaf(p, P("s5", [lerp(483.5, 489.4, u), -0.8 + i * 0.5, Z0 + 0.15 + 0.5 * Math.sin(u * 7 + i)]), 3, u * 900 + i * 40); }
+    const kp = P("s5", [489.0, 1.85, Z0 + 1.1]), sw = t > 0.75 ? 18 * Math.sin((t - 0.75) * 9) * Math.exp(-(t - 0.75) * 1.2) : 0; keys(p, kp, pxm("s5", [489.0, 1.85, Z0 + 1.1]) * 0.09, sw); } };
+
+// ---- s6 (11.8-16.4, "An anti-Nazi German major went to the Americans under a white flag."): Kufstein's square: the major stands in a small open
+//      car waving a huge white flag (the pole from his real hand); a Sherman parked; Lee by it; the major flings his arm toward the mountains;
+//      Lee nods ----
+const CAR6: V3 = [KX - 34, KY - 1.6, 0];
+const S6: Shot = { id: "s6", blur: 1.2, focus: 14, drift: [1.0, 1.05, 0, 0], capY: 260,
+  under: (g) => { shermanAt(g, "s6", [KX - 25, KY + 3.5, 0], -1); },
+  actors: [fig(LEE, KX - 28.5, KY + 1.4, 0, (t) => { const b = stand({ facing: -1 }); return stand({ facing: -1, expr: t > 2.8 ? "neutral" : "stern", look: -1, headTilt: t > 2.8 ? 10 * Math.sin((t - 2.8) * 7) * Math.exp(-(t - 2.8) * 0.8) : 0, reachL: arcAt(LEE, b, 0, 95, 0.9), reachR: arcAt(LEE, b, 1, 85, 0.9) }); }, 41),
+    fig(GANGL, CAR6[0], CAR6[1] + 0.2, 0.5, (t) => { const b = stand({ facing: 1 }), fl = soft((t - 2.4) / 0.3); return stand({ facing: 1, expr: "stern", look: 1, reachR: mixP(arcAt(GANGL, b, 1, -70 + 14 * Math.sin(t * 6), 0.9), arcAt(GANGL, b, 1, -8, 0.95), fl), reachL: arcAt(GANGL, b, 0, 100, 0.88) }); }, 61,
+      { clip: () => { const c = P("s6", CAR6), s = pxm("s6", CAR6); return [[-500, -500], [1580, -500], [1580, c[1] - s * 0.95], [-500, c[1] - s * 0.95]]; }, hold: (p, h, t) => { if (t < 2.4) whiteFlag(p, h[1], 8 * Math.sin(t * 6), 210, Math.abs(Math.sin(t * 6))); } })],
+  over: (g, t) => { const c = P("s6", CAR6), s = pxm("s6", CAR6); car(new Pen(g), c, s, 1); if (t >= 2.4) { const p = new Pen(g); void p; } } };
+
+// ---- s8 (16.4-18.7, "Jack Lee came with one Sherman,"): wide: one Sherman grinds up the castle road, a truck behind it; dust ----
+const S8: Shot = { id: "s8", blur: 1.4, focus: 40, drift: [1.0, 1.05, 0, 0], capY: 260, actors: [],
+  over: (g, t) => { const p = new Pen(g), x = 448 + 4.5 * t, f: 1 | -1 = P("s8", [x + 1, 0, mz(x + 1, 0)])[0] > P("s8", [x, 0, mz(x, 0)])[0] ? 1 : -1;
+    const tk = P("s8", [x - 9, -0.6, mz(x - 9, -0.6)]); truck(p, tk, pxm("s8", [x - 9, -0.6, mz(x - 9, -0.6)]), f);
+    const { c, s } = shermanAt(g, "s8", [x, 0.3, mz(x, 0.3)], f, { wheels: t * 6 }); for (let i = 0; i < 3; i++) puff(p, [c[0] - f * s * (3.2 + i * 0.6), c[1] - s * 0.3], s * 0.6, ((t * 1.6 + i / 3) % 1), "#c8b896"); } };
+
+// ---- s9 (18.7-21.0, "... a few Americans, and German soldiers."): dusk at the gate: the Sherman rolls up and stops; the hatch bangs open and Lee
+//      climbs up out of it (Roberts b5) ----
+const TK9 = (t: number): V3 => { const x = 473 + 5.5 * soft(t / 1.0); return [x, -0.4, mz(x, -0.4)]; };
+const S9: Shot = { id: "s9", blur: 1.2, focus: 16, drift: [1.0, 1.04, 0, 0], capY: 260, tint: "rgba(80,40,110,0.16)",
+  under: (g, t) => { const q = TK9(t); shermanAt(g, "s9", q, 1, { hatch: soft((t - 1.05) / 0.2), wheels: soft(t / 1.0) * 9, jolt: t > 1.0 && t < 1.1 ? 4 : 0 }); },
+  actors: [fig(LEE, 0, 0, 0, (t) => { const b = stand({ facing: 1 }); return stand({ facing: 1, expr: "neutral", look: 1, reachL: arcAt(LEE, b, 0, 200, 0.9), reachR: arcAt(LEE, b, 1, -20, 0.9) }); }, 41,
+    { at: (t) => { const q = TK9(t); return [q[0] - 0.25, q[1]]; }, lift: (t) => { const q = TK9(t); return q[2] + 2.95 * 0.95 - 1.6 + 1.45 * soft((t - 1.25) / 0.6); },
+      clip: (t) => { const q = TK9(t), c = P("s9", q), s = pxm("s9", q), hy = c[1] - s * 2.95; return [[-500, -500], [1580, -500], [1580, hy], [-500, hy]]; } })] };
+
+// ---- s10 (21.0-22.4, "...That's it?"): the elder at the hall window at dusk, peering over his glasses at the single tank, brows up ----
+const S10: Shot = { id: "s10", blur: 1.0, focus: 3, drift: [1.0, 1.05, 0, 0], capY: 260, tint: "rgba(80,40,110,0.14)",
+  actors: [fig(ELDER, 499.6, 0.0, Z0 + 1.62, (t) => stand({ facing: 0, expr: t < 0.3 ? "neutral" : "doubt", look: -0.6, headTilt: -6 + 3 * Math.sin(t * 3), reachL: arcAt(ELDER, stand({ facing: 0 }), 0, 92, 0.9), reachR: arcAt(ELDER, stand({ facing: 0 }), 1, 88, 0.9) }), 53,
+    { clip: () => glassClip("s10"), talk: (t) => talkOfIt(["d7"], t + 21.0), hold: (p) => glassesOn(p, 0, 7) })],
+  over: (g) => glassOver(g, "s10") };
+
+// ---- s11 (22.4-24.9, "That night, the SS opened fire. At dawn, they attacked."): night from the gatehouse terrace: flashes along the dark
+//      treeline; a round strikes the parapet in front (tracer, spark) and a stone breaks loose and falls ----
+const S11: Shot = { id: "s11", blur: 1.4, focus: 40, drift: [1.0, 1.05, 0, 0], capY: 260, actors: [],
+  over: (g, t) => { const p = new Pen(g); [[0.1, -30], [0.35, 10], [0.7, -12], [1.0, 26], [1.3, -40], [1.6, 4], [1.9, 18], [2.2, -22]].forEach(([t0, yy], k) => { const c = P("s11", [374, yy, 4]); flash(p, c, 30, (t - t0) / 0.15, 0); void k; });
+    const hit = P("s11", [482.3, -1.2, Z0 + 12.0]), from = P("s11", [470, -3, Z0 + 11]); tracer(p, from, hit, (t - 0.8) / 0.12, 0.5, 6); spark(p, hit, 140, (t - 0.92) / 0.2); stoneFall(p, hit, 2100, 120, (t - 0.98) / 0.9); } };
+
+// ---- s12 (24.9-27.6, "... they attacked." / "Here they come!"): dawn: the young GI in an embrasure looking out along the wall spins round to us
+//      and shouts, flinging his arm out toward the treeline (Blackbeard s11, s1) ----
+const S12: Shot = { id: "s12", blur: 1.0, focus: 4, drift: [1.03, 1.06, 0, 0], capY: 260, flip: true, tint: "rgba(255,150,90,0.12)",
+  actors: [{ o: GI, h: MANH * 0.94, seed: 71, sharp: true, lift: () => WT, at: () => [485.55, -10.3], clip: () => stoneClip("s12"), talk: (t) => talkOfIt(["w9"], t + 24.9),
+    f: (t) => { const turned = t > 1.55, b = stand({ facing: turned ? 0 : 1 }); return stand({ facing: turned ? 0 : 1, expr: turned ? "shout" : "neutral", look: turned ? 0.3 : 1, headTilt: turned ? 4 * Math.sin(t * 9) : 0, reachR: turned ? arcAt(GI, b, 1, -10, 0.93) : arcAt(GI, b, 1, 85, 0.9), reachL: arcAt(GI, b, 0, 95, 0.9) }); } }] };
+
+// ---- s13 (27.6-29.0, "An 88 gun"): the big gun flashes on the far hillside; then its round strikes the parapet in front: spark, a stone tumbles ----
+const S13: Shot = { id: "s13", blur: 1.4, focus: 40, drift: [1.0, 1.05, 0, 0], capY: 260, actors: [], shake: (t) => (t > 0.62 && t < 0.8 ? [6 * Math.sin(t * 90), 5 * Math.cos(t * 80)] : [0, 0]),
+  over: (g, t) => { const p = new Pen(g), gun = P("s13", [376, -46, 9]); flash(p, gun, 70, (t - 0.12) / 0.2, 0); puff(p, [gun[0], gun[1] - 30], 50, (t - 0.25) / 0.9);
+    const hit = P("s13", [482.4, -2.6, Z0 + 12.1]); tracer(p, gun, hit, (t - 0.32) / 0.3, 0.3, 7); spark(p, hit, 170, (t - 0.62) / 0.2); stoneFall(p, hit, 2200, 150, (t - 0.68) / 0.8); } };
+
+// ---- s14 (29.0-31.1, "... knocked out the Sherman."): the Sherman at the gate: the hit (a flash on its side), the turret jerks, the hatch flies
+//      open, flames and black smoke pour out; a crewman climbs out ----
+const TK14: V3 = [480.6, -0.6, mz(480.6, -0.6)];
+const S14: Shot = { id: "s14", blur: 1.2, focus: 10, drift: [1.0, 1.04, 0, 0], capY: 260, shake: (t) => (t > 0.25 && t < 0.45 ? [9 * Math.sin(t * 80), 6 * Math.cos(t * 70)] : [0, 0]),
+  under: (g, t) => { const { c, s } = shermanAt(g, "s14", TK14, 1, { hatch: soft((t - 0.35) / 0.12), jolt: t > 0.25 && t < 0.4 ? 10 : 0, burnt: soft((t - 0.4) / 1.4), recoil: t > 0.25 && t < 0.35 ? 1 : 0 }); const p = new Pen(g);
+    flash(p, [c[0] - s * 0.5, c[1] - s * 1.5], s * 1.1, (t - 0.25) / 0.15, 0); const hp = hatchAt(c, s, 1); fire(p, [hp[0] + s * 0.3, hp[1]], s * 0.7, t - 0.42); },
+  actors: [fig(CREW, 0, 0, 0, (t) => { const b = stand({ facing: -1 }); return stand({ facing: -1, expr: "shock", look: -1, reachL: arcAt(CREW, b, 0, 200, 0.9), reachR: arcAt(CREW, b, 1, -30, 0.9) }); }, 77,
+    { at: () => [TK14[0] - 0.25, TK14[1] - 0.1], lift: (t) => TK14[2] + 2.8 - 1.6 + 1.5 * soft((t - 0.75) / 0.6), clip: () => { const c = P("s14", TK14), s = pxm("s14", TK14), hy = c[1] - s * 2.95; return [[-500, -500], [1580, -500], [1580, hy], [-500, hy]]; } })] };
+
+// ---- s16 (33.2-35.6, "Historian Stephen Harding writes that"): the gatehouse terrace: the major points out at the hillside; Lee turns to look ----
+const S16: Shot = { id: "s16", blur: 1.1, focus: 4, drift: [1.0, 1.04, 0, 0], capY: 260,
+  actors: [fig(GANGL, 486.7, 0.6, Z0 + 11, (t) => { const b = stand({ facing: -1 }), u = soft((t - 0.3) / 0.3); return stand({ facing: -1, expr: "stern", look: -1, reachL: mixP(arcAt(GANGL, b, 0, 100, 0.88), arcAt(GANGL, b, 0, 188, 0.95), u), reachR: arcAt(GANGL, b, 1, 85, 0.88), headTilt: 3 * Math.sin(t * 3) }); }, 61),
+    fig(LEE, 487.6, 1.55, Z0 + 11, (t) => { const tn = t > 0.9, b = stand({ facing: tn ? -1 : 0 }); return stand({ facing: tn ? -1 : 0, expr: "neutral", look: tn ? -1 : 0, reachL: arcAt(LEE, b, 0, 95, 0.9), reachR: arcAt(LEE, b, 1, 85, 0.9) }); }, 41)] };
+
+// ---- s17 (35.6-36.9, "... the German major was killed by a sniper."): the major's field cap lying on the terrace stones from the first frame,
+//      still; no body, no blood; a slow push ----
+const S17: Shot = { id: "s17", blur: 1.0, focus: 3, drift: [1.0, 1.08, 0, 0], capY: 260, actors: [],
+  over: (g) => { const q: V3 = [483.7, -0.6, Z0 + 11.0]; lyingCap(new Pen(g), P("s17", q), pxm("s17", q) * 0.34, "#5e6256"); } };
+// ---- s17b (36.9-37.9): Lee's face, close, frozen, brows up ----
+const S17B: Shot = { id: "s17b", blur: 1.0, focus: 2, drift: [1.04, 1.08, 0, 0], capY: 260,
+  actors: [fig(LEE, 488.15, 2.0, Z0 + 11, (t) => stand({ facing: 0, expr: "shock", look: 0, headTilt: 0.6 * Math.sin(t * 2), reachL: arcAt(LEE, stand({ facing: 0 }), 0, 92, 0.9), reachR: arcAt(LEE, stand({ facing: 0 }), 1, 88, 0.9) }), 41)] };
+
+// ---- s18 (37.9-42.8, "Ammunition was running low. So one man slipped out to run for help."): the hall: Lee opens the ammunition box on the
+//      table and holds up a clip to the light (Blackbeard s24): nearly empty; behind, the beret prisoner in the doorway glances back, nods, waves
+//      once, and is gone ----
+const BOX: V3 = [HX + 0.6, HY - 0.2, 0.8];
+const S18: Shot = { id: "s18", blur: 1.1, focus: 3, drift: [1.0, 1.04, 0, 0], capY: 260,
+  actors: [fig(LEE, HX + 0.7, HY + 0.95, 0, (t) => { const b = stand({ facing: 0 }), bx = P("s18", BOX); void bx; const hold = soft((t - 0.9) / 0.3) * (1 - soft((t - 2.3) / 0.3)); return stand({ facing: 0, expr: t > 1.2 ? "doubt" : "neutral", look: hold > 0.5 ? 0.6 : 0, reachR: mixP(arcAt(LEE, b, 1, 75, 0.9), arcAt(LEE, b, 1, -30, 0.92), hold), reachL: arcAt(LEE, b, 0, 105, 0.88) }); }, 41,
+      { hold: (p, h, t) => { const hd = soft((t - 0.9) / 0.3) * (1 - soft((t - 2.3) / 0.3)); if (hd > 0.05) clipProp(p, [h[1][0], h[1][1] - 6], 1.6); } }),
+    fig(BERET, HX - 2.4, HY + 4.55, 0, (t) => { const b = stand({ facing: -1 }), w = t > 3.0 && t < 3.9 ? 1 : 0; return stand({ facing: t > 2.6 ? 0 : -1, expr: "smile", look: t > 2.6 ? 0.4 : -1, headTilt: t > 2.6 && t < 3.0 ? 8 * Math.sin((t - 2.6) * 16) : 0, reachR: w ? arcAt(BERET, b, 1, -45 + 15 * Math.sin(t * 12), 0.92) : arcAt(BERET, b, 1, 85, 0.9), reachL: arcAt(BERET, b, 0, 95, 0.9) }); }, 47,
+      { clip: (t) => (t > 4.2 ? [[0, 0], [1, 0], [1, 1]] : null) })],
+  over: (g, t) => { const c = P("s18", BOX), w = pxm("s18", BOX) * 0.5; ammoBox(new Pen(g), c, w, soft((t - 0.3) / 0.4)); } };
+
+// ---- s20 (42.8-46.6, "Then American tanks arrived. The SS fell back."): American tanks with white stars come up the road firing (flashes, the
+//      ground shaking a few px, at most 12 a frame; the caption still); the treeline's flashes stop one by one and the smoke drifts away ----
+const S20: Shot = { id: "s20", blur: 1.3, focus: 40, drift: [1.0, 1.05, 0, 0], capY: 260, actors: [], shake: (t) => { const k = [0.5, 1.3, 2.1].reduce((m, s) => Math.max(m, t > s && t < s + 0.15 ? 1 : 0), 0); return [k * 8 * Math.sin(t * 95), k * 6 * Math.cos(t * 85)]; },
+  over: (g, t) => { const p = new Pen(g); [[0.0, -30, 1.6], [0.2, 10, 2.1], [0.45, -12, 2.6], [0.7, 25, 1.1], [0.95, -40, 3.0]].forEach(([t0, yy, stop]) => { for (let q = t0; q < stop; q += 0.7) flash(p, P("s20", [374, yy, 4]), 26, (t - q) / 0.15, 0); });
+    [0, 1, 2].forEach((k) => { const x = 444 + 3.2 * t - 7 * k, y = x > 440 ? 0 : (x - 440) * 0.25, q: V3 = [x, y, mz(x, y)], f: 1 | -1 = P("s20", [x + 1, y, mz(x + 1, y)])[0] > P("s20", q)[0] ? 1 : -1;
+      const { c, s } = shermanAt(g, "s20", q, f, { wheels: t * 6, recoil: [0.5, 1.3, 2.1].some((s0) => t > s0 + k * 0.2 && t < s0 + k * 0.2 + 0.12) ? 1 : 0 });
+      for (const s0 of [0.5, 1.3, 2.1]) flash(p, [c[0] + f * s * 4.1, c[1] - s * 2.5], s * 0.9, (t - s0 - k * 0.2) / 0.12, f > 0 ? 0 : 180); puff(p, [c[0] - f * s * 3.2, c[1] - s * 0.3], s * 0.7, ((t * 1.5 + k / 3) % 1), "#c8b896"); });
+    if (t > 2.6) { g.save(); g.globalAlpha = 0.5 * soft((t - 2.6) / 0.8); for (let i = 0; i < 4; i++) p.ell(P("s20", [374, -40 + i * 25, 9])[0] + (t - 2.6) * 60, P("s20", [374, -40 + i * 25, 9])[1], 90, 40, "#c8c8c8", 0); g.restore(); } } };
+
+// ---- s22 (46.6-49.5, "Two days later, Germany surrendered."): the gatehouse: the calendar's page torn off to show 7 MAI; through the arch, the
+//      burnt-out Sherman still smoking ----
+const S22: Shot = { id: "s22", blur: 1.1, focus: 4, drift: [1.0, 1.04, 0, 0], capY: 260, actors: [],
+  over: (g, t) => { const p = new Pen(g), tq: V3 = [476, 0.6, mz(476, 0.6)]; const { c, s } = shermanAt(g, "s22", tq, 1, { burnt: 1, hatch: 1 }); fire(p, [c[0] - s * 0.1, c[1] - s * 3.0], s * 0.5, 3 + t);
+    const b = P("s22", [488.6, -1.9, Z0 + 1.75]), w = pxm("s22", [488.6, -1.9, Z0 + 1.75]) * 0.9, u = soft((t - 0.8) / 0.5); board(g, b, w, ["7", "MAI"]); if (u < 1) { g.save(); g.translate(b[0] + u * w * 1.6, b[1] - u * w * 0.5 + u * u * w * 1.5); g.rotate(u * 2.5); board(g, [0, 0], w, ["6", "MAI"]); g.restore(); } } };
+
+// ---- s23 (49.5-52.6, "Americans and Germans, on the same wall."): the two side by side in their embrasure, cheering: each fires a pistol upward in
+//      one hand with a bang and a puff (Roberts c3 exactly), laughing; the loop cuts to frame 1 ----
+const cheer = (o: Outfit, y: number, side: 1 | -1, shots: number[], seed: number): Actor => ({ o, h: MANH, seed, sharp: true, lift: () => WT, at: () => [485.55, y], clip: () => stoneClip("s23"),
+  f: (t) => { const b = stand({ facing: 0 }), kk = kickAt(t, shots), arm = side > 0 ? 1 : 0; return stand({ facing: 0, expr: "laugh", look: -side * 0.5, headTilt: side * 4 * Math.sin(t * 5), [arm ? "reachR" : "reachL"]: arcAt(o, b, arm, side > 0 ? -72 - 6 * kk : 252 + 6 * kk, 0.92), [arm ? "reachL" : "reachR"]: arcAt(o, b, 1 - arm, 90, 0.9) } as Partial<FrontOpts>); },
+  talk: () => 0.6, hold: (p, h, t) => { const hd = h[side > 0 ? 1 : 0], g = p.g, a = -80; g.save(); g.translate(hd[0], hd[1]); g.scale(side, 1); pistol(p, [0, 0], a, 2.0); g.restore(); p.dot(hd[0], hd[1], dotR()); const m: P2 = [hd[0] + side * 10, hd[1] - 70];
+    for (const s0 of shots) { flash(p, m, 60, (t - s0) / 0.12, -90); puff(p, [m[0], m[1] - 40], 50, (t - s0 - 0.05) / 0.8, "#e6e6e6"); } } });
+const S23: Shot = { id: "s23", blur: 1.0, focus: 4, drift: [1.0, 1.05, 0, 0], capY: 260, actors: [cheer(GERMAN, -6.0, -1, [0.9, 2.0], 43), cheer(LEE, -6.62, 1, [0.6, 1.7, 2.7], 41)] };
+
 // ---- the other shots: their plates only until each is built ----
 const plateOnly = (id: string): Shot => ({ id, actors: [], blur: 1.4, focus: 4, drift: [1.0, 1.03, 0, 0] });
-const BUILT: Shot[] = [S1A, S1B, S2, S15A, S15B];
+const BUILT: Shot[] = [S1A, S1B, S2, S3, S4, S5, S6, S8, S9, S10, S11, S12, S13, S14, S15A, S15B, S16, S17, S17B, S18, S20, S22, S23];
 const SHOTS: Shot[] = [...BUILT, ...SPECS.filter((s) => !BUILT.some((b) => b.id === s.id)).map((s) => plateOnly(s.id))];
 export const ITTER_S = 52.6;
 export const ItterFilm: React.FC<{ muted?: boolean }> = ({ muted }) => { const T = useT(), spec0 = SPECS.find((s) => T >= s.t0 && T < s.t1) ?? SPECS[SPECS.length - 1], shot = SHOTS.find((s) => s.id === spec0.id) ?? SHOTS[0];

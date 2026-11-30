@@ -1,0 +1,14 @@
+== sit plant 0
+132 frames logged; CLEAN
+== sit plant 1
+132 frames logged; 1 fault(s)
+  near arm, frames 60-80: arm part off its length by more than 15 %
+== sit plant 2
+132 frames logged; 1 fault(s)
+  near arm, frames 90-110: elbow bent the wrong way (up)
+== sit plant 3
+132 frames logged; 1 fault(s)
+  near arm, frames 20-35: hand off its grip while it holds
+== sit plant 4
+132 frames logged; 1 fault(s)
+  SEAT, frames 40-55: the thighs +14.0 px off the seat's top (+ = above it)

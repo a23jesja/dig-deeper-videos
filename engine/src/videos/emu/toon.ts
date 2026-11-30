@@ -28,6 +28,8 @@ export type Outfit = {
    *  in the hat band, their tips glowing and smoking upward over the hat (setMatchT drives the smoke); two pistol butts in the sash;
    *  the tricorn without Roberts' red feather */
   braids?: string; matches?: boolean; pistols?: boolean; feather?: boolean;
+  /** Short 3 (the bakers, 1327), opt-in: a floury apron over the front (this colour), no buttons; a square patch sewn on the tunic (this colour) */
+  apron?: string; patch?: string;
 };
 type P2 = [number, number];
 
@@ -355,8 +357,11 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
       p.stroke(c, 8.5 * u, INK); p.stroke(c, 5.2 * u, "#6b4424");
     }
     // monocle on his left eye (screen right) with a little chain
-    const ox = fx + ex, oy = ey - 1 * u;
-    p.arc(ox + 10 * u, oy + 4 * u, 9 * u, 30 * u, -70, 60, 1.4 * u, GOLD);
+    let ox = fx + ex, oy = ey - 1 * u;
+    if (MONO.d > 0.001) {      // (Short 3: dropped out of the eye: it hangs on its chain from the waistcoat's buttonhole, swinging)
+      const ax = ox + 20 * u, ay = oy + 62 * u, k = MONO.d * MONO.d * (3 - 2 * MONO.d), hx = ax + MONO.sw * u, hy = ay + 26 * u; ox = ox + (hx - ox) * k; oy = oy + (hy - oy) * k;
+      p.stroke([[ax, ay], [ox + 4 * u, oy - 10 * u]], 1.4 * u, GOLD); }
+    else p.arc(ox + 10 * u, oy + 4 * u, 9 * u, 30 * u, -70, 60, 1.4 * u, GOLD);
     p.ell(ox, oy, 11.5 * u, 11.5 * u, null, 6.2 * u);
     p.arc(ox, oy, 11.5 * u, 11.5 * u, 0, 360, 3.4 * u, GOLD);
     p.arc(ox - 2 * u, oy - 2 * u, 7 * u, 7 * u, 200, 260, 1.6 * u, "#ffffff");
@@ -404,6 +409,11 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
       const x = cx + sd * H.a * (full ? 0.98 + 0.05 * (i % 2) : 0.96), y = hc - (full ? 0.18 : 0.06) * HH + i * (full ? 0.2 : 0.15) * HH, r = (full ? 0.2 : 0.15) * W;
       p.ell(x, y, r, r * 0.9, col, ow * 0.8); p.arc(x - sd * 2 * u, y, r * 0.5, r * 0.4, 200, 340, 1.4 * u, mix(col, "#000000", 0.35)); }
     return; }
+  if (o.hat === "hood") {      // (Short 3: the serjeant's hood: its back round the head, its long tail (liripipe) hanging behind to the shoulder)
+    const col = o.cap ?? "#b0302a", W = 2 * H.a, HH = 2 * H.b, u = W / 100, sd = side ? -1 : 1;
+    p.stroke(curve([cx + sd * 0.75 * H.a, hc - 0.7 * H.b], [cx + sd * 1.35 * H.a, hc + 0.1 * H.b], [cx + sd * 1.3 * H.a, hc + 1.25 * H.b]), 6 * u, shade(col, 0.85));
+    const bb = blobPts(cx, hc + 0.14 * HH, { ...H, a: H.a * 1.24, b: H.b * 1.2, asym: 0, egg: 0.02, seed: H.seed + 5 });
+    p.shadedFill(bb, col, mul(col, SH_CLOTH), light, H.a * 1.24); p.inkRing(bb, ow * 0.85, thick); return; }
   if (o.hat !== "bonnet") return;
   const bb = blobPts(cx - (side ? 12 : 0) * (H.a / 50), hc - 0.07 * 2 * H.b, { ...H, a: H.a * 1.17, b: H.b * 1.13, asym: 0, egg: 0.04, seed: H.seed + 3 });
   p.shadedFill(bb, BONNET, mul(BONNET, SH_CLOTH), light, H.a * 1.17);
@@ -544,6 +554,24 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       for (let i = 1; i < 9; i++) { const x = cx - 1.06 * H.a + (2.12 * H.a * i) / 9; p.stroke(R([[x, cut - 0.06 * HH], [x, cut + 0.04 * HH]]), 1.3 * u, shade(col, 0.6)); }
       const [kx, ky] = R([[cx, crown - 2 * u]])[0]; p.ell(kx, ky, 0.07 * W, 0.04 * HH, shade(col, 0.9), 2 * u);
     }
+  } else if (o.hat === "coif") {      // (Short 3: the baker's white linen coif: a close cap over the crown and ears, tied under the chin)
+    const col = o.cap ?? "#f4f1e8", cut = crown + 0.3 * HH;
+    const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.05 * Math.cos(t), cut + (cut - crown + 3 * u) * Math.sin(t)]; }));
+    p.shadedFill(top, col, mul(col, SH_CLOTH), light, H.a, 0.3); p.poly(top, null, ow);
+    for (const sd of [-1, 1]) { if (side && sd > 0) continue;
+      const flap = R([[cx + sd * 1.05 * H.a, cut - 1 * u], [cx + sd * 0.99 * H.a, hc + 0.2 * HH], [cx + sd * 0.8 * H.a, hc + 0.22 * HH], [cx + sd * 0.84 * H.a, cut - 1 * u]]);
+      p.shadedFill(flap, col, mul(col, SH_CLOTH), light, H.a, 0.3); p.poly(flap, null, ow * 0.9);
+      p.stroke(R([[cx + sd * 0.88 * H.a, hc + 0.21 * HH], [cx + sd * 0.35 * H.a, hc + 0.96 * H.b], [cx, hc + 1.02 * H.b]]), 2.4 * u, shade(col, 0.8)); }
+    p.stroke(R([[cx - 0.9 * H.a, cut - 0.5 * u], [cx + 0.9 * H.a, cut - 0.5 * u]]), 1.4 * u, shade(col, 0.75));
+  } else if (o.hat === "hood") {      // (Short 3: the serjeant's hood, its rim round the face)
+    const col = o.cap ?? "#b0302a", cut = crown + 0.2 * HH;
+    const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.12 * Math.cos(t), cut + (cut - crown + 5 * u) * Math.sin(t)]; }));
+    p.shadedFill(top, col, mul(col, SH_CLOTH), light, H.a, 0.3); p.poly(top, null, ow);
+    p.arc(cx, hc + 0.02 * HH, H.a * 1.02, H.b * 0.98, 190, 350, 2.2 * u, shade(col, 0.6));
+  } else if (o.hat === "fringe") {      // (Short 3: the second baker: a bald crown with a grey fringe round the sides)
+    const col = o.hair ?? "#b8b4ac";
+    for (const sd of [-1, 1]) { if (side && sd > 0) continue; for (const [dx, dy, r] of [[0.97, 0.02, 0.085], [0.94, 0.11, 0.08], [0.88, 0.19, 0.06]] as [number, number, number][]) { const [x, y] = R([[cx + sd * dx * H.a, hc + dy * HH]])[0]; p.ell(x, y, r * 0.75 * W, r * 0.55 * HH, col, 1.6 * u); } }
+    const [sx2, sy2] = R([[cx - 0.25 * H.a, crown + 0.08 * HH]])[0]; p.arc(sx2, sy2, 0.16 * W, 0.06 * HH, 200, 300, 2.2 * u, "#fff6e8");
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
@@ -583,6 +611,8 @@ export type FrontOpts = {
   unlit?: number[];
   /** Short 2 v13: a reaching arm keeps the length of this figure's hanging arm: the elbow bends for a near point, the hand stops short of a far one (off by default) */
   armKeep?: boolean;
+  /** Short 3: Sir's monocle dropping out of his eye onto its chain: 0 in the eye, 1 hanging at the waistcoat; monocleSwing: its sideways swing (design units) */
+  monocleDrop?: number; monocleSwing?: number;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -600,8 +630,10 @@ let UNLIT: number[] = [];
 export let LAST_ARMS: P2[][] = [];
 /** Short 2 v13: the length along each hanging arm (design units), the figure's arm length at rest */
 export let LAST_REST: number[] = [];
+let MONO = { d: 0, sw: 0 };
 const arcLen = (q: P2[]) => q.reduce((s, v, i) => (i ? s + Math.hypot(v[0] - q[i - 1][0], v[1] - q[i - 1][1]) : 0), 0);
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
+  MONO = { d: opts.monocleDrop ?? 0, sw: opts.monocleSwing ?? 0 };
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
     light = DEF_LIGHT, facing = 0, seed = 1, point, cheer, shrug } = opts;
   SIR = !!o.sir; BACK = !!opts.back; LAST_TIPS = []; UNLIT = opts.unlit ?? [];
@@ -760,7 +792,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         const x = tcx + sd * 0.42 * T.a, y = torsoBot - 0.36 * HH;
         p.poly([[x - 4 * u, y + 4 * u], [x + 4 * u, y + 4 * u], [x + sd * 7 * u, y - 0.2 * HH], [x + sd * 7 * u - 9 * u, y - 0.21 * HH]], "#5a3a22", 2 * u);
         const [bx, by] = [x + sd * 7 * u - 4.5 * u, y - 0.21 * HH]; p.ell(bx, by, 6 * u, 4 * u, "#d9a441", 2 * u); }
-      for (let i = 0; i < (o.sir || BACK ? 0 : 4); i++) {      // (no buttons on a back view: the reviewer 29 Nov)
+      if (o.apron && !BACK) {      // (Short 3: the baker's apron: a bib from the chest, wider to the hem, two floury smudges)
+        p.poly([[tcx - 0.42 * T.a, chin + 0.12 * HH], [tcx + 0.42 * T.a, chin + 0.12 * HH], [tcx + 0.46 * T.a, chin + 0.42 * HH], [tcx + 1.05 * T.a, chin + 0.5 * HH], [tcx + 1.1 * T.a, torsoBot + 0.2 * HH], [tcx - 1.1 * T.a, torsoBot + 0.2 * HH], [tcx - 1.05 * T.a, chin + 0.5 * HH], [tcx - 0.46 * T.a, chin + 0.42 * HH]], o.apron, 2.2 * u);
+        for (const [dx, dy, r] of [[-0.35, 0.68, 0.11], [0.3, 0.9, 0.08], [0.05, 0.3, 0.06]] as [number, number, number][]) p.ell(tcx + dx * T.a, chin + dy * HH, r * T.a * 1.6, r * T.a, "#ffffff", 0); }
+      if (o.patch && !BACK) { const x = tcx - 0.45 * T.a, y = chin + 0.62 * HH, r = 0.22 * T.a; p.poly([[x - r, y - r], [x + r, y - r * 0.9], [x + r * 0.95, y + r], [x - r * 1.05, y + r * 0.95]], o.patch, 1.8 * u);
+        for (let k = 0; k < 4; k++) p.stroke([[x - r + k * 0.6 * r, y - r - 1 * u], [x - r + k * 0.6 * r + 1.5 * u, y - r + 3 * u]], 1.2 * u, INK); }
+      for (let i = 0; i < (o.sir || BACK || o.apron ? 0 : 4); i++) {      // (no buttons on a back view: the reviewer 29 Nov)
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));

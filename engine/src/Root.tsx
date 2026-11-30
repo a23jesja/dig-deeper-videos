@@ -21,6 +21,8 @@ import { RobertsEmu, REW, REH } from "./videos/robertsEmu/RobertsEmu";
 import { RobertsFilm, ROBERTS_EMU_S } from "./videos/robertsEmu/film";
 import { BBCast, BCW, BCH } from "./videos/blackbeardEmu/CastSheet";
 import { BlackbeardFilm, BLACKBEARD_S } from "./videos/blackbeardEmu/film";
+import { BKCast, KCW, KCH } from "./videos/bakersEmu/CastSheet";
+import { BakersFilm, BAKERS_S } from "./videos/bakersEmu/film";
 import { SleeveSweep, SWW, SWH, SW_N } from "./craft/roberts3d/SleeveSweep";
 import { Alcatraz3D, PROV_S, Alcatraz3DFilm, FILM_S as FILM3D_S, DummyCard } from "./craft/alcatraz3d/Alcatraz3D";
 // the older flat films (style2d: no 3D, no card figures)
@@ -37,6 +39,8 @@ export const Root: React.FC = () => (
     <Composition id="RumSheet" component={RumSheet} durationInFrames={3} fps={30} width={RSW} height={RSH} />
     <Composition id="RobertsFilm" component={RobertsFilm} durationInFrames={Math.round(ROBERTS_EMU_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="BlackbeardFilm" component={BlackbeardFilm} defaultProps={{ muted: true }} durationInFrames={Math.round(BLACKBEARD_S * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="BakersFilm" component={BakersFilm} defaultProps={{ muted: true }} durationInFrames={Math.round(BAKERS_S * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="BKCast" component={BKCast} durationInFrames={3} fps={30} width={KCW} height={KCH} />
     <Composition id="BBCast" component={BBCast} durationInFrames={3} fps={30} width={BCW} height={BCH} />
     <Composition id="RobertsEmu" component={RobertsEmu} durationInFrames={2} fps={30} width={REW} height={REH} />
     <Composition id="EmuShort" component={EmuShort} durationInFrames={EMU_FRAMES} fps={30} width={1080} height={1920} />

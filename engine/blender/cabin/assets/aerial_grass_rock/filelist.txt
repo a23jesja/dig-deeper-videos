@@ -1,0 +1,6 @@
+aerial_grass_rock_diff_2k.jpg	2624635	024018554c0002620127749d1f585f3d	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_diff_2k.jpg
+aerial_grass_rock_nor_gl_2k.jpg	3799025	0c5423ce365169df7c242933b5137696	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_nor_gl_2k.jpg
+aerial_grass_rock_rough_2k.jpg	1495844	8d181000237d420a73f99dfc260dab17	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_rough_2k.jpg
+aerial_grass_rock_ao_2k.jpg	2162395	9af2f43497a01ddd406f7b36d718fca4	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_ao_2k.jpg
+aerial_grass_rock_arm_2k.jpg	945301	1491ee517b5cf713639f3add1b91c933	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_arm_2k.jpg
+aerial_grass_rock_disp_2k.jpg	530342	a02fe96ebd14dabd8fc7a829f4a77bac	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_disp_2k.jpg

@@ -45,3 +45,4 @@ Every asset is noted here (URL, licence, date) before it is used. Only environme
 | lantern_chandelier_01 | model 1k | Kirill Sannikov | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/lantern_chandelier_01](https://polyhaven.com/a/lantern_chandelier_01) | 2026-11-30 |
 | fancy_picture_frame_01 | model 1k | Rob Tuytel, Rico Cilliers | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/fancy_picture_frame_01](https://polyhaven.com/a/fancy_picture_frame_01) | 2026-11-30 |
 | castle_wall_slates | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/castle_wall_slates](https://polyhaven.com/a/castle_wall_slates) | 2026-11-30 |
+| aerial_grass_rock | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/aerial_grass_rock](https://polyhaven.com/a/aerial_grass_rock) | 2026-11-30 |

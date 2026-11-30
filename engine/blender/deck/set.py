@@ -279,9 +279,13 @@ if ITTER:
             L.new(cd.outputs["View Z Depth"], mr.inputs["Value"]); mx = n.new("ShaderNodeMix"); mx.data_type = "RGBA"; L.new(mr.outputs["Result"], mx.inputs["Factor"]); L.new(src, mx.inputs[6]); mx.inputs[7].default_value = hexc(col); return mx.outputs[2]
         return into_base(m, mk)
     ISTONE = vary(pbr("castle_wall_slates", 0.55, "#e8e4dc"), 0.3, "#c8c4bc", "#ffffff"); IPLAST = pbr("plastered_stone_wall", 0.35, "#f4efe4"); IEARTH = pbr("rocky_trail", 0.3, "#c8b89c"); IFLOOR = pbr("rock_tile_floor", 0.6, "#f0cca4")
-    IPLANK = pbr("dark_wooden_planks", 0.7); GRASS = haze(vary(flat("itter grass", "#6f9446", 0.95), 0.05, "#b8c48c", "#ffffff"), 80, 900, 0.35, "#b8cbd8"); TILE = pbr("clay_roof_tiles_02", 0.5, "#c88a70"); IGLASS = flat("itter pane", "#2a2c30", 0.35)
+    IPLANK = pbr("dark_wooden_planks", 0.7); GRASS = haze(vary(pbr("aerial_grass_rock", 0.06, "#d8e8b0"), 0.03, "#9aa878", "#ffffff"), 80, 900, 0.35, "#b8cbd8")
+    def no_bounce(m):      # (the meadow lights nothing indoors: to diffuse bounces it is a plain grey, so the hall's floor takes no green)
+        nt = m.node_tree; out = nt.nodes["Material Output"]; b = nt.nodes["Principled BSDF"]; gr = nt.nodes.new("ShaderNodeBsdfDiffuse"); gr.inputs["Color"].default_value = hexc("#8a8a84"); lp = nt.nodes.new("ShaderNodeLightPath"); mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Diffuse Ray"], mx.inputs["Fac"]); nt.links.new(b.outputs[0], mx.inputs[1]); nt.links.new(gr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs["Surface"]); return m
+    no_bounce(GRASS); TILE = pbr("clay_roof_tiles_02", 0.5, "#c88a70"); IGLASS = flat("itter pane", "#2a2c30", 0.35)
     PINE = haze(vary(flat("pine", "#2f4c2c", 0.9), 0.6, "#8a9a80", "#ffffff"), 80, 600, 0.5, "#a9bfcf"); PINE2 = haze(flat("pine dark", "#24402a", 0.9), 80, 600, 0.5, "#a9bfcf")
-    ROCK = haze(pbr("rock_face_03", 0.05, "#8c8882"), 400, 1800, 0.42, "#a8bccc"); SNOW = haze(pbr("snow_02", 0.04), 300, 1600, 0.35, "#d8e4ee"); BEAMI = flat("itter beam", "#3a2a1e", 0.8)
+    ROCK = haze(pbr("rock_face_03", 0.04, "#8c8882"), 600, 2400, 0.68, "#9fb4c8"); SNOW = haze(flat("itter snow", "#f6f8fa", 0.6), 600, 2400, 0.3, "#dfe8f0"); BEAMI = flat("itter beam", "#3a2a1e", 0.8)
     WOODR = pbr("rough_wood", 0.6, "#9a8064"); WARM = flat("itter lit pane", "#2a1e14", 0.4, emit="#b07040", estr=0.28)
     def quads(name, verts, faces, mat, kind="wall"):
         me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.update(); o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); o.data.materials.append(mat); OBJ[name] = kind; return o
@@ -295,7 +299,7 @@ if ITTER:
         m = o.modifiers.new("cut", "BOOLEAN"); m.operation = "DIFFERENCE"; m.object = cutter; bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier="cut"); bpy.data.objects.remove(cutter, do_unlink=True)
     CX, CY, Z0 = 500.0, 0.0, 8.0
     # the meadow and the mound (top at Z0 under the castle)
-    box("itter meadow", -300, 1300, -900, 900, -0.1, 0.0, GRASS, "floor")
+    box("itter meadow", -1200, 2200, -1800, 1800, -0.1, 0.0, GRASS, "floor")
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1.0, location=(CX, CY, -6.0)); mo = bpy.context.active_object; mo.name = "itter mound"; mo.scale = (70, 60, 14); bpy.ops.object.transform_apply(scale=True); mo.data.materials.append(GRASS); OBJ["itter mound"] = "floor"
     def moundZ(x, y): u = 1 - ((x - CX) / 70) ** 2 - ((y - CY) / 60) ** 2; return max(0.0, -6 + 14 * math.sqrt(max(0.0, u)))
     # the road: from the gate west down the mound and across the meadow, following the ground
@@ -335,11 +339,11 @@ if ITTER:
         tx = 372 + ri.uniform(-10, 10) if k < 45 else ri.uniform(380, 470); ty = ri.uniform(-90, 90) if k < 45 else ri.choice((-1, 1)) * ri.uniform(70, 110); h = ri.uniform(9, 15)
         cyl(f"itter trunk{k}", tx, ty, 0.0, 2.2, 0.3, BEAMI)
         for t in range(5): zb = 1.4 + t * h * 0.17; cone(f"itter pine{k}_{t}", tx, ty, zb, zb + h * 0.36, h * 0.32 * (1 - 0.17 * t), PINE if (k + t) % 2 else PINE2, 11, ri.uniform(0, 3))      # (five tiers of branches, each narrower)
-    for k, (mx, my, mr, mh) in enumerate([(CX + ri.uniform(850, 1100) * math.cos(th), CY + ri.uniform(850, 1100) * math.sin(th), ri.uniform(420, 560), ri.uniform(330, 470)) for th in [math.radians(10 * q + ri.uniform(-4, 4)) for q in range(36)]]):      # (a range of peaks all round, far off, overlapping)
+    for k, (mx, my, mr, mh) in enumerate([(CX + ri.uniform(1550, 1900) * math.cos(th), CY + ri.uniform(1550, 1900) * math.sin(th), ri.uniform(520, 680), ri.uniform(330, 450)) for th in [math.radians(10 * q + ri.uniform(-4, 4)) for q in range(36)]]):      # (a range of peaks all round, far off, overlapping)
         rz = ri.uniform(0, 3); pk = cone(f"itter peak{k}", mx, my, -5.0, mh, mr, ROCK, 9, rz)
         sm = pk.modifiers.new("sub", "SUBSURF"); sm.levels = 3; sm.render_levels = 3; sm.subdivision_type = "SIMPLE"      # (ridges and gullies: the cone subdivided and displaced by a cloud noise)
         tx_ = bpy.data.textures.new(f"ridge{k}", "CLOUDS"); tx_.noise_scale = 0.35; tx_.noise_depth = 3; dm = pk.modifiers.new("disp", "DISPLACE"); dm.texture = tx_; dm.strength = mh * 0.16; dm.texture_coords = "GLOBAL"
-        cone(f"itter forest{k}", mx, my, -5.0, mh * 0.35, mr * 1.02, haze(flat("far forest", "#30482e", 0.95), 300, 1600, 0.55, "#a9bfcf"), 9, rz); cone(f"itter snow{k}", mx, my, mh * 0.78, mh + 0.5, mr * 0.22 + 1.0, SNOW, 9, rz)
+        cone(f"itter forest{k}", mx, my, -5.0, mh * 0.35, mr * 1.02, haze(flat("far forest", "#30482e", 0.95), 300, 1600, 0.55, "#a9bfcf"), 9, rz); cone(f"itter snow{k}", mx, my, mh * 0.66, mh + 6.0, mr * 0.36 + 1.0, SNOW, 9, rz)
     # the great hall's interior, built apart at (600, 0): plank floor, stone walls, a tall window in the back (west) wall, beams, a long table
     HX, HY = 600.0, 0.0
     box("itter hall floor", HX - 6, HX + 6, HY - 5, HY + 5, -0.1, 0.0, IFLOOR, "floor")
@@ -467,6 +471,7 @@ def build_town(T):
     return made
 # the look camera: from aft, port side, over the hatch toward the mast and the bell
 camd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", camd); sc.collection.objects.link(cam); sc.camera = cam; camd.sensor_fit = "VERTICAL"; camd.sensor_height = 24.0; camd.lens = 18
+if ITTER: camd.clip_end = 8000.0      # (Short 4: the far peaks lie 1.5-1.9 km off, past the default clip distance)
 cam.location = (-5.2, -1.3, 1.6); tg = bpy.data.objects.new("tg", None); sc.collection.objects.link(tg); tg.location = (1.2, 0.5, 1.5)
 c = cam.constraints.new("TRACK_TO"); c.target = tg; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 def projection():

@@ -111,6 +111,16 @@ Numbered as in the two sweep reports. Sweep A covers frames 0–681; sweep B cov
 - "...check under the table."
 - Then the cut to frame 1 (under a table: the loop).
 
+## The reviewer's answer (30 Nov)
+
+1. **The pigeon (s16) is cut**, as decided in point 4 of manus-beslut.md: it had to be right in the first build. Its 2 s go to s15: the jeering townsman, the dough and both bakers.
+2. **s20:**
+   - The four sun plates of the same camera must show the shadows and the light's direction moving.
+   - The colour grade goes on top.
+   - The baker sags further on each plate.
+   - No text on screen gives a time.
+3. **A phone-size still of frame 1** goes with the film STOPP: the boy's face, fingers and the dough must read.
+
 ## Checks before the film STOPP
 
 1. `armlog` table: arm length within ±15 % and hand steps ≤ 150 px a frame (now including every drawn hand).

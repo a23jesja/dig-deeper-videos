@@ -361,6 +361,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     if (MONO.d > 0.001) {      // (Short 3: dropped out of the eye: it hangs on its chain from the waistcoat's buttonhole, swinging)
       const ax = ox + 20 * u, ay = oy + 62 * u, k = MONO.d * MONO.d * (3 - 2 * MONO.d), hx = ax + MONO.sw * u, hy = ay + 26 * u; ox = ox + (hx - ox) * k; oy = oy + (hy - oy) * k;
       p.stroke([[ax, ay], [ox + 4 * u, oy - 10 * u]], 1.4 * u, GOLD); }
+    else if (MONO.down) p.stroke(curve([ox + 9 * u, oy + 8 * u], [ox + 22 * u, oy + 40 * u], [ox + 20 * u, oy + 62 * u]), 1.4 * u, GOLD);      /* (to the same buttonhole the dropped monocle hangs from) */
     else p.arc(ox + 10 * u, oy + 4 * u, 9 * u, 30 * u, -70, 60, 1.4 * u, GOLD);
     p.ell(ox, oy, 11.5 * u, 11.5 * u, null, 6.2 * u);
     p.arc(ox, oy, 11.5 * u, 11.5 * u, 0, 360, 3.4 * u, GOLD);
@@ -561,7 +562,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     for (const sd of [-1, 1]) { if (side && sd > 0) continue;
       const flap = R([[cx + sd * 1.05 * H.a, cut - 1 * u], [cx + sd * 0.99 * H.a, hc + 0.2 * HH], [cx + sd * 0.8 * H.a, hc + 0.22 * HH], [cx + sd * 0.84 * H.a, cut - 1 * u]]);
       p.shadedFill(flap, col, mul(col, SH_CLOTH), light, H.a, 0.3); p.poly(flap, null, ow * 0.9);
-      p.stroke(R([[cx + sd * 0.88 * H.a, hc + 0.21 * HH], [cx + sd * 0.35 * H.a, hc + 0.96 * H.b], [cx, hc + 1.02 * H.b]]), 2.4 * u, shade(col, 0.8)); }
+    }      /* (no ties under the chin: with them the coif read as a helmet, the sweep 30 Nov) */
     p.stroke(R([[cx - 0.9 * H.a, cut - 0.5 * u], [cx + 0.9 * H.a, cut - 0.5 * u]]), 1.4 * u, shade(col, 0.75));
   } else if (o.hat === "hood") {      // (Short 3: the serjeant's hood, its rim round the face)
     const col = o.cap ?? "#b0302a", cut = crown + 0.2 * HH;
@@ -613,6 +614,8 @@ export type FrontOpts = {
   armKeep?: boolean;
   /** Short 3: Sir's monocle dropping out of his eye onto its chain: 0 in the eye, 1 hanging at the waistcoat; monocleSwing: its sideways swing (design units) */
   monocleDrop?: number; monocleSwing?: number;
+  /** Short 3: the monocle's chain hangs down from the ring to a waistcoat buttonhole (not up over the head) */
+  chainDown?: boolean;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -630,10 +633,10 @@ let UNLIT: number[] = [];
 export let LAST_ARMS: P2[][] = [];
 /** Short 2 v13: the length along each hanging arm (design units), the figure's arm length at rest */
 export let LAST_REST: number[] = [];
-let MONO = { d: 0, sw: 0 };
+let MONO = { d: 0, sw: 0, down: false };
 const arcLen = (q: P2[]) => q.reduce((s, v, i) => (i ? s + Math.hypot(v[0] - q[i - 1][0], v[1] - q[i - 1][1]) : 0), 0);
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
-  MONO = { d: opts.monocleDrop ?? 0, sw: opts.monocleSwing ?? 0 };
+  MONO = { d: opts.monocleDrop ?? 0, sw: opts.monocleSwing ?? 0, down: !!opts.chainDown };
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
     light = DEF_LIGHT, facing = 0, seed = 1, point, cheer, shrug } = opts;
   SIR = !!o.sir; BACK = !!opts.back; LAST_TIPS = []; UNLIT = opts.unlit ?? [];

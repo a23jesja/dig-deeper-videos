@@ -23,22 +23,20 @@ def take(name):
     a = a[: min(len(a), int((p["words"][-1]["b"] + 0.25) * SR))].copy(); fo = min(len(a), int(0.08 * SR)); a[-fo:] *= np.linspace(1, 0, fo)
     return a, p["line"]
 # every sound on its visible cause (film seconds): see film.tsx shot by shot
-CUES = [("scratch", 0.03, 0.5, 0.2), ("tap", 1.6, 0.6, -0.2),                                      # s1 the little door slid open; the piece dropped in the basket
-        ("thunk", 3.05, 0.9, -0.4),                                                                  # s2 the door swung open against the wall
+CUES = [("scratch", 0.03, 0.5, 0.2), ("tap", 1.3, 0.6, 0.2), ("tap", 2.1, 0.6, 0.2),                 # s1 the little door slid open; two pieces let go into the basket
+        ("whoosh", 2.7, 0.35, -0.4),                                                                 # s2 the door pulled open
         ("scratch", 5.2, 0.6, -0.3),                                                                 # s3 the peel drawn out of the oven
-        ("squelch", 8.8, 0.8, 0.0),                                                                  # s4 the dough lands on the table
-        ("squelch", 10.66, 1.1, 0.0), ("whoosh", 10.68, 0.4, 0.0),                                  # s5 the slap; the flour puffs
-        ("whoosh", 13.05, 0.5, 0.2),                                                                 # s7 the cloth lifted
-        ("scratch", 15.98, 0.5, 0.2), ("tap", 17.33, 0.6, -0.2), ("tap", 18.23, 0.6, -0.2),        # s8 the door slid; the two pieces dropped in the basket
-        ("tap", 18.47, 0.7, 0.0), ("tap", 19.13, 0.7, 0.0),                                         # s9 the pats
-        ("scratch", 20.32, 0.4, 0.2),                                                                # s10 the door slid a crack
-        ("ting", 21.72, 0.7, 0.2),                                                                   # s11 the monocle drops on its chain
-        ("thunk", 23.16, 1.2, -0.4),                                                                 # s12 the door flung open against the wall
-        ("whoosh", 24.1, 0.7, 0.3),                                                                  # s13 the cloth whipped up
-        ("thud", 26.5, 1.1, 0.2),                                                                    # s14 the ninth table on the cart
-        ("flap", 31.0, 0.8, 0.3), ("flap", 31.95, 0.8, -0.2),                                       # s16 the pigeon lands; it flies off
-        ("tap", 36.8, 0.6, 0.1), ("tap", 37.0, 0.6, 0.1),                                           # s19 the finger taps the entry
-        ("thud", 40.72, 1.3, 0.0)]                                                                   # s21 the gate shut
+        ("squelch", 8.78, 0.8, 0.0),                                                                 # s4 the dough lands on the table
+        ("squelch", 10.65, 1.1, 0.0), ("whoosh", 10.67, 0.35, 0.0),                                 # s5 the slap; the flour puffs
+        ("whoosh", 12.98, 0.45, 0.2),                                                                # s7 the cloth lifted
+        ("scratch", 15.98, 0.5, 0.2), ("tap", 17.3, 0.6, 0.2), ("tap", 18.15, 0.6, 0.2),            # s8 the door slid; two pieces let go into the basket
+        ("tap", 18.48, 0.7, 0.0), ("tap", 19.22, 0.7, 0.0),                                         # s9 the pats
+        ("ting", 21.7, 0.7, 0.2),                                                                    # s11 the monocle drops on its chain
+        ("whoosh", 22.9, 0.5, -0.4),                                                                 # s12 the door pulled open hard
+        ("whoosh", 24.05, 0.7, 0.3),                                                                 # s13 the cloth whipped up
+        ("thud", 26.3, 1.1, 0.2),                                                                    # s14 the ninth table set on the stack
+        ("tap", 36.43, 0.6, 0.1), ("tap", 37.0, 0.6, 0.1),                                          # s19 the finger taps the entry
+        ("thud", 41.0, 1.3, 0.0)]                                                                    # s21 the gate shut
 BEDS = [("fire", 0.0, 20.95, 0.6), ("fire", 22.85, 25.0, 0.6), ("fire", 41.3, DUR, 0.6), ("street", 20.95, 22.85, 0.7), ("street", 25.0, 35.15, 0.7), ("street", 37.0, 41.3, 0.7), ("crowd", 27.45, 30.95, 0.35)]
 WHISTLES = [(8.85, 10.12), (22.85, 23.14)]      # (the baker's lips pursed, expr "whistle": s4 from 1.4 s; s12 until he freezes at 0.3 s)
 BELL = 39.05              # (s20: the Vespers bell from St Paul's, in the picture, at the day's end)

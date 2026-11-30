@@ -162,12 +162,12 @@ if BAKERS:
         OBJ[name] = kind; return o
     # -- the bakehouse: 5 x 4 m, plaster over panelling, the brick oven in the back wall, a window, a doorway in the left wall; at y = 60, off the street's line --
     BX, BY = 150.0, 60.0; PANB = pbr("beam_wall_01", 1.0, "#a07a5a"); WALLB = plaster("#e8dcc4")
-    box("bake floor", BX - 2.5, BX + 2.5, BY - 2.0, BY + 2.0, -0.12, 0.0, PLANK, "floor"); box("bake ceiling", BX - 2.5, BX + 2.5, BY - 2.0, BY + 2.0, 2.9, 3.0, BEAM, "wall")
+    box("bake floor", BX - 2.5, BX + 2.5, BY - 2.0, BY + 2.0, -0.12, 0.0, EARTH, "floor"); box("bake ceiling", BX - 2.5, BX + 2.5, BY - 2.0, BY + 2.0, 2.9, 3.0, BEAM, "wall")
     for k, xx in enumerate((-1.6, -0.4, 0.8, 2.0)): box(f"bake joist{k}", BX + xx - 0.08, BX + xx + 0.08, BY - 2.0, BY + 2.0, 2.72, 2.9, BEAM, "wall")
     DX0, DX1 = BY - 1.4, BY - 0.4
     box("bake left a", BX - 2.6, BX - 2.5, BY - 2.0, DX0, 0.0, 2.9, WALLB, "wall"); box("bake left b", BX - 2.6, BX - 2.5, DX1, BY + 2.0, 0.0, 2.9, WALLB, "wall"); box("bake left top", BX - 2.6, BX - 2.5, DX0, DX1, 2.1, 2.9, WALLB, "wall")
     box("bake door frame a", BX - 2.62, BX - 2.48, DX0 - 0.08, DX0, 0.0, 2.1, BEAM, "wall"); box("bake door frame b", BX - 2.62, BX - 2.48, DX1, DX1 + 0.08, 0.0, 2.1, BEAM, "wall"); box("bake door lintel", BX - 2.62, BX - 2.48, DX0 - 0.08, DX1 + 0.08, 2.1, 2.2, BEAM, "wall")
-    box("bake lane house", BX - 4.6, BX - 4.4, BY - 3.5, BY + 1.5, 0.0, 3.5, plaster("#cfc2a8"), "wall"); box("bake lane ground", BX - 4.6, BX - 2.6, BY - 3.5, BY + 1.5, -0.05, 0.0, EARTH, "floor")
+    box("bake lane house", BX - 4.6, BX - 4.4, BY - 3.5, BY + 1.5, 0.0, 3.5, plaster("#b0a288"), "wall"); box("bake lane ground", BX - 4.6, BX - 2.6, BY - 3.5, BY + 1.5, -0.05, 0.0, EARTH, "floor")
     for k, yy in enumerate((-3.0, -1.8, -0.6, 0.6)): box(f"bake lane post{k}", BX - 4.42, BX - 4.36, BY + yy, BY + yy + 0.12, 0.0, 3.5, BEAM, "wall")
     box("bake right", BX + 2.5, BX + 2.6, BY - 2.0, BY + 2.0, 0.0, 2.9, WALLB, "wall"); box("bake front", BX - 2.5, BX + 2.5, BY - 2.1, BY - 2.0, 0.0, 2.9, WALLB, "wall")
     WX0b, WX1b, WZ0b, WZ1b = BX + 0.9, BX + 1.9, 1.1, 2.2
@@ -178,6 +178,14 @@ if BAKERS:
     for k, xx in enumerate((0.0, 1.0, 2.0, 3.0)): box(f"bake yard post{k}", BX + xx, BX + xx + 0.12, BY + 4.94, BY + 5.0, 0.0, 5.0, BEAM, "wall")
     for nm, a in (("left", (BX - 2.5, BX - 2.4, BY - 2.0, DX0)), ("left2", (BX - 2.5, BX - 2.4, DX1, BY + 2.0)), ("right", (BX + 2.4, BX + 2.5, BY - 2.0, BY + 2.0)), ("back", (BX - 2.5, BX + 2.5, BY + 1.9, BY + 2.0))):
         box("bake panel " + nm, *a, 0.0, 0.9, PANB, "wall")
+    # (timber posts and a rail on the plaster walls: a 14th-century timber-framed room, not a modern one)
+    for k, xx in enumerate((-1.9, -0.7, 0.5, 1.7)):
+        box(f"bake back post{k}", BX + xx - 0.07, BX + xx + 0.07, BY + 1.9, BY + 1.98, 0.9, 2.72, BEAM, "wall")
+    for k, yy in enumerate((-1.6, 0.0, 1.5)):
+        box(f"bake right post{k}", BX + 2.42, BX + 2.5, BY + yy - 0.07, BY + yy + 0.07, 0.9, 2.72, BEAM, "wall")
+    for k, yy in enumerate((-1.9, 0.6, 1.8)):
+        box(f"bake left post{k}", BX - 2.5, BX - 2.42, BY + yy - 0.07, BY + yy + 0.07, 0.9, 2.72, BEAM, "wall")
+    box("bake back rail", BX - 2.5, BX + 2.5, BY + 1.9, BY + 1.98, 1.75, 1.85, BEAM, "wall"); box("bake right rail", BX + 2.42, BX + 2.5, BY - 2.0, BY + 2.0, 1.75, 1.85, BEAM, "wall")
     OVX, OVY = BX - 1.3, BY + 1.35
     box("oven base", OVX - 0.9, OVX + 0.9, OVY - 0.6, OVY + 0.65, 0.0, 0.85, BASE, "prop")
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.85, location=(OVX, OVY + 0.05, 0.85), segments=32, ring_count=16); dm = bpy.context.active_object; dm.name = "oven dome"; dm.scale = (1.0, 0.75, 0.75)
@@ -194,7 +202,7 @@ if BAKERS:
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.14, location=(BX + 2.25, yy, z + 0.07), segments=16, ring_count=8); lf = bpy.context.active_object; lf.name = f"loaf{k}"; lf.scale = (1.0, 1.15, 0.55); lf.data.materials.append(CRUST); OBJ[f"loaf{k}"] = "prop"
     imp("wooden_stool_01", (BX + 1.6, BY + 1.4, 0), 30, 1.0); imp("wine_barrel_01", (BX + 2.0, BY - 1.5, 0), 10, 0.8)
     bw = bpy.data.lights.new("bake window", "AREA"); bw.energy = 600; bw.size = 1.0; bw.color = hexc("#fff4e0")[:3]; bwo = bpy.data.objects.new("bake window", bw); sc.collection.objects.link(bwo); bwo.location = ((WX0b + WX1b) / 2, BY + 2.7, 1.8); bwo.rotation_euler = (math.radians(-70), 0, 0)
-    bd = bpy.data.lights.new("bake door", "AREA"); bd.energy = 160; bd.size = 1.0; bd.color = hexc("#fff4e0")[:3]; bdo = bpy.data.objects.new("bake door", bd); sc.collection.objects.link(bdo); bdo.location = (BX - 3.2, (DX0 + DX1) / 2, 1.6); bdo.rotation_euler = (0, math.radians(70), 0)
+    bd = bpy.data.lights.new("bake door", "AREA"); bd.energy = 60; bd.size = 1.0; bd.color = hexc("#fff4e0")[:3]; bdo = bpy.data.objects.new("bake door", bd); sc.collection.objects.link(bdo); bdo.location = (BX - 3.2, (DX0 + DX1) / 2, 1.6); bdo.rotation_euler = (0, math.radians(70), 0)
     bf = bpy.data.lights.new("bake fill", "AREA"); bf.energy = 140; bf.size = 3.0; bf.color = hexc("#ffe8d0")[:3]; bfo = bpy.data.objects.new("bake fill", bf); sc.collection.objects.link(bfo); bfo.location = (BX, BY - 1.6, 2.8)
     # -- the street at y = 0: packed earth with a gutter; gable-fronted, jettied, timber-framed houses on both sides; St Paul's far down it; the city gate behind --
     SX, SY = 200.0, 0.0
@@ -355,12 +363,12 @@ if SHOTS_MODE:
         saved = [(lp, [L.energy for L in lp["lights"]], [gm.node_tree.nodes.get("Principled BSDF").inputs["Emission Strength"].default_value for gm in lp["glows"]]) for lp in LAMPS]
         lamps_out(shot.get("dark", []))
         sc.render.filepath = os.path.join(outp, "0001.jpg"); bpy.ops.render.render(write_still=True)
-        if "suns" in shot and LOOK == "day":      # (Short 3's time-lapse: the same camera with the sun lower each plate; the film fades between them)
-            sunObj = sc.objects.get("sun"); keep = sunObj.rotation_euler.copy(); keepE = sunObj.data.energy; keepC = tuple(sunObj.data.color)
+        if "suns" in shot and LOOK == "day":      # (Short 3's whole day: every plate of the shot from its own sun, morning to evening, 0001 included; the sky dimmer and warmer toward evening)
+            sunObj = sc.objects.get("sun"); keep = sunObj.rotation_euler.copy(); keepE = sunObj.data.energy; keepC = tuple(sunObj.data.color); keepS = bg.inputs[1].default_value
             for j, sd in enumerate(shot["suns"]):
-                sunObj.rotation_euler = Vector(sd["dir"]).to_track_quat("-Z", "Y").to_euler(); sunObj.data.energy = sd.get("e", keepE); sunObj.data.color = hexc(sd.get("col", "#fff1dc"))[:3]
-                sc.render.filepath = os.path.join(outp, f"{j + 2:04d}.jpg"); bpy.ops.render.render(write_still=True)
-            sunObj.rotation_euler = keep; sunObj.data.energy = keepE; sunObj.data.color = keepC
+                sunObj.rotation_euler = Vector(sd["dir"]).to_track_quat("-Z", "Y").to_euler(); sunObj.data.energy = sd.get("e", keepE); sunObj.data.color = hexc(sd.get("col", "#fff1dc"))[:3]; bg.inputs[1].default_value = sd.get("sky", keepS)
+                sc.render.filepath = os.path.join(outp, f"{j + 1:04d}.jpg"); bpy.ops.render.render(write_still=True)
+            sunObj.rotation_euler = keep; sunObj.data.energy = keepE; sunObj.data.color = keepC; bg.inputs[1].default_value = keepS
         # (a shot's lanterns going out: shots.json "lamps" [{"at": s, "out": [k, ...]}, ...], each a further plate 0002, 0003, ... with those
         #  lanterns (and every one before) dark: no light, no flame, the glass unlit; the film fades between them, Roberts3D.tsx plateMix)
         gone = list(shot.get("dark", []))

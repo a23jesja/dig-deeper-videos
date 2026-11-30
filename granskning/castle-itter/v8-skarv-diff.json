@@ -1,0 +1,177 @@
+[
+ {
+  "shot": "s1a",
+  "frames": "0-23",
+  "rebuilt": false,
+  "identical": 24,
+  "of": 24
+ },
+ {
+  "shot": "s1b",
+  "frames": "24-33",
+  "rebuilt": false,
+  "identical": 10,
+  "of": 10
+ },
+ {
+  "shot": "s2",
+  "frames": "34-110",
+  "rebuilt": false,
+  "identical": 77,
+  "of": 77
+ },
+ {
+  "shot": "s3",
+  "frames": "111-206",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 96
+ },
+ {
+  "shot": "s4",
+  "frames": "207-290",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 84
+ },
+ {
+  "shot": "s5",
+  "frames": "291-353",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 63
+ },
+ {
+  "shot": "s6",
+  "frames": "354-424",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 71
+ },
+ {
+  "shot": "s6b",
+  "frames": "425-491",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 67
+ },
+ {
+  "shot": "s8",
+  "frames": "492-560",
+  "rebuilt": false,
+  "identical": 69,
+  "of": 69
+ },
+ {
+  "shot": "s9",
+  "frames": "561-629",
+  "rebuilt": false,
+  "identical": 69,
+  "of": 69
+ },
+ {
+  "shot": "s10",
+  "frames": "630-671",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 42
+ },
+ {
+  "shot": "s11",
+  "frames": "672-746",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 75
+ },
+ {
+  "shot": "s12",
+  "frames": "747-827",
+  "rebuilt": false,
+  "identical": 81,
+  "of": 81
+ },
+ {
+  "shot": "s13",
+  "frames": "828-869",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 42
+ },
+ {
+  "shot": "s14",
+  "frames": "870-932",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 63
+ },
+ {
+  "shot": "s15a",
+  "frames": "933-968",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 36
+ },
+ {
+  "shot": "s15b",
+  "frames": "969-995",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 27
+ },
+ {
+  "shot": "s16",
+  "frames": "996-1067",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 72
+ },
+ {
+  "shot": "s17",
+  "frames": "1068-1106",
+  "rebuilt": false,
+  "identical": 39,
+  "of": 39
+ },
+ {
+  "shot": "s17b",
+  "frames": "1107-1136",
+  "rebuilt": false,
+  "identical": 30,
+  "of": 30
+ },
+ {
+  "shot": "s18",
+  "frames": "1137-1201",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 65
+ },
+ {
+  "shot": "s18b",
+  "frames": "1202-1283",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 82
+ },
+ {
+  "shot": "s20",
+  "frames": "1284-1397",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 114
+ },
+ {
+  "shot": "s22",
+  "frames": "1398-1484",
+  "rebuilt": true,
+  "identical": 0,
+  "of": 87
+ },
+ {
+  "shot": "s23",
+  "frames": "1485-1577",
+  "rebuilt": false,
+  "identical": 93,
+  "of": 93
+ }
+]

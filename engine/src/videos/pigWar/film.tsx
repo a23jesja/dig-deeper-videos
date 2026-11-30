@@ -85,11 +85,11 @@ const s9: Shot = { id: "s9", blur: 1.6, focus: 4.2, drift: [1.0, 1.12, -30, 40],
   actors: [MAN(still(...MAN_XY), (t) => { const up = ease((t - 0.1) / 0.3), tapW = window01(t, 0.75, 1.6), tap = pulse(t, 0.9, 0.2) + pulse(t, 1.4, 0.2), wv = 35 * Math.sin(t * 7) * window01(t, 0.45, 0.7, 0.1);
       const hold: P2 = [s9Bill[0] + wv, s9Bill[1]], rest = manRest(1);
       return stand({ facing: 1, expr: "stern", look: 0.5, headTilt: 4 * Math.sin(t * 6), reachR: mixP([rest[1][0] + 30, rest[1][1] - 20], hold, up), reachL: mixP(rest[0], [hold[0] - 50 + 20 * tap, hold[1] + 50 - 20 * tap], tapW) }); },
-    { hold: (p, h) => { const br = restHands(MANAGER, stand({ facing: 1 }))[0]; p.stroke([[br[0] + 2, br[1] - 50], [br[0] + 22, br[1] - 50]], 8, "#2a1a10"); p.ell(br[0] + 22, br[1] - 40, 7, 9, null, 4); cuffs(p, [br[0] + 12, br[1] - 30], 1.0, 0); bill(p, [h[1][0] - 62, h[1][1] + 80], 1.15); fist(p, h[1]); fist(p, h[0]); } }),      /* (in his hand from the shot's first frame: held low, then raised; the handcuffs at his belt; his free hand drawn over the bill when it taps it) */
+    { hold: (p, h) => { const br = restHands(MANAGER, stand({ facing: 1 }))[0]; p.stroke([[br[0] + 2, br[1] - 80], [br[0] + 22, br[1] - 80]], 8, "#2a1a10"); p.ell(br[0] + 22, br[1] - 70, 7, 9, null, 4); cuffs(p, [br[0] + 12, br[1] - 60], 1.0, 0); bill(p, [h[1][0] - 62, h[1][1] + 80], 1.15); fist(p, h[1]); fist(p, h[0]); } }),      /* (in his hand from the shot's first frame: held low, then raised; the handcuffs at his belt; his free hand drawn over the bill when it taps it) */
     CUT(still(...CUT_XY), (t) => stand({ facing: -1, reachL: cutRest(-1)[0], expr: t < 1.7 ? "stern" : "shock", tilt: -7 * ease((t - 1.7) / 0.2), look: -0.4, hatOff: [0, -70 * ease((t - 1.7) / 0.08), 4 * ease((t - 1.7) / 0.08)] }))] };
 const s10: Shot = { id: "s10", blur: 1.6, focus: 4.2, drift: [1.12, 1.02, 30, -40, -30, 40],      /* (it opens on shot 9's last framing: no jump at the cut) */
   actors: [MAN(still(...MAN_XY), (t) => { const rest = manRest(1); return stand({ facing: 1, expr: t < 1.7 ? "stern" : "shout", look: 0.5, hatOff: hatJump(t, 1.7), reachR: mixP(s9Bill, [rest[1][0] + 30, rest[1][1] - 20], ease(t / 0.4)) }); },
-    { hold: (p, h) => { const br = restHands(MANAGER, stand({ facing: 1 }))[0]; p.stroke([[br[0] + 2, br[1] - 50], [br[0] + 22, br[1] - 50]], 8, "#2a1a10"); p.ell(br[0] + 22, br[1] - 40, 7, 9, null, 4); cuffs(p, [br[0] + 12, br[1] - 30], 1.0, 0); bill(p, [h[1][0] - 62, h[1][1] + 80], 1.15); fist(p, h[1]); } }),      /* (the bill still in his hand, lowered: it does not vanish at the cut; the handcuffs at his belt) */
+    { hold: (p, h) => { const br = restHands(MANAGER, stand({ facing: 1 }))[0]; p.stroke([[br[0] + 2, br[1] - 80], [br[0] + 22, br[1] - 80]], 8, "#2a1a10"); p.ell(br[0] + 22, br[1] - 70, 7, 9, null, 4); cuffs(p, [br[0] + 12, br[1] - 60], 1.0, 0); bill(p, [h[1][0] - 62, h[1][1] + 80], 1.15); fist(p, h[1]); } }),      /* (the bill still in his hand, lowered: it does not vanish at the cut; the handcuffs at his belt) */
     CUT(still(...CUT_XY), (t) => { const pt = ease((t - 1.2) / 0.2), shake = window01(t, 0.1, 0.9, 0.1); return stand({ facing: -1, hatOff: [0, -70 * (1 - ease(t / 0.15)), 4 * (1 - ease(t / 0.15))], expr: t < 0.15 ? "shock" : t < 1.2 ? "stern" : "shout", look: -0.4 + 0.8 * Math.sin((t - 0.1) * 14) * shake, headTilt: 7 * Math.sin((t - 0.1) * 14) * shake, reachL: mixP(cutRest(-1)[0], [60, 420], pt) }); })] };      /* (he shakes his head: the head turns side to side; the body stays put) */
 
 // ==== s4 (7.70-9.30): dawn, the potato patch: the farmer in his doorway leans out, sees the pig, flings his arm at it ====
@@ -145,9 +145,9 @@ const s8: Shot = { id: "s8", blur: 1.4, focus: 4, drift: [1.0, 1.16, 40, 60],
 const s11Red = (t: number) => ease((t - 0.1) / 0.6);
 const s11: Shot = { id: "s11", blur: 1.8, focus: 2.6, drift: [1.0, 1.05, 0, 0],
   actors: [{ o: MANAGER, h: MAN_H, seed: 67, sharp: true, at: still(2990.4, 33.4), lift: () => ZG, floor: () => ZG,
-    f: (t) => { const rest = restHands(MANAGER, stand({ facing: 0 })), belt: P2 = [rest[0][0] + 12, rest[0][1] - 30], grab = ease((t - 0.15) / 0.2), up = ease((t - 0.45) / 0.25);
+    f: (t) => { const rest = restHands(MANAGER, stand({ facing: 0 })), belt: P2 = [rest[0][0] + 12, rest[0][1] - 60], grab = ease((t - 0.15) / 0.2), up = ease((t - 0.45) / 0.25);
       return stand({ facing: 0, expr: "shout", reachR: [rest[1][0] + 30, rest[1][1] - 20], reachL: mixP(mixP(rest[0], belt, grab), [130, 440], up) }); },
-    hold: (p, h, t) => { const rest = restHands(MANAGER, stand({ facing: 0 })), belt: P2 = [rest[0][0] + 12, rest[0][1] - 30]; bill(p, [h[1][0] - 62, h[1][1] + 80], 1.15); fist(p, h[1]);      /* (the bill still in his right hand, held inward clear of the frame's edge, low, as at the end of the last shot) */
+    hold: (p, h, t) => { const rest = restHands(MANAGER, stand({ facing: 0 })), belt: P2 = [rest[0][0] + 12, rest[0][1] - 60]; bill(p, [h[1][0] - 62, h[1][1] + 80], 1.15); fist(p, h[1]);      /* (the bill still in his right hand, held inward clear of the frame's edge, low, as at the end of the last shot) */
       if (t < 0.35) { p.stroke([[belt[0] - 10, belt[1] - 20], [belt[0] + 10, belt[1] - 20]], 8, "#2a1a10"); p.ell(belt[0] + 10, belt[1] - 10, 7, 9, null, 4); } cuffs(p, t < 0.35 ? belt : h[0], 1.0, t < 0.35 ? 0 : t); fist(p, h[0]); },      /* (hung on a hook at his belt until taken) */      /* (the handcuffs hang at his belt until his left hand takes them, then go up with it) */
     fx: (p, t) => { const r = s11Red(t); if (r > 0) { const hd = LAST_HEAD, g = p.g; g.save(); g.beginPath(); g.ellipse(hd.x, hd.y + hd.b * 0.18, hd.a * 0.46, hd.b * 0.6, 0, 0, 7); g.clip();      /* (the flush on the face only: inside the whiskers, under the brim) */ g.globalCompositeOperation = "multiply"; g.fillStyle = `rgba(255,96,80,${(0.55 * r).toFixed(3)})`; g.fillRect(hd.x - hd.a, hd.y - hd.b, 2 * hd.a, 2 * hd.b); g.restore(); }      // (his face reddens: a multiply tint inside the head's outline, the features still drawn through it)
       for (const [at0, sd] of [[1.05, -1], [1.55, 1], [1.75, -1]] as [number, number][]) { const u = (t - at0) / 0.6; if (u > 0 && u < 1) { const hd = LAST_HEAD; puff(p, [hd.x + sd * hd.a * 1.15 + sd * 30 * u, hd.y - 60 * u], 40, u, "#f4f6f8"); } } } }],      // (steam from his ears, out to the sides: never over the face)
@@ -204,22 +204,38 @@ const CREST_Y = -30.75, CREST_Z = 1.93;      // (the turf cap's front edge: the 
 const throws = [[0.15, 3119.2], [0.45, 3120.8], [0.8, 3120.0], [1.1, 3119.2], [1.4, 3120.8], [1.7, 3120.0]] as [number, number][];      // (the three diggers, each throwing in turn)
 /** where a spadeful thrown from the blade at x lands on the wall's sloping face (its front runs from y -32.2 at the meadow to -30.6 at the crest) */
 const zFace = (y: number) => Math.max(0.5, 0.5 + (y + 32.2) * 0.875);      // (the face, and the meadow past its foot)
-const s15Path = (x: number, z: number) => (d: number): V3 => [x + 0.115 - 1.2 * d, -29.9 - 1.6 * d, z - 0.164 + 1.6 * d - 3.1 * d * d];      // (a short throw: it lands partway down the wall's face)      // (it starts where the load lies on the tipped blade, 0.2 m down from its tip)
-const s15Land = (x: number, z: number) => { const f = s15Path(x, z); let d = 0.3; while (d < 1.6) { const q = f(d); if (q[1] < -30.6 && q[2] <= zFace(q[1])) break;      /* (it lands on the face or on the meadow in front of it, whichever it meets) */ d += 0.01; } return d; };
+/* The throw, built on its motion (granskning/pig-war: the cause-line checks on v13-v15): the blade follows one smooth path - it rises over the
+   crest, swings up and to the left, gathering speed and then slowing to rest, holds, and sinks back. The earth rides the blade's load point and
+   leaves it at the swing's fastest moment, at the blade's own velocity: from then on it flies under gravity until it meets the wall's face (or
+   leaves the picture), then slides a hand's breadth down the face and stops. Each lump keeps one size in the world (0.1 m): on screen it grows
+   only as it comes nearer the camera. Each digger's kepi rides at his own handle's end, just over the crest. (Simulated against this camera
+   in scratchpad tools/s15sim.py before it was written: largest step 67 px a frame against a lump 57-76 px wide.) */
+const ss5 = (x: number) => { const v = clamp(x); return v * v * v * (v * (6 * v - 15) + 10); };
+const nrm = (v: V3): V3 => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+const S15D: V3 = [-0.2, -0.27, 0.2], S15H0 = nrm([0.35, 0.3, -0.9]), S15H1 = nrm([0.6, 0.3, -0.6]), S15REL = 0.375, S15LUMP = 0.1;
+const s15Blade = (u: number, x: number): { B: V3; H: V3; k: number } => { const k = ss5((u - 0.25) / 0.25) - ss5((u - 0.55) / 0.3), up = ss5(u / 0.25) - ss5((u - 0.55) / 0.3);
+  return { B: [x + S15D[0] * k, -29.9 + S15D[1] * k, CREST_Z - 0.4 + 0.75 * up + S15D[2] * k], H: nrm([S15H0[0] * (1 - k) + S15H1[0] * k, S15H0[1] * (1 - k) + S15H1[1] * k, S15H0[2] * (1 - k) + S15H1[2] * k]), k }; };
+const s15Load = (u: number, x: number): V3 => { const { B, H } = s15Blade(u, x); return [B[0] + 0.2 * H[0], B[1] + 0.2 * H[1], B[2] + 0.2 * H[2]]; };      // (the load lies 0.2 m down the blade from its tip)
+/** where the earth is at u (seconds since the throw began), and whether it is still on the blade */
+const s15Earth = (u: number, x: number): { q: V3; on: boolean } => { if (u < S15REL) return { q: s15Load(u, x), on: true };
+  const L = s15Load(S15REL, x), a = s15Load(S15REL - 1e-4, x), b = s15Load(S15REL + 1e-4, x), V: V3 = [(b[0] - a[0]) / 2e-4, (b[1] - a[1]) / 2e-4, (b[2] - a[2]) / 2e-4], T = u - S15REL;
+  const at = (s: number): V3 => [L[0] + V[0] * s, L[1] + V[1] * s, L[2] + V[2] * s - 4.9 * s * s];
+  for (let s = 0; s <= T; s += 0.002) { const q = at(s); if (q[1] < CREST_Y && q[2] <= zFace(q[1])) { const sl = 0.06 * (1 - Math.pow(1 - clamp((T - s) / 0.15), 2));      /* (landed: a short slide down the face, slowing to a stop) */ return { q: [q[0], q[1] - 0.75 * sl, q[2] - 0.66 * sl], on: false }; } }
+  return { q: at(T), on: false }; };
 const DIGGERS = [3119.2, 3120.0, 3120.8];      // (three diggers in the trench, each throwing in turn)
-const S15FLY = 0.9;      // (the flight's time scale: slow enough that no lump moves more than its own size in a frame)
 const s15: Shot = { id: "s15", blur: 1.2, focus: 9, drift: [1.0, 1.1, 0, 30], actors: [],
   over: (g, t) => { const p = new Pen(g), a = P("s15", [3100, CREST_Y, CREST_Z]), b = P("s15", [3140, CREST_Y, CREST_Z]);
     const crest = () => { g.beginPath(); g.moveTo(a[0] - 2000, a[1] - (b[1] - a[1]) / (b[0] - a[0]) * 2000); g.lineTo(b[0] + 2000, b[1] + (b[1] - a[1]) / (b[0] - a[0]) * 2000); g.lineTo(b[0] + 2000, -10); g.lineTo(a[0] - 2000, -10); g.closePath(); g.clip(); };
-    g.save(); crest(); for (const [k, xd] of DIGGERS.entries()) { const bob = Math.sin(t * 7 + k * 2.1), q: V3 = [xd + 0.3, -29.6, CREST_Z + 0.1 + 0.03 * bob], c = P("s15", q), s = pxm("s15", q); new Pen(g).ell(c[0], c[1], s * 0.13, s * 0.09, "#26325a", Math.max(3, s * 0.012)); new Pen(g).dot(c[0], c[1] - s * 0.03, Math.max(2, s * 0.012), "#d9b05a"); } g.restore();      // (each digger's kepi top just over the crest beside his own spade: they dig down in the trench behind it)
+    const active = (x: number) => { let u = -1; for (const [t0, xx] of throws) if (xx === x && t >= t0 && t - t0 < 0.9) u = t - t0; return u < 0 ? 0 : u; };      // (each digger's own throw, or his rest pose between throws)
+    g.save(); crest(); for (const [k, xd] of DIGGERS.entries()) { const u = active(xd), { B, H } = s15Blade(u, xd), up = ss5(u / 0.25) - ss5((u - 0.55) / 0.3);
+      const q: V3 = [B[0] + 1.1 * H[0] + 0.1, -29.6, CREST_Z + 0.13 + 0.05 * up + 0.015 * Math.sin(t * 7 + k * 2.1)], c = P("s15", q), s = pxm("s15", q);
+      new Pen(g).ell(c[0], c[1], s * 0.13, s * 0.09, "#26325a", Math.max(3, s * 0.012)); new Pen(g).dot(c[0], c[1] - s * 0.03, Math.max(2, s * 0.012), "#d9b05a"); } g.restore();      // (his kepi at his handle's end, just over the crest; it rises a little as he heaves)
     const earth: (() => void)[] = [];      // (every spade first, then every lump of earth: a lump in front of the wall is never covered by a spade behind its crest)
     for (const [t0, x] of throws) { const u = t - t0; if (u < 0) continue;
-      const zTop = CREST_Z - 0.4 + 0.95, path = s15Path(x, zTop), dL = s15Land(x, zTop), du = (u - 0.2) / S15FLY, de = du < 0.2 ? (du * du) / 0.4 : du - 0.1;      // (it leaves the blade gathering speed, not at full speed at once)
-      if (u <= 1.0) { const sw = ease((u - 0.2) / 0.14), rise = ease(u / 0.15) * (1 - ease((u - 0.36) / 0.2)), tipA = -35 * ease((u - 0.12) / 0.08) - 30 * sw, z = CREST_Z - 0.4 + 0.95 * rise + 0.06 * sw, q: V3 = [x - 0.15 * sw, -29.9, z], s = pxm("s15", q);      /* (the throw: as the earth leaves, the blade swings on up and to the left with it; then it drops) */
-        const qp = P("s15", q), ar = ((180 + tipA) * Math.PI) / 180, load: P2 = [qp[0] + 0.2 * s * Math.sin(ar), qp[1] - 0.2 * s * Math.cos(ar)];      // (the load sits 0.2 m down the blade from its tip)
-        g.save(); crest(); spade(p, qp, 180 + tipA, s, 0); if (u < 0.2) dirt(p, load, s * 0.15, 0, x); g.restore(); }      // (the blade and the earth on it show only above the wall's crest: behind it they are hidden)
-      if (du > 0 && de < dL) { const q = path(de); earth.push(() => dirt(p, P("s15", q), pxm("s15", q) * 0.15, Math.min(de, 0.35), x)); }      // (in flight)
-      else if (du > 0 && de >= dL) { const q = path(dL); earth.push(() => dirt(p, P("s15", q), pxm("s15", q) * 0.15, 0.35, x)); } }      // (landed: it stays where it lands)
+      if (u < 0.9) { const { B, H } = s15Blade(u, x), qp = P("s15", B), h1 = P("s15", [B[0] + 0.3 * H[0], B[1] + 0.3 * H[1], B[2] + 0.3 * H[2]]), ang = (Math.atan2(h1[0] - qp[0], -(h1[1] - qp[1])) * 180) / Math.PI;
+        g.save(); crest(); spade(p, qp, ang, pxm("s15", B), 0); g.restore(); }      // (the blade and the shaft show only above the wall's crest)
+      const { q, on } = s15Earth(u, x), c = P("s15", q), r = pxm("s15", q) * S15LUMP, behind = on || q[1] > CREST_Y;
+      earth.push(() => { if (behind) { g.save(); crest(); } dirt(p, c, r, 0.3, x); if (behind) g.restore(); }); }      // (on the blade, or still behind the crest's line: cut by the wall like the blade)
     for (const e of earth) e(); } };
 
 // ==== s16 (28.60-29.90): behind the wall: a soldier shoves a cannon to the embrasure; it rolls on from his hand; a row of soldiers behind ====
@@ -251,9 +267,9 @@ const s20: Shot = { id: "s20", blur: 1.6, focus: 2.2, drift: [1.0, 1.06, 0, 20],
 const s21: Shot = { id: "s21", capForce: 1460, blur: 10, focus: 2, drift: [1.0, 1.03, 0, 0], actors: [], tint: "rgba(20,14,8,0.25)", extraZones: () => [[60, 560, 1020, 1420]],
   over: (g, t) => { const p = new Pen(g); { const k = 1.9, by = 1811; g.save(); g.beginPath(); g.rect(0, 0, 1080, 700); g.clip(); g.translate(540, by); g.scale(k, k); g.translate(-300, -985); bodyFront(new Pen(g), ADMIRAL, stand({ facing: 0, expr: "stern", look: 0, twitch: pulse(t, 0.75, 0.2), headTilt: 3 * Math.sin(t * 3), seed: 231 })); g.restore(); }      /* (his head over the top of the paper: the rest of him behind it) */
     p.poly([[330, 690], [750, 690], [960, 1990], [120, 1990]], "#1e2a4e", 8); p.dot(540, 1360, 14, "#d9b05a"); p.dot(540, 1540, 14, "#d9b05a"); p.dot(540, 1720, 14, "#d9b05a");      /* (his coat from the shoulders down, behind the paper, its gold buttons) */
-    const hands = [-1, 1].map((sx) => { const tap = sx > 0 ? 40 * (pulse(t, 0.7, 0.15) + pulse(t, 0.95, 0.15)) : 0; return [540 + sx * 380, 980 + 40 * Math.sin(t * 2) - tap] as P2;      /* (the tap: his hand along the paper's edge, never in front of it) */ });
+    const hands = [-1, 1].map((sx) => { const tap = sx > 0 ? 40 * (pulse(t, 0.7, 0.15) + pulse(t, 0.95, 0.15)) : 0; return [540 + sx * 350, 980 + 40 * Math.sin(t * 2) - tap] as P2;      /* (the tap: his hand along the paper's edge, never in front of it) */ });
     for (const [k, sx] of [-1, 1].entries()) { const sh: P2 = [540 + sx * 150, 735], hd = hands[k], el: P2 = [540 + sx * 420, 1340]; p.line([sh, el, hd], "#2b3d70", 70); }      /* (elbows below the paper's bottom edge: each forearm rises in view to its hand) */      /* (his arms from the shoulders, out and down to his hands at the paper's edges: mostly behind it) */
-    dispatch(g, [540, 980], 760, 0);      /* (the paper the same size against his head as in the wide shot) */ for (const [k, sx] of [-1, 1].entries()) { const [x, y] = hands[k];
+    dispatch(g, [540, 980], 700, 0);      /* (the paper the same size against his head as in the wide shot) */ for (const [k, sx] of [-1, 1].entries()) { const [x, y] = hands[k];
       void y; p.dot(x, y, 52, INK); } } };      /* (his hands as the toon's ink dots, as in shot 20) */
 
 // ==== s22a (38.30-39.90) / s22b (39.90-41.50): the two camps; the days pass; snow, then green leaves ====

@@ -316,8 +316,9 @@ if ITTER:
         n = int(((x1 - x0) if along_x else (y1 - y0)) / 2.0)
         for k in range(n):
             if along_x: box(f"itter merlon {nm}{k}", x0 + 2.0 * k + 0.2, x0 + 2.0 * k + 1.2, y0, y1, z + 1.0, z + 1.75, ISTONE, "wall")
-            elif not (nm == "w" and k in (1, 2)): box(f"itter merlon {nm}{k}", x0, x1, y0 + 2.0 * k + 0.2, y0 + 2.0 * k + 1.2, z + 1.0, z + 1.75, ISTONE, "wall")      # (a plain stretch of the west parapet, y -10.8 to -5.8, where the two men fire over it in shot 1)
-    parapet("w", 484.6, 485.2, -12, 12, WT, False); parapet("e", 514.8, 515.4, -12, 12, WT, False); parapet("n", 485, 515, 11.8, 12.4, WT, True); parapet("s", 485, 515, -12.4, -11.8, WT, True)
+            else: box(f"itter merlon {nm}{k}", x0, x1, y0 + 2.0 * k + 0.2, y0 + 2.0 * k + 1.2, z + 1.0, z + 1.75, ISTONE, "wall")
+    parapet("w", 484.6, 485.2, -12, 12, WT, False);
+    for k, (ya, yb) in enumerate(((-8.8, -8.65), (-7.95, -7.8), (-10.8, -10.65), (-9.95, -9.8))): box(f"itter jamb{k}", 484.6, 485.2, ya, yb, WT + 1.0, WT + 1.75, ISTONE, "wall")      # (shot 1a/1b: the two embrasures narrowed to 0.7 m, so the merlons frame each man close) parapet("e", 514.8, 515.4, -12, 12, WT, False); parapet("n", 485, 515, 11.8, 12.4, WT, True); parapet("s", 485, 515, -12.4, -11.8, WT, True)
     # the gatehouse over the west wall: an arched passage through it, a stone terrace with merlons on top
     gh = box("itter gatehouse", 482.5, 489.5, -4.5, 4.5, Z0 - 1.0, Z0 + 11.0, ISTONE, "wall")
     c1 = box("itter cut a", 480, 492, -2.0, 2.0, Z0 - 0.5, Z0 + 3.2, ISTONE); cut(gh, c1)

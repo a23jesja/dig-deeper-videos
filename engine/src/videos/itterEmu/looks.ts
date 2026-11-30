@@ -6,8 +6,8 @@ import type { Outfit } from "../emu/toon";
 export const LEE: Outfit = { jacket: "#6b6a45", pants: "#5d5a3c", boots: "#3a2a1e", hat: "helmet", cap: "#5a6440", build: "stout", skin: "#eebc98", belt: "#8a7a50" };
 /** the German major (no line, not named in the voice): tall and thin, a peaked field cap, a field-grey tunic with no insignia */
 export const GANGL: Outfit = { jacket: "#6a6e62", pants: "#5a5e54", boots: "#1e1e22", hat: "peaked", cap: "#5e6256", build: "adult", skin: "#ecc0a0", head: 0.94 };
-/** one of the major's men (no line): older, clean-shaven, the German steel helmet's plain shape (no decals), field grey */
-export const GERMAN: Outfit = { jacket: "#70746a", pants: "#5e6258", boots: "#1e1e22", hat: "stahlhelm", cap: "#5e6258", build: "stout", skin: "#e8b898" };
+/** one of the major's men (no line): older (grey at the temples, drawn in the film), clean-shaven, the M43 field cap, field grey */
+export const GERMAN: Outfit = { jacket: "#70746a", pants: "#5e6258", boots: "#1e1e22", hat: "fieldcap", cap: "#666a5e", build: "stout", skin: "#e8b898" };
 /** the young GI (Will): small, freckles, a helmet a size too big */
 export const GI: Outfit = { jacket: "#6f6e48", pants: "#605d3e", boots: "#3a2a1e", hat: "helmet", cap: "#5e6844", build: "adult", skin: "#f2c8a6", head: 1.08 };
 /** the elderly French prisoner (Daniel): bald on top with white sides, round glasses (setGlasses), a grey three-piece suit */

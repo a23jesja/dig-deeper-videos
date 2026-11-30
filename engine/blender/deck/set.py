@@ -422,6 +422,11 @@ if ITTER:      # (v8: the s11 cover rocks, each hiding an SS rifleman, and the p
         z0 = moundZ(tx, ty); cyl(f"itter s20 trunk{k}", tx, ty, z0, z0 + 2.2, 0.3, BEAMI)
         for t in range(5): zb = z0 + 1.4 + t * h * 0.17; cone(f"itter s20 pine{k}_{t}", tx, ty, zb, zb + h * 0.36, h * 0.32 * (1 - 0.17 * t), PINE if (k + t) % 2 else PINE2, 11, 0.4 * k + t)
 IT_OBJS = set(bpy.data.objects.keys()) - IT_BEFORE      # (Short 4's own objects: its shots render only these)
+# ---- The Pig War (batch 2, Short 1; src/videos/pigWar): San Juan Island 1859, built by pigwar_set.py only for its own spec; only its own objects render in its shots ----
+PIGWAR = "pigWar" in SPEC_DIR.replace("\\", "/")
+PW_BEFORE = set(bpy.data.objects.keys())
+if PIGWAR: exec(open(os.path.join(HERE, "pigwar_set.py"), encoding="utf8").read(), globals())
+PW_OBJS = set(bpy.data.objects.keys()) - PW_BEFORE
 LAMPS = []
 BARREL_LAMP = (-0.34, -1.74, 0.9)      # (Roberts' lantern on the barrel, shots 1 and 21: the barrel's lid at 0.9 m; its pool offset toward the deck)
 for k, xyz in enumerate(((-4.2, Y0), (-1.8, Y0), (1.2, Y0), (3.6, Y0), (-3.0, Y1), (0.0, Y1), (3.0, Y1), BARREL_LAMP)):      # the lanterns along both rails and on the barrel (night: lit)
@@ -479,7 +484,8 @@ def build_town(T):
     return made
 # the look camera: from aft, port side, over the hatch toward the mast and the bell
 camd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", camd); sc.collection.objects.link(cam); sc.camera = cam; camd.sensor_fit = "VERTICAL"; camd.sensor_height = 24.0; camd.lens = 18
-if ITTER: camd.clip_end = 8000.0      # (Short 4: the far peaks lie 1.5-1.9 km off, past the default clip distance)
+if ITTER: camd.clip_end = 8000.0
+if PIGWAR: camd.clip_end = 12000.0      # (the Pig War: the Olympic range 5 km off, Mount Baker 7 km)      # (Short 4: the far peaks lie 1.5-1.9 km off, past the default clip distance)
 cam.location = (-5.2, -1.3, 1.6); tg = bpy.data.objects.new("tg", None); sc.collection.objects.link(tg); tg.location = (1.2, 0.5, 1.5)
 c = cam.constraints.new("TRACK_TO"); c.target = tg; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 def projection():
@@ -526,6 +532,7 @@ if SHOTS_MODE:
         if shot.get("no_ship"): hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and _near(o) and o not in shipObjs and o.name not in ("sea",)]
         if BAKERS: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in BK_OBJS and o not in hidden]
         if ITTER: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in IT_OBJS and o not in hidden]      # (Short 4: nothing of the ship or the other films' sets)      # (nothing of the ship or the office in the bakers' pictures)      # (the quay's view: our own ship's deck is not there)
+        if PIGWAR: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in PW_OBJS and o not in hidden]      # (the Pig War: nothing of the ship or the other films' sets)
         for o in hidden: o.hide_render = True
         def lamps_out(ks):
             for lp in LAMPS:

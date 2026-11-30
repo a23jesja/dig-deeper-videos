@@ -30,6 +30,8 @@ export type Outfit = {
   braids?: string; matches?: boolean; pistols?: boolean; feather?: boolean;
   /** Short 3 (the bakers, 1327), opt-in: a floury apron over the front (this colour), no buttons; a square patch sewn on the tunic (this colour) */
   apron?: string; patch?: string;
+  /** The Pig War (batch 2, Short 1), opt-in: side-whiskers (mutton chops) down each cheek to the jaw, this colour, with no moustache */
+  whiskers?: string;
 };
 type P2 = [number, number];
 
@@ -629,6 +631,8 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 export type FrontOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
+  /** The Pig War: the side-whiskers' tips flicked out (0..1) */
+  twitch?: number;
   /** right arm points out to screen-right (0..1); both arms up (0..1); palms-up shrug (0..1) */
   point?: number; cheer?: number; shrug?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
@@ -899,6 +903,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     for (const sd of [-1, 1]) { const x0 = fx + sd * 0.32 * H.a, y0 = hc + 1.38 * H.b;
       for (let i = 0; i < 5; i++) p.ell(x0 + sd * 1.5 * u * i, y0 + i * 0.09 * HH, 6.5 * u, 0.055 * HH, o.beard, 2 * u, 0, 360, sd * (i % 2 ? 25 : -25));
       const bx = x0 + sd * 7.5 * u, by = y0 + 0.47 * HH; p.poly([[bx, by], [bx - 10 * u, by - 6 * u], [bx - 10 * u, by + 6 * u]], o.braids, 1.6 * u); p.poly([[bx, by], [bx + 10 * u, by - 6 * u], [bx + 10 * u, by + 6 * u]], o.braids, 1.6 * u); p.dot(bx, by, 3 * u, o.braids); } }
+  if (o.whiskers && !BACK) { const u = W / 100, fx = 300 + 7 * u * facing, tw = opts.twitch ?? 0;      // (The Pig War: side-whiskers from the temple down each cheek, widening to the jaw; twitch flicks their tips out)
+    for (const sd of [-1, 1]) { const x0 = fx + sd * 0.8 * H.a, x1 = fx + sd * (1.02 + 0.06 * tw) * H.a, xi = fx + sd * (0.5 - 0.04 * tw) * H.a, y0 = hc - 0.15 * H.b, y1 = hc + (0.82 + 0.05 * tw) * H.b;
+      const wp: P2[] = [[x0, y0], ...curve([x1, hc + 0.2 * H.b], [x1 + sd * 0.04 * H.a, hc + 0.6 * H.b], [fx + sd * (0.72 + 0.06 * tw) * H.a, y1], 8), ...curve([fx + sd * (0.72 + 0.06 * tw) * H.a, y1], [xi, hc + 0.62 * H.b], [fx + sd * 0.62 * H.a, hc + 0.25 * H.b], 8), [fx + sd * 0.7 * H.a, y0 + 0.05 * H.b]];
+      p.shadedFill(wp, o.whiskers, mul(o.whiskers, SH_SKIN), light, H.a); p.inkRing(wp, ow * 0.8, thick);
+      p.stroke(curve([fx + sd * 0.78 * H.a, hc + 0.05 * H.b], [fx + sd * 0.86 * H.a, hc + 0.4 * H.b], [fx + sd * 0.74 * H.a, hc + 0.7 * H.b], 6), 2 * u, mix(o.whiskers, "#ffffff", 0.35)); } }
   if (!BACK) faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
   if (ho) hatAt(() => hatOn(p, o, hp, H, 300, hc, light, seed, facing, false));      // (a slipped hat or wig: drawn over the face, where it slid)
   BACK = false;

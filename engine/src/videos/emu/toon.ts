@@ -555,15 +555,12 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       for (let i = 1; i < 9; i++) { const x = cx - 1.06 * H.a + (2.12 * H.a * i) / 9; p.stroke(R([[x, cut - 0.06 * HH], [x, cut + 0.04 * HH]]), 1.3 * u, shade(col, 0.6)); }
       const [kx, ky] = R([[cx, crown - 2 * u]])[0]; p.ell(kx, ky, 0.07 * W, 0.04 * HH, shade(col, 0.9), 2 * u);
     }
-  } else if (o.hat === "coif") {      // (Short 3: the baker's white linen coif: a close cap over the crown and ears, tied under the chin)
-    const col = o.cap ?? "#f4f1e8", cut = crown + 0.3 * HH;
-    const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.05 * Math.cos(t), cut + (cut - crown + 3 * u) * Math.sin(t)]; }));
+  } else if (o.hat === "coif") {      // (Short 3: the baker's white linen coif: a soft close cap over the crown, its edge rolled; no side flaps (they read as a helmet, the sweeps 30 Nov))
+    const col = o.cap ?? "#f4f1e8", cut = crown + 0.27 * HH;
+    const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.02 * Math.cos(t), cut + (cut - crown + 2 * u) * Math.sin(t)]; }));
     p.shadedFill(top, col, mul(col, SH_CLOTH), light, H.a, 0.3); p.poly(top, null, ow);
-    for (const sd of [-1, 1]) { if (side && sd > 0) continue;
-      const flap = R([[cx + sd * 1.05 * H.a, cut - 1 * u], [cx + sd * 0.99 * H.a, hc + 0.2 * HH], [cx + sd * 0.8 * H.a, hc + 0.22 * HH], [cx + sd * 0.84 * H.a, cut - 1 * u]]);
-      p.shadedFill(flap, col, mul(col, SH_CLOTH), light, H.a, 0.3); p.poly(flap, null, ow * 0.9);
-    }      /* (no ties under the chin: with them the coif read as a helmet, the sweep 30 Nov) */
-    p.stroke(R([[cx - 0.9 * H.a, cut - 0.5 * u], [cx + 0.9 * H.a, cut - 0.5 * u]]), 1.4 * u, shade(col, 0.75));
+    const band = R([[cx - 1.02 * H.a, cut - 0.05 * HH], [cx + 1.02 * H.a, cut - 0.05 * HH], [cx + 1.03 * H.a, cut + 0.02 * HH], [cx - 1.03 * H.a, cut + 0.02 * HH]]);
+    p.shadedFill(band, shade(col, 0.92), mul(col, SH_CLOTH), light, H.a, 0.3); p.poly(band, null, ow * 0.85);
   } else if (o.hat === "hood") {      // (Short 3: the serjeant's hood, its rim round the face)
     const col = o.cap ?? "#b0302a", cut = crown + 0.2 * HH;
     const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.12 * Math.cos(t), cut + (cut - crown + 5 * u) * Math.sin(t)]; }));
@@ -618,6 +615,8 @@ export type FrontOpts = {
   chainDown?: boolean;
   /** Short 3: false = Sir carries no cane (the bakers' film has none anywhere) */
   cane?: boolean;
+  /** Short 3 v4: with armKeep, a reaching arm bends at a real elbow (two equal halves, a soft bend), not as one bowed curve */
+  elbow?: boolean;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -635,6 +634,12 @@ let UNLIT: number[] = [];
 export let LAST_ARMS: P2[][] = [];
 /** Short 2 v13: the length along each hanging arm (design units), the figure's arm length at rest */
 export let LAST_REST: number[] = [];
+/** Short 3 v4: which of the last figure's arms were drawn with a real elbow (opts.elbow) */
+export let LAST_ELBOWS: boolean[] = [];
+/** an arm's drawn line: the toon's curve, or with a real elbow two straight parts (shoulder-elbow, elbow-hand) joined by a soft round bend */
+export const armPath = (pts: [P2, P2, P2] | P2[], elbow: boolean): P2[] => { const [S, E, H] = pts as [P2, P2, P2]; if (!elbow) return curve(S, E, H);
+  const a = Math.hypot(S[0] - E[0], S[1] - E[1]) || 1, b = Math.hypot(H[0] - E[0], H[1] - E[1]) || 1, r = 0.42 * Math.min(a, b), A: P2 = [E[0] + ((S[0] - E[0]) * r) / a, E[1] + ((S[1] - E[1]) * r) / a], B: P2 = [E[0] + ((H[0] - E[0]) * r) / b, E[1] + ((H[1] - E[1]) * r) / b];
+  const out: P2[] = [S]; for (let i = 0; i <= 8; i++) { const t = i / 8, s = 1 - t; out.push([s * s * A[0] + 2 * s * t * E[0] + t * t * B[0], s * s * A[1] + 2 * s * t * E[1] + t * t * B[1]]); } out.push(H); return out; };
 let MONO = { d: 0, sw: 0, down: false };
 const arcLen = (q: P2[]) => q.reduce((s, v, i) => (i ? s + Math.hypot(v[0] - q[i - 1][0], v[1] - q[i - 1][1]) : 0), 0);
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
@@ -704,7 +709,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // rifle at the order: butt by the right hip, held by the hanging right hand, muzzle past the crown
   const R0: P2 = [300 + 47 * u, torsoBot + 0.12 * HH], R1: P2 = [300 + 64 * u, crown - 0.32 * HH];
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
-  type Arm = { pts: [P2, P2, P2]; front: boolean };
+  type Arm = { pts: [P2, P2, P2]; front: boolean; elbow?: boolean };
   const arms: Arm[] = [];
   if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
@@ -737,10 +742,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (opts.armKeep) {      /* (the arm's length along it stays the hanging arm's: a far point is reached only as far as the straight arm goes; a near one bends the elbow out) */
       const L = rest[i], d0 = Math.hypot(tgt[0] - S[0], tgt[1] - S[1]), dmax = 0.97 * L; if (d0 > dmax) tgt = [S[0] + ((tgt[0] - S[0]) * dmax) / d0, S[1] + ((tgt[1] - S[1]) * dmax) / d0];
       const d = Math.max(1e-6, Math.hypot(tgt[0] - S[0], tgt[1] - S[1])), nx0 = -(tgt[1] - S[1]) / d, ny0 = (tgt[0] - S[0]) / d, bx = side * 10 * u, by = 12 * u, sg = nx0 * bx + ny0 * by >= 0 ? 1 : -1, nx = nx0 * sg, ny = ny0 * sg, cx = (S[0] + tgt[0]) / 2, cy = (S[1] + tgt[1]) / 2;
-      let lo = 0, hi = L; for (let k = 0; k < 40; k++) { const h = (lo + hi) / 2; if (arcLen(curve(S, [cx + nx * h, cy + ny * h], tgt, 24)) < L) lo = h; else hi = h; } mx = cx + nx * lo; my = cy + ny * lo; }
-    arms[i] = { pts: [S, [mx, my], tgt], front: opts.reachFront ?? (Math.abs(tgt[0] - tcx) < 1.45 * T.a && tgt[1] > S[1]) }; }      // (a hand over the body is in front of it: behind it, the arm was hidden and the prop in the hand floated, the reviewer 28 Nov)
-  LAST_HANDS = arms.map((a) => a.pts[2]); LAST_ARMS = arms.map((a) => a.pts.map((q) => [q[0], q[1]] as P2));
-  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
+      if (opts.elbow) { const half = L / 2, h = Math.sqrt(Math.max(0, half * half - (d / 2) * (d / 2))); mx = cx + nx * h; my = cy + ny * h; }      /* (Short 3 v4: a real elbow: upper arm and forearm each half the arm, the elbow out and down, away from the body) */
+      else { let lo = 0, hi = L; for (let k = 0; k < 40; k++) { const h = (lo + hi) / 2; if (arcLen(curve(S, [cx + nx * h, cy + ny * h], tgt, 24)) < L) lo = h; else hi = h; } mx = cx + nx * lo; my = cy + ny * lo; } }
+    arms[i] = { pts: [S, [mx, my], tgt], front: opts.reachFront ?? (Math.abs(tgt[0] - tcx) < 1.45 * T.a && tgt[1] > S[1]), elbow: !!(opts.elbow && opts.armKeep) }; }      // (a hand over the body is in front of it: behind it, the arm was hidden and the prop in the hand floated, the reviewer 28 Nov)
+  LAST_HANDS = arms.map((a) => a.pts[2]); LAST_ARMS = arms.map((a) => a.pts.map((q) => [q[0], q[1]] as P2)); LAST_ELBOWS = arms.map((a) => !!a.elbow);
+  const drawArm = (a: Arm) => { p.stroke(armPath(a.pts, !!a.elbow), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
   // behind the body: rifle, sword, arms
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
@@ -815,7 +821,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   // in front of the body: hands holding props
   for (const a of arms) if (a.front) {
-    p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 9 * u, "#e9e6f2");      // (a pale edge so an arm across the body reads against the jacket: the reviewer 28 Nov saw no arms on Roberts)
+    p.stroke(armPath(a.pts, !!a.elbow), 9 * u, "#e9e6f2");      // (a pale edge so an arm across the body reads against the jacket: the reviewer 28 Nov saw no arms on Roberts)
     drawArm(a);
     const [hx, hy] = a.pts[2];
     if (prop === "icecream") {

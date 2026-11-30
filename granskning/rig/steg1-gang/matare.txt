@@ -1,0 +1,24 @@
+== plant 0
+210 frames logged; CLEAN
+== plant 1
+210 frames logged; 5 fault(s)
+  SLIDE far foot: frames 45-63 moves 38.3 px while it bears weight
+  SLIDE far foot: frames 146-163 moves 37.9 px while it bears weight
+  SLIDE near foot: frames 0-44 moves 38.8 px while it bears weight
+  SLIDE near foot: frames 64-145 moves 38.9 px while it bears weight
+  SLIDE near foot: frames 164-209 moves 30.0 px while it bears weight
+== plant 2
+210 frames logged; 5 fault(s)
+  BELOW GROUND: frames 37-47 (11 frames), a foot up to 14.0 px below its planted height
+  HIP JUMP: frame 36, -7.4 px off its path
+  HIP JUMP: frame 37, +6.5 px off its path
+  HIP JUMP: frame 47, +6.6 px off its path
+  HIP JUMP: frame 48, -7.3 px off its path
+== plant 3
+210 frames logged; 1 fault(s)
+  ARM PHASE: frames 0-209 (184 frames), the near arm swings with the near leg
+== plant 4
+210 frames logged; 3 fault(s)
+  HIP JUMP: frame 137, +8.6 px off its path
+  HIP JUMP: frame 138, -17.4 px off its path
+  HIP JUMP: frame 139, +8.5 px off its path

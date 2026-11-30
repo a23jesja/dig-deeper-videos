@@ -906,7 +906,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
 };
 
 export type SideOpts = {
-  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "run"; blink?: boolean | number; stomp?: number; pose?: number;
+  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "run" | "sit"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
@@ -920,9 +920,14 @@ export type SideOpts = {
   /** rig work (opt-in), at a walk phase on a whole step: closeK 0-1 the closing half-step of a stop (the back foot comes up beside the front one,
    *  0.15 m apart, the hip advancing (S/2 - 0.075 m) x closeK over them); openK 0-1 the opening half-step of a start from the feet together */
   closeK?: number; openK?: number;
+  /** rig work step 3 (mode "sit", opt-in): where each hand goes (near, far) in design units; null rests it on the knee. The arms are two parts
+   *  with an elbow that bends down only, each part a fixed length (a far target stops the hand short, never stretches the arm) */
+  sitHands?: (P2 | null)[];
+  /** rig test only (planted faults): 1 the near forearm stretched 30 % to its target; 2 the near elbow bent the wrong way (up) */
+  armFault?: number;
 };
 /** rig work (locomotion): the last bodySide call's ankles, stance flags, hip and hands, in its design units (read only; nothing drawn changes) */
-export const LAST_SIDE: { ank: P2[]; stance: boolean[]; hip: P2; hands: P2[]; elbows: P2[]; shoulder: P2; nearFwd: number; legLen: number } = { ank: [], stance: [], hip: [0, 0], hands: [], elbows: [], shoulder: [0, 0], nearFwd: 0, legLen: 0 };
+export const LAST_SIDE: { ank: P2[]; stance: boolean[]; hip: P2; hands: P2[]; elbows: P2[]; shoulder: P2; nearFwd: number; legLen: number; knee: P2; legW: number; crown: number; armSeg: number } = { ank: [], stance: [], hip: [0, 0], hands: [], elbows: [], shoulder: [0, 0], nearFwd: 0, legLen: 0, knee: [0, 0], legW: 0, crown: 0, armSeg: 0 };
 
 /** two-bone leg, knee bending forward (+x) */
 const ik = (hip: P2, ank: P2, l1: number, l2: number): P2 => {
@@ -990,6 +995,9 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     for (const [L, near] of [[fL, false], [nL, true]] as const) { stanceOf.push(L.stance);
       legs.push({ ank: [300 + L.x, ankY - L.h], pitch: L.stance ? 0 : rad(40 * Math.sin(Math.PI * (2 * L.s - 1))), near }); }
     lean = 12; nearFwd = nL.x / (Sr * Dt);
+  } else if (mode === "sit") {      // (rig work step 3, opt-in: seated in a vehicle: the thighs level on the seat, the shins down to the floor, upright)
+    hipY = ankY - 0.52 * legLen; lean = 0;      /* (upright: the arms are drawn in the lean's rotation, so at 0 a hand target in design units is exact) */
+    for (const [dx, near] of [[-6, false], [0, true]] as const) legs.push({ ank: [300 + l1 * 0.98 + dx * u + 6 * u, ankY], pitch: 0, near });
   } else if (mode === "push") {
     hipY = ankY - 0.87 * legLen;
     legs.push({ ank: [300 - 0.5 * legLen, ankY], pitch: rad(-8), near: false }, { ank: [300 + 0.32 * legLen, ankY], pitch: 0, near: true });
@@ -1007,7 +1015,8 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const torsoBot = hipY + 0.12 * HH, chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hip: P2 = [300, hipY];
   p.rot = null;
   for (const L of legs) {
-    const knee = mode === "swing" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY + 6 * u] as P2) : ik(hip, L.ank, l1, l2);
+    const knee = mode === "swing" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY + 6 * u] as P2) : mode === "sit" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY] as P2) : ik(hip, L.ank, l1, l2);
+    if (mode === "sit" && L.near) LAST_SIDE.knee = knee;
     const hp0: P2 = [300 + (L.near ? 0 : -5 * u), hipY];
     p.stroke([hp0, knee, L.ank], 5.8 * u, L.near ? nearCol : farCol);
     const c = Math.cos(L.pitch), s = Math.sin(L.pitch);
@@ -1026,6 +1035,9 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     return [S, e, [e[0] + Math.sin(a2) * aLen * 0.5, e[1] + Math.cos(a2) * aLen * 0.5]];
   };
   const rifle = !!o.rifle && (mode === "march" || mode === "stand");
+  /** a two-part arm from S to the target T: each part aLen/2; the elbow below the line from the shoulder to the hand (bends down only) */
+  const armTo = (T: P2, fault = 0): [P2, P2, P2] => { const l = aLen * 0.5, l2 = fault === 1 ? l * 1.3 : l, dx = T[0] - S[0], dy = T[1] - S[1], d = Math.min(Math.hypot(dx, dy), l + l2 - 0.01), a0 = Math.atan2(dy, dx), A = Math.acos(Math.max(-1, Math.min(1, (l * l + d * d - l2 * l2) / (2 * l * d)))), k = fault === 2 ? a0 - A : a0 + A;
+    const e: P2 = [S[0] + l * Math.cos(k), S[1] + l * Math.sin(k)], h: P2 = [S[0] + (dx / (Math.hypot(dx, dy) || 1)) * d, S[1] + (dy / (Math.hypot(dx, dy) || 1)) * d]; return [S, e, h]; };
   const pumpArm = (ang: number): [P2, P2, P2] => { const e: P2 = [S[0] + Math.sin(ang) * aLen * 0.48, S[1] + Math.cos(ang) * aLen * 0.48], a2 = ang + rad(95); return [S, e, [e[0] + Math.sin(a2) * aLen * 0.46, e[1] + Math.cos(a2) * aLen * 0.46]]; };      /* (run: the elbow bent near a right angle, the forearm forward) */
   const B0: P2 = [tcx + 0.72 * T.a, chin + 0.58 * HH], B1: P2 = [tcx - 0.95 * T.a - 22 * u, crown - 0.4 * HH];
   let near: [P2, P2, P2], far: [P2, P2, P2] | null;
@@ -1041,7 +1053,9 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     }
     near = [S, [(S[0] + hN[0]) / 2, (S[1] + hN[1]) / 2 + 0.06 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
-  } else if (mode === "run") { const af = opts.armFlip ? -1 : 1; near = pumpArm(rad(-42) * nearFwd * af); far = pumpArm(rad(42) * nearFwd * af); }
+  } else if (mode === "sit") { const kn = LAST_SIDE.knee, rest: P2 = [kn[0] - 0.15 * l1, kn[1] - 2.9 * u], hs = opts.sitHands ?? [], tn = hs[0] ?? rest, tf = hs[1] ?? ([rest[0] - 4 * u, rest[1]] as P2);
+    near = armTo(tn, opts.armFault ?? 0); far = armTo(tf); }      /* (an arm with no target rests its hand on the thigh by the knee) */
+  else if (mode === "run") { const af = opts.armFlip ? -1 : 1; near = pumpArm(rad(-42) * nearFwd * af); far = pumpArm(rad(42) * nearFwd * af); }
   else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
   else { const af = opts.armFlip ? -1 : 1; near = swingArm(rad(-30) * nearFwd * af); far = mode === "march" ? swingArm(rad(30) * nearFwd * af) : null; }
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
@@ -1067,7 +1081,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
   p.rot = null;
-  LAST_SIDE.ank = legs.map((L) => L.ank); LAST_SIDE.stance = stanceOf.length ? stanceOf : legs.map(() => true); LAST_SIDE.hip = hip; LAST_SIDE.hands = far ? [near[2], far[2]] : [near[2]]; LAST_SIDE.elbows = far ? [near[1], far[1]] : [near[1]]; LAST_SIDE.shoulder = S; LAST_SIDE.nearFwd = nearFwd; LAST_SIDE.legLen = legLen;
+  LAST_SIDE.ank = legs.map((L) => L.ank); LAST_SIDE.stance = stanceOf.length ? stanceOf : legs.map(() => true); LAST_SIDE.hip = hip; LAST_SIDE.hands = far ? [near[2], far[2]] : [near[2]]; LAST_SIDE.elbows = far ? [near[1], far[1]] : [near[1]]; LAST_SIDE.shoulder = S; LAST_SIDE.nearFwd = nearFwd; LAST_SIDE.legLen = legLen; LAST_SIDE.legW = 5.8 * u; LAST_SIDE.crown = crown; LAST_SIDE.armSeg = aLen * 0.5;
 };
 
 /** rope + seat + seated kid on a 700 x 2300 canvas; the pivot is design (350, 20); kid drawn at 0.92 scale */

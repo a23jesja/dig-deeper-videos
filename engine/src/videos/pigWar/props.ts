@@ -78,10 +78,15 @@ export const spade = (p: Pen, q: P2, a: number, s: number, load = 0) => { const 
 export const dirt = (p: Pen, c: P2, r: number, u: number, seed: number) => { const g = p.g; g.save(); g.globalAlpha = 1 - clamp((u - 0.8) / 0.2);
   for (let i = 0; i < 7; i++) { const a = i * 0.9 + seed, d = r * u * (0.6 + 0.5 * Math.sin(i * 3 + seed)); p.ell(c[0] + Math.cos(a) * d, c[1] + Math.sin(a) * d * 0.6, r * (0.5 - 0.04 * i), r * (0.4 - 0.03 * i), i % 2 ? "#7a5a3a" : "#5e4430", Math.max(2, r * 0.08)); } g.restore(); };
 /** a slate board on a post (its top's centre at c, w wide) with chalked lines written up to the given letters; wipe 0-1 smears line 1 away */
-export const slateBoard = (g: CanvasRenderingContext2D, c: P2, w: number, lines: string[], letters: number, wipe = 0) => { const h = w * 0.7, p = new Pen(g); g.save(); g.translate(c[0], c[1]);
+export const slateBoard = (g: CanvasRenderingContext2D, c: P2, w: number, lines: string[], letters: number, wipe = 0, reveal?: [number, number], erase?: [number, number]) => {      /* (reveal [line, x]: lines before it whole, that line drawn only left of x (picture), later lines not yet; erase [line, x]: that line rubbed out left of x) */ const h = w * 0.7, p = new Pen(g); g.save(); g.translate(c[0], c[1]);
   p.poly([[-w * 0.04, 0], [w * 0.04, 0], [w * 0.04, w * 2.2], [-w * 0.04, w * 2.2]], WOOD, Math.max(3, w * 0.02));      // (the post, into the ground below the frame)
   p.poly([[-w / 2, -h * 0.1], [w / 2, -h * 0.1], [w / 2, h], [-w / 2, h]], "#7a5a32", Math.max(4, w * 0.025)); p.poly([[-w / 2 + w * 0.05, -h * 0.03], [w / 2 - w * 0.05, -h * 0.03], [w / 2 - w * 0.05, h - w * 0.05], [-w / 2 + w * 0.05, h - w * 0.05]], "#2a2e2c", 0);
   g.fillStyle = "#f2f2ea"; g.textAlign = "left"; g.font = `900 ${Math.round(w * 0.14)}px 'Comic Sans MS', 'Segoe Print', sans-serif`; let left = letters;
+  if (reveal || erase) { lines.forEach((l, i) => { const x0 = -g.measureText(l).width / 2, y = h * (0.3 + i * 0.32);
+      if (reveal && i > reveal[0]) return; g.save();
+      if (reveal && i === reveal[0]) { g.beginPath(); g.rect(-w, -h, reveal[1] - c[0] + w, 3 * h); g.clip(); }
+      if (erase && i === erase[0]) { g.beginPath(); g.rect(erase[1] - c[0], -h, 2 * w, 3 * h); g.clip(); }
+      g.fillText(l, x0, y); g.restore(); }); g.restore(); return; }
   lines.forEach((l, i) => { const show = l.slice(0, Math.max(0, Math.min(l.length, left))); left -= l.length; const x0 = -g.measureText(l).width / 2, y = h * (0.3 + i * 0.32); if (i === 1 && wipe > 0) { g.save(); g.globalAlpha = 1 - wipe; g.fillText(show, x0, y); g.restore(); } else g.fillText(show, x0, y); });
   g.restore(); };
 /** the chalk's point after the first n letters of line i on a slateBoard at c, w wide */

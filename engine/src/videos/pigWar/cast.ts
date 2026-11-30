@@ -26,7 +26,9 @@ const PICKS: Record<string, { words: Word[] }> = { n1: N1, n2: N2, n3: N3, n4: N
 /** a token the speech recogniser split off ("U" + ".S.") joined back to the word before it, so the caption shows "U.S." */
 const joinDots = (ws: Word[]): Word[] => ws.reduce<Word[]>((o, w) => { if (o.length && w.w.startsWith(".")) { const l = o[o.length - 1]; o[o.length - 1] = { w: (l.w + w.w).replace(/^U\.S$/, "U.S."), a: l.a, b: w.b }; } else o.push({ ...w }); return o; }, []);
 export const VOICE = (TL as { voices: { id: string; start: number }[] }).voices.map((v) => ({ id: v.id, at: v.start, words: joinDots(PICKS[v.id].words) }));
-export const WORDS: Word[] = VOICE.flatMap((v) => v.words.map((w, i, ws) => ({ w: w.w, a: w.a + v.at, b: Math.min(w.b + v.at + 0.25, (ws[i + 1]?.a ?? w.b + 0.4) + v.at) })));
+const WORDS0: Word[] = VOICE.flatMap((v) => v.words.map((w, i, ws) => ({ w: w.w, a: w.a + v.at, b: Math.min(w.b + v.at + 0.25, (ws[i + 1]?.a ?? w.b + 0.4) + v.at) })));
+/** a word shown for under 0.2 s is joined to the next one in the same line (two words on one caption), so nothing flashes past unread */
+export const WORDS: Word[] = WORDS0.reduce<Word[]>((o, w) => { const l = o[o.length - 1]; if (l && (l as Word & { join?: boolean }).join) { o[o.length - 1] = { w: l.w + " " + w.w, a: l.a, b: w.b }; } else o.push({ ...w }); const m = o[o.length - 1]; (m as Word & { join?: boolean }).join = m.b - m.a < 0.2 && !/[.?!]$/.test(m.w); return o; }, []);
 export const END = (TL as { end: number }).end;
 /** a speaker's mouth (0-1) at film time T: open while one of their words is spoken */
 export const talkOf = (ids: string[], T: number) => { for (const v of VOICE) if (ids.includes(v.id)) for (const w of v.words) { const a = w.a + v.at, b = w.b + v.at; if (T >= a && T < b) return 0.35 + 0.65 * Math.abs(Math.sin((T - a) * 16)); } return 0; };

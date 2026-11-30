@@ -107,7 +107,7 @@ export const ShotView: React.FC<{ shot: Shot; spec: ShotSpec; t: number; words: 
           g.drawImage(OFF, 0, 0); g.drawImage(RIMC, 0, 0); }
         shot.over?.(g, t); }} /></AbsoluteFill>
     </AbsoluteFill>
-    {word ? <div style={{ position: "absolute", left: 0, right: 0, top: capY, textAlign: "center", fontFamily: "'Arial Black', Arial, sans-serif", fontWeight: 900, fontSize: 104, color: "#ffffff", WebkitTextStroke: "14px #1b1420", paintOrder: "stroke fill", letterSpacing: 1 }}>{word.w.replace(/[.,!?]+$/, "")}</div> : null}
+    {word ? <div style={{ position: "absolute", left: 0, right: 0, top: capY, textAlign: "center", fontFamily: "'Arial Black', Arial, sans-serif", fontWeight: 900, fontSize: 104, color: "#ffffff", WebkitTextStroke: "14px #1b1420", paintOrder: "stroke fill", letterSpacing: 1 }}>{(/^([A-Z]\.)+$/.test(word.w) ? word.w : word.w.replace(/[.,!?]+$/, ""))}</div> : null}
   </AbsoluteFill>; };
 
 let OFF: HTMLCanvasElement | null = null, RIMC: HTMLCanvasElement | null = null;

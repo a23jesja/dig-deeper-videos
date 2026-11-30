@@ -1,0 +1,3 @@
+stacked_brick_wall_diff_2k.jpg	2752583	fd766365af1093b018431eb8b5169bb5	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stacked_brick_wall/stacked_brick_wall_diff_2k.jpg
+stacked_brick_wall_nor_gl_2k.jpg	4580511	fb7f2207e7c36ac42c0126c9cd61eb63	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stacked_brick_wall/stacked_brick_wall_nor_gl_2k.jpg
+stacked_brick_wall_rough_2k.jpg	630404	5b1e60f9d51c035b9542cfbb222b9afe	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stacked_brick_wall/stacked_brick_wall_rough_2k.jpg

@@ -1,0 +1,74 @@
+{
+ "line": "He opened a little door and pulled the dough away, bit by bit.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "opened",
+   "a": 0.18,
+   "b": 0.48
+  },
+  {
+   "w": "a",
+   "a": 0.48,
+   "b": 0.62
+  },
+  {
+   "w": "little",
+   "a": 0.62,
+   "b": 0.82
+  },
+  {
+   "w": "door",
+   "a": 0.82,
+   "b": 1.12
+  },
+  {
+   "w": "and",
+   "a": 1.12,
+   "b": 1.4
+  },
+  {
+   "w": "pulled",
+   "a": 1.4,
+   "b": 1.6
+  },
+  {
+   "w": "the",
+   "a": 1.6,
+   "b": 1.76
+  },
+  {
+   "w": "dough",
+   "a": 1.76,
+   "b": 1.98
+  },
+  {
+   "w": "away,",
+   "a": 1.98,
+   "b": 2.32
+  },
+  {
+   "w": "bit",
+   "a": 2.64,
+   "b": 2.74
+  },
+  {
+   "w": "by",
+   "a": 2.74,
+   "b": 3.0
+  },
+  {
+   "w": "bit.",
+   "a": 3.0,
+   "b": 3.34
+  }
+ ],
+ "character_count_before": 6064,
+ "character_count_after": 6064
+}

@@ -1,0 +1,29 @@
+{
+ "line": "Has my loaf shrunk?",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Has",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "my",
+   "a": 0.2,
+   "b": 0.36
+  },
+  {
+   "w": "loaf",
+   "a": 0.36,
+   "b": 0.54
+  },
+  {
+   "w": "shrunk?",
+   "a": 0.54,
+   "b": 0.78
+  }
+ ],
+ "character_count_before": 6181,
+ "character_count_after": 6181
+}

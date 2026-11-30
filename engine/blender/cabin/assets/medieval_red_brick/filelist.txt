@@ -1,0 +1,3 @@
+medieval_red_brick_diff_2k.jpg	3392093	6b91c83521af46571d5c59175c0c81fd	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_red_brick/medieval_red_brick_diff_2k.jpg
+medieval_red_brick_nor_gl_2k.jpg	4720254	8798408548501d9db4a5b97a1d9bedd7	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_red_brick/medieval_red_brick_nor_gl_2k.jpg
+medieval_red_brick_rough_2k.jpg	1709093	f31aa7d5ef3c4726771a36c975c8b177	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_red_brick/medieval_red_brick_rough_2k.jpg

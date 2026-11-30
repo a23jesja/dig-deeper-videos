@@ -145,6 +145,102 @@ if LOOK == "day":
     imp("wooden_bookshelf_worn", (OX - 1.55, OY + 1.5, 0), 180, 1.0); imp("wooden_bookshelf_worn", (OX + 1.55, OY + 1.5, 0), 180, 1.0); imp("wooden_stool_01", (OX + 1.7, OY + 0.6, 0), 20, 1.0)
     win = bpy.data.lights.new("office sun", "AREA"); win.energy = 900; win.size = 1.4; win.color = hexc("#fff4e0")[:3]; wo = bpy.data.objects.new("office sun", win); sc.collection.objects.link(wo); wo.location = (OX, OY + 2.6, 2.0); wo.rotation_euler = (math.radians(-70), 0, 0)
     fill = bpy.data.lights.new("office fill", "AREA"); fill.energy = 220; fill.size = 3.0; fill.color = hexc("#dfe8ff")[:3]; fo = bpy.data.objects.new("office fill", fill); sc.collection.objects.link(fo); fo.location = (OX, OY - 1.5, 2.9); fo.rotation_euler = (0, 0, 0)
+# (Short 3, the bakers of 1327, day only and only for its own spec (--spec src/videos/bakersEmu): the bakehouse at x = 150 and the London street at
+#  x = 200, far off the ship; nothing here exists for Roberts' or Blackbeard's plates)
+BAKERS = LOOK == "day" and "bakers" in SPEC_DIR.replace("\\", "/")
+BK_BEFORE = set(bpy.data.objects.keys())
+if BAKERS:
+    import random, bmesh; rb = random.Random(1327)
+    BRICK = pbr("medieval_red_brick", 0.9); BASE = pbr("stacked_brick_wall", 1.0, "#c8a890"); EARTH = pbr("stony_dirt_path", 0.25, "#a89478"); STONE = pbr("castle_brick_02_white", 0.6, "#d8d0c0")
+    BEAM = flat("old beam", "#3a2a1e", 0.8); GLASS = flat("dark pane", "#2a2620", 0.4); LEAD = flat("lead roof", "#6a6e74", 0.55); SHUT = flat("shutter", "#6a4a30", 0.8)
+    def plaster(col): return flat("plaster " + col, col, 0.9)
+    def prism(name, x0, x1, y0, y1, zb, zt, roof, gable, kind="wall"):      # (a gable roof, its ridge across the street (along y): two slopes and two plaster gable ends)
+        xm = (x0 + x1) / 2; me = bpy.data.meshes.new(name); V = [(x0, y0, zb), (x1, y0, zb), (xm, y0, zt), (x0, y1, zb), (x1, y1, zb), (xm, y1, zt)]
+        F = [(0, 2, 5, 3), (1, 4, 5, 2), (0, 1, 2), (3, 5, 4), (0, 3, 4, 1)]; me.from_pydata(V, [], F); me.update()
+        o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); me.materials.append(roof); me.materials.append(gable)
+        for k, f in enumerate(me.polygons): f.material_index = 1 if k in (2, 3) else 0
+        OBJ[name] = kind; return o
+    # -- the bakehouse: 5 x 4 m, plaster over panelling, the brick oven in the back wall, a window, a doorway in the left wall; at y = 60, off the street's line --
+    BX, BY = 150.0, 60.0; PANB = pbr("beam_wall_01", 1.0, "#a07a5a"); WALLB = plaster("#e8dcc4")
+    box("bake floor", BX - 2.5, BX + 2.5, BY - 2.0, BY + 2.0, -0.12, 0.0, PLANK, "floor"); box("bake ceiling", BX - 2.5, BX + 2.5, BY - 2.0, BY + 2.0, 2.9, 3.0, BEAM, "wall")
+    for k, xx in enumerate((-1.6, -0.4, 0.8, 2.0)): box(f"bake joist{k}", BX + xx - 0.08, BX + xx + 0.08, BY - 2.0, BY + 2.0, 2.72, 2.9, BEAM, "wall")
+    DX0, DX1 = BY - 1.4, BY - 0.4
+    box("bake left a", BX - 2.6, BX - 2.5, BY - 2.0, DX0, 0.0, 2.9, WALLB, "wall"); box("bake left b", BX - 2.6, BX - 2.5, DX1, BY + 2.0, 0.0, 2.9, WALLB, "wall"); box("bake left top", BX - 2.6, BX - 2.5, DX0, DX1, 2.1, 2.9, WALLB, "wall")
+    box("bake door frame a", BX - 2.62, BX - 2.48, DX0 - 0.08, DX0, 0.0, 2.1, BEAM, "wall"); box("bake door frame b", BX - 2.62, BX - 2.48, DX1, DX1 + 0.08, 0.0, 2.1, BEAM, "wall"); box("bake door lintel", BX - 2.62, BX - 2.48, DX0 - 0.08, DX1 + 0.08, 2.1, 2.2, BEAM, "wall")
+    box("bake lane house", BX - 4.6, BX - 4.4, BY - 3.5, BY + 1.5, 0.0, 3.5, plaster("#cfc2a8"), "wall"); box("bake lane ground", BX - 4.6, BX - 2.6, BY - 3.5, BY + 1.5, -0.05, 0.0, EARTH, "floor")
+    for k, yy in enumerate((-3.0, -1.8, -0.6, 0.6)): box(f"bake lane post{k}", BX - 4.42, BX - 4.36, BY + yy, BY + yy + 0.12, 0.0, 3.5, BEAM, "wall")
+    box("bake right", BX + 2.5, BX + 2.6, BY - 2.0, BY + 2.0, 0.0, 2.9, WALLB, "wall"); box("bake front", BX - 2.5, BX + 2.5, BY - 2.1, BY - 2.0, 0.0, 2.9, WALLB, "wall")
+    WX0b, WX1b, WZ0b, WZ1b = BX + 0.9, BX + 1.9, 1.1, 2.2
+    for nm, a in (("l", (BX - 2.5, WX0b)), ("r", (WX1b, BX + 2.5))): box("bake back " + nm, a[0], a[1], BY + 2.0, BY + 2.1, 0.0, 2.9, WALLB, "wall")
+    box("bake back low", WX0b, WX1b, BY + 2.0, BY + 2.1, 0.0, WZ0b, WALLB, "wall"); box("bake back high", WX0b, WX1b, BY + 2.0, BY + 2.1, WZ1b, 2.9, WALLB, "wall")
+    box("bake mull", (WX0b + WX1b) / 2 - 0.03, (WX0b + WX1b) / 2 + 0.03, BY + 2.02, BY + 2.08, WZ0b, WZ1b, BEAM, "wall"); box("bake sill", WX0b - 0.08, WX1b + 0.08, BY + 1.88, BY + 2.0, WZ0b - 0.05, WZ0b, BEAM, "wall")
+    box("bake yard house", BX - 1.0, BX + 5.0, BY + 5.0, BY + 5.2, 0.0, 5.0, plaster("#ddd0b4"), "wall"); box("bake yard ground", BX - 1.0, BX + 5.0, BY + 2.1, BY + 5.0, -0.05, 0.0, EARTH, "floor")
+    for k, xx in enumerate((0.0, 1.0, 2.0, 3.0)): box(f"bake yard post{k}", BX + xx, BX + xx + 0.12, BY + 4.94, BY + 5.0, 0.0, 5.0, BEAM, "wall")
+    for nm, a in (("left", (BX - 2.5, BX - 2.4, BY - 2.0, DX0)), ("left2", (BX - 2.5, BX - 2.4, DX1, BY + 2.0)), ("right", (BX + 2.4, BX + 2.5, BY - 2.0, BY + 2.0)), ("back", (BX - 2.5, BX + 2.5, BY + 1.9, BY + 2.0))):
+        box("bake panel " + nm, *a, 0.0, 0.9, PANB, "wall")
+    OVX, OVY = BX - 1.3, BY + 1.35
+    box("oven base", OVX - 0.9, OVX + 0.9, OVY - 0.6, OVY + 0.65, 0.0, 0.85, BASE, "prop")
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.85, location=(OVX, OVY + 0.05, 0.85), segments=32, ring_count=16); dm = bpy.context.active_object; dm.name = "oven dome"; dm.scale = (1.0, 0.75, 0.75)
+    bpy.ops.object.mode_set(mode="EDIT"); bm = bmesh.from_edit_mesh(dm.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.0001], context="VERTS"); bmesh.update_edit_mesh(dm.data); bpy.ops.object.mode_set(mode="OBJECT")
+    dm.data.materials.append(BRICK); OBJ["oven dome"] = "prop"
+    FIRE = flat("oven fire", "#ff8a30", 0.6, emit="#ff7a20", estr=6.0)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.32, depth=0.06, location=(OVX, OVY - 0.585, 0.98), vertices=32); mo = bpy.context.active_object; mo.name = "oven mouth"; mo.rotation_euler = (math.radians(90), 0, 0); mo.scale = (1.0, 0.8, 1.0); mo.data.materials.append(FIRE); OBJ["oven mouth"] = "prop"
+    box("oven mouth sill", OVX - 0.45, OVX + 0.45, OVY - 0.72, OVY - 0.55, 0.8, 0.86, BASE, "prop")
+    fl = bpy.data.lights.new("oven glow", "POINT"); fl.energy = 160; fl.color = hexc("#ff9a40")[:3]; fl.shadow_soft_size = 0.25; fo2 = bpy.data.objects.new("oven glow", fl); sc.collection.objects.link(fo2); fo2.location = (OVX, OVY - 0.95, 1.0)
+    box("loaf shelf", BX + 2.1, BX + 2.4, BY - 0.6, BY + 1.2, 1.3, 1.35, RAIL, "prop"); box("loaf shelf 2", BX + 2.1, BX + 2.4, BY - 0.6, BY + 1.2, 0.8, 0.85, RAIL, "prop")
+    CRUST = flat("crust", "#b0783a", 0.7)
+    for k in range(10):
+        z = 1.35 if k < 5 else 0.85; yy = BY - 0.45 + (k % 5) * 0.36
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.14, location=(BX + 2.25, yy, z + 0.07), segments=16, ring_count=8); lf = bpy.context.active_object; lf.name = f"loaf{k}"; lf.scale = (1.0, 1.15, 0.55); lf.data.materials.append(CRUST); OBJ[f"loaf{k}"] = "prop"
+    imp("wooden_stool_01", (BX + 1.6, BY + 1.4, 0), 30, 1.0); imp("wine_barrel_01", (BX + 2.0, BY - 1.5, 0), 10, 0.8)
+    bw = bpy.data.lights.new("bake window", "AREA"); bw.energy = 600; bw.size = 1.0; bw.color = hexc("#fff4e0")[:3]; bwo = bpy.data.objects.new("bake window", bw); sc.collection.objects.link(bwo); bwo.location = ((WX0b + WX1b) / 2, BY + 2.7, 1.8); bwo.rotation_euler = (math.radians(-70), 0, 0)
+    bd = bpy.data.lights.new("bake door", "AREA"); bd.energy = 160; bd.size = 1.0; bd.color = hexc("#fff4e0")[:3]; bdo = bpy.data.objects.new("bake door", bd); sc.collection.objects.link(bdo); bdo.location = (BX - 3.2, (DX0 + DX1) / 2, 1.6); bdo.rotation_euler = (0, math.radians(70), 0)
+    bf = bpy.data.lights.new("bake fill", "AREA"); bf.energy = 140; bf.size = 3.0; bf.color = hexc("#ffe8d0")[:3]; bfo = bpy.data.objects.new("bake fill", bf); sc.collection.objects.link(bfo); bfo.location = (BX, BY - 1.6, 2.8)
+    # -- the street at y = 0: packed earth with a gutter; gable-fronted, jettied, timber-framed houses on both sides; St Paul's far down it; the city gate behind --
+    SX, SY = 200.0, 0.0
+    box("street ground", SX - 45, SX + 90, SY - 12, SY + 12, -0.06, 0.0, EARTH, "floor"); box("street gutter", SX - 45, SX + 90, SY - 0.18, SY + 0.18, -0.059, 0.002, flat("gutter", "#4a3c2c", 0.4), "floor")
+    TINTS = ["#efe6d2", "#e8dcc0", "#f2ece0", "#e2d2b4", "#ece0c8", "#e6d6bc"]
+    def house(name, x0, x1, side, shop=False, depth=7.0):
+        y0 = SY + side * 4.2; yb = y0 + side * depth; m = plaster(rb.choice(TINTS)); n_up = rb.choice([1, 2, 2]); h1 = rb.uniform(2.7, 3.1); z = h1; jet = 0.0; t = 0.11
+        box(name + " ground", x0, x1, min(y0, yb), max(y0, yb), 0.0, h1, m, "wall")
+        def fb(nm, a, b, yy, z0, z1): box(f"{name} {nm}", a, b, min(yy, yy - side * 0.07), max(yy, yy - side * 0.07), z0, z1, BEAM, "wall")
+        fy = y0 - side * 0.01; fb("sill", x0, x1, fy, 0.0, 0.2); fb("plate", x0, x1, fy, h1 - 0.2, h1); fb("post l", x0, x0 + 0.18, fy, 0.0, h1); fb("post r", x1 - 0.18, x1, fy, 0.0, h1)
+        if shop:
+            box(name + " shop", x0 + 0.5, x1 - 0.5, min(fy, fy - side * 0.03), max(fy, fy - side * 0.03), 0.95, h1 - 0.35, GLASS, "wall"); box(name + " counter", x0 + 0.4, x1 - 0.4, min(fy, fy - side * 0.55), max(fy, fy - side * 0.55), 0.85, 0.95, SHUT, "prop")
+            box(name + " pentice", x0 + 0.2, x1 - 0.2, min(fy, fy - side * 0.8), max(fy, fy - side * 0.8), h1 - 0.3, h1 - 0.22, SHUT, "wall")
+        else:
+            xd = rb.uniform(x0 + 0.6, x1 - 1.6); box(name + " door", xd, xd + 1.0, min(fy, fy - side * 0.03), max(fy, fy - side * 0.03), 0.0, 2.1, SHUT, "wall")
+        for k in range(n_up):
+            jet += 0.45; yj = y0 - side * jet; h = rb.uniform(2.4, 2.8); box(f"{name} up{k}", x0, x1, min(yj, yb), max(yj, yb), z, z + h, m, "wall")
+            fu = yj - side * 0.01; fb(f"jetty{k}", x0, x1, fu, z, z + 0.2); fb(f"head{k}", x0, x1, fu, z + h - 0.16, z + h)
+            nb = max(2, int((x1 - x0) / 1.0))
+            for b in range(nb + 1):
+                xx = x0 + (x1 - x0) * b / nb; fb(f"stud{k}_{b}", xx - t / 2, xx + t / 2, fu, z, z + h)
+            for b in range(nb):
+                if b % 2 == 0 and b + 1 <= nb:
+                    xa = x0 + (x1 - x0) * (b + 0.2) / nb; xb2 = x0 + (x1 - x0) * (b + 0.8) / nb; box(f"{name} win{k}_{b}", xa, xb2, min(fu, fu - side * 0.04), max(fu, fu - side * 0.04), z + 0.75, z + 1.65, GLASS, "wall")
+                else:      # (a brace across the bay)
+                    xa = x0 + (x1 - x0) * b / nb; xb2 = x0 + (x1 - x0) * (b + 1) / nb; L = math.hypot(xb2 - xa, h); bpy.ops.mesh.primitive_cube_add(size=1, location=((xa + xb2) / 2, fu - side * 0.035, z + h / 2)); br = bpy.context.active_object; br.name = f"{name} brace{k}_{b}"; br.scale = (L, 0.07, t); br.rotation_euler = (0, -math.atan2(h, xb2 - xa), 0); br.data.materials.append(BEAM); OBJ[br.name] = "wall"
+            z += h
+        rh = (x1 - x0) * rb.uniform(0.55, 0.75); prism(name + " roof", x0 - 0.15, x1 + 0.15, min(yj, yb) - (0.25 if side > 0 else 0), max(yj, yb) + (0.25 if side < 0 else 0), z, z + rh, flat(f"tile{rb.randrange(9)}", rb.choice(["#7a3a2a", "#6a4232", "#5a4a44", "#7a4a34"]), 0.8), m)
+        fb("gable post", (x0 + x1) / 2 - t / 2, (x0 + x1) / 2 + t / 2, yj - side * 0.26, z, z + rh * 0.9); fb("collar", x0 + (x1 - x0) * 0.25, x1 - (x1 - x0) * 0.25, yj - side * 0.26, z + rh * 0.45, z + rh * 0.45 + t)
+    for side in (-1, 1):
+        x = SX - 40
+        while x < SX + 62:
+            w = rb.uniform(4.2, 6.8)
+            if not (side == 1 and SX - 3.4 < x + w / 2 < SX + 3.4): house(f"house{side}_{int(x)}", x, x + w, side, shop=rb.random() < 0.35)
+            x += w + (rb.uniform(0.9, 1.4) if rb.random() < 0.2 else rb.uniform(0.0, 0.15))
+    house("bakery", SX - 3.0, SX + 3.0, 1, shop=True)      # (the bakery on the sunny side, its shop front open on the street)
+    PX = SX + 85.0; box("st pauls nave", PX - 6, PX + 34, SY - 9, SY + 9, 0.0, 24.0, STONE, "town"); box("st pauls tower", PX - 7.5, PX + 7.5, SY - 7.5, SY + 7.5, 0.0, 46.0, STONE, "town")
+    for k, (dx, dy) in enumerate(((-7, -7), (7, -7), (-7, 7), (7, 7))): box(f"st pauls pinnacle{k}", PX + dx - 0.8, PX + dx + 0.8, SY + dy - 0.8, SY + dy + 0.8, 46.0, 50.0, STONE, "town")
+    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=6.0, depth=64, location=(PX, SY, 46 + 32)); sp = bpy.context.active_object; sp.name = "st pauls spire"; sp.data.materials.append(LEAD); OBJ["st pauls spire"] = "town"
+    GX = SX - 42.0
+    box("gate left", GX - 2.5, GX + 2.5, SY - 9.0, SY - 1.7, 0.0, 9.0, STONE, "wall"); box("gate right", GX - 2.5, GX + 2.5, SY + 1.7, SY + 9.0, 0.0, 9.0, STONE, "wall"); box("gate top", GX - 2.5, GX + 2.5, SY - 1.7, SY + 1.7, 4.2, 9.0, STONE, "wall")
+    for k, yy in enumerate((-8.0, -5.0, -2.0, 1.0, 4.0, 7.0)): box(f"gate merlon{k}", GX - 2.5, GX + 2.5, SY + yy, SY + yy + 1.2, 9.0, 9.9, STONE, "wall")
+    box("outside ground", GX - 400, GX - 2.5, SY - 300, SY + 40, -0.1, -0.02, flat("fields", "#7a8a4a", 0.9), "floor")
+    for k in range(6):
+        tx, ty = GX - rb.uniform(15, 60), SY + rb.uniform(-25, 25); cyl(f"tree trunk{k}", tx, ty, 0.0, 2.5, 0.25, BEAM); bpy.ops.mesh.primitive_ico_sphere_add(radius=rb.uniform(2.2, 3.4), location=(tx, ty, 4.2)); tr = bpy.context.active_object; tr.name = f"tree{k}"; tr.data.materials.append(flat("leaves", "#4a6a32", 0.9)); OBJ[f"tree{k}"] = "town"
+BK_OBJS = set(bpy.data.objects.keys()) - BK_BEFORE      # (Short 3's own objects: its shots render only these)
 LAMPS = []
 BARREL_LAMP = (-0.34, -1.74, 0.9)      # (Roberts' lantern on the barrel, shots 1 and 21: the barrel's lid at 0.9 m; its pool offset toward the deck)
 for k, xyz in enumerate(((-4.2, Y0), (-1.8, Y0), (1.2, Y0), (3.6, Y0), (-3.0, Y1), (0.0, Y1), (3.0, Y1), BARREL_LAMP)):      # the lanterns along both rails and on the barrel (night: lit)
@@ -242,7 +338,11 @@ if SHOTS_MODE:
         for sp in shot.get("ships", []):
             before = set(sc.objects); imp("dutch_ship_medium", tuple(sp["at"]), sp.get("rot", 0), sp.get("s", 1.0)); shipObjs += [o for o in sc.objects if o not in before]
         hidden = [o for o in sc.objects if o.name.split(".")[0] in shot.get("hide", [])]
-        if shot.get("no_ship"): hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.matrix_world.translation.length < 30 and o not in shipObjs and o.name not in ("sea",)]      # (the quay's view: our own ship's deck is not there)
+        def _near(o):      # (Short 3: box() bakes its place into the mesh, so judge by the world bounding box's centre; Short 2 keeps the origin test)
+            if not BAKERS or o.type != "MESH": return o.matrix_world.translation.length < 30
+            cs = [o.matrix_world @ Vector(c) for c in o.bound_box]; return (sum(cs, Vector()) / 8).length < 30
+        if shot.get("no_ship"): hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and _near(o) and o not in shipObjs and o.name not in ("sea",)]
+        if BAKERS: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in BK_OBJS and o not in hidden]      # (nothing of the ship or the office in the bakers' pictures)      # (the quay's view: our own ship's deck is not there)
         for o in hidden: o.hide_render = True
         def lamps_out(ks):
             for lp in LAMPS:
@@ -255,6 +355,12 @@ if SHOTS_MODE:
         saved = [(lp, [L.energy for L in lp["lights"]], [gm.node_tree.nodes.get("Principled BSDF").inputs["Emission Strength"].default_value for gm in lp["glows"]]) for lp in LAMPS]
         lamps_out(shot.get("dark", []))
         sc.render.filepath = os.path.join(outp, "0001.jpg"); bpy.ops.render.render(write_still=True)
+        if "suns" in shot and LOOK == "day":      # (Short 3's time-lapse: the same camera with the sun lower each plate; the film fades between them)
+            sunObj = sc.objects.get("sun"); keep = sunObj.rotation_euler.copy(); keepE = sunObj.data.energy; keepC = tuple(sunObj.data.color)
+            for j, sd in enumerate(shot["suns"]):
+                sunObj.rotation_euler = Vector(sd["dir"]).to_track_quat("-Z", "Y").to_euler(); sunObj.data.energy = sd.get("e", keepE); sunObj.data.color = hexc(sd.get("col", "#fff1dc"))[:3]
+                sc.render.filepath = os.path.join(outp, f"{j + 2:04d}.jpg"); bpy.ops.render.render(write_still=True)
+            sunObj.rotation_euler = keep; sunObj.data.energy = keepE; sunObj.data.color = keepC
         # (a shot's lanterns going out: shots.json "lamps" [{"at": s, "out": [k, ...]}, ...], each a further plate 0002, 0003, ... with those
         #  lanterns (and every one before) dark: no light, no flame, the glass unlit; the film fades between them, Roberts3D.tsx plateMix)
         gone = list(shot.get("dark", []))

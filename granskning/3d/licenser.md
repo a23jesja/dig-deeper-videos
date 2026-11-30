@@ -23,3 +23,8 @@ Every asset is noted here (URL, licence, date) before it is used. Only environme
 | old_wooden_floor_02 | texture 2k | Charlotte Baglioni, Jenelle van Heerden | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/old_wooden_floor_02](https://polyhaven.com/a/old_wooden_floor_02) | 2026-11-23 |
 | rough_wood | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/rough_wood](https://polyhaven.com/a/rough_wood) | 2026-11-23 |
 | beam_wall_01 | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/beam_wall_01](https://polyhaven.com/a/beam_wall_01) | 2026-11-23 |
+| medieval_red_brick | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/medieval_red_brick](https://polyhaven.com/a/medieval_red_brick) | 2026-11-30 |
+| stony_dirt_path | texture 2k | eye-candy.xyz | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/stony_dirt_path](https://polyhaven.com/a/stony_dirt_path) | 2026-11-30 |
+| white_rough_plaster | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/white_rough_plaster](https://polyhaven.com/a/white_rough_plaster) | 2026-11-30 |
+| castle_brick_02_white | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/castle_brick_02_white](https://polyhaven.com/a/castle_brick_02_white) | 2026-11-30 |
+| stacked_brick_wall | texture 2k | Amal Kumar | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/stacked_brick_wall](https://polyhaven.com/a/stacked_brick_wall) | 2026-11-30 |

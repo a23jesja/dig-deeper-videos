@@ -1,0 +1,39 @@
+{
+ "line": "So if your loaf looks small...",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "so",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "if",
+   "a": 0.18,
+   "b": 0.32
+  },
+  {
+   "w": "your",
+   "a": 0.32,
+   "b": 0.44
+  },
+  {
+   "w": "loaf",
+   "a": 0.44,
+   "b": 0.68
+  },
+  {
+   "w": "looks",
+   "a": 0.68,
+   "b": 0.88
+  },
+  {
+   "w": "small.",
+   "a": 0.88,
+   "b": 1.24
+  }
+ ],
+ "character_count_before": 6439,
+ "character_count_after": 6439
+}

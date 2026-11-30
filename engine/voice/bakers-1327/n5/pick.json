@@ -1,0 +1,39 @@
+{
+ "line": "Underneath sat a servant, in secret.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Underneath",
+   "a": 0.0,
+   "b": 0.48
+  },
+  {
+   "w": "sat",
+   "a": 0.48,
+   "b": 0.7
+  },
+  {
+   "w": "a",
+   "a": 0.7,
+   "b": 0.86
+  },
+  {
+   "w": "servant",
+   "a": 0.86,
+   "b": 1.12
+  },
+  {
+   "w": "in",
+   "a": 1.12,
+   "b": 1.4
+  },
+  {
+   "w": "secret.",
+   "a": 1.4,
+   "b": 1.76
+  }
+ ],
+ "character_count_before": 6064,
+ "character_count_after": 6064
+}

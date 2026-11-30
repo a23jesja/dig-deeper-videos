@@ -1,0 +1,74 @@
+{
+ "line": "Then the trick was found out. Nine more bakers had the same table.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Then",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "the",
+   "a": 0.22,
+   "b": 0.36
+  },
+  {
+   "w": "trick",
+   "a": 0.36,
+   "b": 0.54
+  },
+  {
+   "w": "was",
+   "a": 0.54,
+   "b": 0.72
+  },
+  {
+   "w": "found",
+   "a": 0.72,
+   "b": 0.96
+  },
+  {
+   "w": "out.",
+   "a": 0.96,
+   "b": 1.42
+  },
+  {
+   "w": "Nine",
+   "a": 2.0,
+   "b": 2.2
+  },
+  {
+   "w": "more",
+   "a": 2.2,
+   "b": 2.46
+  },
+  {
+   "w": "bakers",
+   "a": 2.46,
+   "b": 2.82
+  },
+  {
+   "w": "had",
+   "a": 2.82,
+   "b": 3.0
+  },
+  {
+   "w": "the",
+   "a": 3.0,
+   "b": 3.14
+  },
+  {
+   "w": "same",
+   "a": 3.14,
+   "b": 3.36
+  },
+  {
+   "w": "table.",
+   "a": 3.36,
+   "b": 3.74
+  }
+ ],
+ "character_count_before": 6220,
+ "character_count_after": 6220
+}

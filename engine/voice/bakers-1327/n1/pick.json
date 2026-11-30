@@ -1,0 +1,39 @@
+{
+ "line": "This baker's table had a trapdoor.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "This",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "baker's",
+   "a": 0.24,
+   "b": 0.68
+  },
+  {
+   "w": "table",
+   "a": 0.68,
+   "b": 0.9
+  },
+  {
+   "w": "had",
+   "a": 0.9,
+   "b": 1.1
+  },
+  {
+   "w": "a",
+   "a": 1.1,
+   "b": 1.24
+  },
+  {
+   "w": "trapdoor.",
+   "a": 1.24,
+   "b": 1.74
+  }
+ ],
+ "character_count_before": 5848,
+ "character_count_after": 5848
+}

@@ -1,0 +1,3 @@
+stony_dirt_path_diff_2k.jpg	4722246	5e290f60a7b4a57337ee3f82714c29f2	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stony_dirt_path/stony_dirt_path_diff_2k.jpg
+stony_dirt_path_nor_gl_2k.jpg	5855159	180d3e6da2f691febcc23ea4408cd084	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stony_dirt_path/stony_dirt_path_nor_gl_2k.jpg
+stony_dirt_path_rough_2k.jpg	1876917	116511fcae7bd6c767ff89ff9f511733	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stony_dirt_path/stony_dirt_path_rough_2k.jpg

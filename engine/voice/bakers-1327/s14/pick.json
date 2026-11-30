@@ -1,0 +1,29 @@
+{
+ "line": "...check under the table.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Check",
+   "a": 0.0,
+   "b": 0.5
+  },
+  {
+   "w": "under",
+   "a": 0.5,
+   "b": 0.72
+  },
+  {
+   "w": "the",
+   "a": 0.72,
+   "b": 0.88
+  },
+  {
+   "w": "table.",
+   "a": 0.88,
+   "b": 1.16
+  }
+ ],
+ "character_count_before": 6595,
+ "character_count_after": 6595
+}

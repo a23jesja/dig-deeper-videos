@@ -1,0 +1,64 @@
+{
+ "line": "The baker set it on his table, over a hidden hole.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "baker",
+   "a": 0.18,
+   "b": 0.36
+  },
+  {
+   "w": "set",
+   "a": 0.36,
+   "b": 0.68
+  },
+  {
+   "w": "it",
+   "a": 0.68,
+   "b": 0.82
+  },
+  {
+   "w": "on",
+   "a": 0.82,
+   "b": 0.96
+  },
+  {
+   "w": "his",
+   "a": 0.96,
+   "b": 1.12
+  },
+  {
+   "w": "table",
+   "a": 1.12,
+   "b": 1.44
+  },
+  {
+   "w": "over",
+   "a": 1.44,
+   "b": 1.76
+  },
+  {
+   "w": "a",
+   "a": 1.76,
+   "b": 1.92
+  },
+  {
+   "w": "hidden",
+   "a": 1.92,
+   "b": 2.1
+  },
+  {
+   "w": "hole.",
+   "a": 2.1,
+   "b": 2.48
+  }
+ ],
+ "character_count_before": 6004,
+ "character_count_after": 6004
+}

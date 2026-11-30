@@ -1,0 +1,19 @@
+{
+ "line": "...Bit more.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Bit",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "more.",
+   "a": 0.26,
+   "b": 0.48
+  }
+ ],
+ "character_count_before": 6181,
+ "character_count_after": 6181
+}

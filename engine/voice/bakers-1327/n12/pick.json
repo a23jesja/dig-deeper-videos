@@ -1,0 +1,104 @@
+{
+ "line": "The city's record adds: do it again, and you'd stand there a whole day, then leave London for good.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "city's",
+   "a": 0.22,
+   "b": 0.56
+  },
+  {
+   "w": "record",
+   "a": 0.56,
+   "b": 0.86
+  },
+  {
+   "w": "adds,",
+   "a": 0.86,
+   "b": 1.34
+  },
+  {
+   "w": "do",
+   "a": 1.58,
+   "b": 1.78
+  },
+  {
+   "w": "it",
+   "a": 1.78,
+   "b": 1.9
+  },
+  {
+   "w": "again",
+   "a": 1.9,
+   "b": 2.22
+  },
+  {
+   "w": "and",
+   "a": 2.22,
+   "b": 2.64
+  },
+  {
+   "w": "you'd",
+   "a": 2.64,
+   "b": 2.82
+  },
+  {
+   "w": "stand",
+   "a": 2.82,
+   "b": 3.06
+  },
+  {
+   "w": "there",
+   "a": 3.06,
+   "b": 3.3
+  },
+  {
+   "w": "a",
+   "a": 3.3,
+   "b": 3.44
+  },
+  {
+   "w": "whole",
+   "a": 3.44,
+   "b": 3.66
+  },
+  {
+   "w": "day,",
+   "a": 3.66,
+   "b": 3.96
+  },
+  {
+   "w": "then",
+   "a": 4.3,
+   "b": 4.42
+  },
+  {
+   "w": "leave",
+   "a": 4.42,
+   "b": 4.64
+  },
+  {
+   "w": "London",
+   "a": 4.64,
+   "b": 4.88
+  },
+  {
+   "w": "for",
+   "a": 4.88,
+   "b": 5.14
+  },
+  {
+   "w": "good.",
+   "a": 5.14,
+   "b": 5.4
+  }
+ ],
+ "character_count_before": 6439,
+ "character_count_after": 6439
+}

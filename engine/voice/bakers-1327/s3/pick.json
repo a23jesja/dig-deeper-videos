@@ -1,0 +1,39 @@
+{
+ "line": "One loaf, please. My own dough.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "One",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "loaf,",
+   "a": 0.18,
+   "b": 0.38
+  },
+  {
+   "w": "please.",
+   "a": 0.7,
+   "b": 0.7
+  },
+  {
+   "w": "My",
+   "a": 1.18,
+   "b": 1.3
+  },
+  {
+   "w": "own",
+   "a": 1.3,
+   "b": 1.56
+  },
+  {
+   "w": "dough.",
+   "a": 1.56,
+   "b": 1.82
+  }
+ ],
+ "character_count_before": 5890,
+ "character_count_after": 5890
+}

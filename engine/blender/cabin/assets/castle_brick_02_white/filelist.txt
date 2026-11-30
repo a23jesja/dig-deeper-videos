@@ -1,0 +1,3 @@
+castle_brick_02_white_diff_2k.jpg	2690591	70e689d249511b7ae10ae4824123c92c	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_brick_02_white/castle_brick_02_white_diff_2k.jpg
+castle_brick_02_white_nor_gl_2k.jpg	3802009	5cdacddea6afbf3ba6b03d352fa4c680	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_brick_02_white/castle_brick_02_white_nor_gl_2k.jpg
+castle_brick_02_white_rough_2k.jpg	1695792	3b6eb61fe11424d2e8a1c6b2518ae2a7	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_brick_02_white/castle_brick_02_white_rough_2k.jpg

@@ -1,0 +1,99 @@
+pre-count: 34 characters x 3 takes = 102 (cap 102)
+character_count before: 5848 of 40000
+character_count after: 5848 (used 0)
+take0: "This baker's table had a trapdoor." word errors 0.00
+take1: "This baker's table had a trap door." word errors 0.33
+take2: "This baker's table had a trapdoor." word errors 0.00
+picked take0
+pre-count: 65 characters x 3 takes = 195 (cap 195)
+character_count before: 5890 of 40000
+character_count after: 5890 (used 0)
+take0: "London, 1327. People brought their own dough to the baker's oven." word errors 0.00
+take1: "London, 1327. People brought their own dough to the baker's oven." word errors 0.00
+take2: "London, 1327. People brought their own dough to the baker's oven." word errors 0.00
+picked take0
+pre-count: 31 characters x 3 takes = 93 (cap 93)
+character_count before: 5890 of 40000
+character_count after: 5890 (used 0)
+take0: 'One loaf, please. My own dough.' word errors 0.00
+take1: 'One loaf please, my own dough.' word errors 0.00
+take2: 'One loaf please, my own dough.' word errors 0.00
+picked take0
+pre-count: 50 characters x 3 takes = 150 (cap 150)
+character_count before: 6004 of 40000
+character_count after: 6004 (used 0)
+take0: 'The baker set it on his table over a hidden hole.' word errors 0.00
+take1: 'The baker set it on his table over a hidden hole.' word errors 0.00
+take2: 'The baker set it on his table over a hidden hole.' word errors 0.00
+picked take0
+pre-count: 36 characters x 3 takes = 108 (cap 108)
+character_count before: 6064 of 40000
+character_count after: 6064 (used 0)
+take0: 'Underneath sat a servant in secret.' word errors 0.00
+take1: 'Underneath sat a servant in secret.' word errors 0.00
+take2: 'Underneath sat a servant in secret.' word errors 0.00
+picked take0
+pre-count: 62 characters x 3 takes = 186 (cap 186)
+character_count before: 6064 of 40000
+character_count after: 6064 (used 0)
+take0: 'He opened a little door and pulled the dough away, bit by bit.' word errors 0.00
+take1: 'He opened a little door and pulled the dough away, bit by bit.' word errors 0.00
+take2: 'He opened a little door and pulled the dough away, bit by bit.' word errors 0.00
+picked take0
+pre-count: 12 characters x 3 takes = 36 (cap 36)
+character_count before: 6181 of 40000
+character_count after: 6181 (used 0)
+take0: 'Bit more.' word errors 0.00
+take1: 'Bit more.' word errors 0.00
+take2: 'Bit more.' word errors 0.00
+picked take0
+pre-count: 19 characters x 3 takes = 57 (cap 57)
+character_count before: 6181 of 40000
+character_count after: 6181 (used 0)
+take0: 'Has my loaf shrunk?' word errors 0.00
+take1: 'has my loaf shrunk.' word errors 0.00
+take2: 'Has my loaf shrunk?' word errors 0.00
+picked take0
+pre-count: 66 characters x 3 takes = 198 (cap 198)
+character_count before: 6220 of 40000
+character_count after: 6220 (used 0)
+take0: 'Then the trick was found out. Nine more bakers had the same table.' word errors 0.00
+take1: 'Then the trick was found out. Nine more bakers had the same table.' word errors 0.00
+take2: 'Then the trick was found out. Nine more bakers had the same table.' word errors 0.00
+picked take0
+pre-count: 102 characters x 3 takes = 306 (cap 306)
+character_count before: 6220 of 40000
+character_count after: 6220 (used 0)
+take0: 'The men caught with dough under the table stood in the pillory, with the dough hung round their necks.' word errors 0.00
+take1: 'The men caught with dough under the table stood in the pillory, with the dough hung round their necks.' word errors 0.00
+take2: 'The men caught with dough under the table stood in the pillory, with the dough hung round their necks.' word errors 0.00
+picked take0
+pre-count: 14 characters x 3 takes = 42 (cap 42)
+character_count before: 6421 of 40000
+character_count after: 6421 (used 0)
+take0: "It's not mine." word errors 0.00
+take1: "It's not mine." word errors 0.00
+take2: "It's not mine." word errors 0.00
+picked take0
+pre-count: 99 characters x 3 takes = 297 (cap 297)
+character_count before: 6439 of 40000
+character_count after: 6439 (used 0)
+take0: "The city's record adds,  do it again and you'd stand there a whole day,  then leave London for good." word errors 0.00
+take1: "The city's record adds, do it again, and you'd stand there a whole day, then leave London for good." word errors 0.00
+take2: "The city's record adds, do it again and you'd stand there a whole day, then leave London  for good." word errors 0.00
+picked take0
+pre-count: 30 characters x 3 takes = 90 (cap 90)
+character_count before: 6439 of 40000
+character_count after: 6439 (used 0)
+take0: 'so if your loaf looks small.' word errors 0.00
+take1: 'so if your loaf looks small.' word errors 0.00
+take2: 'so if your loaf looks small.' word errors 0.00
+picked take0
+pre-count: 25 characters x 3 takes = 75 (cap 75)
+character_count before: 6595 of 40000
+character_count after: 6595 (used 0)
+take0: 'Check under the table.' word errors 0.00
+take1: 'Check under the table.' word errors 0.00
+take2: 'Check under the table.' word errors 0.00
+picked take0
+all done

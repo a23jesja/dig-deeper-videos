@@ -195,7 +195,7 @@ const TK9 = (t: number): V3 => { const x = 476 + 5.0 * soft(t / 1.0); return [x,
 const S9: Shot = { id: "s9", blur: 1.2, focus: 16, drift: [1.0, 1.04, 0, 0], capY: 260, tint: "rgba(70,40,110,0.3)",
   under: (g, t) => { const q = TK9(t); shermanAt(g, "s9", q, P("s9", [q[0] + 1, q[1], q[2]])[0] > P("s9", q)[0] ? 1 : -1, { hatch: soft((t - 1.05) / 0.2), wheels: soft(t / 1.0) * 9, jolt: t > 1.0 && t < 1.1 ? 4 : 0 }, true); },
   actors: [fig(LEE, 0, 0, 0, (t) => { const b = stand({ facing: 1 }); return stand({ facing: 1, expr: "neutral", look: 1, reachL: arcAt(LEE, b, 0, 100, 0.9), reachR: arcAt(LEE, b, 1, 80, 0.9) }); }, 41,
-    { at: (t) => { const q = TK9(t); return inHatch("s9", q, P("s9", [q[0] + 1, q[1], q[2]])[0] > P("s9", q)[0] ? 1 : -1, true); }, lift: (t) => { const q = TK9(t); return q[2] + 2.95 * 0.95 - 2.0 + 1.85 * soft((t - 1.25) / 0.65); },      /* (all of him below the rim until the lid is open) */
+    { at: (t) => { const q = TK9(t); return inHatch("s9", q, P("s9", [q[0] + 1, q[1], q[2]])[0] > P("s9", q)[0] ? 1 : -1, true); }, lift: (t) => { const q = TK9(t); return q[2] + 0.85 + 1.15 * soft((t - 1.25) / 0.65); },      /* (all of him below the rim until the lid is open; he stops with his waist at the hatch's rim, standing inside the turret) */
       clip: (t) => { const q = TK9(t), hy = hatchPic("s9", q, P("s9", [q[0] + 1, q[1], q[2]])[0] > P("s9", q)[0] ? 1 : -1, true)[1] - 3; return [[-500, -500], [1580, -500], [1580, hy], [-500, hy]]; } })] };      /* (hidden below the tilted hatch's rim until he climbs out) */
 
 // ---- s10 (21.0-22.4, "...That's it?"): the elder at the hall window at dusk, peering over his glasses at the single tank, brows up ----
@@ -269,7 +269,7 @@ const WOOD_P = "#6a4a2c";
 const S22: Shot = { id: "s22", blur: 1.1, focus: 4, drift: [1.0, 1.04, 0, 0], capY: 260, actors: [],
   over: (g, t) => { const p = new Pen(g), tq: V3 = [476, 0.6, mz(476, 0.6)]; const { c, s } = shermanAt(g, "s22", tq, 1, { burnt: 1, hatch: 1 }); fire(p, [c[0] - s * 0.1, c[1] - s * 3.0], s * 0.5, 3 + t);
     const sp = spot("s22", 3.4, -0.62), foot = P("s22", [sp[0], sp[1], Z0]), top = P("s22", [sp[0], sp[1], Z0 + 2.4]), pw = pxm("s22", [sp[0], sp[1], Z0 + 1]) * 0.11; p.poly([[foot[0] - pw, foot[1]], [foot[0] + pw, foot[1]], [top[0] + pw, top[1]], [top[0] - pw, top[1]]], WOOD_P, 4);      /* (a wooden post standing in the passage: the calendar is nailed to it, never hanging in the air) */
-    const b = P("s22", [sp[0], sp[1], Z0 + 1.75]), w = pxm("s22", [sp[0], sp[1], Z0 + 1.75]) * 0.5, u = clamp((t - 0.8) / 1.2); board(g, b, w, ["7", "MAI"]); if (u < 1) { const e = u * u; g.save(); g.translate(b[0] + u * w * 1.2, b[1] + e * 2400); g.rotate(u * 2.2); board(g, [0, 0], w, ["6", "MAI"]); g.restore(); } } };      /* (the torn page falls on out of the bottom of the picture) */
+    const b = P("s22", [sp[0], sp[1], Z0 + 1.75]), w = pxm("s22", [sp[0], sp[1], Z0 + 1.75]) * 0.5, u = clamp((t - 0.8) / 0.75); board(g, b, w, ["7", "MAI"]); { const e = u * u, land = foot[1] - w * 0.12; g.save(); g.translate(b[0] + u * w * 0.9, lerp(b[1], land, e)); g.rotate(u * 1.57); g.scale(1, lerp(1, 0.35, u)); board(g, [0, 0], w, ["6", "MAI"]); g.restore(); } } };      /* (the torn page falls and lands at the post's foot, lying there) */
 
 // ---- s23 (49.5-52.6, "Americans and Germans, on the same wall."): the two side by side in their embrasure, cheering: each fires a pistol upward in
 //      one hand with a bang and a puff (Roberts c3 exactly), laughing; the loop cuts to frame 1 ----
@@ -277,7 +277,7 @@ const cheer = (o: Outfit, xy: [number, number], side: 1 | -1, shots: number[], s
   f: (t) => { const b = stand({ facing: 0 }), kk = kickAt(t, shots), arm = side > 0 ? 1 : 0; return stand({ facing: 0, expr: "laugh", look: -side * 0.5, headTilt: side * 4 * Math.sin(t * 5), [arm ? "reachR" : "reachL"]: arcAt(o, b, arm, side > 0 ? -50 - 4 * kk : 230 + 4 * kk, 0.93),      /* (up and out, the hand well clear of the head) */ [arm ? "reachL" : "reachR"]: arcAt(o, b, 1 - arm, 90, 0.9) } as Partial<FrontOpts>); },
   talk: () => 0.6, hold: (p, h, t) => { const hd = h[side > 0 ? 1 : 0], g = p.g, a = -62; g.save(); g.translate(hd[0], hd[1]); g.scale(side, 1); pistol(p, [0, 0], a, 2.0); g.restore(); p.dot(hd[0], hd[1], dotR()); const m: P2 = [hd[0] + side * 32, hd[1] - 62];
     for (const s0 of shots) { flash(p, m, 60, (t - s0) / 0.12, -90); puff(p, [m[0], m[1] - 40], 50, (t - s0 - 0.05) / 0.8, "#e6e6e6"); } } });
-const S23: Shot = { id: "s23", blur: 1.0, focus: 4, drift: [1.0, 1.05, 0, 0], capY: 260, actors: [cheer(GERMAN, spot("s23", 3.3, -0.55), -1, [0.9, 2.0], 43), cheer(LEE, spot("s23", 3.0, 0.55), 1, [0.6, 1.7, 2.7], 41)] };      /* (on the gatehouse terrace: the same wall, room for both arms) */
+const S23: Shot = { id: "s23", blur: 1.0, focus: 4, drift: [1.0, 1.05, 0, 0], capY: 260, actors: [cheer(GERMAN, spot("s23", 3.6, -0.38), -1, [0.9, 2.0], 43), cheer(LEE, spot("s23", 3.4, 0.38), 1, [0.6, 1.7, 2.7], 41)] };      /* (on the gatehouse terrace: the same wall, room for both arms) */
 
 // ---- the other shots: their plates only until each is built ----
 const plateOnly = (id: string): Shot => ({ id, actors: [], blur: 1.4, focus: 4, drift: [1.0, 1.03, 0, 0] });

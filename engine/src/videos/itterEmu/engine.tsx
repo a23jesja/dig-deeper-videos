@@ -95,7 +95,7 @@ export const ShotView: React.FC<{ shot: Shot; spec: ShotSpec; t: number; words: 
         LOGCTX = { id: spec.id, T: spec.t0 + t, sc, dx, dy }; shot.under?.(g, t);
         const order = shot.actors.map((a) => ({ a, z: proj(spec.id, [...a.at(t), 0] as V3)[2] })).sort((p, q) => q.z - p.z);
         for (const { a } of order) { if (!shot.moon) { drawActor(g, spec.id, a, t, focus); continue; }
-          const f0 = proj(spec.id, [...a.at(t), 0] as V3), f1 = proj(spec.id, [...a.at(t), a.h] as V3); if (f0[1] - f1[1] < 260) { drawActor(g, spec.id, a, t, focus); continue; }
+          const f0 = proj(spec.id, [...a.at(t), 0] as V3), f1 = proj(spec.id, [...a.at(t), a.h] as V3); if (f0[1] - f1[1] < 120) { drawActor(g, spec.id, a, t, focus); continue; }      /* (v8: moonlit rims down to 120 px tall: the s11 riflemen; no v7 shot is moonlit) */
           OFF ??= Object.assign(document.createElement("canvas"), { width: W, height: H }); RIMC ??= Object.assign(document.createElement("canvas"), { width: W, height: H });
           const o = OFF.getContext("2d")!, r = RIMC.getContext("2d")!; o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); drawActor(o, spec.id, a, t, focus);
           o.globalCompositeOperation = "source-atop"; o.fillStyle = "rgba(20,30,70,0.22)"; o.fillRect(0, 0, W, H); o.globalCompositeOperation = "source-over";      // (cooled a little: moonlight)

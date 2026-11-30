@@ -414,6 +414,13 @@ if ITTER:
     bpy.ops.mesh.primitive_cylinder_add(radius=1.3, depth=0.1, location=(KX + 33, KY - 3.05, 14.5), rotation=(math.pi / 2, 0, 0), vertices=32); ck = bpy.context.active_object; ck.name = "kuf clock"; ck.data.materials.append(flat("clock face", "#f4efe2", 0.5)); OBJ["kuf clock"] = "prop"
     if LOOK == "night":      # (moonlight from the west on the castle's west walls and parapet, so stone and the falling stone read in the night shot)
         mf = bpy.data.lights.new("itter moon fill", "SUN"); mf.energy = 0.9; mf.color = hexc("#aac0ff")[:3]; mf.angle = math.radians(2); mfo = bpy.data.objects.new("itter moon fill", mf); sc.collection.objects.link(mfo); mfo.rotation_euler = Vector((0.85, 0.2, -0.5)).to_track_quat("-Z", "Y").to_euler()
+if ITTER:      # (v8: the s11 cover rocks, each hiding an SS rifleman, and the pine stand on the mound's south flank in s20; both from shots.json, the film draws its clips from the same numbers)
+    CROCK = pbr("rock_face_03", 0.5, "#d4cec4")      # (pale, so they read as rocks and not as holes in the moonlit s11)
+    for k, cv in enumerate(RSPEC.get("covers", [])):
+        x, y = cv["at"]; rx, ry, rz = cv["r"]; bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0, location=(x, y, moundZ(x, y) + 0.25)); o = bpy.context.active_object; o.name = f"itter cover{k}"; o.scale = (rx, ry, rz); bpy.ops.object.shade_smooth(); o.data.materials.append(CROCK); OBJ[o.name] = "prop"
+    for k, (tx, ty, h) in enumerate(RSPEC.get("trees", [])):
+        z0 = moundZ(tx, ty); cyl(f"itter s20 trunk{k}", tx, ty, z0, z0 + 2.2, 0.3, BEAMI)
+        for t in range(5): zb = z0 + 1.4 + t * h * 0.17; cone(f"itter s20 pine{k}_{t}", tx, ty, zb, zb + h * 0.36, h * 0.32 * (1 - 0.17 * t), PINE if (k + t) % 2 else PINE2, 11, 0.4 * k + t)
 IT_OBJS = set(bpy.data.objects.keys()) - IT_BEFORE      # (Short 4's own objects: its shots render only these)
 LAMPS = []
 BARREL_LAMP = (-0.34, -1.74, 0.9)      # (Roberts' lantern on the barrel, shots 1 and 21: the barrel's lid at 0.9 m; its pool offset toward the deck)
@@ -498,7 +505,7 @@ def ray_map(Mwc):
     return depth, kind, kinds
 if SHOTS_MODE:
     camd.dof.use_dof = False
-    for shot in [q for q in RSPEC["shots"] if (WHICH == "all" or q["id"] == WHICH) and q.get("light", "night") == LOOK]:
+    for shot in [q for q in RSPEC["shots"] if (WHICH == "all" or q["id"] in WHICH.split(",")) and q.get("light", "night") == LOOK]:
         C = shot["cam"]; cam.location = Vector(C["from"][0]); tg.location = Vector(C["at"]); camd.lens = C["lens"]; bpy.context.view_layer.update()
         n = int(math.floor((shot["t1"] - shot["t0"]) * RSPEC["fps"] + 0.5)); P, Mwc = projection(); t0 = time.time()
         camdir = os.path.join(ENGINE, SPEC_DIR, "cam"); os.makedirs(camdir, exist_ok=True); json.dump({"id": shot["id"], "frames": [P] * n}, open(os.path.join(camdir, shot["id"] + ".json"), "w"))

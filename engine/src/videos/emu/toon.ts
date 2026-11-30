@@ -584,6 +584,13 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const b = R(Array.from({ length: 21 }, (_, i): P2 => { const t = (2 * Math.PI * i) / 20; return [cx + 0.22 * H.a + H.a * 1.08 * Math.cos(t), cut + 0.07 * HH * Math.sin(t) - 0.03 * HH * Math.cos(t)]; }));
     p.shadedFill(b, col, mul(col, SH_FELT), light, H.a, 0.3); p.poly(b, null, ow);
     p.stroke(R([[cx + 0.22 * H.a, cut - 0.07 * HH], [cx + 0.24 * H.a, cut - 0.1 * HH]]), 2.5 * u);
+  } else if (o.hat === "basque") {      // (Short 4 v8, opt-in: a Basque beret drawn to read as one: a wide soft disc a third wider than the skull, worn tilted with its overhang out over one side, a slight droop there, a pale crease, the little stalk on top)
+    const col = o.cap ?? "#1e1e24", cut = crown + 0.16 * HH, bx = cx + 0.3 * H.a;
+    const top = Array.from({ length: 25 }, (_, i): P2 => { const t = Math.PI * (1 + i / 24); return [bx + H.a * 1.3 * Math.cos(t), cut + 0.14 * HH * Math.sin(t) + 0.05 * HH * Math.cos(t)]; });
+    const bot = Array.from({ length: 13 }, (_, i): P2 => { const t = Math.PI * (i / 12); return [bx + H.a * 1.3 * Math.cos(t), cut + 0.04 * HH * Math.sin(t) + 0.05 * HH * Math.cos(t)]; });
+    const b = R([...top, ...bot]); p.shadedFill(b, col, mul(col, SH_FELT), light, H.a, 0.3); p.poly(b, null, ow);
+    p.stroke(R([[bx - 0.75 * H.a, cut - 0.07 * HH], [bx + 0.1 * H.a, cut - 0.12 * HH], [bx + 0.8 * H.a, cut - 0.06 * HH]]), 2.2 * u, shade(col, 2.6));
+    p.stroke(R([[bx - 0.05 * H.a, cut - 0.135 * HH], [bx + 0.02 * H.a, cut - 0.19 * HH]]), 3.2 * u);
   } else if (o.hat === "coif") {      // (Short 3: the baker's white linen coif: a soft close cap over the crown, its edge rolled; no side flaps (they read as a helmet, the sweeps 30 Nov))
     const col = o.cap ?? "#f4f1e8", cut = crown + 0.27 * HH;
     const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.02 * Math.cos(t), cut + (cut - crown + 2 * u) * Math.sin(t)]; }));

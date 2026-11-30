@@ -61,14 +61,14 @@ export const stoneFall = (p: Pen, c: P2, y1: number, s: number, k: number) => { 
   rot(p, [c[0] + s * 0.4 * kk, y], 140 * kk, 1, () => p.poly([[-s * 0.5, -s * 0.3], [s * 0.5, -s * 0.35], [s * 0.45, s * 0.3], [-s * 0.5, s * 0.3]], STONE, Math.max(2, s * 0.08)));
   if (k > 1.3) return; g.save(); g.globalAlpha = Math.max(0, 0.5 * (1 - Math.max(0, k - 0.3)));      /* (gone once it has settled: no alpha below zero) */ for (let i = 0; i < 4; i++) p.ell(c[0] + (rnd(i) - 0.5) * s, c[1] + (y - c[1]) * (i / 4), s * 0.5 * (0.5 + kk), s * 0.35 * (0.5 + kk), "#d8d0c0", 0); g.restore(); };
 /** flames and black smoke rolling up from c: t seconds since they started, s size */
-export const fire = (p: Pen, c: P2, s: number, t: number) => { if (t < 0) return; const g = p.g, grow = Math.min(1, t / 0.4);
+export const fire = (p: Pen, c: P2, s: number, t: number, flames = true) => { if (t < 0) return; const g = p.g, grow = Math.min(1, t / 0.4);
   for (let i = 0; i < 6; i++) { const k = ((t * 0.9 + i / 6) % 1), x = c[0] + (rnd(i) - 0.5) * s * 0.8 + Math.sin(t * 3 + i) * s * 0.1, y = c[1] - k * s * 3.2, r = s * (0.35 + 0.7 * k) * grow;
     g.save(); g.globalAlpha = 0.85 * (1 - k); p.ell(x, y, r, r * 0.9, SMOKE, Math.max(1.5, s * 0.04)); g.restore(); }
-  for (let i = 0; i < 5; i++) { const ph = t * 9 + i * 1.3, h = s * (0.8 + 0.4 * Math.sin(ph)) * grow, x = c[0] + (i - 2) * s * 0.18;
+  if (flames) for (let i = 0; i < 5; i++) { const ph = t * 9 + i * 1.3, h = s * (0.8 + 0.4 * Math.sin(ph)) * grow, x = c[0] + (i - 2) * s * 0.18;
     p.poly([[x - s * 0.16, c[1]], [x, c[1] - h], [x + s * 0.16, c[1]]], i % 2 ? FIRE : "#ffd060", Math.max(1.5, s * 0.04)); } };
 /** the M4 Sherman side-on (picture px): c its hull's bottom middle, s px per metre, f +1 facing right / -1 left; hatch 0-1 open; jolt px; burnt
  *  0-1 (darkened); recoil 0-1 of the gun; the white star on the hull side */
-export const sherman = (p: Pen, c: P2, s: number, f = 1, o: { hatch?: number; jolt?: number; burnt?: number; recoil?: number; wheels?: number } = {}) => {
+export const sherman = (p: Pen, c: P2, s: number, f = 1, o: { hatch?: number; jolt?: number; burnt?: number; recoil?: number; wheels?: number; gunBack?: boolean } = {}) => {
   const g = p.g, B = (o.burnt ?? 0), col = B > 0 ? mixc(OLIVE, "#2a2826", B) : OLIVE, cold = B > 0 ? mixc(OLIVE_D, "#1e1c1a", B) : OLIVE_D;
   g.save(); g.translate(c[0] + (o.jolt ?? 0) * -f, c[1]); g.scale(f * s, s); const lw = 0.05;
   p.poly([[-2.9, 0], [2.9, 0], [3.1, -0.5], [2.9, -1.0], [-2.9, -1.0], [-3.1, -0.5]], "#3a3a36", lw);      // (the tracks)
@@ -76,8 +76,10 @@ export const sherman = (p: Pen, c: P2, s: number, f = 1, o: { hatch?: number; jo
   for (let i = 0; i < 6; i++) p.stroke([[-2.4 + i * 0.96 - 0.25 * Math.cos((o.wheels ?? 0) + i), -0.45 - 0.25 * Math.sin((o.wheels ?? 0) + i)], [-2.4 + i * 0.96 + 0.25 * Math.cos((o.wheels ?? 0) + i), -0.45 + 0.25 * Math.sin((o.wheels ?? 0) + i)]], 0.04, INK);
   p.poly([[-2.8, -1.0], [2.6, -1.0], [3.0, -1.5], [2.3, -2.1], [-2.6, -2.1], [-2.9, -1.6]], col, lw);      // (the hull, its sloped front)
   { const pts: P2[] = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.2 : 0.5; pts.push([0.2 + Math.cos(a) * r, -1.55 + Math.sin(a) * r]); } p.poly(pts, "#f4f2ea", 0.035); }
+  if (o.gunBack) { g.save(); g.translate(-0.15, 0); g.scale(-1, 1); g.translate(0.15, 0); }      // (v8, opt-in: the turret traversed to fire back over the tank's tail)
   p.poly([[-1.5, -2.1], [1.3, -2.1], [1.1, -2.9], [-1.2, -2.95], [-1.6, -2.5]], cold, lw);      // (the turret)
   const rc = (o.recoil ?? 0) * 0.4; p.poly([[1.2 - rc, -2.62], [4.0 - rc, -2.6], [4.0 - rc, -2.42], [1.2 - rc, -2.44]], cold, lw);      // (the gun)
+  if (o.gunBack) g.restore();
   const hk = o.hatch ?? 0; g.save(); g.translate(-0.6, -2.95); g.rotate(-hk * 1.6); p.poly([[0, 0], [0.75, 0], [0.75, -0.1], [0, -0.1]], cold, lw); g.restore();      // (the hatch lid, swinging up open)
   g.restore(); };
 const mixc = (a: string, b: string, k: number) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16)); return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * k).toString(16).padStart(2, "0")).join(""); };
@@ -121,3 +123,22 @@ export const keys = (p: Pen, c: P2, s: number, a: number) => { p.poly([[c[0] - s
 export const leaf = (p: Pen, c: P2, s: number, a: number) => rot(p, c, a, s, () => p.poly([[-10, 0], [0, -5], [10, 0], [0, 5]], "#8a7a3a", 2));
 /** a line of tracer from a to b, k 0-1 along it */
 export const tracer = (p: Pen, a: P2, b: P2, k: number, len = 0.12, w = 4) => { if (k < 0 || k > 1) return; const u0 = Math.max(0, k - len), q0: P2 = [a[0] + (b[0] - a[0]) * u0, a[1] + (b[1] - a[1]) * u0], q1: P2 = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; p.stroke([q0, q1], w * 2.2, "rgba(255,170,60,0.45)"); p.stroke([q0, q1], w, "#fff2b0"); };
+
+// ---- v8 props ----
+/** the truck with its canvas off (s5: the SS guards stand in its open bed): the cab and chassis as truck(), a low plank side to the bed (its top
+ *  1.75 m up), no hoops; c the ground point under its middle, f facing */
+export const truckOpen = (p: Pen, c: P2, s: number, f = 1) => { const g = p.g; g.save(); g.translate(c[0], c[1]); g.scale(f * s, s); const lw = 0.05;
+  p.poly([[-3.0, -0.45], [2.4, -0.45], [2.4, -1.9], [1.2, -1.9], [1.2, -1.3], [-3.0, -1.3]], "#5a5e50", lw); p.poly([[1.4, -1.85], [2.25, -1.85], [2.25, -1.45], [1.4, -1.45]], "#a8c0c8", 0.04);
+  p.poly([[-3.0, -1.3], [0.95, -1.3], [0.95, -1.75], [-3.0, -1.75]], "#6e705a", lw); for (const x of [-2.0, -1.0, 0.0]) p.stroke([[x, -1.32], [x, -1.73]], 0.035, "#3a3a30");
+  for (const x of [-2.2, 1.6]) p.ell(x, -0.45, 0.45, 0.45, "#2a2a2a", lw); g.restore(); };
+/** the German 88 side-on (s13): its cross platform on the ground, the pedestal, the long barrel raised a little, a wide shield the crew duck
+ *  behind (its top 2.3 m up); recoil 0-1; returns the muzzle in picture px */
+export const flak88 = (p: Pen, c: P2, s: number, f = 1, o: { recoil?: number } = {}): P2 => { const g = p.g, lw = 0.05, G = "#636759", GD = "#4c5046", a = -0.12, rc = (o.recoil ?? 0) * 0.5;
+  g.save(); g.translate(c[0], c[1]); g.scale(f * s, s);
+  p.poly([[-2.7, 0], [2.7, 0], [2.5, -0.32], [-2.5, -0.32]], GD, lw); for (const x of [-2.3, 2.3]) p.poly([[x - 0.25, 0], [x + 0.25, 0], [x + 0.2, -0.12], [x - 0.2, -0.12]], "#2e302a", lw);
+  p.poly([[-0.45, -0.32], [0.45, -0.32], [0.3, -1.25], [-0.3, -1.25]], G, lw);
+  g.save(); g.translate(0, -1.5); g.rotate(a); p.poly([[-1.7, -0.27], [1.3, -0.27], [1.3, 0.27], [-1.7, 0.27]], G, lw); p.poly([[1.1 - rc, -0.11], [5.4 - rc, -0.08], [5.4 - rc, 0.08], [1.1 - rc, 0.11]], GD, lw); p.poly([[5.4 - rc, -0.14], [5.75 - rc, -0.14], [5.75 - rc, 0.14], [5.4 - rc, 0.14]], GD, lw); g.restore();
+  p.poly([[-0.55, -0.55], [1.05, -0.55], [1.05, -2.3], [0.85, -2.45], [-0.35, -2.45], [-0.55, -2.3]], G, lw); p.stroke([[-0.45, -2.2], [0.95, -2.2]], 0.04, GD);
+  g.restore(); const mx = Math.cos(a) * (5.75 - rc), my = -1.5 + Math.sin(a) * (5.75 - rc); return [c[0] + f * s * mx, c[1] + s * my]; };
+/** a tennis ball (s4) */
+export const ball = (p: Pen, c: P2, r: number) => { p.ell(c[0], c[1], r, r, "#d8e04a", Math.max(1.5, r * 0.18)); p.arc(c[0] - r * 0.2, c[1], r * 0.8, r * 0.9, -60, 60, Math.max(1, r * 0.12), "#f4f4e8"); };

@@ -239,12 +239,18 @@ if BAKERS:
             if not (side == 1 and SX - 3.4 < x + w / 2 < SX + 3.4): house(f"house{side}_{int(x)}", x, x + w, side, shop=rb.random() < 0.35)
             x += w + (rb.uniform(0.9, 1.4) if rb.random() < 0.2 else rb.uniform(0.0, 0.15))
     house("bakery", SX - 3.0, SX + 3.0, 1, shop=True)      # (the bakery on the sunny side, its shop front open on the street)
-    PX = SX + 85.0; box("st pauls nave", PX - 6, PX + 34, SY - 9, SY + 9, 0.0, 24.0, STONE, "town"); box("st pauls tower", PX - 7.5, PX + 7.5, SY - 7.5, SY + 7.5, 0.0, 46.0, STONE, "town")
+    PX = SX + 85.0; PSTONE = flat("st pauls stone", "#cbbfa6", 0.85); box("st pauls nave", PX - 6, PX + 34, SY - 9, SY + 9, 0.0, 24.0, PSTONE, "town"); box("st pauls tower", PX - 7.5, PX + 7.5, SY - 7.5, SY + 7.5, 0.0, 46.0, PSTONE, "town")
+    # (v4: stone detail, so the tower reads as a medieval church and not a slab: buttresses at its corners, tall dark lancet windows, a string course)
+    for k, (dx, dy) in enumerate(((-7.5, -7.5), (7.5, -7.5), (-7.5, 7.5), (7.5, 7.5))): box(f"st pauls buttress{k}", PX + dx - 1.2, PX + dx + 1.2, SY + dy - 1.2, SY + dy + 1.2, 0.0, 40.0, flat("buttress stone", "#bfb39a", 0.85), "town")
+    for k, z in enumerate((12.0, 28.0)):
+        for j, yy in enumerate((-3.0, 1.0)): box(f"st pauls lancet{k}_{j}", PX - 7.6, PX - 7.5, SY + yy, SY + yy + 2.0, z, z + 9.0, GLASS, "town")
+    for z in (22.0, 38.0): box(f"st pauls course{int(z)}", PX - 7.7, PX + 7.7, SY - 7.7, SY + 7.7, z, z + 0.5, flat("course stone", "#a89c84", 0.85), "town")
     for k, (dx, dy) in enumerate(((-7, -7), (7, -7), (-7, 7), (7, 7))): box(f"st pauls pinnacle{k}", PX + dx - 0.8, PX + dx + 0.8, SY + dy - 0.8, SY + dy + 0.8, 46.0, 50.0, STONE, "town")
     bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=6.0, depth=64, location=(PX, SY, 46 + 32)); sp = bpy.context.active_object; sp.name = "st pauls spire"; sp.data.materials.append(LEAD); OBJ["st pauls spire"] = "town"
     GX = SX - 42.0
     box("gate left", GX - 2.5, GX + 2.5, SY - 9.0, SY - 1.7, 0.0, 9.0, STONE, "wall"); box("gate right", GX - 2.5, GX + 2.5, SY + 1.7, SY + 9.0, 0.0, 9.0, STONE, "wall"); box("gate top", GX - 2.5, GX + 2.5, SY - 1.7, SY + 1.7, 4.2, 9.0, STONE, "wall")
     for k, yy in enumerate((-8.0, -5.0, -2.0, 1.0, 4.0, 7.0)): box(f"gate merlon{k}", GX - 2.5, GX + 2.5, SY + yy, SY + yy + 1.2, 9.0, 9.9, STONE, "wall")
+    box("gate floor", GX - 2.5, GX + 2.5, SY - 1.7, SY + 1.7, -0.02, 0.0, flat("gate earth", "#6e5a44", 0.95), "floor")      # (v4: the arch's own earth floor)
     box("outside ground", GX - 400, GX - 2.5, SY - 300, SY + 40, -0.1, -0.02, flat("fields", "#7a8a4a", 0.9), "floor")
     for k in range(6):
         tx, ty = GX - rb.uniform(15, 60), SY + rb.uniform(-25, 25); cyl(f"tree trunk{k}", tx, ty, 0.0, 2.5, 0.25, BEAM); bpy.ops.mesh.primitive_ico_sphere_add(radius=rb.uniform(2.2, 3.4), location=(tx, ty, 4.2)); tr = bpy.context.active_object; tr.name = f"tree{k}"; tr.data.materials.append(flat("leaves", "#4a6a32", 0.9)); OBJ[f"tree{k}"] = "town"

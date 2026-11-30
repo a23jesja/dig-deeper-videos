@@ -93,12 +93,12 @@ export const mace = (p: Pen, h: P2, a: number, s = 1) => rot(p, h, a, s, () => {
 export const recordBook = (g: CanvasRenderingContext2D, c: P2, w: number) => { const p = new Pen(g), h = w * 1.25;
   p.poly([[c[0] - w * 1.04, c[1] + 12], [c[0] + w * 1.04, c[1] + 12], [c[0] + w * 1.04, c[1] - h - 12], [c[0] - w * 1.04, c[1] - h - 12]], "#6a3a22", 6);
   for (const sd of [-1, 1]) { p.poly([[c[0], c[1]], [c[0] + sd * w, c[1] + 4], [c[0] + sd * w, c[1] - h + 4], [c[0], c[1] - h]], "#efe2c2", 4);
-    for (let i = 0; i < 11; i++) { const y = c[1] - h + 70 + i * (h - 100) / 11, x0 = c[0] + sd * 40, x1 = c[0] + sd * (w - 30 - ((i * 37) % 60)); p.stroke([[x0, y], [x1, y]], 3.5, "#6a5a48"); } }
+    for (let i = 0; i < 11; i++) { const y = c[1] - h + w * 0.26 + i * (h - w * 0.26 - 40) / 11, x0 = c[0] + sd * 40, x1 = c[0] + sd * (w - 30 - ((i * 37) % 60)); p.stroke([[x0, y], [x1, y]], 3.5, "#6a5a48"); } }
   g.save(); g.fillStyle = "#6a3a22"; g.font = `bold ${Math.round(w * 0.11)}px Georgia`; g.fillText("1327", c[0] + w * 0.08, c[1] - h + w * 0.16); g.font = `bold ${Math.round(w * 0.075)}px Georgia`; g.fillText("ASSISA PANIS", c[0] - w * 0.92, c[1] - h + w * 0.16); g.restore();
   const px = c[0] - w * 0.55, py = c[1] - h * 0.42, k = w / 470;      // (a small sketch of a pillory in the left page's margin, as clerks drew)
   p.stroke([[px, py + 120 * k], [px, py - 40 * k]], 5 * k, "#5a3a22"); p.poly([[px - 60 * k, py - 40 * k], [px + 60 * k, py - 40 * k], [px + 60 * k, py - 16 * k], [px - 60 * k, py - 16 * k]], null, 4 * k); p.ell(px, py - 62 * k, 20 * k, 20 * k, null, 4 * k); };
 /** a line on the right page (0-10) as a picture point, for the clerk's finger */
-export const bookLine = (c: P2, w: number, i: number, x = 0.5): P2 => { const h = w * 1.25; return [c[0] + 40 + (w - 80) * x, c[1] - h + 70 + i * (h - 100) / 11]; };
+export const bookLine = (c: P2, w: number, i: number, x = 0.5): P2 => { const h = w * 1.25; return [c[0] + 40 + (w - 80) * x, c[1] - h + w * 0.26 + i * (h - w * 0.26 - 40) / 11]; };      /* (v4: the lines start under the headings, none through them) */
 /** the cart at c (its bed's front left), width w: two wheels; n tables stacked on its bed, each a slab with four short legs */
 export const cart = (g: CanvasRenderingContext2D, c: P2, w: number, n: number, lift?: { k: number; at: P2 }) => { const p = new Pen(g), h = w * 0.12;
   for (const x of [c[0] + w * 0.18, c[0] + w * 0.82]) { p.ell(x, c[1] + h + w * 0.12, w * 0.13, w * 0.13, WOOD_D, 6); p.dot(x, c[1] + h + w * 0.12, w * 0.025, IRON); }

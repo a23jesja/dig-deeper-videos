@@ -4,7 +4,7 @@
  "H": 1920,
  "shots": [
   {
-   "id": "s1",
+   "id": "A",
    "t0": 0.0,
    "t1": 2.6,
    "light": "day",
@@ -12,59 +12,31 @@
    "cam": {
     "from": [
      [
-      150.2,
-      59.1,
-      0.42
+      150.3,
+      60.2,
+      0.22
      ],
      [
-      150.2,
-      59.1,
-      0.42
+      150.3,
+      60.2,
+      0.22
      ]
     ],
     "at": [
      150.3,
-     60.35,
+     61.6,
      0.62
     ],
-    "lens": 22
-   },
-   "what": "under the table: the boy slides the little door open and pinches dough"
+    "lens": 18
+   }
   },
   {
-   "id": "s2",
+   "id": "B",
    "t0": 2.6,
-   "t1": 4.8,
-   "light": "day",
-   "no_ship": true,
-   "cam": {
-    "from": [
-     [
-      150.8,
-      60.4,
-      1.45
-     ],
-     [
-      150.8,
-      60.4,
-      1.45
-     ]
-    ],
-    "at": [
-     147.5,
-     59.1,
-     1.15
-    ],
-    "lens": 24
-   },
-   "what": "the door swings open in Sir's hand; he stands in the doorway with the bowl"
-  },
-  {
-   "id": "s3",
-   "t0": 4.8,
    "t1": 7.45,
    "light": "day",
    "no_ship": true,
+   "plate": "s3",
    "cam": {
     "from": [
      [
@@ -84,15 +56,15 @@
      1.0
     ],
     "lens": 16
-   },
-   "what": "wide: townsfolk with bowls; the baker draws loaves from the oven on a peel"
+   }
   },
   {
-   "id": "s4",
+   "id": "C",
    "t0": 7.45,
    "t1": 10.15,
    "light": "day",
    "no_ship": true,
+   "plate": "s4",
    "cam": {
     "from": [
      [
@@ -112,11 +84,10 @@
      1.05
     ],
     "lens": 14
-   },
-   "what": "over the table: Sir tips his dough onto the board; the baker grins"
+   }
   },
   {
-   "id": "s5",
+   "id": "D",
    "t0": 10.15,
    "t1": 12.8,
    "light": "day",
@@ -124,200 +95,28 @@
    "cam": {
     "from": [
      [
-      150.05,
-      59.65,
-      1.9
+      150.02,
+      60.33,
+      2.35
      ],
      [
-      150.05,
-      59.65,
-      1.9
+      150.02,
+      60.33,
+      2.35
      ]
     ],
     "at": [
-     150.05,
-     60.35,
+     150.02,
+     60.36,
      0.85
     ],
-    "lens": 24
-   },
-   "what": "from above: the baker's hands slap the dough over the seam"
+    "lens": 30
+   }
   },
   {
-   "id": "s7",
+   "id": "E",
    "t0": 12.8,
    "t1": 15.5,
-   "light": "day",
-   "no_ship": true,
-   "cam": {
-    "from": [
-     [
-      150.1,
-      59.0,
-      0.5
-     ],
-     [
-      150.1,
-      59.0,
-      0.5
-     ]
-    ],
-    "at": [
-     150.3,
-     60.4,
-     0.45
-    ],
-    "lens": 22
-   },
-   "what": "the cloth lifts: the boy with the basket, finger to his lips"
-  },
-  {
-   "id": "s8",
-   "t0": 15.5,
-   "t1": 18.3,
-   "light": "day",
-   "no_ship": true,
-   "plate": "s1",
-   "cam": {
-    "from": [
-     [
-      150.2,
-      59.1,
-      0.42
-     ],
-     [
-      150.2,
-      59.1,
-      0.42
-     ]
-    ],
-    "at": [
-     150.3,
-     60.35,
-     0.62
-    ],
-    "lens": 22
-   },
-   "what": "from below: the boy pinches dough twice into the basket"
-  },
-  {
-   "id": "s9",
-   "t0": 18.3,
-   "t1": 19.75,
-   "light": "day",
-   "no_ship": true,
-   "plate": "s5",
-   "cam": {
-    "from": [
-     [
-      150.05,
-      59.65,
-      1.9
-     ],
-     [
-      150.05,
-      59.65,
-      1.9
-     ]
-    ],
-    "at": [
-     150.05,
-     60.35,
-     0.85
-    ],
-    "lens": 24
-   },
-   "what": "from above: the dough smaller between pats"
-  },
-  {
-   "id": "s10",
-   "t0": 19.75,
-   "t1": 20.95,
-   "light": "day",
-   "no_ship": true,
-   "plate": "s1",
-   "cam": {
-    "from": [
-     [
-      150.2,
-      59.1,
-      0.42
-     ],
-     [
-      150.2,
-      59.1,
-      0.42
-     ]
-    ],
-    "at": [
-     150.3,
-     60.35,
-     0.62
-    ],
-    "lens": 22
-   },
-   "what": "under the table: ...Bit more."
-  },
-  {
-   "id": "s11",
-   "t0": 20.95,
-   "t1": 22.85,
-   "light": "day",
-   "no_ship": true,
-   "cam": {
-    "from": [
-     [
-      198.9,
-      -3.4,
-      1.5
-     ],
-     [
-      198.9,
-      -3.4,
-      1.5
-     ]
-    ],
-    "at": [
-     199.8,
-     2.0,
-     1.7
-    ],
-    "lens": 22
-   },
-   "what": "street, before the bakery: Sir holds up a tiny loaf, the monocle drops"
-  },
-  {
-   "id": "s12",
-   "t0": 22.85,
-   "t1": 24.0,
-   "light": "day",
-   "no_ship": true,
-   "cam": {
-    "from": [
-     [
-      151.9,
-      58.25,
-      1.5
-     ],
-     [
-      151.9,
-      58.25,
-      1.5
-     ]
-    ],
-    "at": [
-     148.4,
-     59.6,
-     1.25
-    ],
-    "lens": 15
-   },
-   "what": "the door flies open in the serjeant's hand; the baker freezes"
-  },
-  {
-   "id": "s13",
-   "t0": 24.0,
-   "t1": 25.0,
    "light": "day",
    "no_ship": true,
    "plate": "s7",
@@ -340,15 +139,126 @@
      0.45
     ],
     "lens": 22
-   },
-   "what": "the serjeant whips the cloth up: the boy caught"
+   }
   },
   {
-   "id": "s14",
+   "id": "F",
+   "t0": 15.5,
+   "t1": 18.3,
+   "light": "day",
+   "no_ship": true,
+   "plate": "A",
+   "cam": {
+    "from": [
+     [
+      150.3,
+      60.2,
+      0.22
+     ],
+     [
+      150.3,
+      60.2,
+      0.22
+     ]
+    ],
+    "at": [
+     150.3,
+     61.6,
+     0.62
+    ],
+    "lens": 18
+   }
+  },
+  {
+   "id": "G",
+   "t0": 18.3,
+   "t1": 20.95,
+   "light": "day",
+   "no_ship": true,
+   "cam": {
+    "from": [
+     [
+      150.05,
+      58.7,
+      1.05
+     ],
+     [
+      150.05,
+      58.7,
+      1.05
+     ]
+    ],
+    "at": [
+     150.05,
+     60.4,
+     0.55
+    ],
+    "lens": 24
+   }
+  },
+  {
+   "id": "H",
+   "t0": 20.95,
+   "t1": 22.85,
+   "light": "day",
+   "no_ship": true,
+   "plate": "s11",
+   "cam": {
+    "from": [
+     [
+      198.9,
+      -3.4,
+      1.5
+     ],
+     [
+      198.9,
+      -3.4,
+      1.5
+     ]
+    ],
+    "at": [
+     199.8,
+     2.0,
+     1.7
+    ],
+    "lens": 22
+   }
+  },
+  {
+   "id": "I",
+   "t0": 22.85,
+   "t1": 25.0,
+   "light": "day",
+   "no_ship": true,
+   "plate": "s12",
+   "cam": {
+    "from": [
+     [
+      151.9,
+      58.25,
+      1.5
+     ],
+     [
+      151.9,
+      58.25,
+      1.5
+     ]
+    ],
+    "at": [
+     148.4,
+     59.6,
+     1.25
+    ],
+    "lens": 15
+   }
+  },
+  {
+   "id": "J",
    "t0": 25.0,
    "t1": 27.45,
    "light": "day",
    "no_ship": true,
+   "plate": "s14",
    "cam": {
     "from": [
      [
@@ -368,11 +278,10 @@
      1.15
     ],
     "lens": 20
-   },
-   "what": "street, wide: the cart with the tables, the ninth lifted on"
+   }
   },
   {
-   "id": "s15",
+   "id": "K",
    "t0": 27.45,
    "t1": 32.35,
    "light": "day",
@@ -396,43 +305,15 @@
      3.1
     ],
     "lens": 18
-   },
-   "what": "two pillories, St Paul's spire behind"
+   }
   },
   {
-   "id": "s17",
+   "id": "L",
    "t0": 32.35,
-   "t1": 33.45,
-   "light": "day",
-   "no_ship": true,
-   "cam": {
-    "from": [
-     [
-      201.6,
-      -1.6,
-      1.5
-     ],
-     [
-      201.6,
-      -1.6,
-      1.5
-     ]
-    ],
-    "at": [
-     204.0,
-     -0.3,
-     1.35
-    ],
-    "lens": 24
-   },
-   "what": "Sir beside the pillory holds his tiny loaf up by the dough"
-  },
-  {
-   "id": "s18",
-   "t0": 33.45,
    "t1": 35.15,
    "light": "day",
    "no_ship": true,
+   "plate": "s18",
    "cam": {
     "from": [
      [
@@ -452,11 +333,10 @@
      1.5
     ],
     "lens": 28
-   },
-   "what": "close on the baker: It's not mine."
+   }
   },
   {
-   "id": "s19",
+   "id": "M",
    "t0": 35.15,
    "t1": 37.0,
    "light": "day",
@@ -481,11 +361,10 @@
      0.85
     ],
     "lens": 24
-   },
-   "what": "a clerk's finger on the record book"
+   }
   },
   {
-   "id": "s20",
+   "id": "N",
    "t0": 37.0,
    "t1": 39.5,
    "light": "day",
@@ -493,24 +372,23 @@
    "cam": {
     "from": [
      [
-      201.0,
-      -1.0,
-      1.3
+      202.6,
+      -2.3,
+      0.5
      ],
      [
-      201.0,
-      -1.0,
-      1.3
+      202.6,
+      -2.3,
+      0.5
      ]
     ],
     "at": [
-     210.0,
-     0.2,
-     3.1
+     205.0,
+     0.0,
+     2.6
     ],
-    "lens": 18
+    "lens": 20
    },
-   "what": "a whole day: the sun from morning to evening, the baker sagging",
    "suns": [
     {
      "dir": [
@@ -555,7 +433,7 @@
    ]
   },
   {
-   "id": "s21",
+   "id": "O",
    "t0": 39.5,
    "t1": 41.3,
    "light": "day",
@@ -563,56 +441,27 @@
    "cam": {
     "from": [
      [
-      169.0,
-      0.25,
-      1.7
+      153.6,
+      0.0,
+      1.45
      ],
      [
-      169.0,
-      0.25,
-      1.7
+      153.6,
+      0.0,
+      1.45
      ]
     ],
     "at": [
-     154.8,
+     157.5,
      0.0,
-     1.9
+     1.55
     ],
-    "lens": 30
-   },
-   "what": "the gate from inside: the baker outside with a bundle; the doors pushed shut"
+    "lens": 20
+   }
   },
   {
-   "id": "s22",
+   "id": "P",
    "t0": 41.3,
-   "t1": 43.05,
-   "light": "day",
-   "no_ship": true,
-   "cam": {
-    "from": [
-     [
-      151.2,
-      58.6,
-      1.45
-     ],
-     [
-      151.2,
-      58.6,
-      1.45
-     ]
-    ],
-    "at": [
-     151.0,
-     61.0,
-     1.1
-    ],
-    "lens": 24
-   },
-   "what": "Sir at a table with the tiny loaf, looking at us"
-  },
-  {
-   "id": "s23",
-   "t0": 43.05,
    "t1": 45.45,
    "light": "day",
    "no_ship": true,
@@ -636,8 +485,7 @@
      1.1
     ],
     "lens": 24
-   },
-   "what": "Sir bends to peer under the table; cut to frame 1"
+   }
   }
  ]
 }

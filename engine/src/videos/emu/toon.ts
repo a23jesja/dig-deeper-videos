@@ -636,6 +636,8 @@ export let LAST_ARMS: P2[][] = [];
 export let LAST_REST: number[] = [];
 /** Short 3 v4: which of the last figure's arms were drawn with a real elbow (opts.elbow) */
 export let LAST_ELBOWS: boolean[] = [];
+/** Short 3 v4: the last figure's hip line (design y: the torso's bottom, where the legs begin), for a waist bend drawn in two parts */
+export let LAST_HIP = 0;
 /** an arm's drawn line: the toon's curve, or with a real elbow two straight parts (shoulder-elbow, elbow-hand) joined by a soft round bend */
 export const armPath = (pts: [P2, P2, P2] | P2[], elbow: boolean): P2[] => { const [S, E, H] = pts as [P2, P2, P2]; if (!elbow) return curve(S, E, H);
   const a = Math.hypot(S[0] - E[0], S[1] - E[1]) || 1, b = Math.hypot(H[0] - E[0], H[1] - E[1]) || 1, r = 0.42 * Math.min(a, b), A: P2 = [E[0] + ((S[0] - E[0]) * r) / a, E[1] + ((S[1] - E[1]) * r) / a], B: P2 = [E[0] + ((H[0] - E[0]) * r) / b, E[1] + ((H[1] - E[1]) * r) / b];
@@ -654,6 +656,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
   const sitK = mode === "sit" ? Math.min(1, Math.max(0, opts.sitK ?? 1)) : 0;      // (a sit reached gradually: Roberts' bedtime's sleepers sink down)
   const torsoBot = mode === "sit" ? sole - Bd.legs * HH + (Bd.legs * HH - 0.2 * HH) * sitK : sole - Bd.legs * HH + bob;
+  LAST_HIP = torsoBot;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
   const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;

@@ -23,23 +23,19 @@ def take(name):
     a = a[: min(len(a), int((p["words"][-1]["b"] + 0.25) * SR))].copy(); fo = min(len(a), int(0.08 * SR)); a[-fo:] *= np.linspace(1, 0, fo)
     return a, p["line"]
 # every sound on its visible cause (film seconds): see film.tsx shot by shot
-CUES = [("scratch", 0.03, 0.5, 0.2), ("tap", 1.3, 0.6, 0.2), ("tap", 2.1, 0.6, 0.2),                 # s1 the little door slid open; two pieces let go into the basket
-        ("whoosh", 2.7, 0.35, -0.4),                                                                 # s2 the door pulled open
-        ("scratch", 5.2, 0.6, -0.3),                                                                 # s3 the peel drawn out of the oven
-        ("squelch", 8.78, 0.8, 0.0),                                                                 # s4 the dough lands on the table
-        ("squelch", 10.65, 1.1, 0.0), ("whoosh", 10.67, 0.35, 0.0),                                 # s5 the slap; the flour puffs
-        ("whoosh", 12.98, 0.45, 0.2),                                                                # s7 the cloth lifted
-        ("scratch", 15.98, 0.5, 0.2), ("tap", 17.3, 0.6, 0.2), ("tap", 18.15, 0.6, 0.2),            # s8 the door slid; two pieces let go into the basket
-        ("tap", 18.48, 0.7, 0.0), ("tap", 19.22, 0.7, 0.0),                                         # s9 the pats
-        ("ting", 21.7, 0.7, 0.2),                                                                    # s11 the monocle drops on its chain
-        ("whoosh", 22.9, 0.5, -0.4),                                                                 # s12 the door pulled open hard
-        ("whoosh", 24.05, 0.7, 0.3),                                                                 # s13 the cloth whipped up
-        ("thud", 26.3, 1.1, 0.2),                                                                    # s14 the ninth table set on the stack
-        ("tap", 36.43, 0.6, 0.1), ("tap", 37.0, 0.6, 0.1),                                          # s19 the finger taps the entry
-        ("thud", 41.0, 1.3, 0.0)]                                                                    # s21 the gate shut
+CUES = [("scratch", 0.03, 0.5, 0.2), ("squelch", 1.3, 0.4, 0.1),                                  # A (v4) the little door slid open; the pinch
+        ("scratch", 2.95, 0.6, -0.3),                                                                # B the peel drawn out of the oven
+        ("squelch", 8.69, 0.8, 0.0),                                                                 # C the dough lands on the table
+        ("squelch", 10.6, 1.1, 0.0), ("whoosh", 10.65, 0.35, 0.0),                                  # D the slap; the flour puffs
+        ("whoosh", 12.95, 0.45, 0.2), ("whoosh", 15.0, 0.3, 0.2),                                   # E the cloth lifted, and let fall
+        ("scratch", 16.05, 0.5, 0.0), ("squelch", 16.6, 0.4, 0.0), ("squelch", 17.5, 0.4, 0.0),    # F the door slid; two pinches
+        ("squelch", 18.75, 0.35, 0.0), ("squelch", 19.65, 0.35, 0.0),                                # G two more pieces pulled through
+        ("ting", 21.7, 0.7, 0.2),                                                                    # H the monocle drops on its chain
+        ("whoosh", 22.9, 0.5, -0.4)] +        [("tap", 25.25 + 0.22 * i, 0.55, 0.15) for i in range(9)] +        [("tap", 36.4, 0.6, 0.1), ("tap", 36.75, 0.6, 0.1)]                                       # I the mace raised; J nine taps on the tables; M two taps on the entry
+
 BEDS = [("fire", 0.0, 20.95, 0.6), ("fire", 22.85, 25.0, 0.6), ("fire", 41.3, DUR, 0.6), ("street", 20.95, 22.85, 0.7), ("street", 25.0, 35.15, 0.7), ("street", 37.0, 41.3, 0.7), ("crowd", 27.45, 30.95, 0.35)]
-WHISTLES = [(8.85, 10.12), (22.85, 23.14)]      # (the baker's lips pursed, expr "whistle": s4 from 1.4 s; s12 until he freezes at 0.3 s)
-BELL = 39.05              # (s20: the Vespers bell from St Paul's, in the picture, at the day's end)
+WHISTLES = [(8.75, 10.12), (22.85, 23.14)]      # (the baker's lips pursed, expr "whistle": C from 1.3 s; I until he freezes at 0.3 s)
+BELL = 39.0               # (N: the Vespers bell from St Paul's, at the day's end)
 
 def whistle(a, b):
     t = np.arange(int((b - a) * SR)) / SR; notes = [784, 880, 988, 880, 784, 659]; seg = len(t) // len(notes); f = np.concatenate([np.full(seg, n, float) for n in notes] + [np.full(len(t) - seg * len(notes), notes[-1], float)])

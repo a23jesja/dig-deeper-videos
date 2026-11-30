@@ -123,3 +123,41 @@ This is the same class as s20 in v8, where rounds flew back over their own guns.
 - framemd5 against v8b: only s11 differs.
 - One fresh sweep of s11 at every frame that checks the barrel line against the tracer line at each shot.
 - The phone copy as `castle-itter-emu-v8c-telefon.mp4`, with its md5.
+
+---
+
+# v8c (778b7a1), decision (30 Nov)
+
+**GODKÄND from my side. It goes to Jesper as the end of the last film round.**
+
+## What was checked
+
+- **Commit and files:** 778b7a1 is on origin/main, and the key scan found 0 hits. The md5s match: phone copy `eb576e73c3333b1d75f59fe2172fc0bd`, full file `71f4d09f…`.
+- **framemd5 against v8b (my own):** only frames 672-746 (s11) differ.
+- **My own pass:** s11 at every third frame, brightened. Each tracer continues its barrel, and the hits lie on the line.
+- **An independent fresh agent:** s11 at every frame, with the lines fitted by least squares. BLOCKING: none.
+
+  | Shot | Barrel | Tracer | Hit off the line |
+  |---|---|---|---|
+  | 1 | 35.5° | 35.0° | 0 px |
+  | 2 | 16.7° | 16.7° | 0.6 px |
+  | 3 | 41.7° | 42.0° | 0.7 px |
+  | 4 | 35° | 35.0° | 0.4 px |
+
+  - The rocks hide the men along their own outlines.
+  - Each hit comes after its shot.
+  - The flash is at the muzzle.
+  - At phone size it reads as men firing rifles.
+
+## Soft notes to Jesper (as they stand)
+
+1. **The SS look like the friendly Germans.** They wear the same grey uniform and helmet. Only the narration says who the enemy is. A distinct SS look would be new design work, which is Jesper's choice.
+2. **The enemy figures are small** in s3, s11 and s13: about 7-10 px heads on a phone. In s11 the flash and the tracer carry the action. The rocks read as dark blobs, and the dust after each hit is a flat, pale oval.
+3. **s10 and s15b:** the window reads as a pink striped wall until the crack appears. The glass's light band runs over the stone sill (as in v7).
+4. **s20:** the three overlapping tanks make a busy picture.
+5. **s5:** the truck leaves the arch sideways, which reads somewhat oddly.
+6. **Short quiet beats of 2-3 s** remain in s4, s8, s16, s17/s17b and s22, before the page turns. **Stillness:** 6 of 52 s (v7: 20; Roberts 1 of 45, Blackbeard 1 of 35).
+7. **The German who should look older** was not done.
+8. **In s11, two hits** sit slightly above the sill's edge, and three sparks are partly out of the picture at the edge.
+
+I cannot judge sound. Nothing is published without Jesper's own yes.

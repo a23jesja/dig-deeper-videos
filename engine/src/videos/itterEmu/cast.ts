@@ -59,7 +59,7 @@ export const spark = (p: Pen, c: P2, s: number, k: number) => { if (k < 0 || k >
 /** a block of stone breaking loose at c (picture px) and falling to y1, with dust: k 0-1 */
 export const stoneFall = (p: Pen, c: P2, y1: number, s: number, k: number) => { if (k < 0) return; const kk = Math.min(1, k), y = c[1] + (y1 - c[1]) * kk * kk, g = p.g;
   rot(p, [c[0] + s * 0.4 * kk, y], 140 * kk, 1, () => p.poly([[-s * 0.5, -s * 0.3], [s * 0.5, -s * 0.35], [s * 0.45, s * 0.3], [-s * 0.5, s * 0.3]], STONE, Math.max(2, s * 0.08)));
-  g.save(); g.globalAlpha = 0.5 * (1 - Math.max(0, k - 0.3)); for (let i = 0; i < 4; i++) p.ell(c[0] + (rnd(i) - 0.5) * s, c[1] + (y - c[1]) * (i / 4), s * 0.5 * (0.5 + kk), s * 0.35 * (0.5 + kk), "#d8d0c0", 0); g.restore(); };
+  if (k > 1.3) return; g.save(); g.globalAlpha = Math.max(0, 0.5 * (1 - Math.max(0, k - 0.3)));      /* (gone once it has settled: no alpha below zero) */ for (let i = 0; i < 4; i++) p.ell(c[0] + (rnd(i) - 0.5) * s, c[1] + (y - c[1]) * (i / 4), s * 0.5 * (0.5 + kk), s * 0.35 * (0.5 + kk), "#d8d0c0", 0); g.restore(); };
 /** flames and black smoke rolling up from c: t seconds since they started, s size */
 export const fire = (p: Pen, c: P2, s: number, t: number) => { if (t < 0) return; const g = p.g, grow = Math.min(1, t / 0.4);
   for (let i = 0; i < 6; i++) { const k = ((t * 0.9 + i / 6) % 1), x = c[0] + (rnd(i) - 0.5) * s * 0.8 + Math.sin(t * 3 + i) * s * 0.1, y = c[1] - k * s * 3.2, r = s * (0.35 + 0.7 * k) * grow;

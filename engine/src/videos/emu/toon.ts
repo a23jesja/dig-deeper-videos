@@ -252,7 +252,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "yawn" | "sniff" | "doubt" | "shout";
+  | "pained" | "smile" | "smile_closed" | "lick" | "yawn" | "sniff" | "doubt" | "shout" | "startled";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -264,7 +264,8 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   whistle: { eye: ["dash", "dash"], brow: [-2, -4], mouth: "o" },
   nervous: { eye: ["small", "small"], brow: [-3, 2], mouth: "wave" },
   shock: { eye: ["shock", "shock"], brow: [-7, -6], mouth: "O" },
-  shout: { eye: ["small", "small"], brow: [7, -3], mouth: "O" },      // (Short 4, opt-in: shouting in a fight: eyes wide open, brows drawn down at the middle, the mouth wide open)
+  shout: { eye: ["small", "small"], brow: [7, -3], mouth: "O" },
+  startled: { eye: ["small", "small"], brow: [-2, -2], mouth: "O" },      // (Short 4, opt-in: shock under a brim: eyes wide, the brows lifted only a little so they stay under a helmet or cap)      // (Short 4, opt-in: shouting in a fight: eyes wide open, brows drawn down at the middle, the mouth wide open)
   relief: { eye: ["happy", "happy"], brow: [-2, 1], mouth: "smileWide" },
   relief_open: { eye: ["happy", "happy"], brow: [-2, 1], mouth: "grin" },
   dazed: { eye: ["spiral", "spiral"], brow: [-3, 2], mouth: "wave" },

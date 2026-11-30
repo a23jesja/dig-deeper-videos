@@ -23,6 +23,7 @@ export type PigOpts = {
   /** a potato leaf stuck on the snout */ leaf?: boolean;
   /** 0..1 eyelid */ blink?: number;
   /** how far the jaw opens while chewing (1 = full) */ jawAmp?: number;
+  /** how much the head bobs with each chew (1 = the sheet's) */ bobAmp?: number;
   /** planted faults (the sheet only): 1 = the potato drifts out of the mouth and floats */ fault?: number; faultK?: number;
 };
 /** read-only, after each pig(): the hoof soles, the jaw tips, the hinge, the potato's centre and radius, the neck joint */
@@ -37,7 +38,7 @@ const rimFill = (p: Pen, pts: P2[], base: string, rim: string, d: number, ol: nu
 
 export const pig = (p: Pen, o: PigOpts = {}) => {
   const chew = o.chew ?? 0, lift = o.lift ?? 0, cheeks = o.cheeks ?? 0, blink = o.blink ?? 0;
-  const jaw = rad(11) * (o.jawAmp ?? 1) * (0.5 - 0.5 * Math.cos(chew * Math.PI * 2)), bob = 5 * Math.sin(chew * Math.PI * 2);
+  const jaw = rad(11) * (o.jawAmp ?? 1) * (0.5 - 0.5 * Math.cos(chew * Math.PI * 2)), bob = 5 * (o.bobAmp ?? 1) * Math.sin(chew * Math.PI * 2);
   // ---- the legs (far pair first, darker), short, with the white socks and split hooves; the soles exactly on GROUND
   const leg = (x: number, far: boolean) => { const top = 455, wt = 62, wb = 42, col = far ? BODY_D : BODY, sk = GROUND - 44;      /* (a thick ham tapering to the trotter) */
     p.poly([...bez([x - wt / 2, top], [x - wt / 2, top + 50], [x - wb / 2 - 4, sk - 20], [x - wb / 2, sk]), ...bez([x + wb / 2, sk], [x + wb / 2 + 4, sk - 20], [x + wt / 2, top + 50], [x + wt / 2, top])], col, 7);
@@ -52,7 +53,7 @@ export const pig = (p: Pen, o: PigOpts = {}) => {
   const bristleTop: number[] = []; for (let i = 0; i < 9; i++) { const x = 250 + i * 48, y = 236 - 18 * Math.sin((i / 8) * Math.PI); p.stroke([[x, y + 6], [x + 10, y - 12]], 5); bristleTop.push(y - 12 - 2.5); }      /* (the boar's bristles) */
   p.arc(470, 470, 170, 26, 20, 160, 5, "#140f18");      /* (the belly's line) */
   // ---- the head: one transform (the neck joint at (690, 330); lift turns it up, the chew bobs it)
-  const neck: P2 = [690, 330], ha = -rad(16) * lift + rad(1.2) * Math.sin(chew * Math.PI * 2), hd = bob * (1 - lift);
+  const neck: P2 = [690, 330], ha = -rad(16) * lift + rad(1.2) * (o.bobAmp ?? 1) * Math.sin(chew * Math.PI * 2), hd = bob * (1 - lift);
   const H = (q: P2): P2 => { const r = rot(q, ha, neck); return [r[0], r[1] + hd]; };
   const hinge = H([800, 440]), hingeL: P2 = [800, 440];
   const J = (q: P2): P2 => H(rot(q, jaw, hingeL));      /* (a point on the lower jaw: about the hinge, then with the head) */

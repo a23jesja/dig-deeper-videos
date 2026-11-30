@@ -38,7 +38,7 @@ CUES = [("munch", 0.0, 0.9, -0.2), ("munch", 0.62, 0.6, -0.2), ("munch", 1.25, 0
         ("thunk", 25.3, 0.6, -0.2), ("thunk", 25.6, 0.6, 0.0), ("thunk", 25.9, 0.6, 0.2), ("thunk", 26.2, 0.7, 0.0),             # s14 the port lids banging open, the guns run out
         ("scratch", 26.75, 0.45, -0.3), ("scratch", 27.05, 0.45, 0.2), ("scratch", 27.4, 0.45, -0.1), ("scratch", 27.7, 0.45, 0.3), ("scratch", 28.0, 0.45, -0.2), ("scratch", 28.3, 0.45, 0.25),    # s15 each spade biting
         ("sack", 27.35, 0.45, -0.3), ("sack", 27.65, 0.45, 0.2), ("sack", 28.0, 0.45, -0.1), ("sack", 28.3, 0.45, 0.3), ("sack", 28.6, 0.45, -0.2), ("sack", 28.9, 0.45, 0.25),            # s15 each spadeful landing on the wall's face
-        ("thunk", 29.6, 0.7, -0.2),                                                                                               # s16 the cannon stopping in the embrasure
+        ("thunk", 29.45, 0.7, -0.2),                                                                                              # s16 the cannon stopping
         ("scratch", 30.05, 0.5, 0.2), ("scratch", 30.5, 0.6, 0.2), ("scratch", 30.85, 0.6, 0.2),                                 # s17 the wipe, the chalk
         ("paper", 34.75, 0.6, 0.0),                                                                                               # s20 the dispatch raised
         ("tap", 37.6, 0.6, 0.2), ("tap", 37.85, 0.6, 0.2),                                                                        # s21 the thumb on the pig
@@ -49,7 +49,7 @@ CUES = [("munch", 0.0, 0.9, -0.2), ("munch", 0.62, 0.6, -0.2), ("munch", 1.25, 0
         ("munch", 49.45, 0.7, -0.2), ("munch", 50.07, 0.6, -0.2), ("munch", 50.7, 0.6, -0.2)]                                    # s28 the pig chewing again (the loop)
 BEDS = [("birds", 0.0, 2.25, 0.35), ("sea", 0.0, 2.25, 0.3), ("birds", 4.9, 13.2, 0.4), ("flap", 13.9, 15.6, 0.5), ("birds", 15.6, 21.75, 0.3),
         ("sea", 21.75, 23.3, 0.6), ("rumble", 21.75, 23.3, 0.35), ("sea", 24.75, 26.6, 0.6), ("rumble", 28.7, 29.6, 0.45), ("sea", 33.4, 34.6, 0.6),
-        ("wind", 38.3, 39.9, 0.6), ("birds", 39.9, 41.5, 0.4), ("flap", 46.6, 47.95, 0.45), ("lap", 46.6, 47.95, 0.5), ("birds", 47.95, 51.0, 0.35)]
+        ("wind", 38.3, 39.9, 0.6), ("birds", 39.9, 41.5, 0.4), ("flap", 46.6, 47.95, 0.45), ("lap", 46.6, 47.95, 0.5), ("birds", 47.95, 51.0, 0.35), ("sea", 49.4, 51.0, 0.3)]      # (s28 has frame 1's beds, so the loop's seam carries the same sea and birds)
 
 def main():
     N = ns(DUR + 0.3); buses = {k: np.zeros(N) for k in ("narrator", "farmer", "young")}; placed = []

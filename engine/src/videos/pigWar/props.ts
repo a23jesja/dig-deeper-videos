@@ -10,7 +10,7 @@ const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 export const WOOD = "#8a5a32", WOOD_D = "#5a3a20", IRON = "#3a3c42", PAPER = "#f2e6c8", SKINH = "#ffdcbc";
 
 /** the Union Jack (1801) in a w x h box at (x, y) top-left, waving by t (0 = flat): blue field, white saltire, red saltire, white cross, red cross */
-export const unionJack = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, t = 0, amp = 0.05) => {
+export const unionJack = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, t = 0, amp = 0.05, unit = 1) => {
   g.save(); g.translate(x, y); const wv = (u: number) => Math.sin(t * 9 + u * 5) * h * amp * u;
   const path = () => { g.beginPath(); g.moveTo(0, 0); for (let i = 1; i <= 10; i++) g.lineTo((i / 10) * w, wv(i / 10)); for (let i = 10; i >= 0; i--) g.lineTo((i / 10) * w, h + wv(i / 10)); g.closePath(); };
   path(); g.save(); g.clip(); g.fillStyle = "#1f3a7a"; g.fillRect(-5, -h, w + 10, 3 * h);
@@ -18,15 +18,15 @@ export const unionJack = (g: CanvasRenderingContext2D, x: number, y: number, w: 
   line([0, 0], [w, h], h * 0.2, "#fbfaf4"); line([w, 0], [0, h], h * 0.2, "#fbfaf4"); line([0, 0], [w, h], h * 0.07, "#c8202c"); line([w, 0], [0, h], h * 0.07, "#c8202c");
   g.strokeStyle = "#fbfaf4"; g.lineWidth = h * 0.33; g.beginPath(); g.moveTo(w / 2, -h); g.lineTo(w / 2, 2 * h); g.stroke(); line([0, h / 2], [w, h / 2], h * 0.33, "#fbfaf4");
   g.strokeStyle = "#c8202c"; g.lineWidth = h * 0.2; g.beginPath(); g.moveTo(w / 2, -h); g.lineTo(w / 2, 2 * h); g.stroke(); line([0, h / 2], [w, h / 2], h * 0.2, "#c8202c");
-  g.restore(); path(); g.strokeStyle = INK; g.lineWidth = Math.max(2, h * 0.06); g.stroke(); g.restore(); };
+  g.restore(); path(); g.strokeStyle = INK; g.lineWidth = Math.max(2 * unit, h * 0.06); g.stroke(); g.restore(); };
 /** the US flag (1859): red and white stripes, a blue canton with white stars, waving by t */
-export const usFlag = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, t = 0, amp = 0.05) => {
+export const usFlag = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, t = 0, amp = 0.05, unit = 1) => {
   g.save(); g.translate(x, y); const wv = (u: number) => Math.sin(t * 9 + u * 5) * h * amp * u;
   const strip = (y0: number, y1: number, u0: number, u1: number, col: string) => { g.fillStyle = col; g.beginPath(); for (let i = 0; i <= 8; i++) { const u = lerp(u0, u1, i / 8); g.lineTo(u * w, y0 + wv(u)); } for (let i = 8; i >= 0; i--) { const u = lerp(u0, u1, i / 8); g.lineTo(u * w, y1 + wv(u)); } g.closePath(); g.fill(); };
   for (let k = 0; k < 7; k++) strip((k * 2 * h) / 13, ((k * 2 + 1) * h) / 13, 0, 1, "#c8202c");
   for (let k = 0; k < 6; k++) strip(((k * 2 + 1) * h) / 13, ((k * 2 + 2) * h) / 13, 0, 1, "#fbfaf4");
-  strip(0, (7 * h) / 13, 0, 0.42, "#1f3a7a"); g.fillStyle = "#fbfaf4"; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const u = 0.04 + c * 0.065; g.beginPath(); g.arc(u * w, (r + 0.6) * (7 * h / 13) / 4.2 + wv(u), Math.max(1.2, h * 0.022), 0, 7); g.fill(); }
-  g.beginPath(); g.moveTo(0, 0); for (let i = 1; i <= 10; i++) g.lineTo((i / 10) * w, wv(i / 10)); for (let i = 10; i >= 0; i--) g.lineTo((i / 10) * w, h + wv(i / 10)); g.closePath(); g.strokeStyle = INK; g.lineWidth = Math.max(2, h * 0.06); g.stroke(); g.restore(); };
+  strip(0, (7 * h) / 13, 0, 0.42, "#1f3a7a"); g.fillStyle = "#fbfaf4"; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const u = 0.04 + c * 0.065; g.beginPath(); g.arc(u * w, (r + 0.6) * (7 * h / 13) / 4.2 + wv(u), Math.max(1.2 * unit, h * 0.022), 0, 7); g.fill(); }
+  g.beginPath(); g.moveTo(0, 0); for (let i = 1; i <= 10; i++) g.lineTo((i / 10) * w, wv(i / 10)); for (let i = 10; i >= 0; i--) g.lineTo((i / 10) * w, h + wv(i / 10)); g.closePath(); g.strokeStyle = INK; g.lineWidth = Math.max(2 * unit, h * 0.06); g.stroke(); g.restore(); };
 /** a flagpole from foot to top (picture), its halyard down the pole; the flag's top-left at height u (0 the foot's flag place, 1 the top); kind "uk" | "us" */
 export const flagPole = (g: CanvasRenderingContext2D, foot: P2, top: P2, u: number, kind: "uk" | "us", fw: number, t: number, haulY?: number) => {
   const p = new Pen(g), pw = Math.max(3, fw * 0.035); p.poly([[foot[0] - pw, foot[1]], [foot[0] + pw, foot[1]], [top[0] + pw * 0.6, top[1]], [top[0] - pw * 0.6, top[1]]], "#d8d0c0", Math.max(2, pw * 0.5)); p.ell(top[0], top[1], pw * 1.4, pw * 1.4, GOLD, Math.max(2, pw * 0.4));
@@ -47,7 +47,7 @@ export const frigate = (g: CanvasRenderingContext2D, c: P2, s: number, f: 1 | -1
   for (const [mx, h] of [[-12, 30], [3, 34], [16, 26]] as [number, number][]) { p.poly([[mx - 0.3, -5.5], [mx + 0.3, -5.5], [mx + 0.2, -5.5 - h], [mx - 0.2, -5.5 - h]], "#4a3426", lw * 0.6);
     for (const [yy, ww] of [[0.3, 7.5], [0.58, 6.2], [0.82, 4.6]] as [number, number][]) { const y = -5.5 - h * yy; p.poly([[mx - ww, y], [mx + ww, y], [mx + ww * 0.92, y + h * 0.22], [mx - ww * 0.92, y + h * 0.22]], "#f2ecdc", lw * 0.6); } }      // (three masts, square sails set)
   p.stroke([[L / 2 + 2, -6.8], [L / 2 + 10, -14]], lw * 1.4, "#4a3426");      // (the bowsprit)
-  g.save(); g.scale(f, 1); unionJack(g, -f * (L / 2 + 3.6) - (f > 0 ? 3.6 : 0), -12, 3.6, 2.1, t, 0.08); g.restore();      // (the ensign at her stern)
+  g.save(); g.scale(f, 1); unionJack(g, -f * (L / 2 + 3.6) - (f > 0 ? 3.6 : 0), -12, 3.6, 2.1, t, 0.08, 1 / s); g.restore();      // (the ensign at her stern)
   g.restore(); };
 /** a side-paddle steamer side-on (US Army transport): c the waterline's middle, s px per metre, f its heading; paddle turning by t */
 export const steamer = (g: CanvasRenderingContext2D, c: P2, s: number, f: 1 | -1, t: number, smoke = 1) => {
@@ -59,7 +59,7 @@ export const steamer = (g: CanvasRenderingContext2D, c: P2, s: number, f: 1 | -1
   g.save(); g.translate(-1, -2.4); g.rotate(t * 3); for (let k = 0; k < 8; k++) { g.rotate(Math.PI / 4); p.stroke([[0, 0], [0, 3.0]], lw * 0.8, "#5a2a1e"); } g.restore();
   p.poly([[2.2, -5.0], [3.6, -5.0], [3.4, -11.5], [2.4, -11.5]], "#1d1a20", lw);      // (the funnel)
   if (smoke > 0) for (let k = 0; k < 6; k++) { const u = ((t * 0.6 + k / 6) % 1); g.save(); g.globalAlpha = 0.5 * (1 - u) * smoke; p.ell(2.9 - u * 9, -12.5 - u * 5, 1.2 + u * 2.5, 1.0 + u * 2, "#9a9aa0", 0); g.restore(); }      // (smoke drifting astern)
-  p.stroke([[-L / 2 + 0.5, -2.6], [-L / 2 + 0.5, -9]], lw, "#4a3426"); g.save(); g.scale(f, 1); usFlag(g, f > 0 ? -L / 2 + 0.6 : L / 2 - 4.2, -9, 3.6, 2.1, t, 0.08); g.restore();      // (the stars and stripes at her stern)
+  p.stroke([[-L / 2 + 0.5, -2.6], [-L / 2 + 0.5, -9]], lw, "#4a3426"); g.save(); g.scale(f, 1); usFlag(g, f > 0 ? -L / 2 + 0.6 : L / 2 - 4.2, -9, 3.6, 2.1, t, 0.08, 1 / s); g.restore();      // (the stars and stripes at her stern)
   g.restore(); };
 /** a paper bill held at h: "$100" in big figures, a seal */
 export const bill = (p: Pen, h: P2, s: number, a = 0) => { const g = p.g; g.save(); g.translate(h[0], h[1]); g.rotate(rad(a)); g.scale(s, s);

@@ -27,6 +27,13 @@ way of working changes. Nothing is built or sent that does not pass all six gate
    a code check before the next video.
 Until gates 2, 3 and 5 exist, no new Short is built. A few days without videos is better than more of these.
 
+## IT WORKS NOW: keep it exactly like this (Jesper 2026-11-30)
+"Robert godkänd, bra jobbat, fortsätt exakt såhär med nya ämnen nu bort från piraterna och ha mer action scener mer
+händelser, men animeringen och rösterna och grafiken är riktigt bra nu." The first two Shorts in the Emu look
+(Roberts' bedtime v11, Blackbeard's medicine v13) are approved by Jesper. Keep the look, the voices and the way of
+working exactly as they are. Next topics are not about pirates. Every shot list gets more action and more events
+than Roberts had: chases, falls, crowds, explosions, things breaking, reactions in close-up.
+
 ## THE LOOK NOW (Jesper 2026-11-28) - overrides every look section below
 "Gå tillbaka till EMU grafiken, behåll den fina bakgrunds grafiken men kör emu grafiken eventuellt grafiken som
 användes i 1500 talet danssjukan, vilken av dem som blir lättast. För middags videon idag håller inte i närheten måtten

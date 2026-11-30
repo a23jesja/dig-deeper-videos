@@ -1,0 +1,20 @@
+== pillory plant 0
+120 frames logged, 120 frames read; CLEAN
+== pillory plant 1
+120 frames logged, 120 frames read; 3 fault(s)
+  frames 30-50: a hand off its hole (log)
+  frames 30-50: something of the man drawn on the wood outside the holes and the head (pixels)
+  frames 30-50: a hand not showing in its hole: the wrist not through (pixels)
+== pillory plant 2
+120 frames logged, 120 frames read; 1 fault(s)
+  frames 60-80: something of the man drawn on the wood outside the holes and the head (pixels)
+== pillory plant 3
+120 frames logged, 120 frames read; 1 fault(s)
+  frames 90-110: the neck off its hole (log)
+== pillory plant 4
+120 frames logged, 120 frames read; 1 fault(s)
+  frames 20-45: a hand not showing in its hole: the wrist not through (pixels)
+== pillory plant 9
+120 frames logged, 120 frames read; 2 fault(s)
+  frames 0-119: the head hidden behind the board (pixels)
+  frames 0-119: the figure's drawn top not where the log puts the head (pixels)

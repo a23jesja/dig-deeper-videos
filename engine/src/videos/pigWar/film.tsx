@@ -204,10 +204,10 @@ const CREST_Y = -30.75, CREST_Z = 1.93;      // (the turf cap's front edge: the 
 const throws = [[0.15, 3119.2], [0.45, 3120.8], [0.8, 3120.0], [1.1, 3119.2], [1.4, 3120.8], [1.7, 3120.0]] as [number, number][];      // (the three diggers, each throwing in turn)
 /** where a spadeful thrown from the blade at x lands on the wall's sloping face (its front runs from y -32.2 at the meadow to -30.6 at the crest) */
 const zFace = (y: number) => Math.max(0.5, 0.5 + (y + 32.2) * 0.875);      // (the face, and the meadow past its foot)
-const s15Path = (x: number, z: number) => (d: number): V3 => [x + 0.115 - 1.2 * d, -29.9 - 2.4 * d, z - 0.164 + 1.6 * d - 3.1 * d * d];      // (it starts where the load lies on the tipped blade, 0.2 m down from its tip)
+const s15Path = (x: number, z: number) => (d: number): V3 => [x + 0.115 - 1.2 * d, -29.9 - 1.6 * d, z - 0.164 + 1.6 * d - 3.1 * d * d];      // (a short throw: it lands partway down the wall's face)      // (it starts where the load lies on the tipped blade, 0.2 m down from its tip)
 const s15Land = (x: number, z: number) => { const f = s15Path(x, z); let d = 0.3; while (d < 1.6) { const q = f(d); if (q[1] < -30.6 && q[2] <= zFace(q[1])) break;      /* (it lands on the face or on the meadow in front of it, whichever it meets) */ d += 0.01; } return d; };
 const DIGGERS = [3119.2, 3120.0, 3120.8];      // (three diggers in the trench, each throwing in turn)
-const S15FLY = 0.75;      // (the flight's time scale: slow enough that no lump moves more than its own size in a frame)
+const S15FLY = 0.9;      // (the flight's time scale: slow enough that no lump moves more than its own size in a frame)
 const s15: Shot = { id: "s15", blur: 1.2, focus: 9, drift: [1.0, 1.1, 0, 30], actors: [],
   over: (g, t) => { const p = new Pen(g), a = P("s15", [3100, CREST_Y, CREST_Z]), b = P("s15", [3140, CREST_Y, CREST_Z]);
     const crest = () => { g.beginPath(); g.moveTo(a[0] - 2000, a[1] - (b[1] - a[1]) / (b[0] - a[0]) * 2000); g.lineTo(b[0] + 2000, b[1] + (b[1] - a[1]) / (b[0] - a[0]) * 2000); g.lineTo(b[0] + 2000, -10); g.lineTo(a[0] - 2000, -10); g.closePath(); g.clip(); };
@@ -215,7 +215,7 @@ const s15: Shot = { id: "s15", blur: 1.2, focus: 9, drift: [1.0, 1.1, 0, 30], ac
     const earth: (() => void)[] = [];      // (every spade first, then every lump of earth: a lump in front of the wall is never covered by a spade behind its crest)
     for (const [t0, x] of throws) { const u = t - t0; if (u < 0) continue;
       const zTop = CREST_Z - 0.4 + 0.95, path = s15Path(x, zTop), dL = s15Land(x, zTop), du = (u - 0.2) / S15FLY, de = du < 0.2 ? (du * du) / 0.4 : du - 0.1;      // (it leaves the blade gathering speed, not at full speed at once)
-      if (u <= 1.0) { const rise = ease(u / 0.15) * (1 - ease((u - 0.3) / 0.2)), tipA = -35 * ease((u - 0.12) / 0.08), z = CREST_Z - 0.4 + 0.95 * rise, q: V3 = [x, -29.9, z], s = pxm("s15", q);
+      if (u <= 1.0) { const sw = ease((u - 0.2) / 0.14), rise = ease(u / 0.15) * (1 - ease((u - 0.36) / 0.2)), tipA = -35 * ease((u - 0.12) / 0.08) - 30 * sw, z = CREST_Z - 0.4 + 0.95 * rise + 0.06 * sw, q: V3 = [x - 0.15 * sw, -29.9, z], s = pxm("s15", q);      /* (the throw: as the earth leaves, the blade swings on up and to the left with it; then it drops) */
         const qp = P("s15", q), ar = ((180 + tipA) * Math.PI) / 180, load: P2 = [qp[0] + 0.2 * s * Math.sin(ar), qp[1] - 0.2 * s * Math.cos(ar)];      // (the load sits 0.2 m down the blade from its tip)
         g.save(); crest(); spade(p, qp, 180 + tipA, s, 0); if (u < 0.2) dirt(p, load, s * 0.15, 0, x); g.restore(); }      // (the blade and the earth on it show only above the wall's crest: behind it they are hidden)
       if (du > 0 && de < dL) { const q = path(de); earth.push(() => dirt(p, P("s15", q), pxm("s15", q) * 0.15, Math.min(de, 0.35), x)); }      // (in flight)
@@ -242,18 +242,18 @@ const s18: Shot = { id: "s18", blur: 2.0, focus: 3, drift: [1.0, 1.12, 0, 40],
       mode: t > 1.55 && t < 1.95 ? "march" : "stand", phase: (t - 1.55) * 2, lift: 50 } as FrontOpts), { talk: (t) => talkOf(["w12"], t + 31.35) })] };
 
 // ==== s20 (34.60-36.90): the admiral's great cabin: he holds up the dispatch, shakes his head; his whiskers twitch ====
-const ADM_XY: [number, number] = [4000.0, 1.35];      // (back by the stern windows: small enough that the caption fits under the paper he holds below his chin)
+const ADM_XY: [number, number] = [4000.0, 1.75];      // (back by the stern windows: small enough that the caption fits under the paper he holds below his chin)
 const s20: Shot = { id: "s20", blur: 1.6, focus: 2.2, drift: [1.0, 1.06, 0, 20], capForce: 1460,      /* (he holds the paper at his chest from the first frame: the caption sits under it at the usual height) */
   actors: [{ o: ADMIRAL, h: ADM_H, seed: 231, sharp: true, at: still(...ADM_XY),
-    f: (t) => { const up = ease((t - 0.1) / 0.3), shake = window01(t, 0.9, 1.7, 0.1); return stand({ facing: 0, look: 0.7 * Math.sin((t - 0.9) * 14) * shake, headTilt: 8 * Math.sin((t - 0.9) * 14) * shake, expr: t < 0.9 ? "doubt" : "stern", twitch: pulse(t, 2.0, 0.2), tilt: 3 * Math.sin(t * 2.4), reachL: [200, 530 - 25 * ease((t - 1.85) / 0.4)], reachR: [400, 530 - 25 * ease((t - 1.85) / 0.4)] }); },      /* (he lifts it to his chest before the cut to it) */
+    f: (t) => { const up = ease((t - 0.1) / 0.3), shake = window01(t, 0.9, 1.7, 0.1); return stand({ facing: 0, look: 0.7 * Math.sin((t - 0.9) * 14) * shake, headTilt: 8 * Math.sin((t - 0.9) * 14) * shake, expr: t < 0.9 ? "neutral" : "stern", twitch: pulse(t, 2.0, 0.2), tilt: 3 * Math.sin(t * 2.4), reachL: [150, 560 - 25 * ease((t - 1.85) / 0.4)], reachR: [450, 560 - 25 * ease((t - 1.85) / 0.4)] }); },      /* (he lifts it to his chest before the cut to it) */
     hold: (p, h, t) => { const c: P2 = [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2 - 20], w = Math.abs(h[1][0] - h[0][0]) + 60; dispatch(p.g, c, w, 0); fist(p, h[0]); fist(p, h[1]); void t; } }] };
 // ==== s21 (36.90-38.30): the dispatch itself, held in his hands: the pig sketch; his thumb taps the pig ====
 const s21: Shot = { id: "s21", capForce: 1460, blur: 10, focus: 2, drift: [1.0, 1.03, 0, 0], actors: [], tint: "rgba(20,14,8,0.25)", extraZones: () => [[60, 560, 1020, 1420]],
-  over: (g, t) => { const p = new Pen(g); { const k = 1.55, by = 1560; g.save(); g.beginPath(); g.rect(0, 0, 1080, 660); g.clip(); g.translate(540, by); g.scale(k, k); g.translate(-300, -985); bodyFront(new Pen(g), ADMIRAL, stand({ facing: 0, expr: "stern", look: 0, twitch: pulse(t, 0.75, 0.2), headTilt: 3 * Math.sin(t * 3), seed: 231 })); g.restore(); }      /* (his head over the top of the paper: the rest of him behind it) */
+  over: (g, t) => { const p = new Pen(g); { const k = 1.9, by = 1811; g.save(); g.beginPath(); g.rect(0, 0, 1080, 700); g.clip(); g.translate(540, by); g.scale(k, k); g.translate(-300, -985); bodyFront(new Pen(g), ADMIRAL, stand({ facing: 0, expr: "stern", look: 0, twitch: pulse(t, 0.75, 0.2), headTilt: 3 * Math.sin(t * 3), seed: 231 })); g.restore(); }      /* (his head over the top of the paper: the rest of him behind it) */
     p.poly([[330, 690], [750, 690], [960, 1990], [120, 1990]], "#1e2a4e", 8); p.dot(540, 1360, 14, "#d9b05a"); p.dot(540, 1540, 14, "#d9b05a"); p.dot(540, 1720, 14, "#d9b05a");      /* (his coat from the shoulders down, behind the paper, its gold buttons) */
-    const hands = [-1, 1].map((sx) => { const tap = sx > 0 ? 40 * (pulse(t, 0.7, 0.15) + pulse(t, 0.95, 0.15)) : 0; return [540 + sx * 470, 980 + 40 * Math.sin(t * 2) - tap] as P2;      /* (the tap: his hand along the paper's edge, never in front of it) */ });
-    for (const [k, sx] of [-1, 1].entries()) { const sh: P2 = [540 + sx * 150, 735], hd = hands[k], el: P2 = [540 + sx * 400, 1400]; p.line([sh, el, hd], "#2b3d70", 70); }      /* (elbows below the paper's bottom edge: each forearm rises in view to its hand) */      /* (his arms from the shoulders, out and down to his hands at the paper's edges: mostly behind it) */
-    dispatch(g, [540, 980], 900, 0); for (const [k, sx] of [-1, 1].entries()) { const [x, y] = hands[k];
+    const hands = [-1, 1].map((sx) => { const tap = sx > 0 ? 40 * (pulse(t, 0.7, 0.15) + pulse(t, 0.95, 0.15)) : 0; return [540 + sx * 380, 980 + 40 * Math.sin(t * 2) - tap] as P2;      /* (the tap: his hand along the paper's edge, never in front of it) */ });
+    for (const [k, sx] of [-1, 1].entries()) { const sh: P2 = [540 + sx * 150, 735], hd = hands[k], el: P2 = [540 + sx * 420, 1340]; p.line([sh, el, hd], "#2b3d70", 70); }      /* (elbows below the paper's bottom edge: each forearm rises in view to its hand) */      /* (his arms from the shoulders, out and down to his hands at the paper's edges: mostly behind it) */
+    dispatch(g, [540, 980], 760, 0);      /* (the paper the same size against his head as in the wide shot) */ for (const [k, sx] of [-1, 1].entries()) { const [x, y] = hands[k];
       void y; p.dot(x, y, 52, INK); } } };      /* (his hands as the toon's ink dots, as in shot 20) */
 
 // ==== s22a (38.30-39.90) / s22b (39.90-41.50): the two camps; the days pass; snow, then green leaves ====
@@ -280,7 +280,7 @@ const s24: Shot = { id: "s24", capForce: 1460, blur: 1.5, focus: 1, drift: [1.0,
     stamp(p, st, 2.6 - 0.25 * press); armIn(g, [st[0], st[1] - 120], 1600, S24A, "#1f3466", "#d9b05a", 0.9); } };
 
 // ==== s25 (44.60-46.60): the map: a hand draws the line through the strait with a quill, then (quill still in hand) pushes the British token off the island; the US token stays ====
-const S25UK0: P2 = [-0.03, -0.08], S25UK1: P2 = [-0.38, -0.1], S25US: P2 = [0.07, 0.06], QA = 25, WA = -30;
+const S25UK0: P2 = [-0.03, -0.08], S25UK1: P2 = [-0.38, -0.1], S25US: P2 = [0.07, 0.06], QA = 25, WA = -95;      // (the sleeve runs out to the right, a little upward: the hand and quill never cross the caption band)
 const s25: Shot = { id: "s25", capForce: 1460, blur: 1.5, focus: 1, drift: [1.04, 1.08, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
   over: (g, t) => { const lu = ease((t - 0.1) / 0.8); islandMap(g, MAPC[0], MAPC[1], MAPW, "1872", lu); const p = new Pen(g);
     const off = ease((t - 1.2) / 0.45), uk = mixP(S25UK0, S25UK1, off); token(g, tokPic(uk), 2.0, "uk"); token(g, tokPic(S25US), 2.0, "us");

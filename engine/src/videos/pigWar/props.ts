@@ -28,10 +28,10 @@ export const usFlag = (g: CanvasRenderingContext2D, x: number, y: number, w: num
   strip(0, (7 * h) / 13, 0, 0.42, "#1f3a7a"); g.fillStyle = "#fbfaf4"; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const u = 0.04 + c * 0.065; g.beginPath(); g.arc(u * w, (r + 0.6) * (7 * h / 13) / 4.2 + wv(u), Math.max(1.2 * unit, h * 0.022), 0, 7); g.fill(); }
   g.beginPath(); g.moveTo(0, 0); for (let i = 1; i <= 10; i++) g.lineTo((i / 10) * w, wv(i / 10)); for (let i = 10; i >= 0; i--) g.lineTo((i / 10) * w, h + wv(i / 10)); g.closePath(); g.strokeStyle = INK; g.lineWidth = Math.max(2 * unit, h * 0.06); g.stroke(); g.restore(); };
 /** a flagpole from foot to top (picture), its halyard down the pole; the flag's top-left at height u (0 the foot's flag place, 1 the top); kind "uk" | "us" */
-export const flagPole = (g: CanvasRenderingContext2D, foot: P2, top: P2, u: number, kind: "uk" | "us", fw: number, t: number, haulY?: number) => {
+export const flagPole = (g: CanvasRenderingContext2D, foot: P2, top: P2, u: number, kind: "uk" | "us", fw: number, t: number, haulY?: number, haulTo?: P2) => {
   const p = new Pen(g), pw = Math.max(3, fw * 0.035); p.poly([[foot[0] - pw, foot[1]], [foot[0] + pw, foot[1]], [top[0] + pw * 0.6, top[1]], [top[0] - pw * 0.6, top[1]]], "#d8d0c0", Math.max(2, pw * 0.5)); p.ell(top[0], top[1], pw * 1.4, pw * 1.4, GOLD, Math.max(2, pw * 0.4));
   const fh = fw * 0.55, yTop = lerp(foot[1] - (foot[1] - top[1]) * 0.12, top[1] + pw * 2, u), xAt = (y: number) => lerp(foot[0], top[0], (foot[1] - y) / (foot[1] - top[1]));
-  g.save(); g.strokeStyle = "#2a2a30"; g.lineWidth = Math.max(1.5, pw * 0.4); g.beginPath(); g.moveTo(xAt(top[1]) + pw * 1.6, top[1]); g.lineTo(xAt(yTop) + pw * 1.6, yTop); g.moveTo(xAt(top[1]) + pw * 2.2, top[1]); g.lineTo(xAt(foot[1]) + pw * 2.2, haulY ?? foot[1] - 40); g.stroke(); g.restore();      // (the halyard: up to the truck, down to the flag, and the hauling part down the pole)
+  g.save(); g.strokeStyle = "#2a2a30"; g.lineWidth = Math.max(1.5, pw * 0.4); g.beginPath(); g.moveTo(xAt(top[1]) + pw * 1.6, top[1]); g.lineTo(xAt(yTop) + pw * 1.6, yTop); g.moveTo(xAt(top[1]) + pw * 2.2, top[1]); if (haulTo) { g.lineTo(haulTo[0], haulTo[1]); } else g.lineTo(xAt(foot[1]) + pw * 2.2, haulY ?? foot[1] - 40); g.stroke(); g.restore();      // (the halyard: up to the truck, down to the flag, and the hauling part down the pole)
   (kind === "uk" ? unionJack : usFlag)(g, xAt(yTop) + pw, yTop, fw, fh, t, 0.06); };
 /** a frigate seen side-on, bow to the right if f = 1: c the waterline's middle, s px per metre; ports 0-1 each (lids swung up), guns 0-1 (run out) */
 export const frigate = (g: CanvasRenderingContext2D, c: P2, s: number, f: 1 | -1, o: { ports?: number[]; guns?: number; wake?: number; t?: number } = {}) => {
@@ -47,7 +47,7 @@ export const frigate = (g: CanvasRenderingContext2D, c: P2, s: number, f: 1 | -1
   for (const [mx, h] of [[-12, 30], [3, 34], [16, 26]] as [number, number][]) { p.poly([[mx - 0.3, -5.5], [mx + 0.3, -5.5], [mx + 0.2, -5.5 - h], [mx - 0.2, -5.5 - h]], "#4a3426", lw * 0.6);
     for (const [yy, ww] of [[0.3, 7.5], [0.58, 6.2], [0.82, 4.6]] as [number, number][]) { const y = -5.5 - h * yy; p.poly([[mx - ww, y], [mx + ww, y], [mx + ww * 0.92, y + h * 0.22], [mx - ww * 0.92, y + h * 0.22]], "#f2ecdc", lw * 0.6); } }      // (three masts, square sails set)
   p.stroke([[L / 2 + 2, -6.8], [L / 2 + 10, -14]], lw * 1.4, "#4a3426");      // (the bowsprit)
-  g.save(); g.scale(f, 1); unionJack(g, -f * (L / 2 + 3.6) - (f > 0 ? 3.6 : 0), -12, 3.6, 2.1, t, 0.08, 1 / s); g.restore();      // (the ensign at her stern)
+  p.stroke([[-L / 2 + 0.6, -6.0], [-L / 2 + 0.6, -12.6]], lw * 0.8, "#4a3426"); g.save(); g.translate(-L / 2 + 0.6, -12.6); g.scale(-1, 1); unionJack(g, 0, 0, 3.6, 2.1, t, 0.08, 1 / s); g.restore();      // (the ensign on its staff at her stern, streaming aft)
   g.restore(); };
 /** a side-paddle steamer side-on (US Army transport): c the waterline's middle, s px per metre, f its heading; paddle turning by t */
 export const steamer = (g: CanvasRenderingContext2D, c: P2, s: number, f: 1 | -1, t: number, smoke = 1) => {
@@ -59,7 +59,7 @@ export const steamer = (g: CanvasRenderingContext2D, c: P2, s: number, f: 1 | -1
   g.save(); g.translate(-1, -2.4); g.rotate(t * 3); for (let k = 0; k < 8; k++) { g.rotate(Math.PI / 4); p.stroke([[0, 0], [0, 3.0]], lw * 0.8, "#5a2a1e"); } g.restore();
   p.poly([[2.2, -5.0], [3.6, -5.0], [3.4, -11.5], [2.4, -11.5]], "#1d1a20", lw);      // (the funnel)
   if (smoke > 0) for (let k = 0; k < 6; k++) { const u = ((t * 0.6 + k / 6) % 1); g.save(); g.globalAlpha = 0.5 * (1 - u) * smoke; p.ell(2.9 - u * 9, -12.5 - u * 5, 1.2 + u * 2.5, 1.0 + u * 2, "#9a9aa0", 0); g.restore(); }      // (smoke drifting astern)
-  p.stroke([[-L / 2 + 0.5, -2.6], [-L / 2 + 0.5, -9]], lw, "#4a3426"); g.save(); g.scale(f, 1); usFlag(g, f > 0 ? -L / 2 + 0.6 : L / 2 - 4.2, -9, 3.6, 2.1, t, 0.08, 1 / s); g.restore();      // (the stars and stripes at her stern)
+  p.stroke([[-L / 2 + 0.5, -2.6], [-L / 2 + 0.5, -9]], lw, "#4a3426"); g.save(); g.translate(-L / 2 + 0.5, -9); g.scale(-1, 1); usFlag(g, 0, 0, 3.6, 2.1, t, 0.08, 1 / s); g.restore();      // (the stars and stripes on her stern staff, streaming aft)
   g.restore(); };
 /** a paper bill held at h: "$100" in big figures, a seal */
 export const bill = (p: Pen, h: P2, s: number, a = 0) => { const g = p.g; g.save(); g.translate(h[0], h[1]); g.rotate(rad(a)); g.scale(s, s);
@@ -131,7 +131,7 @@ export const snow = (g: CanvasRenderingContext2D, t: number, a: number) => { if 
 export const leaves = (g: CanvasRenderingContext2D, t: number, a: number) => { if (a <= 0) return; const p = new Pen(g); g.save(); g.globalAlpha = a; for (let i = 0; i < 26; i++) { const x = ((i * 211) % 1080) + 50 * Math.sin(t * 2.5 + i), y = ((i * 331 + t * 200) % 1920); g.save(); g.translate(x, y); g.rotate(t * 3 + i); p.ell(0, 0, 16, 8, i % 2 ? "#5f9a46" : "#7ab454", 3); g.restore(); } g.restore(); };
 /** the sun crossing the sky and the day dimming to night and back (Blackbeard s6): phase ph (each whole number a full day) */
 export const daysPass = (g: CanvasRenderingContext2D, ph: number) => { const u = ph % 1, x = lerp(-120, 1200, u), y = 560 - 420 * Math.sin(Math.PI * u), day = Math.sin(Math.PI * u);
-  g.save(); g.fillStyle = `rgba(10,16,48,${(0.62 * (1 - day)).toFixed(3)})`; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.fillStyle = `rgba(10,16,48,${(0.42 * (1 - day)).toFixed(3)})`;      /* (the Pig War: a lighter night than Blackbeard's, so the days pass without strobing) */ g.fillRect(0, 0, 1080, 1920);
   if (day < 0.5) { g.globalAlpha = 1 - day * 2; g.fillStyle = "#f4f2e6"; for (let i = 0; i < 30; i++) g.fillRect((i * 337) % 1080, (i * 191) % 700, 5, 5); g.globalAlpha = 1; }
   g.globalAlpha = clamp((day - 0.35) / 0.2); const p = new Pen(g); p.ell(x, y, 70, 70, "#ffd24a", 8); for (let i = 0; i < 10; i++) { const a = (i / 10) * 6.28; p.stroke([[x + Math.cos(a) * 90, y + Math.sin(a) * 90], [x + Math.cos(a) * 120, y + Math.sin(a) * 120]], 8, "#ffd24a"); } g.restore(); };
 /** a potato lying or rolling (picture): c its centre, r its radius, spin (radians) */

@@ -24,7 +24,7 @@ import N17 from "../../../voice/pig-war/n17/pick.json";
 // ---- the voice ----
 const PICKS: Record<string, { words: Word[] }> = { n1: N1, n2: N2, n3: N3, n4: N4, d5: D5, n6: N6, n7: N7, n8: N8, n9: N9, n10: N10, n11: N11, w12: W12, n13: N13, n14: N14, n15: N15, n16: N16, n17: N17 } as never;
 /** a token the speech recogniser split off ("U" + ".S.") joined back to the word before it, so the caption shows "U.S." */
-const joinDots = (ws: Word[]): Word[] => ws.reduce<Word[]>((o, w) => { if (o.length && w.w.startsWith(".")) { const l = o[o.length - 1]; o[o.length - 1] = { w: l.w + w.w, a: l.a, b: w.b }; } else o.push({ ...w }); return o; }, []);
+const joinDots = (ws: Word[]): Word[] => ws.reduce<Word[]>((o, w) => { if (o.length && w.w.startsWith(".")) { const l = o[o.length - 1]; o[o.length - 1] = { w: (l.w + w.w).replace(/^U\.S$/, "U.S."), a: l.a, b: w.b }; } else o.push({ ...w }); return o; }, []);
 export const VOICE = (TL as { voices: { id: string; start: number }[] }).voices.map((v) => ({ id: v.id, at: v.start, words: joinDots(PICKS[v.id].words) }));
 export const WORDS: Word[] = VOICE.flatMap((v) => v.words.map((w, i, ws) => ({ w: w.w, a: w.a + v.at, b: Math.min(w.b + v.at + 0.25, (ws[i + 1]?.a ?? w.b + 0.4) + v.at) })));
 export const END = (TL as { end: number }).end;

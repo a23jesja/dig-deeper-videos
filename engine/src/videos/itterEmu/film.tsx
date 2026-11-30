@@ -7,7 +7,7 @@ import { Audio, staticFile } from "remotion";
 import { Pen, bodyFront, LAST_HANDS, LAST_ARMS, LAST_REST, LAST_HEAD, mix, INK, type FrontOpts, type Outfit } from "../emu/toon";
 import { ShotView, SPECS, proj, clamp, ease, lerp, useT, armlog, type Shot, type Actor, type P2, type V3 } from "./engine";
 import { LEE, GERMAN } from "./looks";
-import { WORDS, rifle, flash, puff, chips, spark } from "./cast";
+import { WORDS, rifle, pistol, flash, puff, chips, spark } from "./cast";
 
 const L0 = 2.3;
 const stand = (o: Partial<FrontOpts> = {}): FrontOpts => ({ mode: "stand", light: L0, armKeep: true, elbow: true, reachFront: true, ...o });
@@ -51,9 +51,9 @@ const kickAt = (t: number, shots: number[]) => shots.reduce((m, s) => Math.max(m
 const hull = (pts: P2[]): P2[] => { const q = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o: P2, a: P2, b: P2) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo: P2[] = [], up: P2[] = [];
   for (const p of q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of [...q].reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
   return [...lo.slice(0, -1), ...up.slice(0, -1)]; };
-const stoneClip = (id: string): P2[] => { const NAN: P2 = [NaN, NaN], a = P(id, [484.6, -11.0, PAR_TOP]), b = P(id, [484.6, -5.6, PAR_TOP]), out: P2[] = [[-500, -500], [1580, -500], [1580, 2500], [-500, 2500], NAN];
+const stoneClip = (id: string): P2[] => { const NAN: P2 = [NaN, NaN], a = P(id, [485.2, -11.0, PAR_TOP]), b = P(id, [485.2, -5.6, PAR_TOP]), out: P2[] = [[-500, -500], [1580, -500], [1580, 2500], [-500, 2500], NAN];
   out.push([-500, a[1] + (b[1] - a[1]) * ((-500 - a[0]) / (b[0] - a[0]))], [1580, a[1] + (b[1] - a[1]) * ((1580 - a[0]) / (b[0] - a[0]))], [1580, 2500], [-500, 2500], NAN);
-  for (let k = 0; k < 12; k++) { const y0 = -12 + 2 * k + 0.2, y1 = y0 + 1.0; if (y1 < -11.5 || y0 > -5.0) continue; const c: P2[] = []; for (const x of [484.6, 485.2]) for (const yy of [y0, y1]) for (const z of [PAR_TOP, PAR_TOP + 0.75]) c.push(P(id, [x, yy, z])); out.push(...hull(c), NAN); }
+  for (let k = 0; k < 12; k++) { const y0 = -12 + 2 * k + 0.2, y1 = y0 + 1.0; if (y1 < -11.5 || y0 > -5.0 || k === 1 || k === 2) continue; const c: P2[] = []; for (const x of [484.6, 485.2]) for (const yy of [y0, y1]) for (const z of [PAR_TOP, PAR_TOP + 0.75]) c.push(P(id, [x, yy, z])); out.push(...hull(c), NAN); }
   return out; };
 const rifleman = (id: string, o: Outfit, y: number, shots: number[], seed: number): Actor => ({ o, h: MANH, seed, sharp: true, lift: () => WT, clip: () => stoneClip(id),
   at: (t) => { const r = rest(id, o, y); return [r.x + 0.03 * kickAt(t, shots), y]; },
@@ -63,12 +63,23 @@ const rifleman = (id: string, o: Outfit, y: number, shots: number[], seed: numbe
     p.ell(m[0], m[1], 7, 6, "#141416", 3);      /* (the muzzle, pointing at us) */
     for (const s of shots) { flash(p, m, 70, (t - s) / 0.12, 90); puff(p, [m[0], m[1] - 30], 56, (t - s - 0.06) / 0.7); } } });
 
-// ---- s1 (0.0-1.9): frame 1: on the wall walk, along the west parapet: Lee and the German soldier at the embrasures, both firing over the stone
-//      the same way; incoming hits spark on the merlons and throw chips and dust ----
-const HITS_S1 = [{ t: 0.3, y: -9.3, z: 16.45 }, { t: 1.25, y: -7.3, z: 16.35 }, { t: 1.62, y: -9.25, z: 16.2 }];
-const S1: Shot = { id: "s1", blur: 1.2, focus: 5, drift: [1.0, 1.04, 0, 0], capY: 260,
-  actors: [rifleman("s1", GERMAN, -8.03, SHOTS_GER, 43), rifleman("s1", LEE, -8.56, SHOTS_LEE, 41)],
-  over: (g, t) => { const p = new Pen(g); for (const [k, h] of HITS_S1.entries()) { const c = P("s1", [484.58, h.y, h.z]), s = 90; spark(p, c, s, (t - h.t) / 0.1); chips(p, c, s, (t - h.t - 0.05) / 0.55, 11 * k + 3, k % 2 ? 1 : -1); } } };
+// ---- s1 (0.0-1.9): frame 1: in one embrasure of the battlements, seen from outside the wall: Lee and the German soldier shoulder to shoulder,
+//      waist-up behind the stone, shouting; each fires a pistol over the merlon beside him, the arm raised at 0.9 L (Blackbeard s1, s20; the
+//      flash and puff as Roberts c3: the decision's fallback after the rifle-on-the-stone sweep); incoming hits spark on the merlons, then chips ----
+/** a man firing a pistol over the merlon on his side (side +1: picture right, his right arm; -1: picture left, his left arm) */
+const gunman = (id: string, o: Outfit, y: number, side: 1 | -1, shots: number[], seed: number): Actor => { const arm = side > 0 ? 1 : 0, A0 = side > 0 ? -55 : 235;
+  const pose = (t: number) => { const kk = kickAt(t, shots), base = stand({ facing: 0 }), a = A0 - side * 9 * kk;
+    return stand({ facing: 0, expr: "stern", look: side * 0.6, headTilt: side * (3 + 4 * kk), [arm ? "reachR" : "reachL"]: arcAt(o, base, arm, a, 0.9), [arm ? "reachL" : "reachR"]: arcAt(o, base, 1 - arm, 90 + side * 8, 0.88) } as Partial<FrontOpts>); };
+  return { o, h: MANH, seed, sharp: true, lift: () => WT, clip: () => stoneClip(id), at: () => [485.55, y], f: pose, talk: (t) => 0.55 + 0.35 * Math.abs(Math.sin(t * 7 + seed)),
+    hold: (p, h, t) => { const kk = kickAt(t, shots), a = -(55 + 9 * kk), hd = h[arm], g = p.g, rad = (a * Math.PI) / 180, m: P2 = [hd[0] + side * Math.cos(rad) * 46, hd[1] + Math.sin(rad) * 46];
+      g.save(); g.translate(hd[0], hd[1]); g.scale(side, 1); pistol(p, [0, 0], a, 1.3); g.restore(); p.dot(hd[0], hd[1], dotR());
+      for (const s of shots) { flash(p, m, 40, (t - s) / 0.12, side > 0 ? a : 180 - a); puff(p, [m[0] + side * 14, m[1] - 18], 34, (t - s - 0.06) / 0.7); } } }; };
+const arcAt = (o: Outfit, f: FrontOpts, i: number, a: number, r: number): P2 => { handsOf(o, f); const S = LAST_ARMS[i][0], L = LAST_REST[i], t = (a * Math.PI) / 180; return [S[0] + r * L * Math.cos(t), S[1] + r * L * Math.sin(t)]; };
+const PIST_LEE = [0.0, 0.95], PIST_GER = [0.45, 1.4];
+const HITS_S1 = [{ t: 0.25, y: -9.6, z: 15.7 }, { t: 1.15, y: -7.4, z: 15.75 }, { t: 1.6, y: -8.5, z: 15.6 }];
+const S1: Shot = { id: "s1", blur: 1.2, focus: 5, drift: [1.14, 1.2, 0, 0], capY: 260,
+  actors: [gunman("s1", GERMAN, -8.12, -1, PIST_GER, 43), gunman("s1", LEE, -8.82, 1, PIST_LEE, 41)],
+  over: (g, t) => { const p = new Pen(g); for (const [k, h] of HITS_S1.entries()) { const c = P("s1", [484.58, h.y, h.z]), s = 150; spark(p, c, s, (t - h.t) / 0.12); chips(p, c, s, (t - h.t - 0.06) / 0.6, 11 * k + 3, k % 2 ? 1 : -1); } } };
 
 // ---- the other shots: their plates only until each is built ----
 const plateOnly = (id: string): Shot => ({ id, actors: [], blur: 1.4, focus: 4, drift: [1.0, 1.03, 0, 0] });

@@ -51,8 +51,8 @@ export const puff = (p: Pen, c: P2, s: number, k: number, col = "#cfcfcf") => { 
   for (let i = 0; i < 4; i++) { const a = i * 1.7, rr = s * (0.35 + 0.65 * k) * (0.7 + 0.3 * rnd(i)); p.ell(c[0] + Math.cos(a) * s * 0.5 * k, c[1] + Math.sin(a) * s * 0.3 * k - s * 0.6 * k, rr, rr * 0.85, col, Math.max(1.5, s * 0.05)); } g.restore(); };
 /** stone chips and dust thrown out from a hit at c: k 0-1 since the hit; dir the side they fly to (+1 right, -1 left) */
 export const chips = (p: Pen, c: P2, s: number, k: number, seed: number, dir = 1) => { if (k < 0 || k > 1) return; const g = p.g;
-  g.save(); g.globalAlpha = 0.7 * (1 - k); p.ell(c[0] + dir * s * 0.3 * k, c[1] - s * 0.2 * k, s * (0.3 + 0.7 * k), s * (0.2 + 0.5 * k), "#d8d0c0", 0); g.restore();
-  for (let i = 0; i < 7; i++) { const vx = dir * s * (0.6 + 1.4 * rnd(seed + i)), vy = -s * (0.6 + 1.6 * rnd(seed + 9 + i)), x = c[0] + vx * k, y = c[1] + vy * k + s * 3.2 * k * k, r = s * (0.05 + 0.06 * rnd(seed + 19 + i));
+  g.save(); g.globalAlpha = 0.85 * (1 - k * k); p.ell(c[0] + dir * s * 0.3 * k, c[1] - s * 0.2 * k, s * (0.35 + 0.8 * k), s * (0.25 + 0.55 * k), "#e4dccc", Math.max(2, s * 0.03)); g.restore();
+  for (let i = 0; i < 12; i++) { const vx = dir * s * (0.3 + 1.4 * rnd(seed + i)) * (i % 3 ? 1 : -0.6), vy = -s * (0.5 + 1.6 * rnd(seed + 9 + i)), x = c[0] + vx * k, y = c[1] + vy * k + s * 3.2 * k * k, r = s * (0.07 + 0.07 * rnd(seed + 19 + i));
     p.poly([[x - r, y - r * 0.6], [x + r, y - r], [x + r * 0.8, y + r * 0.7], [x - r * 0.7, y + r]], i % 2 ? STONE : STONE_D, Math.max(1.5, r * 0.35)); } };
 /** a spark where a bullet strikes stone (the cause shown before the chips): k 0-1 over a few frames */
 export const spark = (p: Pen, c: P2, s: number, k: number) => { if (k < 0 || k > 1) return; const r = s * (1 - k); for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + 0.4; p.stroke([[c[0], c[1]], [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]], Math.max(2, s * 0.06), "#fff0a0"); } };

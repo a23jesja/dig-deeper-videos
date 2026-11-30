@@ -560,11 +560,17 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       const [kx, ky] = R([[cx, crown - 2 * u]])[0]; p.ell(kx, ky, 0.07 * W, 0.04 * HH, shade(col, 0.9), 2 * u);
     }
   } else if (o.hat === "helmet") {      // (Short 4, opt-in: the US M1 steel helmet: a dome a little wider than the skull, low over the brows, a flat rim; olive drab)
-    const col = o.cap ?? "#5a6440", cut = crown + 0.27 * HH;
-    const dome = R(Array.from({ length: 19 }, (_, i): P2 => { const t = Math.PI * (1 + i / 18); return [cx + H.a * 1.12 * Math.cos(t), cut + (cut - crown + 7 * u) * Math.sin(t)]; }));
+    const col = o.cap ?? "#5a6440", cut = crown + 0.3 * HH;      // (a deep round dome down over the ears, a narrow rolled rim: the M1, not the flat-brimmed British helmet)
+    const dome = R(Array.from({ length: 21 }, (_, i): P2 => { const t = Math.PI * (1 + i / 20); return [cx + H.a * 1.1 * Math.cos(t), cut + (cut - crown + 12 * u) * Math.sin(t)]; }));
     p.shadedFill(dome, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(dome, null, ow);
-    const rim = R([[cx - 1.22 * H.a, cut - 0.02 * HH], [cx + 1.22 * H.a, cut - 0.02 * HH], [cx + 1.18 * H.a, cut + 0.03 * HH], [cx - 1.18 * H.a, cut + 0.03 * HH]]);
-    p.shadedFill(rim, shade(col, 0.85), mul(col, SH_FELT), light, H.a, 0.3); p.poly(rim, null, ow * 0.9);
+    const rim = R(Array.from({ length: 13 }, (_, i): P2 => { const t = Math.PI * (i / 12); return [cx - H.a * 1.13 * Math.cos(t), cut - 0.01 * HH + 0.02 * HH * Math.sin(t)]; }));
+    p.stroke(rim, 4.2 * u, shade(col, 0.8)); p.stroke(rim, 1.4 * u, INK);
+  } else if (o.hat === "stahlhelm") {      // (Short 4, opt-in: the German steel helmet's plain silhouette, no decals: a dome and a flared skirt over the ears and neck; field grey)
+    const col = o.cap ?? "#5e6258", cut = crown + 0.3 * HH;
+    const dome = R(Array.from({ length: 19 }, (_, i): P2 => { const t = Math.PI * (1 + i / 18); return [cx + H.a * 1.06 * Math.cos(t), cut + (cut - crown + 10 * u) * Math.sin(t)]; }));
+    p.shadedFill(dome, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(dome, null, ow);
+    for (const sd of [-1, 1]) { const sk = R([[cx + sd * 1.0 * H.a, cut - 0.03 * HH], [cx + sd * 1.24 * H.a, cut + 0.1 * HH], [cx + sd * 1.06 * H.a, cut + 0.11 * HH], [cx + sd * 0.86 * H.a, cut + 0.01 * HH]]); p.shadedFill(sk, shade(col, 0.88), mul(col, SH_FELT), light, H.a, 0.3); p.poly(sk, null, ow * 0.9); }
+    p.stroke(R([[cx - 0.98 * H.a, cut - 0.02 * HH], [cx + 0.98 * H.a, cut - 0.02 * HH]]), 2.4 * u, INK);
   } else if (o.hat === "fieldcap") {      // (Short 4, opt-in: the German M43 field cap: a soft crown with a short visor; field grey)
     const col = o.cap ?? "#6a6e62", cut = crown + 0.24 * HH;
     const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.0 * Math.cos(t), cut + (cut - crown + 4 * u) * Math.sin(t)]; }));

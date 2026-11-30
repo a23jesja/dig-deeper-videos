@@ -316,7 +316,7 @@ if ITTER:
         n = int(((x1 - x0) if along_x else (y1 - y0)) / 2.0)
         for k in range(n):
             if along_x: box(f"itter merlon {nm}{k}", x0 + 2.0 * k + 0.2, x0 + 2.0 * k + 1.2, y0, y1, z + 1.0, z + 1.75, ISTONE, "wall")
-            else: box(f"itter merlon {nm}{k}", x0, x1, y0 + 2.0 * k + 0.2, y0 + 2.0 * k + 1.2, z + 1.0, z + 1.75, ISTONE, "wall")
+            elif not (nm == "w" and k in (1, 2)): box(f"itter merlon {nm}{k}", x0, x1, y0 + 2.0 * k + 0.2, y0 + 2.0 * k + 1.2, z + 1.0, z + 1.75, ISTONE, "wall")      # (a plain stretch of the west parapet, y -10.8 to -5.8, where the two men fire over it in shot 1)
     parapet("w", 484.6, 485.2, -12, 12, WT, False); parapet("e", 514.8, 515.4, -12, 12, WT, False); parapet("n", 485, 515, 11.8, 12.4, WT, True); parapet("s", 485, 515, -12.4, -11.8, WT, True)
     # the gatehouse over the west wall: an arched passage through it, a stone terrace with merlons on top
     gh = box("itter gatehouse", 482.5, 489.5, -4.5, 4.5, Z0 - 1.0, Z0 + 11.0, ISTONE, "wall")
@@ -341,7 +341,7 @@ if ITTER:
         for t in range(5): zb = 1.4 + t * h * 0.17; cone(f"itter pine{k}_{t}", tx, ty, zb, zb + h * 0.36, h * 0.32 * (1 - 0.17 * t), PINE if (k + t) % 2 else PINE2, 11, ri.uniform(0, 3))      # (five tiers of branches, each narrower)
     for k, (mx, my, mr, mh) in enumerate([(CX + ri.uniform(1550, 1900) * math.cos(th), CY + ri.uniform(1550, 1900) * math.sin(th), ri.uniform(520, 680), ri.uniform(330, 450)) for th in [math.radians(10 * q + ri.uniform(-4, 4)) for q in range(36)]]):      # (a range of peaks all round, far off, overlapping)
         rz = ri.uniform(0, 3); pk = cone(f"itter peak{k}", mx, my, -5.0, mh, mr, ROCK, 9, rz)
-        sm = pk.modifiers.new("sub", "SUBSURF"); sm.levels = 3; sm.render_levels = 3; sm.subdivision_type = "SIMPLE"      # (ridges and gullies: the cone subdivided and displaced by a cloud noise)
+        bpy.context.view_layer.objects.active = pk; bpy.ops.object.shade_smooth(); sm = pk.modifiers.new("sub", "SUBSURF"); sm.levels = 3; sm.render_levels = 3; sm.subdivision_type = "SIMPLE"      # (ridges and gullies: the cone subdivided and displaced by a cloud noise)
         tx_ = bpy.data.textures.new(f"ridge{k}", "CLOUDS"); tx_.noise_scale = 0.35; tx_.noise_depth = 3; dm = pk.modifiers.new("disp", "DISPLACE"); dm.texture = tx_; dm.strength = mh * 0.16; dm.texture_coords = "GLOBAL"
         cone(f"itter forest{k}", mx, my, -5.0, mh * 0.35, mr * 1.02, haze(flat("far forest", "#30482e", 0.95), 300, 1600, 0.55, "#a9bfcf"), 9, rz); cone(f"itter snow{k}", mx, my, mh * 0.66, mh + 6.0, mr * 0.36 + 1.0, SNOW, 9, rz)
     # the great hall's interior, built apart at (600, 0): plank floor, stone walls, a tall window in the back (west) wall, beams, a long table

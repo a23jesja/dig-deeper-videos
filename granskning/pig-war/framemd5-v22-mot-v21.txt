@@ -1,0 +1,31 @@
+# The Pig War v22 against v21: framemd5 per shot, video only (ffmpeg -map 0:v -f framemd5)
+# shot  frames      identical  max diff  pixels>40 (worst frame)  v22 md5 of the shot's framemd5 list  verdict
+s1       0-  67   24/ 68   31       0  a42cd34d149f  encoder noise only
+s2      68- 146   79/ 79    0       0  dc3116c22650  bit-identical
+s3     147- 230   84/ 84    0       0  eee00b245127  bit-identical
+s4     231- 278   48/ 48    0       0  54a40418c537  bit-identical
+s5     279- 321   43/ 43    0       0  c6abb98372bf  bit-identical
+s6     322- 362   41/ 41    0       0  5df25db3b2b3  bit-identical
+s7     363- 395   33/ 33    0       0  c6e97b5041e3  bit-identical
+s8     396- 467   72/ 72    0       0  360a28c52473  bit-identical
+s9     468- 530   25/ 63   49       3  f3d37326c66e  encoder noise only
+s10    531- 590    0/ 60  255  218595  bf6e22cb483a  content changed
+s11    591- 651    0/ 61   60      63  9a7987da98de  encoder noise only
+s12    652- 698   46/ 47   33       0  7ff18556096b  encoder noise only
+s13    699- 741   43/ 43    0       0  573eb2f1aa48  bit-identical
+s14    742- 797   56/ 56    0       0  4d420e8784d7  bit-identical
+s15    798- 857   60/ 60    0       0  66a33253ec1e  bit-identical
+s16    858- 896   39/ 39    0       0  2baf00233f86  bit-identical
+s17    897- 939   28/ 43   11       0  69af8b63f0c9  encoder noise only
+s18    940-1001    0/ 62  252   64608  18a04e52b734  content changed
+s19   1002-1037    2/ 36   80      11  384c49f45349  encoder noise only
+s20   1038-1106    0/ 69   56     123  469792750e3b  encoder noise only
+s21   1107-1148    0/ 42   56     144  d0739ebb6419  encoder noise only
+s22a  1149-1196   48/ 48    0       0  17c36b406662  bit-identical
+s22b  1197-1244   48/ 48    0       0  b65f7f649bf8  bit-identical
+s23   1245-1286   42/ 42    0       0  148a488e31c4  bit-identical
+s24   1287-1337   51/ 51    0       0  8d92289ac1c1  bit-identical
+s25   1338-1397   60/ 60    0       0  16d926a99741  bit-identical
+s26   1398-1437    4/ 40    9       0  d515e8a1a4f5  encoder noise only
+s27   1438-1481   43/ 44    3       0  8fed32eeeefa  encoder noise only
+s28   1482-1529   48/ 48    0       0  e8eb389e1f3e  bit-identical

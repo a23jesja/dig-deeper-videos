@@ -63,11 +63,11 @@ const s28 = pigShot("s28", (t) => (((t - S28D) * 1.6) % 1 + 1) % 1, (t) => (t > 
 //      from the other side and pushes it into the British one, which tips over while the hand still pushes ====
 const MAPC: P2 = [540, 940], MAPW = 740;      // (the map 925 px tall, its bottom at 1403: the caption fits under it at the usual height)
 const tokPic = (q: P2): P2 => [MAPC[0] + q[0] * MAPW, MAPC[1] + q[1] * MAPW * 1.25];
-const UK0: P2 = [0.62, 0.05], UK1: P2 = [0.04, -0.04], US0: P2 = [-0.62, 0.1], US1: P2 = [-0.106, -0.04], US2: P2 = [-0.094, -0.04];      // (bases 60 px in radius: touching at 0.146 of the map apart)
-const s2: Shot = { id: "s2", capForce: 1470, blur: 1.5, focus: 1, drift: [1.0, 1.04, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
+const UK0: P2 = [0.62, 0.05], UK1: P2 = [0.04, -0.04], US0: P2 = [-0.62, 0.1], US1: P2 = [-0.124, -0.04], US2: P2 = [-0.094, -0.04];      // (bases 60 px in radius on a 740 px map: they touch at 0.162 apart; the push takes it 0.03 further, the British one tipping away)      // (bases 60 px in radius: touching at 0.146 of the map apart)
+const s2: Shot = { id: "s2", capForce: 1460, blur: 1.5, focus: 1, drift: [1.0, 1.04, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
   over: (g, t) => { islandMap(g, MAPC[0], MAPC[1], MAPW, "1859");
-    const uk = mixP(UK0, UK1, ease((t - 0.15) / 0.55)), push = ease((t - 1.8) / 0.15), us = mixP(mixP(US0, US1, ease((t - 1.15) / 0.6)), US2, push), tip = ease((t - 1.85) / 0.2);
-    token(g, tokPic([uk[0] + 0.02 * tip, uk[1]]), 2.0, "uk", tip); token(g, tokPic(us), 2.0, "us");
+    const uk = mixP(UK0, UK1, ease((t - 0.15) / 0.55)), push = ease((t - 1.78) / 0.22), us = mixP(mixP(US0, US1, ease((t - 1.15) / 0.6)), US2, push), tip = ease((t - 1.8) / 0.2);
+    token(g, tokPic([uk[0] + 0.03 * push, uk[1]]), 2.0, "uk", tip);      /* (pushed along by the US token's base as it tips) */ token(g, tokPic(us), 2.0, "us");
     const ukA = -35, usA = 35;      // (the British arm from the lower right, the American from the lower left: each comes and goes along its own sleeve)
     const ukH: P2 = t < 0.75 ? tokPic(uk) : alongArm(tokPic(UK1), ukA, ease((t - 0.75) / 0.4));
     const usH: P2 = t < 1.15 ? alongArm(tokPic(US0), usA, 1 - ease((t - 0.75) / 0.4)) : t < 2.15 ? tokPic(us) : alongArm(tokPic(US2), usA, ease((t - 2.15) / 0.4));
@@ -130,13 +130,13 @@ const s7: Shot = { id: "s7", blur: 1.6, focus: 3.2, drift: [1.0, 1.05, 0, 0],
 const POLE: V3 = [2975.5, 37.3, ZG], POLE_H = 7.5;
 const s8Up = (t: number) => ease((t - 0.45) / 1.15);      // (it starts once his hands are on the halyard)
 /** the halyard's hauling part, drawn in the hauler's own design space: from the pole's top down to his upper drawn hand while he hauls, to the cleat as he lets go */
-const haulRope = (id: string, pole: V3, h: number, w: number) => (p: Pen, hands: P2[], _t: number, toD: (q: P2) => P2) => { const top = toD(P(id, [pole[0], pole[1], pole[2] + h])), cl = toD(P(id, [pole[0], pole[1], ZG + 1.1])), up = hands[0][1] < hands[1][1] ? hands[0] : hands[1], end = mixP([cl[0] - 4, cl[1]], up, w);
+const haulRope = (id: string, pole: V3, h: number, w: number) => (p: Pen, hands: P2[], _t: number, toD: (q: P2) => P2) => { const top = toD(P(id, [pole[0], pole[1], pole[2] + h])), c0 = P(id, [pole[0], pole[1], ZG + 1.1]), cl = toD([c0[0] - pxm(id, [pole[0], pole[1], ZG + 1.1]) * 0.12, c0[1]]),      /* (the cleat stands off the pole, so the rope shows as its own line) */ up = hands[0][1] < hands[1][1] ? hands[0] : hands[1], end = mixP([cl[0] - 4, cl[1]], up, w);
   const unit = Math.hypot(toD([1, 0])[0] - toD([0, 0])[0], toD([1, 0])[1] - toD([0, 0])[1]); p.stroke([[top[0] - 3, top[1]], end], 2.5 * unit, "#2a2a30"); };      // (2.5 px on screen at any size: a rope that shows)
 /** the picture point of a hauler's upper hand (design targets as his pose draws them) */
 const haulHand = (F: Fr, hx: number, ph: number, w: number, rest: P2[], cleat: P2): P2 => { void rest; const L: P2 = [hx - 14, 470 + 80 * Math.sin(ph)], Rr: P2 = [hx, 470 - 80 * Math.sin(ph)], d = L[1] < Rr[1] ? L : Rr, hand: P2 = [F.ft[0] + (d[0] - 300) * F.k, F.ft[1] + (d[1] - 985) * F.k]; return mixP(cleat, hand, w); };      // (tied off at its cleat on the pole while nobody hauls; in his hand while he hauls)
 const s8: Shot = { id: "s8", blur: 1.4, focus: 4, drift: [1.0, 1.16, 40, 60],
   under: (g, t) => { const f0 = P("s8", POLE), f1 = P("s8", [POLE[0], POLE[1], ZG + POLE_H]), s = pxm("s8", POLE), F = frameOf("s8", 2975.07, 36.95, 1.75), hx = toDes(F, P("s8", [POLE[0], POLE[1], ZG + 1.2]))[0] - 18;
-    void F; void hx; flagPole(g, f0, f1, s8Up(t), "uk", s * 1.4, t, undefined, f1); const cl = P("s8", [POLE[0], POLE[1], ZG + 1.1]); new Pen(g).poly([[cl[0] - s * 0.1, cl[1] - 4], [cl[0] + s * 0.02, cl[1] - 4], [cl[0] + s * 0.02, cl[1] + 4], [cl[0] - s * 0.1, cl[1] + 4]], "#3a3a40", 2); },      /* (the cleat on the pole's left; the hauling part is drawn from his hand, in hold) */      /* (the halyard's hauling part runs down to his hand) */
+    void F; void hx; flagPole(g, f0, f1, s8Up(t), "uk", s * 1.4, t, undefined, f1); const cl = P("s8", [POLE[0], POLE[1], ZG + 1.1]); new Pen(g).poly([[cl[0] - s * 0.16, cl[1] - 4], [cl[0] + s * 0.02, cl[1] - 4], [cl[0] + s * 0.02, cl[1] + 4], [cl[0] - s * 0.16, cl[1] + 4]], "#3a3a40", 2); },      /* (the cleat on the pole's left; the hauling part is drawn from his hand, in hold) */      /* (the halyard's hauling part runs down to his hand) */
   actors: [onGround({ jacket: "#6a5a44", pants: "#4a3a2a", boots: "#2a2220", hat: "slouch", cap: "#6a5a3a", build: "adult" }, 1.75, 181, still(2975.07, 36.95), (t) => { const w = window01(t, 0.3, 1.6), ph = t * 9, F = frameOf("s8", 2975.07, 36.95, 1.75), hx = toDes(F, P("s8", [POLE[0], POLE[1], ZG + 1.2]))[0] - 18, rest = restHands({ jacket: "#6a5a44", pants: "#4a3a2a", boots: "#2a2220", hat: "slouch", cap: "#6a5a3a", build: "adult" }, stand({ facing: 1 }));
     return stand({ facing: 1, expr: w > 0.5 ? "pained" : "neutral", reachL: mixP(rest[0], [hx - 14, 470 + 80 * Math.sin(ph)], w), reachR: mixP(rest[1], [hx, 470 - 80 * Math.sin(ph)], w) }); }, { hold: (p, hands, t, toD) => haulRope("s8", POLE, POLE_H, window01(t, 0.3, 1.6))(p, hands, t, toD) })],      /* (on the pole's left, the flag flying out to the right: beside the pole, hauling hand over hand on the halyard) */
   over: (g) => { const c = P("s8", [2978.0, 32.25, ZG + 1.55]), s = pxm("s8", [2978.0, 32.25, ZG + 1.55]); signBoard(g, c, s * 1.3, ["HUDSON'S BAY", "COMPANY"], s * 1.6); } };
@@ -201,25 +201,26 @@ const s19: Shot = { id: "s19", blur: 1.0, focus: 200, drift: [1.04, 1.07, 0, 0],
 
 // ==== s15 (26.60-28.60): the earth wall from the beach: a spadeful of dirt flies off a blade over the top every 0.5 s; the hands stay behind ====
 const CREST_Y = -30.75, CREST_Z = 1.93;      // (the turf cap's front edge: the wall's visible top from the beach)
-const throws = [[0.15, 3119.1], [0.45, 3120.9], [0.8, 3119.8], [1.1, 3120.5], [1.4, 3119.4], [1.7, 3120.8]] as [number, number][];
+const throws = [[0.15, 3119.2], [0.45, 3120.8], [0.8, 3120.0], [1.1, 3119.2], [1.4, 3120.8], [1.7, 3120.0]] as [number, number][];      // (the three diggers, each throwing in turn)
 /** where a spadeful thrown from the blade at x lands on the wall's sloping face (its front runs from y -32.2 at the meadow to -30.6 at the crest) */
 const zFace = (y: number) => Math.max(0.5, 0.5 + (y + 32.2) * 0.875);      // (the face, and the meadow past its foot)
-const s15Path = (x: number, z: number) => (d: number): V3 => [x - 1.2 * d, -29.9 - 2.4 * d, z - 0.16 + 1.6 * d - 3.1 * d * d];
+const s15Path = (x: number, z: number) => (d: number): V3 => [x + 0.115 - 1.2 * d, -29.9 - 2.4 * d, z - 0.164 + 1.6 * d - 3.1 * d * d];      // (it starts where the load lies on the tipped blade, 0.2 m down from its tip)
 const s15Land = (x: number, z: number) => { const f = s15Path(x, z); let d = 0.3; while (d < 1.6) { const q = f(d); if (q[1] < -30.6 && q[2] <= zFace(q[1])) break;      /* (it lands on the face or on the meadow in front of it, whichever it meets) */ d += 0.01; } return d; };
+const DIGGERS = [3119.2, 3120.0, 3120.8];      // (three diggers in the trench, each throwing in turn)
+const S15FLY = 0.75;      // (the flight's time scale: slow enough that no lump moves more than its own size in a frame)
 const s15: Shot = { id: "s15", blur: 1.2, focus: 9, drift: [1.0, 1.1, 0, 30], actors: [],
   over: (g, t) => { const p = new Pen(g), a = P("s15", [3100, CREST_Y, CREST_Z]), b = P("s15", [3140, CREST_Y, CREST_Z]);
     const crest = () => { g.beginPath(); g.moveTo(a[0] - 2000, a[1] - (b[1] - a[1]) / (b[0] - a[0]) * 2000); g.lineTo(b[0] + 2000, b[1] + (b[1] - a[1]) / (b[0] - a[0]) * 2000); g.lineTo(b[0] + 2000, -10); g.lineTo(a[0] - 2000, -10); g.closePath(); g.clip(); };
-    g.save(); crest(); for (const [k, xk] of [3118.6, 3119.9, 3121.1].entries()) { const bob = Math.sin(t * 7 + k * 2.1), q: V3 = [xk, -29.6, CREST_Z + 0.1 + 0.06 * bob], c = P("s15", q), s = pxm("s15", q); new Pen(g).ell(c[0], c[1], s * 0.13, s * 0.09, "#26325a", Math.max(3, s * 0.012)); new Pen(g).dot(c[0], c[1] - s * 0.03, Math.max(2, s * 0.012), "#d9b05a"); } g.restore();      // (the tops of the diggers' kepis bob just over the crest: they dig down in the trench behind it)
+    g.save(); crest(); for (const [k, xd] of DIGGERS.entries()) { const bob = Math.sin(t * 7 + k * 2.1), q: V3 = [xd + 0.3, -29.6, CREST_Z + 0.1 + 0.03 * bob], c = P("s15", q), s = pxm("s15", q); new Pen(g).ell(c[0], c[1], s * 0.13, s * 0.09, "#26325a", Math.max(3, s * 0.012)); new Pen(g).dot(c[0], c[1] - s * 0.03, Math.max(2, s * 0.012), "#d9b05a"); } g.restore();      // (each digger's kepi top just over the crest beside his own spade: they dig down in the trench behind it)
     const earth: (() => void)[] = [];      // (every spade first, then every lump of earth: a lump in front of the wall is never covered by a spade behind its crest)
     for (const [t0, x] of throws) { const u = t - t0; if (u < 0) continue;
-      const zTop = CREST_Z - 0.4 + 0.95, path = s15Path(x, zTop), dL = s15Land(x, zTop), du = (u - 0.2) / 0.55;
+      const zTop = CREST_Z - 0.4 + 0.95, path = s15Path(x, zTop), dL = s15Land(x, zTop), du = (u - 0.2) / S15FLY, de = du < 0.2 ? (du * du) / 0.4 : du - 0.1;      // (it leaves the blade gathering speed, not at full speed at once)
       if (u <= 1.0) { const rise = ease(u / 0.15) * (1 - ease((u - 0.3) / 0.2)), tipA = -35 * ease((u - 0.12) / 0.08), z = CREST_Z - 0.4 + 0.95 * rise, q: V3 = [x, -29.9, z], s = pxm("s15", q);
         const qp = P("s15", q), ar = ((180 + tipA) * Math.PI) / 180, load: P2 = [qp[0] + 0.2 * s * Math.sin(ar), qp[1] - 0.2 * s * Math.cos(ar)];      // (the load sits 0.2 m down the blade from its tip)
-        g.save(); crest(); spade(p, qp, 180 + tipA, s, 0); if (u < 0.2) dirt(p, load, s * 0.2, 0, x); g.restore();      // (the blade and the earth on it show only above the wall's crest: behind it they are hidden)
-        const de = du < 0.2 ? (du * du) / 0.4 : du - 0.1;      // (it leaves the blade gathering speed, not at full speed at once)
-        if (du > 0 && de < dL) { const c0 = P("s15", path(0)), c = P("s15", path(de)), k = 1 - ease(de / 0.3); earth.push(() => dirt(p, [c[0] + (load[0] - c0[0]) * k, c[1] + (load[1] - c0[1]) * k], pxm("s15", path(de)) * 0.2, Math.min(de, 0.6), x)); } }
-      if ((du < 0.2 ? (du * du) / 0.4 : du - 0.1) >= dL) { const q = path(dL); earth.push(() => dirt(p, P("s15", q), pxm("s15", q) * 0.2, 0.6, x)); } }
-    for (const e of earth) e(); } };      // (it stays where it lands on the face: earth does not dissolve)
+        g.save(); crest(); spade(p, qp, 180 + tipA, s, 0); if (u < 0.2) dirt(p, load, s * 0.15, 0, x); g.restore(); }      // (the blade and the earth on it show only above the wall's crest: behind it they are hidden)
+      if (du > 0 && de < dL) { const q = path(de); earth.push(() => dirt(p, P("s15", q), pxm("s15", q) * 0.15, Math.min(de, 0.35), x)); }      // (in flight)
+      else if (du > 0 && de >= dL) { const q = path(dL); earth.push(() => dirt(p, P("s15", q), pxm("s15", q) * 0.15, 0.35, x)); } }      // (landed: it stays where it lands)
+    for (const e of earth) e(); } };
 
 // ==== s16 (28.60-29.90): behind the wall: a soldier shoves a cannon to the embrasure; it rolls on from his hand; a row of soldiers behind ====
 /** how far the gun has rolled (0-1 of its 1.3 m): it gathers speed only while his hand pushes (0.2-0.35 s), then coasts and slows to a stop by 0.85 s */
@@ -250,9 +251,9 @@ const s20: Shot = { id: "s20", blur: 1.6, focus: 2.2, drift: [1.0, 1.06, 0, 20],
 const s21: Shot = { id: "s21", capForce: 1460, blur: 10, focus: 2, drift: [1.0, 1.03, 0, 0], actors: [], tint: "rgba(20,14,8,0.25)", extraZones: () => [[60, 560, 1020, 1420]],
   over: (g, t) => { const p = new Pen(g); { const k = 1.55, by = 1560; g.save(); g.beginPath(); g.rect(0, 0, 1080, 660); g.clip(); g.translate(540, by); g.scale(k, k); g.translate(-300, -985); bodyFront(new Pen(g), ADMIRAL, stand({ facing: 0, expr: "stern", look: 0, twitch: pulse(t, 0.75, 0.2), headTilt: 3 * Math.sin(t * 3), seed: 231 })); g.restore(); }      /* (his head over the top of the paper: the rest of him behind it) */
     p.poly([[330, 690], [750, 690], [960, 1990], [120, 1990]], "#1e2a4e", 8); p.dot(540, 1360, 14, "#d9b05a"); p.dot(540, 1540, 14, "#d9b05a"); p.dot(540, 1720, 14, "#d9b05a");      /* (his coat from the shoulders down, behind the paper, its gold buttons) */
-    const hands = [-1, 1].map((sx) => { const tap = sx > 0 ? 30 * (pulse(t, 0.7, 0.15) + pulse(t, 0.95, 0.15)) : 0; return [540 + sx * 470 - (sx > 0 ? tap * 3 : 0), 980 + 40 * Math.sin(t * 2) - tap] as P2; });
+    const hands = [-1, 1].map((sx) => { const tap = sx > 0 ? 40 * (pulse(t, 0.7, 0.15) + pulse(t, 0.95, 0.15)) : 0; return [540 + sx * 470, 980 + 40 * Math.sin(t * 2) - tap] as P2;      /* (the tap: his hand along the paper's edge, never in front of it) */ });
     for (const [k, sx] of [-1, 1].entries()) { const sh: P2 = [540 + sx * 150, 735], hd = hands[k], el: P2 = [540 + sx * 400, 1400]; p.line([sh, el, hd], "#2b3d70", 70); }      /* (elbows below the paper's bottom edge: each forearm rises in view to its hand) */      /* (his arms from the shoulders, out and down to his hands at the paper's edges: mostly behind it) */
-    dispatch(g, [540, 980], 900, 0); for (const sx of [-1, 1]) { const tap = sx > 0 ? 30 * (pulse(t, 0.7, 0.15) + pulse(t, 0.95, 0.15)) : 0, x = 540 + sx * 470 - (sx > 0 ? tap * 3 : 0), y = 980 + 40 * Math.sin(t * 2) - tap;
+    dispatch(g, [540, 980], 900, 0); for (const [k, sx] of [-1, 1].entries()) { const [x, y] = hands[k];
       void y; p.dot(x, y, 52, INK); } } };      /* (his hands as the toon's ink dots, as in shot 20) */
 
 // ==== s22a (38.30-39.90) / s22b (39.90-41.50): the two camps; the days pass; snow, then green leaves ====
@@ -266,13 +267,13 @@ const s22b: Shot = { id: "s22b", blur: 1.3, focus: 60, drift: [1.0, 1.03, 0, 0],
 // ==== s23 (41.50-42.90): the Kaiser at his desk, his spiked helmet beside him; he looks down at the document and nods once ====
 const deskFront = (g: CanvasRenderingContext2D, id: string, x0: number, x1: number, y: number, d: number, zt: number) => { const p = new Pen(g), q = (x: number, yy: number, z: number) => P(id, [x, yy, z]);
   p.poly([q(x0, y - d, zt), q(x1, y - d, zt), q(x1, y + d, zt), q(x0, y + d, zt)], "#7a4e2e", 6); p.poly([q(x0, y - d, zt), q(x1, y - d, zt), q(x1, y - d, 0), q(x0, y - d, 0)], "#5a3820", 7); p.poly([q(x0 + 0.15, y - d, zt - 0.12), q(x1 - 0.15, y - d, zt - 0.12), q(x1 - 0.15, y - d, zt - 0.2), q(x0 + 0.15, y - d, zt - 0.2)], "#6a4428", 4); };
-const s23: Shot = { id: "s23", capForce: 1470, blur: 1.6, focus: 2.4, drift: [1.0, 1.1, 0, 30],
+const s23: Shot = { id: "s23", capForce: 1460, blur: 1.6, focus: 2.4, drift: [1.0, 1.1, 0, 30],
   actors: [{ o: KAISER, h: KAI_H, seed: 241, sharp: true, at: still(4201.0, 0.9), f: (t) => stand({ facing: 0, expr: t < 0.75 ? "neutral" : "stern", headTilt: 10 * ease((t - 0.1) / 0.25) + 12 * pulse(t, 0.8, 0.3), look: 0, reachL: [230, 640], reachR: mixP([370, 640], [440, 600], ease((t - 0.3) / 0.25)) }) }],
   over: (g) => { deskFront(g, "s23", 4199.9, 4202.1, 0.25, 0.4, 0.95); const c = P("s23", [4201.15, 0.25, 0.95]); pickelhaube(new Pen(g), c, pxm("s23", [4201.15, 0.25, 0.95]) * 0.42);      /* (at the desk's right end, clear of the caption) */ } };
 
 // ==== s24 (42.90-44.60): hands: the seal presses into the wax on a document dated 1872, then lifts ====
-const S24A = -25;
-const s24: Shot = { id: "s24", capForce: 1470, blur: 1.5, focus: 1, drift: [1.0, 1.04, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
+const S24A = -42;      // (steeper: the sleeve runs out to the right, clear of the caption)
+const s24: Shot = { id: "s24", capForce: 1460, blur: 1.5, focus: 1, drift: [1.0, 1.04, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
   over: (g, t) => { const press = window01(t, 0.3, 0.85, 0.06); document1872(g, 540, 900, 600, ease((t - 0.9) / 0.15)); const seal: P2 = [540 + 600 * 0.18, 900 + 600 * 1.3 * 0.32], p = new Pen(g);
     if (press > 0) p.ell(seal[0], seal[1], 600 * 0.11 * (1 + 0.18 * press), 600 * 0.1 * (1 + 0.18 * press), "#b8262c", 6);      // (the wax squashing out under it)
     const k = t < 0.3 ? 1 - ease(t / 0.3) : t < 0.9 ? 0 : ease((t - 0.9) / 0.4), st = alongArm(seal, S24A, k * 0.3);
@@ -280,7 +281,7 @@ const s24: Shot = { id: "s24", capForce: 1470, blur: 1.5, focus: 1, drift: [1.0,
 
 // ==== s25 (44.60-46.60): the map: a hand draws the line through the strait with a quill, then (quill still in hand) pushes the British token off the island; the US token stays ====
 const S25UK0: P2 = [-0.03, -0.08], S25UK1: P2 = [-0.38, -0.1], S25US: P2 = [0.07, 0.06], QA = 25, WA = -30;
-const s25: Shot = { id: "s25", capForce: 1470, blur: 1.5, focus: 1, drift: [1.04, 1.08, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
+const s25: Shot = { id: "s25", capForce: 1460, blur: 1.5, focus: 1, drift: [1.04, 1.08, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
   over: (g, t) => { const lu = ease((t - 0.1) / 0.8); islandMap(g, MAPC[0], MAPC[1], MAPW, "1872", lu); const p = new Pen(g);
     const off = ease((t - 1.2) / 0.45), uk = mixP(S25UK0, S25UK1, off); token(g, tokPic(uk), 2.0, "uk"); token(g, tokPic(S25US), 2.0, "us");
     const qa = (QA * Math.PI) / 180, grip: P2 = [12 * 3.2 * Math.cos(qa) + 60 * 3.2 * Math.sin(qa), 12 * 3.2 * Math.sin(qa) - 60 * 3.2 * Math.cos(qa)];      // (the hand on the shaft, a third of the way up from the nib)
@@ -292,7 +293,7 @@ const s25: Shot = { id: "s25", capForce: 1470, blur: 1.5, focus: 1, drift: [1.04
 const S26POLE: V3 = [2878, 486, ZG], S26HAUL: [number, number] = [2877.53, 486.28], S26BOAT: V3 = [2871.5, 474, 0];
 const s26Down = (t: number) => 1 - ease((t - 0.25) / 0.85) * 0.88;      // (it starts once his hands are on the halyard)
 const s26: Shot = { id: "s26", blur: 1.3, focus: 20, drift: [1.0, 1.1, 0, 30],
-  under: (g, t) => { const f0 = P("s26", S26POLE), f1 = P("s26", [S26POLE[0], S26POLE[1], S26POLE[2] + 8]), s = pxm("s26", S26POLE); const F = frameOf("s26", S26HAUL[0], S26HAUL[1], 1.75), hx = toDes(F, P("s26", [S26POLE[0], S26POLE[1], 1.8]))[0] - 18; flagPole(g, f0, f1, s26Down(t), "uk", s * 1.6, t, undefined, f1); void F; void hx; { const cl = P("s26", [S26POLE[0], S26POLE[1], ZG + 1.1]); new Pen(g).poly([[cl[0] - s * 0.1, cl[1] - 3], [cl[0] + s * 0.02, cl[1] - 3], [cl[0] + s * 0.02, cl[1] + 3], [cl[0] - s * 0.1, cl[1] + 3]], "#3a3a40", 2); }
+  under: (g, t) => { const f0 = P("s26", S26POLE), f1 = P("s26", [S26POLE[0], S26POLE[1], S26POLE[2] + 8]), s = pxm("s26", S26POLE); const F = frameOf("s26", S26HAUL[0], S26HAUL[1], 1.75), hx = toDes(F, P("s26", [S26POLE[0], S26POLE[1], 1.8]))[0] - 18; flagPole(g, f0, f1, s26Down(t), "uk", s * 1.6, t, undefined, f1); void F; void hx; { const cl = P("s26", [S26POLE[0], S26POLE[1], ZG + 1.1]); new Pen(g).poly([[cl[0] - s * 0.16, cl[1] - 3], [cl[0] + s * 0.02, cl[1] - 3], [cl[0] + s * 0.02, cl[1] + 3], [cl[0] - s * 0.16, cl[1] + 3]], "#3a3a40", 2); }
     longboat(new Pen(g), P("s26", S26BOAT), pxm("s26", S26BOAT), 1); },
   actors: [onGround(MARINE, 1.75, 251, still(...S26HAUL), (t) => { const w = window01(t, 0.1, 1.0), ph = t * 9, F = frameOf("s26", S26HAUL[0], S26HAUL[1], 1.75), hx = toDes(F, P("s26", [S26POLE[0], S26POLE[1], 1.8]))[0] - 18, rest = restHands(MARINE, stand({ facing: 1 }));
       return stand({ facing: 1, expr: "neutral", reachL: mixP(rest[0], [hx - 14, 470 + 80 * Math.sin(ph)], w), reachR: mixP(rest[1], [hx, 470 - 80 * Math.sin(ph)], w) }); }, { hold: (p, hands, t, toD) => haulRope("s26", S26POLE, 8, window01(t, 0.1, 1.0))(p, hands, t, toD) }),

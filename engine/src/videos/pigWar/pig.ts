@@ -78,7 +78,7 @@ export const pig = (p: Pen, o: PigOpts = {}) => {
   const ear = [...bez([730, 262], [760, 215], [820, 222], [872, 300]), ...bez([872, 300], [830, 296], [790, 286], [762, 290]).slice(1)].map(H); p.poly(ear, BODY, 7);
   p.poly([...bez([752, 262], [772, 232], [815, 238], [850, 290]), ...bez([850, 290], [815, 284], [786, 278], [768, 280]).slice(1)].map(H), EAR_IN, 0);      /* (the ear: a flap flopping forward over the brow, pink inside) */
   const leafTop: number[] = [];
-  if (o.leaf) { const b0 = H([930, 372]), A = ha - rad(40), U = (d: number, w: number): P2 => [b0[0] + Math.cos(A) * d - Math.sin(A) * w, b0[1] + Math.sin(A) * d + Math.cos(A) * w];
+  if (o.leaf) { const b0 = H([902, 446]), A = ha - rad(58),      /* (the stalk's end in his mouth, the leaflets up over his snout) */ U = (d: number, w: number): P2 => [b0[0] + Math.cos(A) * d - Math.sin(A) * w, b0[1] + Math.sin(A) * d + Math.cos(A) * w];
     p.stroke([U(-6, 0), U(92, 0)], 5, "#3f6e2e");      /* (a potato leaf stuck to the snout: the stalk, then leaflets in pairs and one at the tip) */
     for (const [d, sd, L] of [[28, 1, 30], [28, -1, 30], [56, 1, 34], [56, -1, 34]] as [number, number, number][]) { const c = U(d, sd * L * 0.55), e = ellPts(c[0], c[1], L * 0.55, L * 0.3, 20, A + sd * rad(50)); p.poly(e, LEAF, 5); leafTop.push(...e.map((q) => q[1] - 2.5)); }
     const tp = U(100, 0), e = ellPts(tp[0], tp[1], 26, 16, 20, A); p.poly(e, LEAF, 5); leafTop.push(...e.map((q) => q[1] - 2.5)); }

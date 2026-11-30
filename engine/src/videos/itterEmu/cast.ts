@@ -52,10 +52,10 @@ export const puff = (p: Pen, c: P2, s: number, k: number, col = "#cfcfcf") => { 
 /** stone chips and dust thrown out from a hit at c: k 0-1 since the hit; dir the side they fly to (+1 right, -1 left) */
 export const chips = (p: Pen, c: P2, s: number, k: number, seed: number, dir = 1) => { if (k < 0 || k > 1) return; const g = p.g;
   g.save(); g.globalAlpha = 0.85 * (1 - k * k); p.ell(c[0] + dir * s * 0.3 * k, c[1] - s * 0.2 * k, s * (0.35 + 0.8 * k), s * (0.25 + 0.55 * k), "#e4dccc", 0); g.restore();
-  for (let i = 0; i < 12; i++) { const vx = dir * s * (0.3 + 1.4 * rnd(seed + i)) * (i % 3 ? 1 : -0.6), vy = -s * (0.5 + 1.6 * rnd(seed + 9 + i)), x = c[0] + vx * k, y = c[1] + vy * k + s * 3.2 * k * k, r = s * (0.07 + 0.07 * rnd(seed + 19 + i));
-    p.poly([[x - r, y - r * 0.6], [x + r, y - r], [x + r * 0.8, y + r * 0.7], [x - r * 0.7, y + r]], i % 2 ? STONE : STONE_D, Math.max(1.5, r * 0.35)); } };
+  for (let i = 0; i < 14; i++) { const vx = dir * s * (0.8 + 1.8 * rnd(seed + i)), vy = -s * (0.9 + 1.8 * rnd(seed + 9 + i)), x = c[0] + vx * k, y = c[1] + vy * k + s * 3.0 * k * k, r = s * (0.04 + 0.05 * rnd(seed + 19 + i)), a = rnd(seed + 29 + i) * 6.3;
+    p.poly([[x + r * Math.cos(a), y + r * Math.sin(a)], [x + r * 0.7 * Math.cos(a + 2.1), y + r * 0.7 * Math.sin(a + 2.1)], [x + r * 0.9 * Math.cos(a + 4.0), y + r * 0.9 * Math.sin(a + 4.0)]], i % 2 ? STONE : STONE_D, 0); } };      /* (solid irregular stone chips, flying out and away, no outlines) */
 /** a spark where a bullet strikes stone (the cause shown before the chips): k 0-1 over a few frames */
-export const spark = (p: Pen, c: P2, s: number, k: number) => { if (k < 0 || k > 1) return; const r = s * (1 - k); for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + 0.4; p.stroke([[c[0], c[1]], [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]], Math.max(2, s * 0.06), "#fff0a0"); } };
+export const spark = (p: Pen, c: P2, s: number, k: number) => { if (k < 0 || k > 1) return; const r = s * (0.55 + 0.45 * (1 - k)) * 0.8; p.ell(c[0], c[1], r * 0.35, r * 0.3, "#fff6c8", 0); for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2 + 0.4, rr = r * (i % 2 ? 0.6 : 1); p.stroke([[c[0], c[1]], [c[0] + Math.cos(a) * rr, c[1] + Math.sin(a) * rr]], Math.max(4, s * 0.07), "#ffe070"); } };      /* (a bright burst with a white core and thick rays) */
 /** a block of stone breaking loose at c (picture px) and falling to y1, with dust: k 0-1 */
 export const stoneFall = (p: Pen, c: P2, y1: number, s: number, k: number) => { if (k < 0) return; const kk = Math.min(1, k), y = c[1] + (y1 - c[1]) * kk * kk, g = p.g;
   rot(p, [c[0] + s * 0.4 * kk, y], 140 * kk, 1, () => p.poly([[-s * 0.5, -s * 0.3], [s * 0.5, -s * 0.35], [s * 0.45, s * 0.3], [-s * 0.5, s * 0.3]], STONE, Math.max(2, s * 0.08)));
@@ -118,4 +118,4 @@ export const keys = (p: Pen, c: P2, s: number, a: number) => { p.poly([[c[0] - s
 /** a leaf blowing (picture px) */
 export const leaf = (p: Pen, c: P2, s: number, a: number) => rot(p, c, a, s, () => p.poly([[-10, 0], [0, -5], [10, 0], [0, 5]], "#8a7a3a", 2));
 /** a line of tracer from a to b, k 0-1 along it */
-export const tracer = (p: Pen, a: P2, b: P2, k: number, len = 0.12) => { if (k < 0 || k > 1) return; const u0 = Math.max(0, k - len); p.stroke([[a[0] + (b[0] - a[0]) * u0, a[1] + (b[1] - a[1]) * u0], [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]], 4, "#ffd27a"); };
+export const tracer = (p: Pen, a: P2, b: P2, k: number, len = 0.12, w = 4) => { if (k < 0 || k > 1) return; const u0 = Math.max(0, k - len), q0: P2 = [a[0] + (b[0] - a[0]) * u0, a[1] + (b[1] - a[1]) * u0], q1: P2 = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; p.stroke([q0, q1], w * 2.2, "rgba(255,170,60,0.45)"); p.stroke([q0, q1], w, "#fff2b0"); };

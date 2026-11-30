@@ -41,6 +41,8 @@ export type Shot = { id: string; actors: Actor[]; bright?: number; /** the capti
   extraZones?: (t: number) => number[][];
   /** Short 4: the picture (plate and figures) shaken by this many px at time t (the ground shaking under tank fire); the caption stays still */
   shake?: (t: number) => [number, number];
+  /** Short 4: the picture (plate and figures) mirrored left to right, for a matched mirror shot; the caption is not */
+  flip?: boolean;
   moon?: boolean;      // (a moonlit shot: each figure cooled a little and given a pale rim on the moon's side, the cloud session's point 8)      // (faces drawn in over(): the eyes in the dark, the parchment, the book)
 };
 
@@ -86,7 +88,7 @@ export const ShotView: React.FC<{ shot: Shot; spec: ShotSpec; t: number; words: 
   const band = (y: number) => [140, y, 940, y + 130], hit = (b: number[], z: number[]) => b[0] < z[2] && b[2] > z[0] && b[1] < z[3] && b[3] > z[1];
   const capY = shot.capForce ?? [shot.capY ?? 1460, 1600, 1720, 1460, 1320, 1180, 380, 260].find((y) => zones.every((z) => !hit(band(y), z))) ?? (shot.capY ?? 1460);
   return <AbsoluteFill style={{ background: "#070a14", overflow: "hidden" }}>
-    <AbsoluteFill style={{ transform: `translate(${dx + (shot.shake?.(t)[0] ?? 0)}px, ${dy + (shot.shake?.(t)[1] ?? 0)}px) scale(${sc})`, transformOrigin: "50% 60%" }}>
+    <AbsoluteFill style={{ transform: `translate(${dx + (shot.shake?.(t)[0] ?? 0)}px, ${dy + (shot.shake?.(t)[1] ?? 0)}px) scale(${sc})${shot.flip ? " scaleX(-1)" : ""}`, transformOrigin: "50% 60%" }}>
       {shot.black ? null : plateMix(spec, t).map(([n, op]) => <Img key={n} src={staticFile(`itr/${spec.plate ?? spec.id}/${String(n).padStart(4, "0")}.jpg`)} style={{ position: "absolute", width: W, height: H, opacity: op, filter: `blur(${shot.blur ?? 2.5}px) brightness(${shot.bright ?? 1})` }} />)}
       {shot.tint ? <AbsoluteFill style={{ background: shot.tint }} /> : null}
       <AbsoluteFill><canvas width={W} height={H} ref={(cv) => { if (!cv) return; const g = cv.getContext("2d")!; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);

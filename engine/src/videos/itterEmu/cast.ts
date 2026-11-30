@@ -101,7 +101,7 @@ export const whiteFlag = (p: Pen, h: P2, a: number, L: number, wave: number) => 
 export const board = (g: CanvasRenderingContext2D, c: P2, w: number, lines: string[], tilt = 0) => { const p = new Pen(g), h = w * (0.22 + 0.2 * lines.length);
   g.save(); g.translate(c[0], c[1]); g.rotate((tilt * Math.PI) / 180); p.poly([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], "#efe6cc", Math.max(3, w * 0.012));
   g.fillStyle = "#3a2a1e"; g.textAlign = "center"; g.textBaseline = "middle";
-  lines.forEach((t, i) => { g.font = `bold ${Math.round(w * (i ? 0.13 : 0.15))}px Georgia, serif`; g.fillText(t, 0, -h / 2 + w * 0.17 + i * w * 0.2); }); g.restore(); };
+  lines.forEach((t, i) => { g.font = `bold ${Math.round(Math.min(w * (i ? 0.13 : 0.15), (w * 1.55) / Math.max(1, t.length)))}px Georgia, serif`; g.fillText(t, 0, -h / 2 + w * 0.17 + i * w * 0.2, w * 0.9); }); g.restore(); };      /* (the lettering always fits inside its board) */
 /** an ammunition box (picture px) at c, w wide; lid 0-1 open */
 export const ammoBox = (p: Pen, c: P2, w: number, lid: number) => { const h = w * 0.45; p.poly([[c[0] - w / 2, c[1]], [c[0] + w / 2, c[1]], [c[0] + w / 2, c[1] - h], [c[0] - w / 2, c[1] - h]], OLIVE_D, Math.max(2, w * 0.03));
   for (let i = 0; i < 3; i++) p.poly([[c[0] - w * 0.3 + i * w * 0.22, c[1] - h * 0.95], [c[0] - w * 0.2 + i * w * 0.22, c[1] - h * 0.95], [c[0] - w * 0.2 + i * w * 0.22, c[1] - h * 1.1], [c[0] - w * 0.3 + i * w * 0.22, c[1] - h * 1.1]], "#b89a4a", Math.max(1.5, w * 0.02));
@@ -111,7 +111,9 @@ export const clip = (p: Pen, h: P2, s = 1) => rot(p, h, -10, s, () => { p.poly([
 /** a tennis racket held at h (design units), its head up at angle a */
 export const racket = (p: Pen, h: P2, a: number, s = 1) => rot(p, h, a, s, () => { p.stroke([[0, 0], [0, -46]], 5, "#c8a070"); p.ell(0, -72, 20, 28, null, 5); for (let i = -2; i <= 2; i++) { p.stroke([[i * 7, -98], [i * 7, -46]], 1.2, "#9a9a90"); p.stroke([[-18, -72 + i * 9], [18, -72 + i * 9]], 1.2, "#9a9a90"); } });
 /** the guard's field cap lying on the ground (picture px), w wide */
-export const lyingCap = (p: Pen, c: P2, w: number, col = "#5e6256") => { p.ell(c[0], c[1], w * 0.5, w * 0.17, col, Math.max(2, w * 0.03)); p.poly([[c[0] + w * 0.15, c[1]], [c[0] + w * 0.55, c[1] + w * 0.05], [c[0] + w * 0.5, c[1] + w * 0.12], [c[0] + w * 0.1, c[1] + w * 0.1]], "#3a3c38", Math.max(2, w * 0.03)); };
+export const lyingCap = (p: Pen, c: P2, w: number, col = "#5e6256") => { const lw = Math.max(2, w * 0.03); p.g.save(); p.g.globalAlpha = 0.35; p.ell(c[0] + w * 0.06, c[1] + w * 0.08, w * 0.56, w * 0.16, "#000", 0); p.g.restore();      /* (a cap lying on its side: its shadow, the band, the soft crown above it, the peak) */
+  p.ell(c[0], c[1], w * 0.5, w * 0.17, mixc(col, "#000000", 0.25), lw); p.poly([[c[0] - w * 0.46, c[1] - w * 0.02], [c[0] - w * 0.4, c[1] - w * 0.3], [c[0] + w * 0.38, c[1] - w * 0.34], [c[0] + w * 0.48, c[1] - w * 0.04]], col, lw);
+  p.poly([[c[0] + w * 0.3, c[1] + w * 0.02], [c[0] + w * 0.66, c[1] + w * 0.1], [c[0] + w * 0.6, c[1] + w * 0.18], [c[0] + w * 0.24, c[1] + w * 0.12]], "#2a2c28", lw); };
 /** keys hanging from a lock at c (picture px), swinging by a (deg) */
 export const keys = (p: Pen, c: P2, s: number, a: number) => { p.poly([[c[0] - s * 0.4, c[1] - s * 0.5], [c[0] + s * 0.4, c[1] - s * 0.5], [c[0] + s * 0.4, c[1] + s * 0.3], [c[0] - s * 0.4, c[1] + s * 0.3]], "#4a4a4e", Math.max(2, s * 0.06));
   rot(p, [c[0], c[1] + s * 0.1], a, 1, () => { p.ell(0, s * 0.55, s * 0.3, s * 0.3, null, Math.max(2, s * 0.06), 0, 360, 0); for (const k of [-0.25, 0.2]) p.poly([[s * k - s * 0.05, s * 0.8], [s * k + s * 0.05, s * 0.8], [s * k + s * 0.05, s * 1.5], [s * k - s * 0.05, s * 1.5]], "#b8a060", Math.max(1.5, s * 0.04)); }); };

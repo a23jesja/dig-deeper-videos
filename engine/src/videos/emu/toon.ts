@@ -561,7 +561,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       const [kx, ky] = R([[cx, crown - 2 * u]])[0]; p.ell(kx, ky, 0.07 * W, 0.04 * HH, shade(col, 0.9), 2 * u);
     }
   } else if (o.hat === "helmet") {      // (Short 4, opt-in: the US M1 steel helmet: a dome a little wider than the skull, low over the brows, a flat rim; olive drab)
-    const col = o.cap ?? "#5a6440", cut = crown + 0.3 * HH;      // (a deep round dome down over the ears, a narrow rolled rim: the M1, not the flat-brimmed British helmet)
+    const col = o.cap ?? "#5a6440", cut = crown + 0.235 * HH;      // (the rim above the brows, so no brow is ever drawn on the dome; a deep round dome down over the ears, a narrow rolled rim: the M1, not the flat-brimmed British helmet)
     const dome = R(Array.from({ length: 21 }, (_, i): P2 => { const t = Math.PI * (1 + i / 20); return [cx + H.a * 1.1 * Math.cos(t), cut + (cut - crown + 12 * u) * Math.sin(t)]; }));
     p.shadedFill(dome, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(dome, null, ow);
     const rim = R(Array.from({ length: 13 }, (_, i): P2 => { const t = Math.PI * (i / 12); return [cx - H.a * 1.13 * Math.cos(t), cut - 0.01 * HH + 0.02 * HH * Math.sin(t)]; }));

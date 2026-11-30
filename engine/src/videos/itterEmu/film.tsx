@@ -143,7 +143,9 @@ const glassOver = (g: CanvasRenderingContext2D, id: string) => { const p = new P
 const slopeAt = (id: string, q: V3) => { const a = P(id, [q[0] - 1.5, q[1], mz(q[0] - 1.5, q[1])]), b = P(id, [q[0] + 1.5, q[1], mz(q[0] + 1.5, q[1])]); return Math.atan2(b[1] - a[1], b[0] - a[0]); };
 /** the world x (on the tank's line) where a figure stands so that it shows in the picture right in the hatch's opening: the opening's middle is
  *  0.225 m behind the turret's centre (sherman() draws the lid from -0.6 to +0.15 m), on the tank's facing side f */
-const inHatch = (id: string, q: V3, f: 1 | -1): [number, number] => { const c = P(id, q), s = pxm(id, q), target = c[0] + f * s * -0.225; let best = q[0], bd = 1e9;
+/** the hatch opening's picture point for a tank at q facing f, tilted (when tilt) to the slope as shermanAt draws it */
+const hatchPic = (id: string, q: V3, f: 1 | -1, tilt = false): P2 => { const c = P(id, q), s = pxm(id, q), a0 = tilt ? slopeAt(id, q) : 0, a = Math.abs(a0) > Math.PI / 2 ? a0 - Math.sign(a0) * Math.PI : a0, lx = f * -0.225 * s, ly = -2.95 * s; return [c[0] + lx * Math.cos(a) - ly * Math.sin(a), c[1] + lx * Math.sin(a) + ly * Math.cos(a)]; };
+const inHatch = (id: string, q: V3, f: 1 | -1, tilt = false): [number, number] => { const target = hatchPic(id, q, f, tilt)[0]; let best = q[0], bd = 1e9;
   for (let d = -2; d <= 2; d += 0.01) { const e = Math.abs(P(id, [q[0] + d, q[1], q[2]])[0] - target); if (e < bd) { bd = e; best = q[0] + d; } } return [best, q[1]]; };
 const shermanAt = (g: CanvasRenderingContext2D, id: string, q: V3, f: 1 | -1, o: Parameters<typeof sherman>[4] = {}, tilt = false) => { const c = P(id, q), s = pxm(id, q), a = tilt ? slopeAt(id, q) : 0, ang = Math.abs(a) > Math.PI / 2 ? a - Math.sign(a) * Math.PI : a; g.save(); g.translate(c[0], c[1]); g.rotate(ang); sherman(new Pen(g), [0, 0], s, f, o); g.restore(); return { c, s }; };      /* (on a slope the tank sits along the road, its tracks on the ground) */
 
@@ -193,8 +195,8 @@ const TK9 = (t: number): V3 => { const x = 476 + 5.0 * soft(t / 1.0); return [x,
 const S9: Shot = { id: "s9", blur: 1.2, focus: 16, drift: [1.0, 1.04, 0, 0], capY: 260, tint: "rgba(70,40,110,0.3)",
   under: (g, t) => { const q = TK9(t); shermanAt(g, "s9", q, P("s9", [q[0] + 1, q[1], q[2]])[0] > P("s9", q)[0] ? 1 : -1, { hatch: soft((t - 1.05) / 0.2), wheels: soft(t / 1.0) * 9, jolt: t > 1.0 && t < 1.1 ? 4 : 0 }, true); },
   actors: [fig(LEE, 0, 0, 0, (t) => { const b = stand({ facing: 1 }); return stand({ facing: 1, expr: "neutral", look: 1, reachL: arcAt(LEE, b, 0, 100, 0.9), reachR: arcAt(LEE, b, 1, 80, 0.9) }); }, 41,
-    { at: (t) => { const q = TK9(t); return inHatch("s9", q, P("s9", [q[0] + 1, q[1], q[2]])[0] > P("s9", q)[0] ? 1 : -1); }, lift: (t) => { const q = TK9(t); return q[2] + 2.95 * 0.95 - 1.6 + 1.45 * soft((t - 1.25) / 0.6); },
-      clip: (t) => { const q = TK9(t), c = P("s9", q), s = pxm("s9", q), hy = c[1] - s * 2.95; return [[-500, -500], [1580, -500], [1580, hy], [-500, hy]]; } })] };
+    { at: (t) => { const q = TK9(t); return inHatch("s9", q, P("s9", [q[0] + 1, q[1], q[2]])[0] > P("s9", q)[0] ? 1 : -1, true); }, lift: (t) => { const q = TK9(t); return q[2] + 2.95 * 0.95 - 2.0 + 1.85 * soft((t - 1.25) / 0.65); },      /* (all of him below the rim until the lid is open) */
+      clip: (t) => { const q = TK9(t), hy = hatchPic("s9", q, P("s9", [q[0] + 1, q[1], q[2]])[0] > P("s9", q)[0] ? 1 : -1, true)[1] - 3; return [[-500, -500], [1580, -500], [1580, hy], [-500, hy]]; } })] };      /* (hidden below the tilted hatch's rim until he climbs out) */
 
 // ---- s10 (21.0-22.4, "...That's it?"): the elder at the hall window at dusk, peering over his glasses at the single tank, brows up ----
 const S10: Shot = { id: "s10", blur: 1.0, focus: 3, drift: [1.0, 1.05, 0, 0], capY: 260, tint: "rgba(70,40,110,0.28)",
@@ -224,7 +226,7 @@ const S13: Shot = { id: "s13", blur: 1.4, focus: 40, drift: [1.0, 1.05, 0, 0], c
 const TK14: V3 = [482.6, -0.3, mz(482.6, -0.3) + 0.05];
 const S14: Shot = { id: "s14", blur: 1.2, focus: 10, drift: [1.0, 1.04, 0, 0], capY: 260, shake: (t) => (t > 0.25 && t < 0.45 ? [9 * Math.sin(t * 80), 6 * Math.cos(t * 70)] : [0, 0]),
   under: (g, t) => { const { c, s } = shermanAt(g, "s14", TK14, 1, { hatch: soft((t - 0.35) / 0.12), jolt: t > 0.25 && t < 0.4 ? 10 : 0, burnt: soft((t - 0.4) / 1.4), recoil: t > 0.25 && t < 0.35 ? 1 : 0 }); const p = new Pen(g);
-    flash(p, [c[0] - s * 0.5, c[1] - s * 1.5], s * 1.1, (t - 0.25) / 0.15, 0); const hp = hatchAt(c, s, 1); fire(p, [hp[0] + s * 0.3, hp[1]], s * 0.7, t - 0.42); },
+    tracer(p, [-60, c[1] - s * 2.2], [c[0] - s * 0.5, c[1] - s * 1.5], (t - 0.13) / 0.12, 0.45, 7); flash(p, [c[0] - s * 0.5, c[1] - s * 1.5], s * 1.1, (t - 0.25) / 0.15, 0);      /* (the 88's round streaks in from the left before it strikes) */ const hp = hatchAt(c, s, 1); fire(p, [hp[0] + s * 0.3, hp[1]], s * 0.7, t - 0.42); },
   actors: [fig(CREW, 0, 0, 0, (t) => { const b = stand({ facing: -1 }); return stand({ facing: -1, expr: "startled", look: -1, reachL: arcAt(CREW, b, 0, 200, 0.9), reachR: arcAt(CREW, b, 1, -30, 0.9) }); }, 77,
     { at: () => inHatch("s14", TK14, 1), lift: (t) => TK14[2] + 2.8 - 1.6 + 1.5 * soft((t - 0.75) / 0.6), clip: () => { const c = P("s14", TK14), s = pxm("s14", TK14), hy = c[1] - s * 2.95; return [[-500, -500], [1580, -500], [1580, hy], [-500, hy]]; } })] };
 
@@ -263,9 +265,11 @@ const S20: Shot = { id: "s20", blur: 1.3, focus: 40, drift: [1.0, 1.05, 0, 0], c
 
 // ---- s22 (46.6-49.5, "Two days later, Germany surrendered."): the gatehouse: the calendar's page torn off to show 7 MAI; through the arch, the
 //      burnt-out Sherman still smoking ----
+const WOOD_P = "#6a4a2c";
 const S22: Shot = { id: "s22", blur: 1.1, focus: 4, drift: [1.0, 1.04, 0, 0], capY: 260, actors: [],
   over: (g, t) => { const p = new Pen(g), tq: V3 = [476, 0.6, mz(476, 0.6)]; const { c, s } = shermanAt(g, "s22", tq, 1, { burnt: 1, hatch: 1 }); fire(p, [c[0] - s * 0.1, c[1] - s * 3.0], s * 0.5, 3 + t);
-    const sp = spot("s22", 4.6, -1.12), b = P("s22", [sp[0], sp[1], Z0 + 1.85]), w = pxm("s22", [sp[0], sp[1], Z0 + 1.85]) * 0.5, u = clamp((t - 0.8) / 1.2); board(g, b, w, ["7", "MAI"]); if (u < 1) { const e = u * u; g.save(); g.translate(b[0] + u * w * 1.2, b[1] + e * 2400); g.rotate(u * 2.2); board(g, [0, 0], w, ["6", "MAI"]); g.restore(); } } };      /* (the torn page falls on out of the bottom of the picture) */
+    const sp = spot("s22", 3.4, -0.62), foot = P("s22", [sp[0], sp[1], Z0]), top = P("s22", [sp[0], sp[1], Z0 + 2.4]), pw = pxm("s22", [sp[0], sp[1], Z0 + 1]) * 0.11; p.poly([[foot[0] - pw, foot[1]], [foot[0] + pw, foot[1]], [top[0] + pw, top[1]], [top[0] - pw, top[1]]], WOOD_P, 4);      /* (a wooden post standing in the passage: the calendar is nailed to it, never hanging in the air) */
+    const b = P("s22", [sp[0], sp[1], Z0 + 1.75]), w = pxm("s22", [sp[0], sp[1], Z0 + 1.75]) * 0.5, u = clamp((t - 0.8) / 1.2); board(g, b, w, ["7", "MAI"]); if (u < 1) { const e = u * u; g.save(); g.translate(b[0] + u * w * 1.2, b[1] + e * 2400); g.rotate(u * 2.2); board(g, [0, 0], w, ["6", "MAI"]); g.restore(); } } };      /* (the torn page falls on out of the bottom of the picture) */
 
 // ---- s23 (49.5-52.6, "Americans and Germans, on the same wall."): the two side by side in their embrasure, cheering: each fires a pistol upward in
 //      one hand with a bang and a puff (Roberts c3 exactly), laughing; the loop cuts to frame 1 ----

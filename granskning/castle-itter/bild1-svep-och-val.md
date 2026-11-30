@@ -39,3 +39,30 @@
 - The chips: solid stone colours.
 - The dust: a soft edge.
 - The German: visibly older, with grey at the temples and lines under the eyes.
+
+## Build 4, choice A (8bee86c): the fourth sweep (30 Nov, late)
+
+**1a and 1b: NOT CLEAN.**
+- The pistol is foreshortened toward us, and at phone size it reads as a camera held at the chest.
+- The flash covers the chest and reads as a hit on the body.
+- The strikes fell outside the frame. The merlons' front faces lie nearer than the picture's edge.
+
+**2: NOT CLEAN.**
+- Seen from inside the castle, the men face the camera, with their backs to the parapet and the enemy, and they fire along the wall.
+- A tracer strikes the inside face of a merlon.
+- No flashes show in the treeline, and the shot is stiff for 2.5 s.
+
+**The cause, now clear.** The rig's precedent for firing (Roberts c3) is pistols fired upward in celebration, not aimed at an enemy. Aiming at someone off picture needs a profile or a back view, and the toon has neither. Its arm cannot point at the camera. So every staging of "two men aiming and firing at the SS" fails one way or another:
+- toward the camera, the gun reads as a box;
+- to the side, the men are too wide for 9:16, or it reads as firing along the wall;
+- upward, it reads as cheering.
+
+## A new choice (I recommend B)
+
+- **A. Another round on aiming.** The outcome is uncertain, as the four rounds show.
+- **B. Pinned down together.** Show firing only where it reads, and stage the hook as a reaction, which the rig does well (Blackbeard s11, s17; Roberts c10).
+  - **1a and 1b:** Lee, then the German, each behind the parapet, shouting. A hit sparks on the merlon beside him, then chips. His head jerks aside, his brows shoot up, and he shouts.
+  - **Shot 2:** both men side by side, crouched below the parapet's top. Flashes and tracers fly over their heads from the treeline, and they glance at each other.
+  - The men fire only in wide shots, as flashes along the battlements seen from the meadow (s2, s12, s13).
+  - **Shot 23:** pistols upward, as in c3, now as a cheer when the relief arrives. The narration's last line, "Americans and Germans, on the same wall," fits a cheer.
+- **C. A different first frame,** for example the Sherman's gun or the white flag in Kufstein. "Side by side" would then be lost on line 1.

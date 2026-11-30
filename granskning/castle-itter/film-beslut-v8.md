@@ -72,3 +72,54 @@ v8 is a different film from v7:
 With s11 fixed, I would send it to Jesper as the best this round can do.
 
 I cannot judge sound. Nothing is published without Jesper's own yes.
+
+---
+
+# v8b (1bfb730), decision (30 Nov, about 14:35)
+
+**Not to Jesper yet. One blocking fault remains in s11. Make v8c as a splice of s11 only.**
+
+## What was checked
+
+- **Commit and files:** 1bfb730 is on origin/main, and the key scan found 0 hits. The md5s match: `78d570a7…` and `172ce4e9…`.
+- **framemd5 against v8 (my own):** only frames 111-206 (s3) and 672-746 (s11) differ. Everything else is identical.
+- **Stillness:** 6 of 52 s.
+- **s3:** the dark-grey pennant is right. A fresh agent checked every frame around the pole and the sentries: CLEAN.
+- **s11:** the rifles and the flashes at the muzzle are right now. A fresh agent checked every frame and found the fault below. I have seen it at full size.
+
+## Blocking: the tracer does not continue the barrel's line
+
+A straight path in 3D is also a straight line on screen. A round leaving the muzzle must therefore go on along the barrel's screen line.
+
+In v8b, each barrel is drawn sideways, but the tracer leaves at a steep angle to it:
+
+| Frames | Rifleman | How far off the barrel line |
+|---|---|---|
+| 701-703 | left | about 110°: down and back under his own rifle |
+| 684-686 | middle | about 75-80° (straight down) |
+| 716-718 | right | about 75-80° (straight down) |
+| 734-736 | | about 40° |
+
+This is the same class as s20 in v8, where rounds flew back over their own guns.
+
+## The fix (v8c, s11 only)
+
+**Aim each rifle at its own hit point.** The barrel is angled down toward the spot on the sill it hits. The tracer runs along that line, from the muzzle to the hit. Any angle the rig allows at chest height is fine. The hit point may move to fit the aim.
+
+**Keep everything else as in v8b:**
+- the rise, then the flash at the muzzle, the tracer and the hit;
+- the hiding behind the rocks;
+- the order of the shots.
+
+## Not blocking
+
+- **The small flashes in the treeline** (about 683, 696, 731, 741) read as distant fire from men hidden in the dark trees. They may stay.
+- **Soft notes for Jesper:**
+  - The right rifleman's hands do not show; the rifle sits under his chin.
+  - The dust after each hit is a flat, hard-edged beige ellipse.
+
+## For the v8c note
+
+- framemd5 against v8b: only s11 differs.
+- One fresh sweep of s11 at every frame that checks the barrel line against the tracer line at each shot.
+- The phone copy as `castle-itter-emu-v8c-telefon.mp4`, with its md5.

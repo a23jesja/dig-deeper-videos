@@ -46,10 +46,10 @@ CUES = [("munch", 0.0, 0.9, -0.2), ("munch", 0.62, 0.6, -0.2), ("munch", 1.25, 0
         ("scratch", 44.75, 0.5, -0.1), ("scratch", 45.1, 0.5, -0.1), ("tap", 45.8, 0.5, 0.2),                                    # s25 the quill, the token taken
         ("rope", 46.72, 0.4, 0.3),                                                                                                # s26 the halyard
         ("tap", 48.0, 0.35, 0.1), ("tap", 48.35, 0.3, 0.05), ("tap", 48.65, 0.25, 0.0),                                           # s27 the potato rolling to a stop
-        ("munch", 49.45, 0.7, -0.2), ("munch", 50.07, 0.6, -0.2), ("munch", 50.62, 0.6, -0.2), ("munch", 50.86, 0.5, -0.2)]      # (chewing right to the last frame: the loop has no quiet gap)                                    # s28 the pig chewing again (the loop)
+        ("munch", 49.45, 0.7, -0.2), ("munch", 50.07, 0.6, -0.2), ("munch", 50.62, 0.8, -0.2), ("munch", 50.84, 0.9, -0.2)]      # (chewing right to the last frame: the loop has no quiet gap)                                    # s28 the pig chewing again (the loop)
 BEDS = [("birds", 0.0, 2.25, 0.35), ("sea", 0.0, 2.25, 0.3), ("birds", 4.9, 13.2, 0.4), ("flap", 13.9, 15.6, 0.5), ("birds", 15.6, 21.75, 0.3),
         ("sea", 21.75, 23.3, 0.6), ("rumble", 21.75, 23.3, 0.35), ("sea", 24.75, 26.6, 0.6), ("rumble", 28.7, 29.6, 0.45), ("sea", 33.4, 34.6, 0.6),
-        ("wind", 38.3, 39.9, 0.6), ("birds", 39.9, 41.5, 0.4), ("flap", 46.6, 47.95, 0.45), ("lap", 46.6, 47.95, 0.5), ("birds", 47.95, 51.0, 0.35), ("sea", 49.4, 51.0, 0.45)]      # (s28 has frame 1's beds, so the loop's seam carries the same sea and birds)
+        ("wind", 38.3, 39.9, 0.6), ("birds", 39.9, 41.5, 0.4), ("flap", 46.6, 47.95, 0.45), ("lap", 46.6, 47.95, 0.5), ("birds", 47.95, 51.8, 0.8), ("sea", 49.4, 51.8, 1.3)]      # (the beds run on past the end, so they do not fade inside the last second: no dip at the loop)      # (s28 has frame 1's beds, so the loop's seam carries the same sea and birds)
 
 def main():
     N = ns(DUR + 0.3); buses = {k: np.zeros(N) for k in ("narrator", "farmer", "young")}; placed = []

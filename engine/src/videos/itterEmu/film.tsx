@@ -296,16 +296,19 @@ const rockHull = (id: string, k: number): P2[] => { const cv = COVERS[k], [x, y]
   return hull(pts); };      /* (set.py: a UV sphere of 32 x 16 at the ground + 0.25 m, scaled; its outline in the picture) */
 const riseK = (t: number, ups: Up[]) => ups.reduce((m, u) => Math.max(m, soft((t - u.up) / 0.22) * (1 - soft((t - u.down) / 0.25))), 0);
 const S11_UPS: Up[][] = [[{ up: 0.55, fire: 0.95, down: 1.2 }], [{ up: 0.0, fire: 0.38, down: 0.62 }, { up: 1.7, fire: 2.05, down: 2.3 }], [{ up: 1.05, fire: 1.45, down: 1.7 }]];
-const S11_HITY = [[-6.4], [-6.12, -6.3], [-6.2]];
+const S11_HITY = [[-6.42], [-6.36, -6.46], [-6.16]], S11_SIDE = [-1, -1, 1];      /* (v8b: each man aims away from his neighbours' rocks, and his rounds strike the sill on that side) */
 const ssAt = (k: number) => fromCam("s11", COVERS[k].at, COVERS[k].r[0] + 0.15);      /* (v8b: close behind his rock, so its curve hides him below the chest) */
 const ssLift = (k: number, t: number) => { const xy = ssAt(k); return mz(xy[0], xy[1]) - 1.15 + 0.95 * riseK(t, S11_UPS[k]); };
-const ssRifle = (k: number, o: Outfit, seed: number): Actor => ({ o, h: MANH, seed, sharp: true, at: () => ssAt(k), lift: (t) => ssLift(k, t), clip: () => [...FRAME, NANP, ...rockHull("s11", k)],
+/** every rock nearer the camera than rifleman k hides him and his rifle (his own and, where his rifle reaches across, a neighbour's) */
+const nearRocks = (k: number): P2[] => { const xy = ssAt(k), dm = proj("s11", [xy[0], xy[1], mz(xy[0], xy[1])])[2], out: P2[] = [...FRAME, NANP];
+  COVERS.forEach((cv, j) => { if (j === k || proj("s11", [cv.at[0], cv.at[1], mz(cv.at[0], cv.at[1])])[2] < dm) out.push(...rockHull("s11", j), NANP); }); return out; };
+const ssRifle = (k: number, o: Outfit, seed: number): Actor => ({ o, h: MANH, seed, sharp: true, at: () => ssAt(k), lift: (t) => ssLift(k, t), clip: () => nearRocks(k),
   f: (t) => { const firing = S11_UPS[k].some((u) => t > u.fire - 0.05 && t < u.fire + 0.25), r = rifle11(k, t); return stand({ facing: 0, expr: firing ? "shout" : "stern", look: 0, headTilt: firing ? -4 : 1.5 * Math.sin(t * 3 + seed), [r.front ? "reachR" : "reachL"]: r.Fo, [r.front ? "reachL" : "reachR"]: r.G } as Partial<FrontOpts>); },
   hold: (p, h, t) => { const r = rifle11(k, t); p.stroke([r.B, r.M], 64, "#c8d2e8"); p.stroke([r.B, r.M], 40, "#1c1a18"); p.stroke([r.B, [r.B[0] + (r.G[0] - r.B[0]) * 0.9, r.B[1] + (r.G[1] - r.B[1]) * 0.9]], 52, "#5a3c26"); p.ell(r.M[0], r.M[1], 22, 22, "#0a0a0a", 6); p.dot(h[0][0], h[0][1], dotR()); p.dot(h[1][0], h[1][1], dotR()); } });      /* (v8b: a thick rifle with a pale moonlit rim, its muzzle a dark ring; read on a phone at night) */      /* (the stock, the barrel; the hands drawn over it) */
 const OUT11 = [SS2, SS, SS3];
 /** the rifleman's aim: toward the strike of his current (or next) shot on the parapet; the rifle along that line from his chest, both hands on it */
 const rifle11 = (k: number, t: number) => { const ups = S11_UPS[k], i = Math.max(0, ups.findIndex((u) => t < u.down + 0.3)), u = ups[i < 0 ? ups.length - 1 : i], hit = P("s11", [484.62, S11_HITY[k][ups.indexOf(u)], PAR_TOP + 0.02]), xy = ssAt(k), F = frameOf("s11", xy[0], xy[1], MANH, ssLift(k, t));
-  const o = OUT11[k], base = stand({ facing: 0 }); handsOf(o, base); const S0 = LAST_ARMS[0][0], S1 = LAST_ARMS[1][0], L = LAST_REST[0], C: P2 = [(S0[0] + S1[0]) / 2, (S0[1] + S1[1]) / 2 + 0.1 * L], hd = toDes(F, hit), sx = hd[0] - C[0] >= 0 ? 1 : -1, d: P2 = [sx * 0.985, 0.17];      /* (v8b: out to the side of the strike, a little down: the muzzle at his shoulder's height, well above the rock) */
+  const o = OUT11[k], base = stand({ facing: 0 }); handsOf(o, base); const S0 = LAST_ARMS[0][0], S1 = LAST_ARMS[1][0], L = LAST_REST[0], C: P2 = [(S0[0] + S1[0]) / 2, (S0[1] + S1[1]) / 2 + 0.1 * L], hd = toDes(F, hit), sx = S11_SIDE[k], d: P2 = [sx * 0.985, 0.17];      /* (v8b: out to the side of the strike, a little down: the muzzle at his shoulder's height, well above the rock) */
   const G: P2 = [C[0] + d[0] * 0.1 * L, C[1] + d[1] * 0.1 * L], Fo: P2 = [C[0] + d[0] * 0.75 * L, C[1] + d[1] * 0.75 * L], B: P2 = [C[0] - d[0] * 0.35 * L, C[1] - d[1] * 0.35 * L], M: P2 = [C[0] + d[0] * 1.6 * L, C[1] + d[1] * 1.6 * L], front = d[0] > 0 ? 1 : 0;
   return { G, Fo, B, M, front, Mpic: toPic(F, M), hit }; };
 const muzzleOf = (k: number, t: number): P2 => rifle11(k, t).Mpic;

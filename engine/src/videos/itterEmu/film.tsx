@@ -6,7 +6,7 @@ import React from "react";
 import { Audio, staticFile } from "remotion";
 import { Pen, bodyFront, LAST_HANDS, LAST_ARMS, LAST_REST, LAST_HEAD, mix, INK, type FrontOpts, type Outfit } from "../emu/toon";
 import { ShotView, SPECS, proj, clamp, ease, lerp, useT, armlog, type Shot, type Actor, type P2, type V3 } from "./engine";
-import { LEE, GERMAN } from "./looks";
+import { LEE, GERMAN, BERET } from "./looks";
 import { WORDS, rifle, pistol, flash, puff, chips, spark, tracer } from "./cast";
 
 const L0 = 2.3;
@@ -73,34 +73,57 @@ const arcAt = (o: Outfit, f: FrontOpts, i: number, a: number, r: number): P2 => 
 const pistolFront = (p: Pen, h: P2, s = 2.4, side = 1): P2 => { const g = p.g; g.save(); g.translate(h[0], h[1]); g.scale(s * side, s);      /* (a pistol aimed at us: the grip down into the hand, the slide foreshortened toward us, wider at the muzzle end, a front sight on top, the bore a dark hole) */
   p.poly([[-5, 4], [6, 4], [9, 20], [-3, 22]], "#3a2a20", 2.2); p.poly([[-7, 2], [7, 2], [13, -18], [-11, -18]], "#3a3c40", 2.4); p.poly([[-12, -18], [14, -18], [14, -30], [-12, -30]], "#2e3034", 2.4);
   p.poly([[0, -30], [3, -30], [2.4, -34], [0.6, -34]], "#2e3034", 1.4); p.ell(1, -24, 5.5, 4.8, "#050506", 1.6); g.restore(); return [h[0] + side * s, h[1] - 24 * s]; };
-const facingGun = (id: string, o: Outfit, y: number, arm: 0 | 1, shots: number[], seed: number, older = false): Actor => { const side = arm ? 1 : -1;
-  const pose = (t: number) => { const kk = kickAt(t, shots), base = stand({ facing: 0 }); handsOf(o, base); const S = LAST_ARMS[arm][0], L = LAST_REST[arm];
-    return stand({ facing: 0, expr: "shout", look: 0, headTilt: side * 2 - kk * 5 * side, [arm ? "reachR" : "reachL"]: [S[0] - side * 0.14 * L, S[1] + 0.42 * L - kk * 16], [arm ? "reachL" : "reachR"]: arcAt(o, base, 1 - arm, 90 - side * 6, 0.88) } as Partial<FrontOpts>); };
-  return { o, h: MANH, seed, sharp: true, lift: () => WT, clip: () => stoneClip(id), at: () => [485.55, y], f: pose, talk: (t) => 0.6 + 0.35 * Math.abs(Math.sin(t * 9 + seed)),
-    hold: (p, h, t) => { if (older) { const hd = LAST_HEAD; for (const sd of [-1, 1]) for (let q = 0; q < 3; q++) p.stroke([[hd.x + sd * hd.a * (0.9 - 0.03 * q), hd.y - hd.b * (0.2 - 0.07 * q)], [hd.x + sd * hd.a * (0.97 - 0.03 * q), hd.y - hd.b * (0.08 - 0.07 * q)]], 3.2, "#cfcdc6"); }      /* (grey strands at the temples, under the cap's edge) */
-      const m = pistolFront(p, h[arm], 2.4, side); p.dot(h[arm][0], h[arm][1] + 6, dotR());
-      for (const s of shots) { flash(p, m, 72, (t - s) / 0.12, -90); puff(p, [m[0] + side * 70, m[1] - 30], 50, (t - s - 0.06) / 0.75, "#e6e6e6"); } } }; };
-const strikes = (id: string, y: number, list: { t: number; dy: number; z: number }[]) => (g: CanvasRenderingContext2D, t: number) => { const p = new Pen(g);
-  list.forEach((h, k) => { const c = P(id, [484.58, y + h.dy, h.z]), s = 95; spark(p, c, s, (t - h.t) / 0.1); chips(p, c, s, (t - h.t - 0.05) / 0.55, 7 * k + 5, h.dy > 0 ? -1 : 1); }); };
-const S1A: Shot = { id: "s1a", blur: 1.0, focus: 4, drift: [1.0, 1.03, 0, 0], capY: 260, actors: [facingGun("s1a", LEE, -8.3, 1, [0.0, 0.42], 41)], over: strikes("s1a", -8.3, [{ t: 0.2, dy: -0.75, z: 16.45 }, { t: 0.55, dy: 0.75, z: 16.3 }]) };
-const S1B: Shot = { id: "s1b", blur: 1.0, focus: 4, drift: [1.03, 1.05, 0, 0], capY: 260, actors: [facingGun("s1b", GERMAN, -10.3, 0, [0.02], 43, true)], over: strikes("s1b", -10.3, [{ t: 0.15, dy: 0.75, z: 16.4 }]) };
-
-// ---- s2 (1.13-3.7, "side by side, against the SS."): the wall walk from its north end, looking along it: Lee and the German side by side at
-//      their embrasures, each turned toward the parapet (west, picture right) and firing a pistol out over the sill, the arm out at 0.9 L
-//      (Blackbeard s1, s20); the attackers only as flashes along the dark treeline beyond, and tracers ----
-const sideGun = (id: string, o: Outfit, y: number, shots: number[], seed: number): Actor => ({ o, h: MANH, seed, sharp: true, lift: () => WT, at: () => [485.7, y],
-  f: (t) => { const kk = kickAt(t, shots), base = stand({ facing: 1 }); return stand({ facing: 1, expr: "shout", look: 1, headTilt: 2 - 4 * kk, reachR: arcAt(o, base, 1, -6 - 10 * kk, 0.92), reachL: arcAt(o, base, 0, 100, 0.88) }); },
-  talk: (t) => 0.55 + 0.35 * Math.abs(Math.sin(t * 8 + seed)),
-  hold: (p, h, t) => { const kk = kickAt(t, shots), a = -6 - 10 * kk, rad = (a * Math.PI) / 180, m: P2 = [h[1][0] + Math.cos(rad) * 60, h[1][1] + Math.sin(rad) * 60]; pistol(p, h[1], a, 1.7); p.dot(h[1][0], h[1][1], dotR());
-    for (const s of shots) { flash(p, m, 50, (t - s) / 0.12, a); puff(p, [m[0] + 18, m[1] - 20], 40, (t - s - 0.05) / 0.7); } } });
-const TREE_FL = [[0.15, -20], [0.5, 6], [0.8, -34], [1.1, 18], [1.4, -8], [1.75, 30], [2.05, -26], [2.3, 0]];
-const S2: Shot = { id: "s2", blur: 1.2, focus: 6, drift: [1.0, 1.04, 0, 0], capY: 260,
-  actors: [sideGun("s2", GERMAN, -10.3, [0.1, 0.9, 1.7], 43), sideGun("s2", LEE, -8.3, [0.4, 1.25, 2.1], 41)],
-  over: (g, t) => { const p = new Pen(g); TREE_FL.forEach(([t0, yy], k) => { const c = P("s2", [374, yy, 4.0]); flash(p, c, 24, (t - t0) / 0.15, 0); const w = P("s2", [485.0, -9.3 + (k % 2) * 2, 16.5]); tracer(p, c, w, (t - t0 - 0.02) / 0.25, 0.18); }); } };
+/** an incoming round's whole chain, cause first (the reviewer's B, condition 2): a tracer streak in from the enemy's side (from just in front of
+ *  the camera) to the stone, then the spark on the stone, then the chips flying away from the face; t0 the tracer's start */
+const incoming = (p: Pen, id: string, hit: V3, from: V3, t: number, t0: number, away: 1 | -1, s = 90, seed = 3) => { const a = P(id, from), b = P(id, hit);
+  tracer(p, a, b, (t - t0) / 0.07, 0.35); spark(p, b, s, (t - t0 - 0.07) / 0.1); chips(p, b, s, (t - t0 - 0.1) / 0.55, seed, away); };
+/** the man's flinch after a strike at time th: the head jerks away from it (deg), the brows up for a moment */
+const flinch = (t: number, hits: number[]) => hits.reduce((m, h) => { const u = (t - h - 0.13) / 0.32; return u < 0 || u > 1 ? m : Math.max(m, Math.sin(Math.PI * Math.min(1, u * 1.6)) * (1 - u * 0.4)); }, 0);
+/** a man pinned down in his embrasure, seen from outside: waist-up behind the stone, shouting, both hands down behind the parapet; he jerks away
+ *  from each strike (headTilt, a lean), shock for a beat, then shouts again; look: where he looks between strikes */
+const pinned = (id: string, o: Outfit, y: number, hits: { t: number; side: 1 | -1 }[], seed: number, look = 0, older = false, lookAt?: (t: number) => number): Actor => ({ o, h: MANH, seed, sharp: true, lift: () => WT, clip: () => stoneClip(id), at: () => [485.55, y],
+  rot: (t) => hits.reduce((m, h) => m - h.side * 5 * flinch(t, [h.t]), 0),
+  f: (t) => { const fl = flinch(t, hits.map((h) => h.t)), sd = hits.reduce((m, h) => (flinch(t, [h.t]) > 0.01 ? h.side : m), 0), base = stand({ facing: 0 });
+    return stand({ facing: 0, expr: fl > 0.35 ? "shock" : "shout", look: lookAt ? lookAt(t) : look - sd * 0.6 * fl, headTilt: -sd * 16 * fl + 2 * Math.sin(t * 5 + seed), reachL: arcAt(o, base, 0, 95, 0.88), reachR: arcAt(o, base, 1, 85, 0.88) }); },
+  talk: (t) => 0.55 + 0.4 * Math.abs(Math.sin(t * 8.5 + seed)),
+  hold: (p) => { if (older) { const hd = LAST_HEAD; for (const sd of [-1, 1]) p.poly([[hd.x + sd * hd.a * 0.99, hd.y - hd.b * 0.3], [hd.x + sd * hd.a * 0.86, hd.y - hd.b * 0.3], [hd.x + sd * hd.a * 0.82, hd.y + hd.b * 0.08], [hd.x + sd * hd.a * 0.95, hd.y + hd.b * 0.08]], "#d2d0c8", 1.6); } } });      /* (grey sideburns below the cap) */      /* (grey hair at the temples below the cap, no outline) */
+// ---- s1a (0-0.79, "Americans and"): Lee alone in his embrasure, pinned down: frame 1 already shows the first strike's spark on the stone beside
+//      him and his head jerking away; a second round comes in at 0.42 s, cause first ----
+const S1A_HITS: { t: number; side: 1 | -1 }[] = [{ t: -0.08, side: 1 }, { t: 0.42, side: -1 }];
+const S1A: Shot = { id: "s1a", blur: 1.0, focus: 4, drift: [1.0, 1.03, 0, 0], capY: 260, actors: [pinned("s1a", LEE, -8.3, S1A_HITS, 41)],
+  over: (g, t) => { const p = new Pen(g); S1A_HITS.forEach((h, k) => incoming(p, "s1a", [484.75, -8.3 + h.side * 0.2, 16.02], [483.9, -8.3 + h.side * 0.5, 15.7], t, h.t, h.side, 110, 3 + 7 * k));      /* (the rounds strike the sill just in front of him) */ } };
+// ---- s1b (0.79-1.13, "Germans"): the older German in the same framing, mirrored, a round striking beside him ----
+const S1B_HITS: { t: number; side: 1 | -1 }[] = [{ t: -0.06, side: -1 }];
+const S1B: Shot = { id: "s1b", blur: 1.0, focus: 4, drift: [1.03, 1.05, 0, 0], capY: 260, actors: [pinned("s1b", GERMAN, -10.3, S1B_HITS, 43, 0, false)],
+  over: (g, t) => { const p = new Pen(g); S1B_HITS.forEach((h, k) => incoming(p, "s1b", [484.75, -10.3 + h.side * 0.2, 16.02], [483.9, -10.3 + h.side * 0.5, 15.7], t, h.t, h.side, 110, 17 + k)); } };
+// ---- s2 (1.13-3.7, "side by side, against the SS."): both men side by side in one embrasure, seen from outside, pinned down: tracers fly over
+//      their heads from the treeline, rounds strike the merlons beside them; they flinch, then look at each other and shout ----
+const S2_OVER = [0.15, 0.6, 1.05, 1.5, 1.95, 2.35], S2_HITS: { t: number; side: 1 | -1 }[] = [{ t: 0.4, side: -1 }, { t: 1.3, side: 1 }, { t: 2.1, side: -1 }];
+const S2: Shot = { id: "s2", blur: 1.1, focus: 4, drift: [1.0, 1.04, 0, 0], capY: 260,
+  actors: [pinned("s2", GERMAN, -6.08, S2_HITS.filter((h) => h.side < 0), 43, 0, false, (t) => (t > 0.7 && t < 1.25) || t > 2.4 ? 1 : 0.2), pinned("s2", LEE, -6.55, S2_HITS.filter((h) => h.side > 0), 41, 0, false, (t) => (t > 0.75 && t < 1.25) || t > 2.45 ? -1 : -0.2)],
+  over: (g, t) => { const p = new Pen(g); S2_OVER.forEach((t0, k) => { const yy = -6.3 + (k % 3 - 1) * 0.25; tracer(p, P("s2", [483.4, yy - 0.4, 16.3]), P("s2", [490.0, yy + 0.3, 17.9 + 0.2 * (k % 2)]), (t - t0) / 0.22, 0.3); });
+    S2_HITS.forEach((h, k) => incoming(p, "s2", [484.95, -6.3 + h.side * 0.5, 16.45], [483.6, -6.3 + h.side * 1.0, 16.15], t, h.t, h.side, 80, 29 + k)); } };
+// ---- s15a (31.1-32.3, "Some French prisoners fought too."): the keep's front from the courtyard: muzzle flashes from the lit windows, the
+//      prisoners small dark silhouettes in them (the reviewer: no gun aimed at the camera anywhere in the film) ----
+const WIN15 = [{ y: -5.5, z: Z0 + 4.0, t: [0.1, 0.65] }, { y: 0.0, z: Z0 + 3.4, t: [0.3, 0.9] }, { y: 5.5, z: Z0 + 4.0, t: [0.45, 1.0] }, { y: -1.8, z: Z0 + 8.0, t: [0.2, 0.8] }, { y: 1.8, z: Z0 + 8.0, t: [0.55, 1.1] }];
+const S15A: Shot = { id: "s15a", blur: 1.2, focus: 8, drift: [1.0, 1.04, 0, 0], capY: 260, actors: [],
+  over: (g, t) => { const p = new Pen(g); for (const w of WIN15) { const c = P("s15a", [498.88, w.y, w.z - 0.3]), k = Math.abs(P("s15a", [498.88, w.y, w.z])[1] - P("s15a", [498.88, w.y, w.z + 1])[1]);
+    p.ell(c[0], c[1] - k * 0.15, k * 0.16, k * 0.2, "#16161a", 0); p.poly([[c[0] - k * 0.32, c[1] + k * 0.5], [c[0] + k * 0.32, c[1] + k * 0.5], [c[0] + k * 0.25, c[1] + k * 0.05], [c[0] - k * 0.25, c[1] + k * 0.05]], "#16161a", 0);      /* (a prisoner's head and shoulders, a dark silhouette in the window) */
+    for (const t0 of w.t) { const m = P("s15a", [498.7, w.y - 0.3, w.z - 0.1]); flash(p, m, k * 0.45, (t - t0) / 0.12, 180); puff(p, [m[0] - k * 0.3, m[1] - k * 0.2], k * 0.3, (t - t0 - 0.05) / 0.6); } } } };
+// ---- s15b (32.3-33.2): close on the hall window from the courtyard: the beret prisoner at the sill; a tracer comes in through the pane, the glass
+//      cracks where it struck, and he ducks down below the sill (cause, crack, duck) ----
+const S15B_T = 0.18;
+const glassClip = (id: string): P2[] => { const a = P(id, [498.9, -1.4, Z0 + 2.6]), b = P(id, [498.9, 1.4, Z0 + 2.6]), c = P(id, [498.9, 1.4, Z0 + 5.4]), d = P(id, [498.9, -1.4, Z0 + 5.4]); return [a, b, c, d]; };
+const S15B: Shot = { id: "s15b", blur: 1.0, focus: 3, drift: [1.0, 1.03, 0, 0], capY: 260,
+  actors: [{ o: BERET, h: MANH, seed: 47, sharp: true, at: () => [499.6, 0.25], clip: () => glassClip("s15b"),
+    lift: (t) => Z0 + 1.85 - 1.1 * soft((t - S15B_T - 0.16) / 0.22),      /* (he drops below the sill after the crack: his knees bend out of sight) */
+    f: (t) => stand({ facing: 0, expr: t < S15B_T + 0.1 ? "stern" : "shock", look: t < S15B_T + 0.1 ? -0.6 : 0, reachL: arcAt(BERET, stand({ facing: 0 }), 0, 95, 0.88), reachR: arcAt(BERET, stand({ facing: 0 }), 1, 85, 0.88), headTilt: t > S15B_T + 0.1 ? 8 : 0 }), talk: () => 0 }],
+  over: (g, t) => { const p = new Pen(g), hit = P("s15b", [498.89, 0.55, Z0 + 4.4]), from = P("s15b", [493.0, -2.5, Z0 + 3.4]); tracer(p, from, hit, (t - S15B_T + 0.07) / 0.07, 0.4);
+    if (t >= S15B_T) { const k = clamp((t - S15B_T) / 0.08); for (let r = 0; r < 7; r++) { const a = r * 0.9 + 0.3, L = (40 + 30 * ((r * 37) % 5)) * k; p.stroke([hit, [hit[0] + Math.cos(a) * L, hit[1] + Math.sin(a) * L]], 3, "#f2f4f6"); } p.ell(hit[0], hit[1], 9, 9, "#1a1a1e", 2); } } };
 
 // ---- the other shots: their plates only until each is built ----
 const plateOnly = (id: string): Shot => ({ id, actors: [], blur: 1.4, focus: 4, drift: [1.0, 1.03, 0, 0] });
-const BUILT: Shot[] = [S1A, S1B, S2];
+const BUILT: Shot[] = [S1A, S1B, S2, S15A, S15B];
 const SHOTS: Shot[] = [...BUILT, ...SPECS.filter((s) => !BUILT.some((b) => b.id === s.id)).map((s) => plateOnly(s.id))];
 export const ITTER_S = 52.6;
 export const ItterFilm: React.FC<{ muted?: boolean }> = ({ muted }) => { const T = useT(), spec0 = SPECS.find((s) => T >= s.t0 && T < s.t1) ?? SPECS[SPECS.length - 1], shot = SHOTS.find((s) => s.id === spec0.id) ?? SHOTS[0];

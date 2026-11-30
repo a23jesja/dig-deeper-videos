@@ -63,16 +63,16 @@ const s28 = pigShot("s28", (t) => (((t - S28D) * 1.6) % 1 + 1) % 1, (t) => (t > 
 //      from the other side and pushes it into the British one, which tips over while the hand still pushes ====
 const MAPC: P2 = [540, 940], MAPW = 740;      // (the map 925 px tall, its bottom at 1403: the caption fits under it at the usual height)
 const tokPic = (q: P2): P2 => [MAPC[0] + q[0] * MAPW, MAPC[1] + q[1] * MAPW * 1.25];
-const UK0: P2 = [0.62, 0.05], UK1: P2 = [0.04, -0.04], US0: P2 = [-0.62, 0.1], US1: P2 = [-0.124, -0.04], US2: P2 = [-0.094, -0.04];      // (bases 60 px in radius on a 740 px map: they touch at 0.162 apart; the push takes it 0.03 further, the British one tipping away)      // (bases 60 px in radius: touching at 0.146 of the map apart)
+const UK0: P2 = [-0.62, 0.05], UK1: P2 = [-0.04, -0.04], US0: P2 = [0.62, 0.1], US1: P2 = [0.124, -0.04], US2: P2 = [0.094, -0.04];      // (v19: Britain from the west, Vancouver Island's side, the United States from the east, as on the 1872 map)      // (bases 60 px in radius on a 740 px map: they touch at 0.162 apart; the push takes it 0.03 further, the British one tipping away)      // (bases 60 px in radius: touching at 0.146 of the map apart)
 const s2: Shot = { id: "s2", capForce: 1460, blur: 1.5, focus: 1, drift: [1.0, 1.04, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
   over: (g, t) => { islandMap(g, MAPC[0], MAPC[1], MAPW, "1859");
     const uk = mixP(UK0, UK1, ease((t - 0.15) / 0.55)), push = ease((t - 1.78) / 0.22), us = mixP(mixP(US0, US1, ease((t - 1.15) / 0.6)), US2, push), tip = ease((t - 1.8) / 0.2);
-    token(g, tokPic([uk[0] + 0.03 * push, uk[1]]), 2.0, "uk", tip);      /* (pushed along by the US token's base as it tips) */ token(g, tokPic(us), 2.0, "us");
-    const ukA = -35, usA = 35;      // (the British arm from the lower right, the American from the lower left: each comes and goes along its own sleeve)
+    token(g, tokPic([uk[0] - 0.03 * push, uk[1]]), 2.0, "uk", tip, -1);      /* (pushed along by the US token's base as it tips) */ token(g, tokPic(us), 2.0, "us");
+    const ukA = 35, usA = -35;      // (the British arm from the lower right, the American from the lower left: each comes and goes along its own sleeve)
     const ukH: P2 = t < 0.75 ? tokPic(uk) : alongArm(tokPic(UK1), ukA, ease((t - 0.75) / 0.4));
     const usH: P2 = t < 1.15 ? alongArm(tokPic(US0), usA, 1 - ease((t - 0.75) / 0.4)) : t < 2.15 ? tokPic(us) : alongArm(tokPic(US2), usA, ease((t - 2.15) / 0.4));
-    if (t < 1.15) armIn(g, [ukH[0] + 20, ukH[1] + 40], 1400, ukA, "#b8262c", "#f1efe6", 0.8);
-    if (t > 0.7) armIn(g, [usH[0] - 20, usH[1] + 40], 1400, usA, "#3a4e86", "#d9b05a", 0.8); } };
+    if (t < 1.15) armIn(g, [ukH[0] - 20, ukH[1] + 40], 1400, ukA, "#b8262c", "#f1efe6", 0.8);
+    if (t > 0.7) armIn(g, [usH[0] + 20, usH[1] + 40], 1400, usA, "#3a4e86", "#d9b05a", 0.8); } };
 
 // ==== s3 (4.90-7.70) / s9 (15.6-17.7) / s10 (17.7-19.7): the two-shot at the fence, the gate between them ====
 const MAN_XY: [number, number] = [2990.3, 33.62], CUT_XY: [number, number] = [2990.3, 34.58];
@@ -84,7 +84,7 @@ const s9Bill: P2 = [470, 540];      // (at his chest, clear of his face and whis
 const s9: Shot = { id: "s9", blur: 1.6, focus: 4.2, drift: [1.0, 1.12, -30, 40],
   actors: [MAN(still(...MAN_XY), (t) => { const up = ease((t - 0.1) / 0.3), tapW = window01(t, 0.75, 1.6), tap = pulse(t, 0.9, 0.2) + pulse(t, 1.4, 0.2), wv = 35 * Math.sin(t * 7) * window01(t, 0.45, 0.7, 0.1);
       const hold: P2 = [s9Bill[0] + wv, s9Bill[1]], rest = manRest(1);
-      return stand({ facing: 1, expr: "stern", look: 0.5, headTilt: 4 * Math.sin(t * 6), reachR: mixP([rest[1][0] + 30, rest[1][1] - 20], hold, up), reachL: mixP(rest[0], [hold[0] - 50 + 20 * tap, hold[1] + 50 - 20 * tap], tapW) }); },
+      return stand({ facing: 1, expr: "stern", look: 0.5, headTilt: 4 * Math.sin(t * 6), reachR: mixP([rest[1][0] + 30, rest[1][1] - 20], hold, up), reachL: mixP(rest[0], [hold[0] - 131, hold[1] - 10 + 30 * tap], tapW)      /* (his free hand taps along the bill's left edge, never on its face: his arm is behind it) */ }); },
     { hold: (p, h) => { const br = restHands(MANAGER, stand({ facing: 1 }))[0]; p.stroke([[br[0] + 2, br[1] - 80], [br[0] + 22, br[1] - 80]], 8, "#2a1a10"); p.ell(br[0] + 22, br[1] - 70, 7, 9, null, 4); cuffs(p, [br[0] + 12, br[1] - 60], 1.0, 0); bill(p, [h[1][0] - 62, h[1][1] + 80], 1.15); fist(p, h[1]); fist(p, h[0]); } }),      /* (in his hand from the shot's first frame: held low, then raised; the handcuffs at his belt; his free hand drawn over the bill when it taps it) */
     CUT(still(...CUT_XY), (t) => stand({ facing: -1, reachL: cutRest(-1)[0], expr: t < 1.7 ? "stern" : "shock", tilt: -7 * ease((t - 1.7) / 0.2), look: -0.4, hatOff: [0, -70 * ease((t - 1.7) / 0.08), 4 * ease((t - 1.7) / 0.08)] }))] };
 const s10: Shot = { id: "s10", blur: 1.6, focus: 4.2, drift: [1.12, 1.02, 30, -40, -30, 40],      /* (it opens on shot 9's last framing: no jump at the cut) */
@@ -145,8 +145,8 @@ const s8: Shot = { id: "s8", blur: 1.4, focus: 4, drift: [1.0, 1.16, 40, 60],
 const s11Red = (t: number) => ease((t - 0.1) / 0.6);
 const s11: Shot = { id: "s11", blur: 1.8, focus: 2.6, drift: [1.0, 1.05, 0, 0],
   actors: [{ o: MANAGER, h: MAN_H, seed: 67, sharp: true, at: still(2990.4, 33.4), lift: () => ZG, floor: () => ZG,
-    f: (t) => { const rest = restHands(MANAGER, stand({ facing: 0 })), belt: P2 = [rest[0][0] + 12, rest[0][1] - 60], grab = ease((t - 0.15) / 0.2), up = ease((t - 0.45) / 0.25);
-      return stand({ facing: 0, expr: "shout", reachR: [rest[1][0] + 30, rest[1][1] - 20], reachL: mixP(mixP(rest[0], belt, grab), [130, 440], up) }); },
+    f: (t) => { const rest = restHands(MANAGER, stand({ facing: 0 })), belt: P2 = [rest[0][0] + 12, rest[0][1] - 60], grab = ease((t - 0.15) / 0.2), out = ease((t - 0.45) / 0.12), sweep = ease((t - 0.57) / 0.1), up = ease((t - 0.67) / 0.25), OUT: P2 = [80, 834], OUT2: P2 = [-70, 717];      /* (65 and 39 degrees below level: the arm at full length across the elbow solve's turning line at 50 degrees, the hand inside the picture) */            /* (out: the arm straight down and out to his side, where the elbow's bend changes side with no bend to see; then up to show the cuffs) */
+      return stand({ facing: 0, expr: "shout", reachR: [rest[1][0] + 30, rest[1][1] - 20], reachL: mixP(mixP(mixP(mixP(rest[0], belt, grab), OUT, out), OUT2, sweep), [130, 440], up) }); },
     hold: (p, h, t) => { const rest = restHands(MANAGER, stand({ facing: 0 })), belt: P2 = [rest[0][0] + 12, rest[0][1] - 60]; bill(p, [h[1][0] - 62, h[1][1] + 80], 1.15); fist(p, h[1]);      /* (the bill still in his right hand, held inward clear of the frame's edge, low, as at the end of the last shot) */
       if (t < 0.35) { p.stroke([[belt[0] - 10, belt[1] - 20], [belt[0] + 10, belt[1] - 20]], 8, "#2a1a10"); p.ell(belt[0] + 10, belt[1] - 10, 7, 9, null, 4); } cuffs(p, t < 0.35 ? belt : h[0], 1.0, t < 0.35 ? 0 : t); fist(p, h[0]); },      /* (hung on a hook at his belt until taken) */      /* (the handcuffs hang at his belt until his left hand takes them, then go up with it) */
     fx: (p, t) => { const r = s11Red(t); if (r > 0) { const hd = LAST_HEAD, g = p.g; g.save(); g.beginPath(); g.ellipse(hd.x, hd.y + hd.b * 0.18, hd.a * 0.46, hd.b * 0.6, 0, 0, 7); g.clip();      /* (the flush on the face only: inside the whiskers, under the brim) */ g.globalCompositeOperation = "multiply"; g.fillStyle = `rgba(255,96,80,${(0.55 * r).toFixed(3)})`; g.fillRect(hd.x - hd.a, hd.y - hd.b, 2 * hd.a, 2 * hd.b); g.restore(); }      // (his face reddens: a multiply tint inside the head's outline, the features still drawn through it)
@@ -216,27 +216,36 @@ const zFace = (y: number) => Math.max(0.5, 0.5 + (y + 32.2) * 0.875);      // (t
    in scratchpad tools/s15sim.py before it was written: v18: largest step 0.124 m a frame against a drawn lump 0.17 m across; it clears the crest by 0.19 m.) */
 const ss5 = (x: number) => { const v = clamp(x); return v * v * v * (v * (6 * v - 15) + 10); };
 const nrm = (v: V3): V3 => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
-const S15D: V3 = [-0.2, -0.24, 0.2], S15H0 = nrm([0.35, 0.3, -0.9]), S15H1 = nrm([0.6, 0.3, -0.6]), S15REL = 0.375, S15LUMP = 0.14;      // (v18: a gentler throw that lands high on the face, and a fuller spadeful: no lump moves more than 0.8 of its drawn width in a frame, growth about x1.25)
-const s15Blade = (u: number, x: number): { B: V3; H: V3; k: number } => { const k = ss5((u - 0.25) / 0.25) - ss5((u - 0.55) / 0.3), up = ss5(u / 0.25) - ss5((u - 0.55) / 0.3);
-  return { B: [x + S15D[0] * k, -29.9 + S15D[1] * k, CREST_Z - 0.4 + 0.75 * up + S15D[2] * k], H: nrm([S15H0[0] * (1 - k) + S15H1[0] * k, S15H0[1] * (1 - k) + S15H1[1] * k, S15H0[2] * (1 - k) + S15H1[2] * k]), k }; };
-const s15Load = (u: number, x: number): V3 => { const { B, H } = s15Blade(u, x); return [B[0] + 0.2 * H[0], B[1] + 0.2 * H[1], B[2] + 0.2 * H[2]]; };      // (the load lies 0.2 m down the blade from its tip)
+/* v19 (the v18 check: the blade stood still while the earth slid off it): the blade never stops in view. It rises (holding a moment at the
+   top), swings up and to the left gathering speed, and at the swing's fastest moment the earth leaves it at the blade's own velocity. The blade
+   then slows - its sideways motion slowest of all, so on screen it keeps moving left - while it falls at 6 m/s2, less than the earth's
+   gravity, so the earth flies on ahead of it; it is below the crest before that digger's next throw. Simulated in tools/s15sim2.py: the
+   blade's slowest on-screen speed after release 8 px a frame, the earth clear of it at 14; largest step 0.8 of the lump's drawn width;
+   crest cleared by 0.25 m; growth x1.29. */
+const S15V: V3 = [-1.0, -1.75, 1.84], S15H0 = nrm([0.35, 0.3, -0.9]), S15H1 = nrm([0.6, 0.3, -0.6]), S15HR = nrm([S15H0[0] + S15H1[0], S15H0[1] + S15H1[1], S15H0[2] + S15H1[2]]);
+const S15REL = 0.375, S15T1 = 0.125, S15T = 0.2, S15TX = 0.5, S15GB = 6.0, S15LOADK = 0.12, S15RISE = 0.45, S15LUMP = 0.14;
+const add3 = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const s15Blade = (u: number, x: number): { B: V3; H: V3 } => { const BR: V3 = [x - 0.1, -30.02, CREST_Z + 0.45], Bs = add3(BR, S15V, -S15T1 / 2);
+  if (u < 0.25) { const k = ss5(u / 0.25); return { B: [Bs[0], Bs[1], Bs[2] - S15RISE * (1 - k)], H: nrm([S15H0[0] * (1 - k) + S15HR[0] * k, S15H0[1] * (1 - k) + S15HR[1] * k, S15H0[2] * (1 - k) + S15HR[2] * k]) }; }
+  if (u < S15REL) { const tau = u - 0.25; return { B: add3(Bs, S15V, (tau * tau) / (2 * S15T1)), H: S15HR }; }
+  const tau = u - S15REL, s = tau < S15T ? tau - (tau * tau) / (2 * S15T) : S15T / 2, sx = tau < S15TX ? tau - (tau * tau) / (2 * S15TX) : S15TX / 2;
+  return { B: [BR[0] + S15V[0] * sx, BR[1] + S15V[1] * s, BR[2] + S15V[2] * s - 0.5 * S15GB * tau * tau], H: S15HR }; };
+const s15Load = (u: number, x: number): V3 => { const { B, H } = s15Blade(u, x); return add3(B, H, S15LOADK); };      // (the load lies near the blade's tip)
 /** where the earth is at u (seconds since the throw began), and whether it is still on the blade */
 const s15Earth = (u: number, x: number): { q: V3; on: boolean } => { if (u < S15REL) return { q: s15Load(u, x), on: true };
-  const L = s15Load(S15REL, x), a = s15Load(S15REL - 1e-4, x), b = s15Load(S15REL + 1e-4, x), V: V3 = [(b[0] - a[0]) / 2e-4, (b[1] - a[1]) / 2e-4, (b[2] - a[2]) / 2e-4], T = u - S15REL;
-  const at = (s: number): V3 => [L[0] + V[0] * s, L[1] + V[1] * s, L[2] + V[2] * s - 4.9 * s * s];
-  for (let s = 0; s <= T; s += 0.002) { const q = at(s); if (q[1] < CREST_Y && q[2] <= zFace(q[1])) { const sl = 0.06 * (1 - Math.pow(1 - clamp((T - s) / 0.15), 2));      /* (landed: a short slide down the face, slowing to a stop) */ return { q: [q[0], q[1] - 0.75 * sl, q[2] - 0.66 * sl], on: false }; } }
+  const L = s15Load(S15REL, x), T = u - S15REL, at = (s: number): V3 => [L[0] + S15V[0] * s, L[1] + S15V[1] * s, L[2] + S15V[2] * s - 4.9 * s * s];
+  for (let s = 0; s <= T; s += 0.002) { const q = at(s); if (q[1] < CREST_Y && q[2] <= zFace(q[1])) { const va = Math.max(0, (-0.75 * S15V[1] - 0.66 * (S15V[2] - 9.8 * s)) / 0.999), A = 30, tau = T - s, sl = tau < va / A ? va * tau - 0.5 * A * tau * tau : (va * va) / (2 * A);      /* (landed: it keeps its speed along the face and slides down it, slowing to a stop) */ return { q: [q[0], q[1] - 0.75 * sl, q[2] - 0.66 * sl], on: false }; } }
   return { q: at(T), on: false }; };
 const DIGGERS = [3119.2, 3120.0, 3120.8];      // (three diggers in the trench, each throwing in turn)
 const s15: Shot = { id: "s15", blur: 1.2, focus: 9, drift: [1.0, 1.1, 0, 30], actors: [],
   over: (g, t) => { const p = new Pen(g), a = P("s15", [3100, CREST_Y, CREST_Z]), b = P("s15", [3140, CREST_Y, CREST_Z]);
     const crest = () => { g.beginPath(); g.moveTo(a[0] - 2000, a[1] - (b[1] - a[1]) / (b[0] - a[0]) * 2000); g.lineTo(b[0] + 2000, b[1] + (b[1] - a[1]) / (b[0] - a[0]) * 2000); g.lineTo(b[0] + 2000, -10); g.lineTo(a[0] - 2000, -10); g.closePath(); g.clip(); };
-    const active = (x: number) => { let u = -1; for (const [t0, xx] of throws) if (xx === x && t >= t0 && t - t0 < 0.9) u = t - t0; return u < 0 ? 0 : u; };      // (each digger's own throw, or his rest pose between throws)
-    g.save(); crest(); for (const [k, xd] of DIGGERS.entries()) { const u = active(xd), { B, H } = s15Blade(u, xd), up = ss5(u / 0.25) - ss5((u - 0.55) / 0.3);
-      const q: V3 = [B[0] + 1.1 * H[0] + 0.1, -29.6, CREST_Z + 0.13 + 0.05 * up + 0.015 * Math.sin(t * 7 + k * 2.1)], c = P("s15", q), s = pxm("s15", q);
-      new Pen(g).ell(c[0], c[1], s * 0.13, s * 0.09, "#26325a", Math.max(3, s * 0.012)); new Pen(g).dot(c[0], c[1] - s * 0.03, Math.max(2, s * 0.012), "#d9b05a"); } g.restore();      // (his kepi at his handle's end, just over the crest; it rises a little as he heaves)
+    g.save(); crest(); for (const [k, xd] of DIGGERS.entries()) { let u = 9; for (const [t0, xx] of throws) if (xx === xd && t >= t0) u = t - t0; const heave = ss5(u / 0.25) * (1 - ss5((u - 0.45) / 0.4));
+      const q: V3 = [xd + 0.45, -29.6, CREST_Z + 0.13 + 0.05 * heave + 0.015 * Math.sin(t * 7 + k * 2.1)], c = P("s15", q), s = pxm("s15", q);
+      new Pen(g).ell(c[0], c[1], s * 0.13, s * 0.09, "#26325a", Math.max(3, s * 0.012)); new Pen(g).dot(c[0], c[1] - s * 0.03, Math.max(2, s * 0.012), "#d9b05a"); } g.restore();      // (his kepi just over the crest beside his handle; it rises a little as he heaves)
     const earth: (() => void)[] = [];      // (every spade first, then every lump of earth: a lump in front of the wall is never covered by a spade behind its crest)
     for (const [t0, x] of throws) { const u = t - t0; if (u < 0) continue;
-      if (u < 0.9) { const { B, H } = s15Blade(u, x), qp = P("s15", B), h1 = P("s15", [B[0] + 0.3 * H[0], B[1] + 0.3 * H[1], B[2] + 0.3 * H[2]]), ang = (Math.atan2(h1[0] - qp[0], -(h1[1] - qp[1])) * 180) / Math.PI;
+      if (u < 0.95) { const { B, H } = s15Blade(u, x), qp = P("s15", B), h1 = P("s15", [B[0] + 0.3 * H[0], B[1] + 0.3 * H[1], B[2] + 0.3 * H[2]]), ang = (Math.atan2(h1[0] - qp[0], -(h1[1] - qp[1])) * 180) / Math.PI;
         g.save(); crest(); spade(p, qp, ang, pxm("s15", B), 0); g.restore(); }      // (the blade and the shaft show only above the wall's crest)
       const { q, on } = s15Earth(u, x), c = P("s15", q), r = pxm("s15", q) * S15LUMP, behind = on || q[1] > CREST_Y;
       earth.push(() => { if (behind) { g.save(); crest(); } dirt(p, c, r, 0.3, x); if (behind) g.restore(); }); }      // (on the blade, or still behind the crest's line: cut by the wall like the blade)

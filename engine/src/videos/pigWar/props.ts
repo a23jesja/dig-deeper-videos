@@ -96,7 +96,7 @@ export const slateNib = (g: CanvasRenderingContext2D, c: P2, w: number, lines: s
 export const armIn = (g: CanvasRenderingContext2D, h: P2, len: number, ang: number, col: string, cuff: string, sc = 1) => { const p = new Pen(g); g.save(); g.translate(h[0], h[1]); g.rotate(rad(ang)); g.scale(sc, sc); len = Math.max(len, 3400 / sc);      // (the sleeve always runs on out of the frame: never a forearm ending in mid-picture)
   p.poly([[-95, len], [-70, 70], [70, 70], [105, len]], col, 9); p.poly([[-78, 120], [-70, 52], [72, 52], [82, 120]], cuff, 8); p.ell(0, 0, 58, 52, SKINH, 9); g.restore(); };
 /** a little flag token on a wooden base (top-down chart): its base's centre at q, s px per unit; tipped 0-1 (lying on its side) */
-export const token = (g: CanvasRenderingContext2D, q: P2, s: number, kind: "uk" | "us", tip = 0) => { g.save(); g.translate(q[0], q[1]); g.rotate(rad(80) * ease(tip)); g.scale(s, s); const p = new Pen(g);
+export const token = (g: CanvasRenderingContext2D, q: P2, s: number, kind: "uk" | "us", tip = 0, dir = 1) => { g.save(); g.translate(q[0], q[1]); g.rotate(dir * rad(80) * ease(tip)); g.scale(s, s); const p = new Pen(g);
   p.ell(0, 0, 30, 18, "#6a4426", 5); p.stroke([[0, 0], [0, -80]], 6, "#3a2a1a"); (kind === "uk" ? unionJack : usFlag)(g, 0, -80, 60, 36, 0, 0); g.restore(); };
 /** the island map (top-down): the sea, Vancouver Island to the west, the mainland to the east, San Juan Island between; 1859 in a corner; a line
  *  through the strait west of the island drawn up to u (Haro Strait, the 1872 ruling) */

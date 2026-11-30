@@ -352,22 +352,22 @@
    "cam": {
     "from": [
      [
-      199.5,
-      -2.2,
-      1.7
+      199.6,
+      -2.6,
+      1.55
      ],
      [
-      199.5,
-      -2.2,
-      1.7
+      199.6,
+      -2.6,
+      1.55
      ]
     ],
     "at": [
-     203.2,
-     0.9,
-     1.1
+     202.6,
+     0.85,
+     1.15
     ],
-    "lens": 24
+    "lens": 20
    },
    "what": "street, wide: the cart with the tables, the ninth lifted on"
   },
@@ -563,22 +563,22 @@
    "cam": {
     "from": [
      [
-      166.0,
-      0.3,
+      169.0,
+      0.25,
       1.7
      ],
      [
-      166.0,
-      0.3,
+      169.0,
+      0.25,
       1.7
      ]
     ],
     "at": [
-     154.5,
+     154.8,
      0.0,
-     1.5
+     1.9
     ],
-    "lens": 40
+    "lens": 30
    },
    "what": "the gate from inside: the baker outside with a bundle; the doors pushed shut"
   },

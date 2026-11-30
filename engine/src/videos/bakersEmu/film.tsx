@@ -106,14 +106,14 @@ const s2: Shot = { id: "s2", blur: 1.4, focus: 3, drift: [1.0, 1.05, 0, 0], capY
 
 // ---- s3 (4.8-7.45): two townsfolk wait with bowls at the left; the baker draws a loaf out of the oven on his long peel, from his own hands ----
 const MOUTH: V3 = [BX - 1.3, BY + 0.76, 0.98];
-const BAK3: [number, number] = [BX - 0.6, BY + 0.5];
+const BAK3: [number, number] = [BX + 0.15, BY + 0.3];      // (1.5 m from the oven's mouth: the long peel shows between his hands and the mouth)
 const s3Pull = (t: number) => soft((t - 0.35) / 1.1);
 const s3Geo = () => { const F = frameOf("s3", BAK3[0], BAK3[1], BAKH), M = toDes(F, P("s3", MOUTH)); handsOf(BAKER, stand({ facing: -1 })); const S = LAST_ARMS[0][0], L = LAST_REST[0], d0 = Math.hypot(M[0] - S[0], M[1] - S[1]); return { F, M, S, L, ux: (M[0] - S[0]) / d0, uy: (M[1] - S[1]) / d0 }; };
 const s3Targets = (t: number): [P2, P2] => { const q = s3Geo(), gIn: P2 = [q.S[0] + q.ux * 0.9 * q.L, q.S[1] + q.uy * 0.9 * q.L], k = 0.45 * q.L * s3Pull(t), front: P2 = [gIn[0] - q.ux * k, gIn[1] - q.uy * k]; return [front, [front[0] - q.ux * 0.5 * q.L, front[1] - q.uy * 0.5 * q.L]]; };
 const PEEL_LEN = () => { const q = s3Geo(), [, back] = s3Targets(0); return Math.hypot(q.M[0] - back[0], q.M[1] - back[1]) + 60; };
 const s3: Shot = { id: "s3", blur: 1.4, focus: 3, drift: [1.0, 1.04, 0, 0],
   actors: [
-    ...([[148.46, 59.2, 1], [149.28, 59.2, 2]] as [number, number, number][]).map(([x, y, i]): Actor => ({ o: folk(i), h: FOLKH - 0.03 * i, seed: 200 + 7 * i, sharp: true, at: still(x, y),
+    ...([[148.46, 59.2, 1], [149.58, 59.4, 2]] as [number, number, number][]).map(([x, y, i]): Actor => ({ o: folk(i), h: FOLKH - 0.03 * i, seed: 200 + 7 * i, sharp: true, at: still(x, y),
       f: (t) => stand({ facing: 1, expr: t > 1.3 && i === 2 ? "sniff" : "smile", look: 0.6, headTilt: 5 * Math.sin(t * 2.6 + i), reachL: arc(folk(i), stand({ facing: 1 }), 0, 70, 0.86), reachR: arc(folk(i), stand({ facing: 1 }), 1, 110, 0.86) }),
       rot: (t) => 2 * Math.sin(t * 2.2 + i), hold: (p, h) => bowl(p, [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2 - 12], 120, 1) })),
     { o: BAKER, h: BAKH, seed: 131, sharp: true, at: still(BAK3[0], BAK3[1]), f: (t) => { const [a, b] = s3Targets(t); return stand({ facing: -1, expr: t > 1.5 ? "grin" : "neutral", look: t > 1.6 ? 0.7 : -0.9, reachL: a, reachR: b }); },
@@ -122,9 +122,9 @@ const s3: Shot = { id: "s3", blur: 1.4, focus: 3, drift: [1.0, 1.04, 0, 0],
         peel(p, [h[1][0] - ux * 30, h[1][1] - uy * 30], a, L - 60, 1); const blade: P2 = [h[1][0] + ux * (L + 15), h[1][1] + uy * (L + 15)]; loaf(p, [blade[0], blade[1] - 18], 0.75); g.restore(); } }] };
 
 // ---- s4 (7.45-10.15): Sir in front of the table: his left hand takes the cloth off the bowl and holds it; he tips the dough onto the seam ----
-const SIR4: [number, number] = [BX + 0.0, BY - 0.45], BAK4: [number, number] = [BX + 0.4, BY + 1.12];
+const SIR4: [number, number] = [BX - 0.25, BY - 0.15], BAK4: [number, number] = [BX + 0.4, BY + 1.12];
 const s4Tip = (t: number) => soft((t - 1.0) / 0.35) * (1 - soft((t - 1.6) / 0.35));
-const s4Pose = (t: number): FrontOpts => { const F = frameOf("s4", SIR4[0], SIR4[1], SIRH), s = toDes(F, seamAt("s4")), pose = stand({ facing: 1 }), rest = arc(SIR_DIGSWORTH, pose, 1, 40, 0.9), over: P2 = [s[0] - 30, s[1] - 120];
+const s4Pose = (t: number): FrontOpts => { const F = frameOf("s4", SIR4[0], SIR4[1], SIRH), s = toDes(F, seamAt("s4")), pose = stand({ facing: 1 }), rest = arc(SIR_DIGSWORTH, pose, 1, 40, 0.9), over: P2 = [s[0] - 30, s[1] - 45];
   const bowlH = t < 0.75 ? rest : t < 1.6 ? mixP(rest, over, soft((t - 0.75) / 0.3)) : mixP(over, rest, soft((t - 1.6) / 0.35)), onBowl: P2 = [rest[0] - 10, rest[1] - 40], aside = arc(SIR_DIGSWORTH, pose, 0, 120, 0.88);
   const clothH = t < 0.25 ? onBowl : mixP(onBowl, aside, soft((t - 0.25) / 0.4));
   return stand({ facing: 1, expr: t < 1.7 ? "smile" : "neutral", look: 0.6, reachR: bowlH, reachL: clothH, headTilt: t > 1.8 ? 4 * Math.sin((t - 1.8) * 7) : 0 }); };
@@ -183,7 +183,7 @@ const s12: Shot = { id: "s12", blur: 1.4, focus: 2.5, drift: [1.0, 1.04, 0, 0], 
     { o: BAKER, h: BAKH, seed: 131, sharp: true, at: still(BAK12[0], BAK12[1]), f: (t) => { const pose = stand({ facing: -1 }), u = soft((t - 0.3) / 0.25); return stand({ facing: -1, expr: t < 0.3 ? "whistle" : "shock", look: -1, reachL: arc(BAKER, pose, 0, lerp(100, -130, u), 0.88), reachR: arc(BAKER, pose, 1, lerp(80, -50, u), 0.88) }); }, talk: () => 0 }] };
 
 // ---- s14 (25.0-27.45): the street: nine whole tables stacked legs-up on a cart; the serjeant taps each with his mace's head and it is counted ----
-const CART: V3 = [203.0, 0.95, 0.95], SER14: [number, number] = [201.8, 0.6];
+const CART: V3 = [203.0, 0.95, 0.95], SER14: [number, number] = [201.3, 0.15];
 const cartW = () => pxm("s14", CART) * 1.4;
 const TAP0 = 0.25, TAPD = 0.22;
 const tapI = (t: number) => Math.min(8, Math.max(0, Math.floor((t - TAP0 + TAPD / 2) / TAPD)));
@@ -208,7 +208,7 @@ const pillShot = (id: string, actors: Actor[], drift: Shot["drift"], extra?: (g:
 const JEER: [number, number] = [204.35, -1.2];
 const s15 = pillShot("s15", [pilloried(0, BAKER, 131, BAKH, (t) => ({ expr: "nervous", look: Math.sin(t * 1.3) * 0.8, headTilt: 4 * Math.sin(t * 2.1) })), pilloried(1, BAKER2, 149, B2H, (t) => ({ expr: "pained", headTilt: 5 * Math.sin(t * 1.7) })),
   { o: folk(5), h: FOLKH, seed: 241, sharp: true, at: still(JEER[0], JEER[1]), f: (t) => { const k = Math.sin(t * 3.2); return stand({ facing: -1, expr: k > 0 ? "laugh" : "grin", headTilt: 8 * k, reachL: arc(folk(5), stand({ facing: -1 }), 0, 192 - 12 * k, 0.94), reachR: arc(folk(5), stand({ facing: -1 }), 1, 85, 0.86) }); },
-    rot: (t) => 3 * Math.sin(t * 3.2) }], [1.0, 1.04, 0, 0]);
+    rot: (t) => 3 * Math.sin(t * 3.2) }], [1.32, 1.37, 0, -480]);      /* (pushed in on the pillories: the faces read on a phone) */
 const SIR17: [number, number] = [204.0, -0.1];
 const s17 = pillShot("s17", [pilloried(0, BAKER, 131, BAKH, () => ({ expr: "nervous", look: -0.7 }), (t) => 6 * Math.sin(t * 5) * soft((t - 0.4) / 0.2)), pilloried(1, BAKER2, 149, B2H, () => ({ expr: "pained" })),
   { o: SIR_DIGSWORTH, h: SIRH, seed: 3, sharp: true, at: still(SIR17[0], SIR17[1]), f: (t) => stand({ facing: 1, expr: t < 0.6 ? "doubt" : "smile_closed", look: 0.7, headTilt: t > 0.6 ? 7 * Math.sin((t - 0.6) * 9) : 0, reachR: mixP(arc(SIR_DIGSWORTH, stand({ facing: 1 }), 1, 80, 0.88), arc(SIR_DIGSWORTH, stand({ facing: 1 }), 1, 15, 0.92), soft(t / 0.35)), reachL: arc(SIR_DIGSWORTH, stand({ facing: 1 }), 0, 110, 0.85) }),
@@ -216,15 +216,15 @@ const s17 = pillShot("s17", [pilloried(0, BAKER, 131, BAKH, () => ({ expr: "nerv
 const s18 = pillShot("s18", [pilloried(0, BAKER, 131, BAKH, (t) => ({ expr: "nervous", look: Math.sin(t * 4) > 0 ? 0.8 : -0.8, headTilt: 6 * Math.sin(t * 3.4) }), () => 0, (t) => talkOf(["d11"], t + 33.45)), pilloried(1, BAKER2, 149, B2H, (t) => ({ expr: "pained", headTilt: 4 * Math.sin(t * 2) }))], [1.0, 1.05, 0, 0],
   (g, t) => { const F = frameOf("s18", PIL[0][0], PIL[0][1], BAKH), hd = headOf(BAKER, stand({ facing: 0 })), u = (t * 0.9) % 1, y = toPic(F, [hd.x + hd.a * 0.75, hd.y - hd.b * 0.2 + hd.b * 0.9 * u]); new Pen(g).ell(y[0], y[1], 9 * F.k, 13 * F.k, "#9fd4ff", 3); });
 const s20 = pillShot("s20", [pilloried(0, BAKER, 131, BAKH, (t) => { const s = soft(t / 2.3); return { expr: s > 0.6 ? "dazed" : "nervous", headTilt: -16 * s + 3 * Math.sin(t * 2), look: -0.4 * s }; }), pilloried(1, BAKER2, 149, B2H, (t) => ({ expr: "pained", headTilt: 10 * soft(t / 2.3) + 3 * Math.sin(t * 2.3) }))],
-  [1.0, 1.03, 0, 0], (g, t) => { const u = clamp(t / 2.5), a = u < 0.5 ? 0.0 : 0.14 * soft((u - 0.5) / 0.5); g.fillStyle = `rgba(255,140,60,${a.toFixed(3)})`; g.fillRect(0, 0, 1080, 1920); });
+  [1.25, 1.28, 0, -380], (g, t) => { const u = clamp(t / 2.5), a = u < 0.5 ? 0.0 : 0.14 * soft((u - 0.5) / 0.5); g.fillStyle = `rgba(255,140,60,${a.toFixed(3)})`; g.fillRect(0, 0, 1080, 1920); });
 
 // ---- s19 (35.15-37.0): the city's record fills the frame: an entry under ASSISA PANIS; the clerk's finger runs down it and taps twice ----
-const s19: Shot = topShot("s19", (g, t) => { g.fillStyle = "#5a3a22"; g.fillRect(0, 0, 1080, 1920); const c: P2 = [540, 1560], w = 520; recordBook(g, c, w);
+const s19: Shot = topShot("s19", (g, t) => { g.fillStyle = "#5a3a22"; g.fillRect(0, 0, 1080, 1920); const c: P2 = [540, 1320], w = 530; recordBook(g, c, w);
   const line = t < 1.0 ? lerp(1, 7, soft(t / 0.9)) : 7, tap = t > 1.05 ? Math.max(0, Math.sin((t - 1.05) * 8)) * 46 : 0, f = bookLine(c, w, line, 0.12); toonArm(g, [f[0] + 18, f[1] + 18 - tap], [0.55, 1], 7, "#2a2a34", "clerk"); }, [1.0, 1.03, 0, 0]);
 
 // ---- s21 (39.5-41.3): through the city gate's arch: our baker outside with his bundle looks back, then turns away ----
-const BAK21: [number, number] = [154.4, 0.1];
-const s21: Shot = { id: "s21", blur: 1.4, focus: 10, drift: [1.0, 1.12, 0, -60], capY: 260,      /* (a slow push in on him) */
+const BAK21: [number, number] = [154.8, 0.1];
+const s21: Shot = { id: "s21", blur: 1.4, focus: 14, drift: [1.15, 1.25, 0, -40], capY: 260,      /* (a slow push in on him) */
   actors: [{ o: BAKER, h: BAKH, seed: 131, sharp: true, at: still(BAK21[0], BAK21[1]), f: (t) => { const turn = t > 1.0, pose = stand({ facing: turn ? 1 : 0 }); return stand({ facing: turn ? 1 : 0, expr: t < 0.6 ? "pained" : "nervous", look: turn ? 1 : 0, headTilt: 9 * Math.sin(t * 3.1), reachR: arc(BAKER, pose, 1, 85, 0.94), reachL: mixP(arc(BAKER, pose, 0, 100, 0.86), arc(BAKER, pose, 0, -140 + 12 * Math.sin((t - 0.3) * 12), 0.9), soft((t - 0.2) / 0.25) * (1 - soft((t - 0.8) / 0.25))) }); },      /* (the wave eased in and out) */
     rot: (t) => 3 * Math.sin(t * 2.4), hold: (p, h) => bundle(p, [h[1][0], h[1][1] + 4], 1) }] };
 

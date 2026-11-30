@@ -296,9 +296,9 @@ const rockHull = (id: string, k: number): P2[] => { const cv = COVERS[k], [x, y]
   return hull(pts); };      /* (set.py: a UV sphere of 32 x 16 at the ground + 0.25 m, scaled; its outline in the picture) */
 const riseK = (t: number, ups: Up[]) => ups.reduce((m, u) => Math.max(m, soft((t - u.up) / 0.22) * (1 - soft((t - u.down) / 0.25))), 0);
 const S11_UPS: Up[][] = [[{ up: 0.55, fire: 0.95, down: 1.2 }], [{ up: 0.0, fire: 0.38, down: 0.62 }, { up: 1.7, fire: 2.05, down: 2.3 }], [{ up: 1.05, fire: 1.45, down: 1.7 }]];
-const S11_HITY = [[-6.42], [-6.36, -6.46], [-6.16]], S11_SIDE = [-1, -1, 1];      /* (v8b: each man aims away from his neighbours' rocks, and his rounds strike the sill on that side) */
+const S11_HITY = [[-6.42], [-6.36, -6.46], [-6.16]], S11_SIDE = [1, 1, -1];      /* (v8b: each man aims away from his neighbours' rocks, and his rounds strike the sill on that side) */
 const ssAt = (k: number) => fromCam("s11", COVERS[k].at, COVERS[k].r[0] + 0.15);      /* (v8b: close behind his rock, so its curve hides him below the chest) */
-const ssLift = (k: number, t: number) => { const xy = ssAt(k); return mz(xy[0], xy[1]) - 1.15 + 0.95 * riseK(t, S11_UPS[k]); };
+const ssLift = (k: number, t: number) => { const xy = ssAt(k); return mz(xy[0], xy[1]) - 1.15 + 1.4 * riseK(t, S11_UPS[k]); };      /* (v8c: up to his chest over the rock, so a barrel sloping down to the sill clears it) */
 /** every rock nearer the camera than rifleman k hides him and his rifle (his own and, where his rifle reaches across, a neighbour's) */
 const nearRocks = (k: number): P2[] => { const xy = ssAt(k), dm = proj("s11", [xy[0], xy[1], mz(xy[0], xy[1])])[2], out: P2[] = [...FRAME, NANP];
   COVERS.forEach((cv, j) => { if (j === k || proj("s11", [cv.at[0], cv.at[1], mz(cv.at[0], cv.at[1])])[2] < dm) out.push(...rockHull("s11", j), NANP); }); return out; };
@@ -307,17 +307,30 @@ const ssRifle = (k: number, o: Outfit, seed: number): Actor => ({ o, h: MANH, se
   hold: (p, h, t) => { const r = rifle11(k, t); p.stroke([r.B, r.M], 64, "#c8d2e8"); p.stroke([r.B, r.M], 40, "#1c1a18"); p.stroke([r.B, [r.B[0] + (r.G[0] - r.B[0]) * 0.9, r.B[1] + (r.G[1] - r.B[1]) * 0.9]], 52, "#5a3c26"); p.ell(r.M[0], r.M[1], 22, 22, "#0a0a0a", 6); p.dot(h[0][0], h[0][1], dotR()); p.dot(h[1][0], h[1][1], dotR()); } });      /* (v8b: a thick rifle with a pale moonlit rim, its muzzle a dark ring; read on a phone at night) */      /* (the stock, the barrel; the hands drawn over it) */
 const OUT11 = [SS2, SS, SS3];
 /** the rifleman's aim: toward the strike of his current (or next) shot on the parapet; the rifle along that line from his chest, both hands on it */
-const rifle11 = (k: number, t: number) => { const ups = S11_UPS[k], i = Math.max(0, ups.findIndex((u) => t < u.down + 0.3)), u = ups[i < 0 ? ups.length - 1 : i], hit = P("s11", [484.62, S11_HITY[k][ups.indexOf(u)], PAR_TOP + 0.02]), xy = ssAt(k), F = frameOf("s11", xy[0], xy[1], MANH, ssLift(k, t));
-  const o = OUT11[k], base = stand({ facing: 0 }); handsOf(o, base); const S0 = LAST_ARMS[0][0], S1 = LAST_ARMS[1][0], L = LAST_REST[0], C: P2 = [(S0[0] + S1[0]) / 2, (S0[1] + S1[1]) / 2 + 0.1 * L], hd = toDes(F, hit), sx = S11_SIDE[k], d: P2 = [sx * 0.985, 0.17];      /* (v8b: out to the side of the strike, a little down: the muzzle at his shoulder's height, well above the rock) */
-  const G: P2 = [C[0] + d[0] * 0.1 * L, C[1] + d[1] * 0.1 * L], Fo: P2 = [C[0] + d[0] * 0.75 * L, C[1] + d[1] * 0.75 * L], B: P2 = [C[0] - d[0] * 0.35 * L, C[1] - d[1] * 0.35 * L], M: P2 = [C[0] + d[0] * 1.6 * L, C[1] + d[1] * 1.6 * L], front = d[0] > 0 ? 1 : 0;
-  return { G, Fo, B, M, front, Mpic: toPic(F, M), hit }; };
+/** the top of rock k's outline in the picture at x (Infinity when x is outside it) */
+const rockTopAt = (k: number, x: number) => { const h = rockHull("s11", k); let top = Infinity; for (let a = 0; a < h.length; a++) { const p = h[a], q = h[(a + 1) % h.length]; if ((p[0] - x) * (q[0] - x) <= 0 && p[0] !== q[0]) top = Math.min(top, p[1] + ((q[1] - p[1]) * (x - p[0])) / (q[0] - p[0])); } return top; };
+/** where a line from m along dir meets the sill's outer top edge in the picture */
+const sillHit = (m: P2, dir: P2): P2 | null => { const a = P("s11", [484.62, -7.2, PAR_TOP + 0.02]), b = P("s11", [484.62, -5.4, PAR_TOP + 0.02]), ex = b[0] - a[0], ey = b[1] - a[1], den = dir[0] * ey - dir[1] * ex; if (Math.abs(den) < 1e-6) return null;
+  const s = ((a[0] - m[0]) * ey - (a[1] - m[1]) * ex) / den; return s > 0 ? [m[0] + dir[0] * s, m[1] + dir[1] * s] : null; };
+/** v8c: each shot's aim. The barrel slopes down toward the point of the sill it hits, and the round flies on along the barrel's line (a straight path is a straight line on the screen). The slope is the shallowest that brings the line onto the sill inside the picture while the muzzle stays clear above his rock; the strike is where the line meets the sill */
+const AIM11 = new Map<string, { d: P2; hit: P2 }>();
+const aim11 = (k: number, i: number) => { const key = k + "|" + i; if (AIM11.has(key)) return AIM11.get(key)!; const u = S11_UPS[k][i], xy = ssAt(k), F = frameOf("s11", xy[0], xy[1], MANH, ssLift(k, u.fire)), o = OUT11[k]; handsOf(o, stand({ facing: 0 }));
+  const S0 = LAST_ARMS[0][0], S1 = LAST_ARMS[1][0], L = LAST_REST[0], C: P2 = [(S0[0] + S1[0]) / 2, (S0[1] + S1[1]) / 2 + 0.1 * L], sx = S11_SIDE[k]; let best: { d: P2; hit: P2 } | null = null;
+  for (let sl = 0.3; sl <= 1.6 && !best; sl += 0.05) { const n = Math.hypot(1, sl), d: P2 = [sx / n, sl / n], M = toPic(F, [C[0] + d[0] * 1.45 * L, C[1] + d[1] * 1.45 * L]), hit = sillHit(M, d);
+    if (hit && hit[0] > 60 && hit[0] < 1020 && M[1] < rockTopAt(k, M[0]) - 14) best = { d, hit }; }
+  const out = best ?? (() => { const n = Math.hypot(1, 0.6), d: P2 = [sx / n, 0.6 / n], M = toPic(F, [C[0] + d[0] * 1.45 * L, C[1] + d[1] * 1.45 * L]); return { d, hit: sillHit(M, d) ?? [M[0] + sx * 300, 1760] as P2 }; })();
+  AIM11.set(key, out); return out; };
+const rifle11 = (k: number, t: number) => { const ups = S11_UPS[k], i0 = ups.findIndex((u) => t < u.down + 0.3), i = i0 < 0 ? ups.length - 1 : i0, A = aim11(k, i), xy = ssAt(k), F = frameOf("s11", xy[0], xy[1], MANH, ssLift(k, t));
+  const o = OUT11[k], base = stand({ facing: 0 }); handsOf(o, base); const S0 = LAST_ARMS[0][0], S1 = LAST_ARMS[1][0], L = LAST_REST[0], C: P2 = [(S0[0] + S1[0]) / 2, (S0[1] + S1[1]) / 2 + 0.1 * L], d = A.d;
+  const G: P2 = [C[0] + d[0] * 0.1 * L, C[1] + d[1] * 0.1 * L], Fo: P2 = [C[0] + d[0] * 0.7 * L, C[1] + d[1] * 0.7 * L], B: P2 = [C[0] - d[0] * 0.35 * L, C[1] - d[1] * 0.35 * L], M: P2 = [C[0] + d[0] * 1.45 * L, C[1] + d[1] * 1.45 * L], front = d[0] > 0 ? 1 : 0;
+  return { G, Fo, B, M, front, Mpic: toPic(F, M), hit: A.hit }; };
 const muzzleOf = (k: number, t: number): P2 => rifle11(k, t).Mpic;
 const S11: Shot = { id: "s11", blur: 1.3, focus: 20, drift: [1.0, 1.05, 0, 0], capY: 260, moon: true,
   actors: [ssRifle(0, SS2, 83), ssRifle(1, SS, 81), ssRifle(2, SS3, 85)],
   over: (g, t) => { g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(12,16,40,0.25)"; g.fillRect(0, 0, 1080, 1920); g.restore();      /* (the men in the moonlit dark: only what is drawn on the figures' layer darkened) */
     const p = new Pen(g); [[0.1, -30], [0.35, 10], [0.8, -12], [1.25, 26], [1.6, -40], [1.95, 4], [2.3, 18]].forEach(([t0, yy]) => flash(p, P("s11", [372, yy, 4]), 16, (t - t0) / 0.15, 0));      /* (far off along the treeline) */
     S11_UPS.forEach((ups, k) => ups.forEach((u, i) => { const m = muzzleOf(k, u.fire), q: V3 = [...ssAt(k), 0] as V3, s = pxm("s11", [q[0], q[1], mz(q[0], q[1])]);
-      flash(p, m, s * 0.3, (t - u.fire) / 0.12, 0);      /* (v8b: a smaller flash on the muzzle's tip, so the rifle stays in sight) */ const hit = P("s11", [484.62, S11_HITY[k][i], PAR_TOP + 0.02]); tracer(p, m, hit, (t - u.fire - 0.02) / 0.09, 0.5, 6); spark(p, hit, 150, (t - u.fire - 0.1) / 0.22); chips(p, hit, 150, (t - u.fire - 0.12) / 0.6, 5 + k + i, i % 2 ? 1 : -1); })); } };
+      flash(p, m, s * 0.3, (t - u.fire) / 0.12, 0);      /* (v8b: a smaller flash on the muzzle's tip, so the rifle stays in sight) */ const hit = aim11(k, i).hit; tracer(p, m, hit, (t - u.fire - 0.02) / 0.09, 0.5, 6); spark(p, hit, 150, (t - u.fire - 0.1) / 0.22); chips(p, hit, 150, (t - u.fire - 0.12) / 0.6, 5 + k + i, i % 2 ? 1 : -1); })); } };
 
 // ---- s10 (21.0-22.4, "...That's it?"), v8 J: the elder at the hall window at dusk, peering over his glasses, brows up; lowered so the sill
 //      hides him from the waist down (in v7 his short legs stood on the sill) ----

@@ -66,3 +66,36 @@
   - The men fire only in wide shots, as flashes along the battlements seen from the meadow (s2, s12, s13).
   - **Shot 23:** pistols upward, as in c3, now as a cheer when the relief arrives. The narration's last line, "Americans and Germans, on the same wall," fits a cheer.
 - **C. A different first frame,** for example the Sherman's gun or the white flag in Kufstein. "Side by side" would then be lost on line 1.
+
+## Choice B: sweeps 5 and 6 (fa9566e, 50fac93), and the pace (30 Nov, night)
+
+**Sweep 6:** all five built shots (1a, 1b, 2, 15a, 15b) are NOT CLEAN.
+
+Bugs I can fix with certainty:
+- **Shot 2:** each strike sits in front of the wrong man, so the other one flinches.
+- **Tracers:** they start below the sill's line and do not show.
+- **15b:** the cap stays behind when he ducks.
+- **15a:** the rifles point straight up.
+
+Taste and reading faults, where it is uncertain whether another round settles them:
+- **Frame 0:** it still reads as "an angry man in a stone window", not as "under fire".
+- **The face between shouts:** it reads as bored.
+- **Behind 1a:** a flat grey ground plane, with nothing on it.
+- **15b:** the glass reads as a wall.
+
+**The pace.**
+- Five shots (about 5 s of the film) have taken six sweep rounds over about five hours.
+- There are 22 shots left.
+- At this pace that is two to three days for Itter, against the plan of one Short a day.
+- It is the same pattern as the bakers: each round fixes what was found and turns up new reading faults.
+
+## The choice (I recommend B)
+
+- **A. Go on shot by shot as now.** About two to three days.
+- **B. Simplify Itter to about 14 shots of kinds the approved films have already done and that read.**
+  - Each shot holds one simple action that reads at once: a reaction in close-up, a wide shot with effects, an object, a figure gesturing.
+  - Fix the four bugs above.
+  - For frame 1: a merlon breaking apart beside Lee as he throws himself aside, larger effects, and the castle's interior behind him in place of the flat ground.
+  - The voice stays as it is.
+  - About one day, with sweeps per shot as before.
+- **C. Pause Itter and do the rig work now** (walking, running, sitting in a vehicle; then the bakers' parts). Both Shorts are held back by the rig's narrow range. Return to Itter and the bakers once the rig can do more.

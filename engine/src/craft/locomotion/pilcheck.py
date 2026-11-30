@@ -32,13 +32,15 @@ for f in F:
     if any(abs(a - 1) > 0.15 for a in r["armLen"]): bad["arm"].append(f)
     x0, y0, x1, y1 = r["board"]; inb = (xx >= x0 + 6) & (xx <= x1 - 6) & (yy >= y0 + 6) & (yy <= y1 - 6)
     holes = np.zeros_like(inb)
-    for h in r["holes"]: holes |= ((xx - h[0]) / 46.0) ** 2 + ((yy - h[1]) / 40.0) ** 2 <= 1.0
+    FRp = r.get("fistR", 30.0)
+    for h in r["holes"]: holes |= ((xx - h[0]) / (FRp * 1.45)) ** 2 + ((yy - h[1]) / (FRp * 1.3)) ** 2 <= 1.0
     hx, hy = r["head"]; a, b = r["headAB"]; head = ((xx - hx) / (a * 1.12)) ** 2 + ((yy - hy) / (b * 1.12)) ** 2 <= 1.0
     diffb = np.abs(img - board).max(axis=2) > 45
     if (diffb & inb & ~holes & ~head).sum() > 60: bad["wood"].append(f)
     for h in r["holes"]:
-        core = ((xx - h[0]) / 14.0) ** 2 + ((yy - h[1]) / 14.0) ** 2 <= 1.0
-        if (diffb & core).sum() < 0.4 * core.sum(): bad["handhid"].append(f); break
+        core = ((xx - h[0]) / (FRp * 0.45)) ** 2 + ((yy - h[1]) / (FRp * 0.45)) ** 2 <= 1.0
+        fine = np.abs(img - board).max(axis=2) > 20      # (skin against the cuff differs by 30-45 in a channel: a finer threshold here, well above the encoding noise)
+        if (fine & core).sum() < 0.4 * core.sum(): bad["handhid"].append(f); break
     inner = ((xx - hx) / (a * 0.97)) ** 2 + ((yy - hy) / (b * 0.97)) ** 2 <= 1.0
     zone = inner & inb
     if zone.sum() > 80 and (diffb & zone).sum() < 0.5 * zone.sum(): bad["headhid"].append(f)

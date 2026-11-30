@@ -58,3 +58,14 @@
 2. Each shot is built, then given a phone-size contact sheet and a fresh sweep of that shot alone, before the whole film is rendered.
 3. One full build, my checks, two fresh whole-film sweeps.
 4. The film STOPP when both are clean.
+
+## The reviewer's answer (approved with four notes, 30 Nov night)
+
+1. **Sideways reach:** targets out to the side stay at 0.6–0.95 of the arm's length. At 0.3–0.5 the forearm stands straight up in a V, which a phone reads as the failed V. Across the body and upward, 0.3–0.5 is fine.
+2. **G:** the cause must be in the same picture.
+   - The boy's hand is seen under the table as the piece is pulled down.
+   - Either a short cloth ends above his hand, or the camera is so low that the hole and the hand show.
+3. **O:** the baker carries a cloth bundle hanging from one hand, drawn from the real hand. The other hand waves.
+4. **P:** the waist bend is new.
+   - The contact sheet of P shows the bend with the hip fixed, no gap between the upper and lower body, and the same neck length.
+   - The sweep of P looks at the waist in particular.

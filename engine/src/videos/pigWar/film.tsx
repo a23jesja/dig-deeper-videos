@@ -164,6 +164,7 @@ const s12: Shot = { id: "s12", blur: 1.3, focus: 60, drift: [1.0, 1.04, 0, 0],
 const SLATE: V3 = [3097.2, -23.6, ZG + 1.55];
 const slateAt = () => ({ c: P("s13", SLATE), w: pxm("s13", SLATE) * 0.75 });
 /** the chalk's point along two lines of text written over [a, b] seconds: through each letter in turn, lifted from line 1's end to line 2's start (0.12 s); the line being written and how far */
+const SLA = -60;      // (the chalk arm comes in from the lower right: its sleeve runs out of the right edge, above the caption band)
 const chalkAt = (g: CanvasRenderingContext2D, c: P2, w: number, L: string[], t: number, a: number, b: number, from = 0) => { const n0 = L[0].length, n1 = L[1].length, gap = 2.5, total = n0 + gap + n1 - from;
   const p = from + clamp((t - a) / (b - a)) * total;
   if (p <= n0) { const k = Math.floor(p), u = p - k, A = slateNib(g, c, w, L, 0, k), B = slateNib(g, c, w, L, 0, Math.min(n0, k + 1)); const nib = mixP(A, B, u); return { nib, reveal: [0, nib[0]] as [number, number] }; }
@@ -173,7 +174,7 @@ const chalkAt = (g: CanvasRenderingContext2D, c: P2, w: number, L: string[], t: 
 const chalk = (p: Pen, nib: P2, s: number) => { const g = p.g; g.save(); g.translate(nib[0], nib[1]); g.rotate(-0.5); p.poly([[-6 * s, 0], [6 * s, 0], [6 * s, 40 * s], [-6 * s, 40 * s]], "#f6f6f0", 3); g.restore(); };
 const s13: Shot = { id: "s13", blur: 2.2, focus: 2.4, drift: [1.0, 1.05, 0, 0], actors: [],
   over: (g, t) => { const { c, w } = slateAt(), L = ["CO. D", "64 MEN"], ch = chalkAt(g, c, w, L, t, 0.1, 1.0); slateBoard(g, c, w, L, 0, 0, t >= 1.0 ? [1, 1e4] : ch.reveal); slateLedge(g, c, w);
-    const h: P2 = t < 1.02 ? ch.nib : alongArm(slateNib(g, c, w, L, 1, 6), 30, ease((t - 1.02) / 0.4)); chalk(new Pen(g), h, 1); armIn(g, [h[0] + 30, h[1] + 30], 1600, 30, "#3a4e86", "#d9b05a", 0.55); } };
+    const h: P2 = t < 1.02 ? ch.nib : alongArm(slateNib(g, c, w, L, 1, 6), SLA, ease((t - 1.02) / 0.4)); chalk(new Pen(g), h, 1); armIn(g, [h[0] + 30, h[1] + 30], 1600, SLA, "#3a4e86", "#d9b05a", 0.55); } };
 /** the slate's chalk ledge: a wooden shelf along the frame's foot (its top face, then its front), on which the chalk and the rag lie */
 const slateLedge = (g: CanvasRenderingContext2D, c: P2, w: number) => { const p = new Pen(g), y0 = c[1] + w * 0.7, x0 = c[0] - w * 0.54, x1 = c[0] + w * 0.54;
   p.poly([[x0, y0], [x1, y0], [x1 + 12, y0 + 34], [x0 - 12, y0 + 34]], "#a07a4e", 4); p.poly([[x0 - 12, y0 + 34], [x1 + 12, y0 + 34], [x1 + 12, y0 + 52], [x0 - 12, y0 + 52]], "#6e4f30", 4); };
@@ -183,11 +184,11 @@ const s17: Shot = { id: "s17", blur: 2.2, focus: 2.4, drift: [1.05, 1.08, 0, 0],
     const ledge: P2 = [c[0] + w * 0.32, c[1] + w * 0.7 + 6], ragRest: P2 = [ledge[0] + 10, ledge[1] + 4], chalkRest: P2 = [ledge[0] - 40, ledge[1] + 2];      /* (both lying on the ledge's top face) */      // (the slate's ledge: the chalk lies there while the rag is used; the rag is set down there after)
     if (t < 0.3) slateBoard(g, c, w, L1, 0, 0, undefined, [1, wipeX]); else slateBoard(g, c, w, L2, 0, 0, t >= 1.06 ? [1, 1e4] : t < 0.76 ? [1, -1e4] : ch.reveal); slateLedge(g, c, w);
     const rag: P2 = [wipeX, line2[1] + 12 * Math.sin(t * 40)], start = slateNib(g, c, w, L2, 1, 0);
-    const h: P2 = t < 0.3 ? rag : t < 0.42 ? mixP(rag, ragRest, ease((t - 0.3) / 0.12)) : t < 0.43 ? ragRest : t < 0.46 ? mixP(ragRest, chalkRest, ease((t - 0.43) / 0.03)) : t < 0.76 ? mixP(chalkRest, start, ease((t - 0.46) / 0.3)) : t < 1.07 ? ch.nib : alongArm(slateNib(g, c, w, L2, 1, 7), 30, 0.85 * ease((t - 1.07) / 0.38));
+    const h: P2 = t < 0.3 ? rag : t < 0.42 ? mixP(rag, ragRest, ease((t - 0.3) / 0.12)) : t < 0.43 ? ragRest : t < 0.46 ? mixP(ragRest, chalkRest, ease((t - 0.43) / 0.03)) : t < 0.76 ? mixP(chalkRest, start, ease((t - 0.46) / 0.3)) : t < 1.07 ? ch.nib : alongArm(slateNib(g, c, w, L2, 1, 7), SLA, 0.85 * ease((t - 1.07) / 0.38));
     if (t >= 0.42) p.ell(ragRest[0], ragRest[1], 34, 24, "#b8b2a6", 4);      // (the rag, set down on the ledge, stays there)
     if (t < 0.45) chalk(p, chalkRest, 1);      // (the chalk lying on the ledge until he takes it up)
     if (t < 0.42) p.ell(h[0], h[1], 34, 24, "#b8b2a6", 4); else if (t >= 0.45) chalk(p, h, 1);
-    armIn(g, [h[0] + 30, h[1] + 30], 1600, 30, "#3a4e86", "#d9b05a", 0.55); } } as Shot;
+    armIn(g, [h[0] + 30, h[1] + 30], 1600, SLA, "#3a4e86", "#d9b05a", 0.55); } } as Shot;
 
 // ==== s14 (24.75-26.60) / s19 (33.40-34.60): the bay: the frigate glides in; ports bang open one after another; guns run out; then two more ships ====
 const FR1 = (t: number): V3 => [lerp(3030, 3070, ease(t / 0.9)), -130, 0];
@@ -212,10 +213,10 @@ const zFace = (y: number) => Math.max(0.5, 0.5 + (y + 32.2) * 0.875);      // (t
    leaves it at the swing's fastest moment, at the blade's own velocity: from then on it flies under gravity until it meets the wall's face (or
    leaves the picture), then slides a hand's breadth down the face and stops. Each lump keeps one size in the world (0.1 m): on screen it grows
    only as it comes nearer the camera. Each digger's kepi rides at his own handle's end, just over the crest. (Simulated against this camera
-   in scratchpad tools/s15sim.py before it was written: largest step 67 px a frame against a lump 57-76 px wide.) */
+   in scratchpad tools/s15sim.py before it was written: v18: largest step 0.124 m a frame against a drawn lump 0.17 m across; it clears the crest by 0.19 m.) */
 const ss5 = (x: number) => { const v = clamp(x); return v * v * v * (v * (6 * v - 15) + 10); };
 const nrm = (v: V3): V3 => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
-const S15D: V3 = [-0.2, -0.27, 0.2], S15H0 = nrm([0.35, 0.3, -0.9]), S15H1 = nrm([0.6, 0.3, -0.6]), S15REL = 0.375, S15LUMP = 0.1;
+const S15D: V3 = [-0.2, -0.24, 0.2], S15H0 = nrm([0.35, 0.3, -0.9]), S15H1 = nrm([0.6, 0.3, -0.6]), S15REL = 0.375, S15LUMP = 0.14;      // (v18: a gentler throw that lands high on the face, and a fuller spadeful: no lump moves more than 0.8 of its drawn width in a frame, growth about x1.25)
 const s15Blade = (u: number, x: number): { B: V3; H: V3; k: number } => { const k = ss5((u - 0.25) / 0.25) - ss5((u - 0.55) / 0.3), up = ss5(u / 0.25) - ss5((u - 0.55) / 0.3);
   return { B: [x + S15D[0] * k, -29.9 + S15D[1] * k, CREST_Z - 0.4 + 0.75 * up + S15D[2] * k], H: nrm([S15H0[0] * (1 - k) + S15H1[0] * k, S15H0[1] * (1 - k) + S15H1[1] * k, S15H0[2] * (1 - k) + S15H1[2] * k]), k }; };
 const s15Load = (u: number, x: number): V3 => { const { B, H } = s15Blade(u, x); return [B[0] + 0.2 * H[0], B[1] + 0.2 * H[1], B[2] + 0.2 * H[2]]; };      // (the load lies 0.2 m down the blade from its tip)
@@ -264,16 +265,16 @@ const s18: Shot = { id: "s18", blur: 2.0, focus: 3, drift: [1.0, 1.12, 0, 40],
 const ADM_XY: [number, number] = [4000.0, 1.75];      // (back by the stern windows: small enough that the caption fits under the paper he holds below his chin)
 const s20: Shot = { id: "s20", blur: 1.6, focus: 2.2, drift: [1.0, 1.06, 0, 20], capForce: 1460,      /* (he holds the paper at his chest from the first frame: the caption sits under it at the usual height) */
   actors: [{ o: ADMIRAL, h: ADM_H, seed: 231, sharp: true, at: still(...ADM_XY),
-    f: (t) => { const up = ease((t - 0.1) / 0.3), shake = window01(t, 0.9, 1.7, 0.1); return stand({ facing: 0, look: 0.7 * Math.sin((t - 0.9) * 14) * shake, headTilt: 8 * Math.sin((t - 0.9) * 14) * shake, expr: t < 0.9 ? "neutral" : "stern", twitch: pulse(t, 2.0, 0.2), tilt: 3 * Math.sin(t * 2.4), reachL: [150, 560 - 25 * ease((t - 1.85) / 0.4)], reachR: [450, 560 - 25 * ease((t - 1.85) / 0.4)] }); },      /* (he lifts it to his chest before the cut to it) */
-    hold: (p, h, t) => { const c: P2 = [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2 - 20], w = Math.abs(h[1][0] - h[0][0]) + 60; dispatch(p.g, c, w, 0); fist(p, h[0]); fist(p, h[1]); void t; } }] };
+    f: (t) => { const up = ease((t - 0.1) / 0.3), shake = window01(t, 0.9, 1.7, 0.1); return stand({ facing: 0, look: 0.7 * Math.sin((t - 0.9) * 14) * shake, headTilt: 8 * Math.sin((t - 0.9) * 14) * shake, expr: t < 0.9 ? "neutral" : "stern", twitch: pulse(t, 2.0, 0.2), tilt: 3 * Math.sin(t * 2.4), reachL: [125, 560 - 25 * ease((t - 1.85) / 0.4)], reachR: [475, 560 - 25 * ease((t - 1.85) / 0.4)] }); },      /* (he lifts it to his chest before the cut to it) */
+    hold: (p, h, t) => { const c: P2 = [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2 - 20], w = Math.abs(h[1][0] - h[0][0]) + 6; dispatch(p.g, c, w, 0);      /* (his hands at the paper's two edges, as in the close-up) */ fist(p, h[0]); fist(p, h[1]); void t; } }] };
 // ==== s21 (36.90-38.30): the dispatch itself, held in his hands: the pig sketch; his thumb taps the pig ====
 const s21: Shot = { id: "s21", capForce: 1460, blur: 10, focus: 2, drift: [1.0, 1.03, 0, 0], actors: [], tint: "rgba(20,14,8,0.25)", extraZones: () => [[60, 560, 1020, 1420]],
   over: (g, t) => { const p = new Pen(g); { const k = 1.9, by = 1811; g.save(); g.beginPath(); g.rect(0, 0, 1080, 700); g.clip(); g.translate(540, by); g.scale(k, k); g.translate(-300, -985); bodyFront(new Pen(g), ADMIRAL, stand({ facing: 0, expr: "stern", look: 0, twitch: pulse(t, 0.75, 0.2), headTilt: 3 * Math.sin(t * 3), seed: 231 })); g.restore(); }      /* (his head over the top of the paper: the rest of him behind it) */
-    p.poly([[330, 690], [750, 690], [960, 1990], [120, 1990]], "#1e2a4e", 8); p.dot(540, 1360, 14, "#d9b05a"); p.dot(540, 1540, 14, "#d9b05a"); p.dot(540, 1720, 14, "#d9b05a");      /* (his coat from the shoulders down, behind the paper, its gold buttons) */
-    const hands = [-1, 1].map((sx) => { const tap = sx > 0 ? 40 * (pulse(t, 0.7, 0.15) + pulse(t, 0.95, 0.15)) : 0; return [540 + sx * 325, 980 + 40 * Math.sin(t * 2) - tap] as P2;      /* (the tap: his hand along the paper's edge, never in front of it) */ });
-    for (const [k, sx] of [-1, 1].entries()) { const sh: P2 = [540 + sx * 150, 735], hd = hands[k], el: P2 = [540 + sx * 420, 1340]; p.line([sh, el, hd], "#2b3d70", 70); }      /* (elbows below the paper's bottom edge: each forearm rises in view to its hand) */      /* (his arms from the shoulders, out and down to his hands at the paper's edges: mostly behind it) */
-    dispatch(g, [540, 980], 650, 0);      /* (the paper the same size against his head as in the wide shot) */ for (const [k, sx] of [-1, 1].entries()) { const [x, y] = hands[k];
-      void y; p.dot(x, y, 52, INK); } } };      /* (his hands as the toon's ink dots, as in shot 20) */
+    for (const lx of [455, 625]) p.poly([[lx - 22, 1205], [lx + 22, 1205], [lx + 22, 1990], [lx - 22, 1990]], "#8d8f96", 7); p.poly([[330, 690], [750, 690], [790, 1225], [290, 1225]], "#1e2a4e", 8); p.dot(540, 1196, 12, "#d9b05a");      /* (his coat ends a little below the paper and his grey legs show under it: his proportions as in the wide shot) */      /* (his coat from the shoulders down, behind the paper, its gold buttons) */
+    const hands = [-1, 1].map((sx) => { const tap = sx > 0 ? 40 * (pulse(t, 0.7, 0.15) + pulse(t, 0.95, 0.15)) : 0; return [540 + sx * 325, 930 + 40 * Math.sin(t * 2) - tap] as P2;      /* (the tap: his hand along the paper's edge, never in front of it) */ });
+    for (const [k, sx] of [-1, 1].entries()) { const sh: P2 = [540 + sx * 150, 735], hd = hands[k], el: P2 = [540 + sx * 290, 1185]; p.line([sh, el, hd], "#2b3d70", 34); }      /* (elbows below the paper's bottom edge: each forearm rises in view to its hand) */      /* (his arms from the shoulders, out and down to his hands at the paper's edges: mostly behind it) */
+    dispatch(g, [540, 930], 650, 0);      /* (the paper the same size against his head as in the wide shot) */ for (const [k, sx] of [-1, 1].entries()) { const [x, y] = hands[k];
+      void y; p.dot(x, y, 27, INK); } } };      /* (his hands as the toon's ink dots, as in shot 20) */
 
 // ==== s22a (38.30-39.90) / s22b (39.90-41.50): the two camps; the days pass; snow, then green leaves ====
 const s22a: Shot = { id: "s22a", blur: 1.3, focus: 30, drift: [1.0, 1.03, 0, 0], actors: [],

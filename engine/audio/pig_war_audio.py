@@ -37,7 +37,7 @@ CUES = [("munch", 0.0, 0.9, -0.2), ("munch", 0.62, 0.6, -0.2), ("munch", 1.25, 0
         ("scratch", 23.45, 0.6, 0.2), ("scratch", 23.8, 0.6, 0.2), ("scratch", 24.15, 0.6, 0.2),                                 # s13 the chalk
         ("thunk", 25.3, 0.6, -0.2), ("thunk", 25.6, 0.6, 0.0), ("thunk", 25.9, 0.6, 0.2), ("thunk", 26.2, 0.7, 0.0),             # s14 the port lids banging open, the guns run out
         ("scratch", 26.75, 0.45, -0.3), ("scratch", 27.05, 0.45, 0.2), ("scratch", 27.4, 0.45, -0.1), ("scratch", 27.7, 0.45, 0.3), ("scratch", 28.0, 0.45, -0.2), ("scratch", 28.3, 0.45, 0.25),    # s15 each spade biting
-        ("sack", 28.08, 0.45, 0.1), ("sack", 28.43, 0.45, -0.3),            # s15 the two spadefuls that land on the wall's face inside the shot (the others leave the picture or land after the cut)
+        ("sack", 28.05, 0.45, 0.1), ("sack", 28.40, 0.45, -0.3),            # s15 the two spadefuls that land on the wall's face inside the shot (the others leave the picture or land after the cut)
         ("thunk", 29.45, 0.7, -0.2),                                                                                              # s16 the cannon stopping
         ("scratch", 30.05, 0.5, 0.2), ("scratch", 30.5, 0.6, 0.2), ("scratch", 30.85, 0.6, 0.2),                                 # s17 the wipe, the chalk
         ("paper", 34.75, 0.6, 0.0),                                                                                               # s20 the dispatch raised

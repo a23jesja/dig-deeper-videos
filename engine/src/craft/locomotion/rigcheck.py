@@ -29,8 +29,13 @@ wrong = []
 for f in F:
     r = rows[f]
     if abs(r["nearFwd"]) > 0.4 and len(r["hands"]) > 1:
-        legx = r["ank"][1][0] - r["hip"][0]; handx = r["hands"][0][0] - r["hip"][0]
+        legx = r["ank"][1][0] - r["hip"][0]; handx = (r["elbows"][0][0] - r["shoulder"][0]) if r.get("elbows") else (r["hands"][0][0] - r["hip"][0])      # (the upper arm's swing: the elbow against the shoulder)
         if legx * handx > 0: wrong.append(f)
 if wrong: out.append(f"ARM PHASE: frames {wrong[0]}-{wrong[-1]} ({len(wrong)} frames), the near arm swings with the near leg")
-print(f"{len(F)} frames logged; " + ("CLEAN" if not out else f"{len(out)} fault(s)"))
+fl = [f for f in F if not rows[f]["stance"][0] and not rows[f]["stance"][1]]
+touch = [f for f in fl if max(rows[f]["ank"][0][1], rows[f]["ank"][1][1]) > base - 1.0]
+touch = [f for f in touch if (f - 1) in touch or (f + 1) in touch]      # (a foot dragging through the flight; a single frame caught at the instant of toe-off or touchdown is contact, not a fault)
+info = f"; flight frames (both feet off the ground): {len(fl)}" if fl else ""
+if touch: out.append(f"FLIGHT TOUCH: frames {touch[0]}-{touch[-1]} ({len(touch)}), a foot on the ground in a flight phase")
+print(f"{len(F)} frames logged; " + ("CLEAN" if not out else f"{len(out)} fault(s)") + info)
 for o in out: print("  " + o)

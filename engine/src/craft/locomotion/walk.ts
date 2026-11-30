@@ -8,3 +8,18 @@ const smoother = (u: number) => { const x = Math.max(0, Math.min(1, u)); return 
 export type Leg = { t0: number; t1: number; steps: number };
 /** the distance covered at time t along a plan of walks (each a whole number of steps, starting and stopping at zero speed), standing between them */
 export const distAt = (plan: Leg[], t: number, stride = 1) => { let d = 0; for (const L of plan) { if (t >= L.t1) d += L.steps * STEP_M * stride; else if (t > L.t0) d += L.steps * STEP_M * stride * smoother((t - L.t0) / (L.t1 - L.t0)); } return d; };
+
+/** v2 (the reviewer's step 1 decision): every walk opens from the feet together with a half-step and closes with one, so the figure stands with
+ *  its feet 0.15 m apart, never frozen mid-stride. A leg's distance is the opening half-step (S/2 - 0.075 m), its whole steps, the closing
+ *  half-step; one smooth profile runs over all of it (no stop between the half-steps and the walk). gaitAt gives the hip's distance, the walk
+ *  phase, and openK / closeK for toon bodySide (march) */
+export const HALF_M = (stride = 1) => (STEP_M * stride) / 2 - 0.075;
+export const gaitAt = (plan: Leg[], t: number, stride = 1) => { let x = 0, phase = 0, openK: number | undefined = 0, closeK: number | undefined = undefined; const S = STEP_M * stride, Hm = HALF_M(stride);
+  for (const L of plan) { const D = 2 * Hm + L.steps * S;
+    if (t <= L.t0) break;
+    const d = t >= L.t1 ? D : D * smoother((t - L.t0) / (L.t1 - L.t0)); x += d;
+    if (d < Hm) { openK = d / Hm; closeK = undefined; }
+    else if (d > Hm + L.steps * S) { openK = undefined; closeK = Math.min(1, (d - Hm - L.steps * S) / Hm); phase += L.steps / 2; }
+    else { openK = undefined; closeK = undefined; phase += (d - Hm) / (2 * S); }
+    if (t < L.t1) break; }
+  return { x, phase, openK, closeK }; };

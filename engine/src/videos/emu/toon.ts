@@ -906,7 +906,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
 };
 
 export type SideOpts = {
-  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push"; blink?: boolean | number; stomp?: number; pose?: number;
+  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "run"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
@@ -917,9 +917,12 @@ export type SideOpts = {
   hipDy?: number;
   /** rig work (opt-in): while both feet are near the ground the hip settles under both legs (a soft minimum), so its path has no kink at heel strike */
   smoothHip?: boolean;
+  /** rig work (opt-in), at a walk phase on a whole step: closeK 0-1 the closing half-step of a stop (the back foot comes up beside the front one,
+   *  0.15 m apart, the hip advancing (S/2 - 0.075 m) x closeK over them); openK 0-1 the opening half-step of a start from the feet together */
+  closeK?: number; openK?: number;
 };
 /** rig work (locomotion): the last bodySide call's ankles, stance flags, hip and hands, in its design units (read only; nothing drawn changes) */
-export const LAST_SIDE: { ank: P2[]; stance: boolean[]; hip: P2; hands: P2[]; nearFwd: number } = { ank: [], stance: [], hip: [0, 0], hands: [], nearFwd: 0 };
+export const LAST_SIDE: { ank: P2[]; stance: boolean[]; hip: P2; hands: P2[]; elbows: P2[]; shoulder: P2; nearFwd: number; legLen: number } = { ank: [], stance: [], hip: [0, 0], hands: [], elbows: [], shoulder: [0, 0], nearFwd: 0, legLen: 0 };
 
 /** two-bone leg, knee bending forward (+x) */
 const ik = (hip: P2, ank: P2, l1: number, l2: number): P2 => {
@@ -958,11 +961,35 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     hipY = ankY - Math.sqrt(Math.max(1, Leff * Leff - stance.x * stance.x));
     if (opts.smoothHip) { const other = stance === nL ? fL : nL, hS = ankY - hipY, hO = Math.sqrt(Math.max(1, legLen * legLen - other.x * other.x)), w = Math.exp(-((other.h / (0.3 * liftH)) ** 2)), kk = 55, sm = -kk * Math.log(Math.exp(-hS / kk) + Math.exp(-hO / kk)) + kk * Math.log(2);
       hipY = ankY - (hS * (1 - w) + Math.min(hS, sm) * w); }      /* (double support: the hip may not stand higher than either planted leg allows) */
-    if (opts.hipDy) hipY += opts.hipDy;
+    if (opts.closeK !== undefined || opts.openK !== undefined) {      // (the stop's closing half-step, or the start's opening one)
+      const G = 69.375, Hd = S / 2 - G / 2, frontNear = nL.x > 0, cl = opts.closeK !== undefined, k = Math.max(0, Math.min(1, cl ? opts.closeK! : opts.openK!)), e = k * k * (3 - 2 * k), D = Hd * k;
+      const fx = cl ? S / 2 - D : G / 2 + (S - G) * e - D, bx = cl ? -S / 2 + (S - G) * e - D : -G / 2 - D, mh = liftH * 0.7 * Math.sin(Math.PI * e);
+      const fh = cl ? 0 : mh, bh = cl ? mh : 0, px = cl ? fx : bx, ox = cl ? bx : fx, oh = cl ? bh : fh;
+      const hS = Math.sqrt(Math.max(1, legLen * legLen - px * px)), hO = Math.sqrt(Math.max(1, legLen * legLen - ox * ox)), w = Math.exp(-((oh / (0.3 * liftH)) ** 2)), kk = 55, sm = -kk * Math.log(Math.exp(-hS / kk) + Math.exp(-hO / kk)) + kk * Math.log(2);
+      hipY = ankY - (hS * (1 - w) + Math.min(hS, sm) * w);
+      const F = { x: fx, h: fh, stance: fh < 0.5, s: 0 }, Bk = { x: bx, h: bh, stance: bh < 0.5, s: 0 }, Ln = frontNear ? F : Bk, Lf = frontNear ? Bk : F;
+      nL.x = Ln.x; nL.h = Ln.h; nL.stance = Ln.stance; nL.s = 0.5 * (Ln.h / Math.max(1, liftH)); fL.x = Lf.x; fL.h = Lf.h; fL.stance = Lf.stance; fL.s = 0.5 * (Lf.h / Math.max(1, liftH));
+      nearFwd = nL.x / (S / 2); lean = cl ? 7 - 5 * e : 2 + 5 * e;
+    }
     for (const [L, near] of [[fL, false], [nL, true]] as const) { stanceOf.push(L.stance);
       legs.push({ ank: [300 + L.x, ankY - L.h], pitch: L.stance ? 0 : rad(35 * Math.sin(Math.PI * L.s) * (1 - 1.6 * L.s)), near }); }
-    lean = 4 + 3 * Math.cos(2 * two * phase); // 7 deg at contact, 1 deg at passing
+    if (opts.closeK === undefined && opts.openK === undefined) lean = 4 + 3 * Math.cos(2 * two * phase); // 7 deg at contact, 1 deg at passing
     nearFwd = nL.x / (S / 2);
+  } else if (mode === "run") {      // (rig work step 2, opt-in: a run. Each foot carries the weight for 35 % of its cycle, so there are two flight phases a cycle with both feet off the ground; one step is 1.3 m at stride 1 (601 units); the swing foot follows a cycloid in the world, so it leaves and lands at zero ground speed; the hip is lowest at mid-stance and highest in flight; a forward lean)
+    const Sr = 462 * stride, Dt = 0.3, liftR = 95, two2 = Math.PI * 2;      /* (v2: a step of 1.0 m at stride 1 and 30 % stance, scaled to the toon's short legs (330 units): the foot lands 0.42 of a leg ahead of the hip) */
+    const st = (ph: number) => {
+      const c = (((phase + ph) % 1) + 1) % 1;
+      if (c < Dt) { const s = c / Dt; return { x: Sr * Dt - 2 * Sr * Dt * s, h: 0, stance: true, s: 0.5 * s }; }
+      const s = (c - Dt) / (1 - Dt), wd = 2 * Sr * (s - Math.sin(two2 * s) / two2);
+      return { x: -Sr * Dt + wd - 2 * Sr * (1 - Dt) * s, h: liftR * Math.pow(Math.sin(Math.PI * s), 0.6) * (1 + 0.6 * Math.sin(Math.PI * Math.min(1, s * 1.6))), stance: false, s: 0.5 + 0.5 * s };      /* (the heel kicks up at once after toe-off and the foot comes down late: the feet are clear of the ground all through the flight) */
+    };
+    const nL = st(0), fL = st(0.5), c2 = (((2 * phase) % 1) + 1) % 1;
+    { const T = legLen * (0.88 + 0.045 * Math.cos(two2 * (c2 - (1 + Dt * 2) / 2))), reach = (L: { x: number; h: number }) => Math.sqrt(Math.max(1, legLen * legLen - L.x * L.x)) * 0.985 + L.h, kk = 30;
+      hipY = ankY - (-kk * Math.log(Math.exp(-T / kk) + Math.exp(-reach(nL) / kk) + Math.exp(-reach(fL) / kk))); }      /* (the hip: highest in flight, lowest at mid-stance, never higher than either leg can reach: a soft minimum, so no leg is stretched and the path has no kink) */
+    if (opts.hipDy) hipY += opts.hipDy;
+    for (const [L, near] of [[fL, false], [nL, true]] as const) { stanceOf.push(L.stance);
+      legs.push({ ank: [300 + L.x, ankY - L.h], pitch: L.stance ? 0 : rad(40 * Math.sin(Math.PI * (2 * L.s - 1))), near }); }
+    lean = 12; nearFwd = nL.x / (Sr * Dt);
   } else if (mode === "push") {
     hipY = ankY - 0.87 * legLen;
     legs.push({ ank: [300 - 0.5 * legLen, ankY], pitch: rad(-8), near: false }, { ank: [300 + 0.32 * legLen, ankY], pitch: 0, near: true });
@@ -999,6 +1026,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     return [S, e, [e[0] + Math.sin(a2) * aLen * 0.5, e[1] + Math.cos(a2) * aLen * 0.5]];
   };
   const rifle = !!o.rifle && (mode === "march" || mode === "stand");
+  const pumpArm = (ang: number): [P2, P2, P2] => { const e: P2 = [S[0] + Math.sin(ang) * aLen * 0.48, S[1] + Math.cos(ang) * aLen * 0.48], a2 = ang + rad(95); return [S, e, [e[0] + Math.sin(a2) * aLen * 0.46, e[1] + Math.cos(a2) * aLen * 0.46]]; };      /* (run: the elbow bent near a right angle, the forearm forward) */
   const B0: P2 = [tcx + 0.72 * T.a, chin + 0.58 * HH], B1: P2 = [tcx - 0.95 * T.a - 22 * u, crown - 0.4 * HH];
   let near: [P2, P2, P2], far: [P2, P2, P2] | null;
   if (mode === "swing") { near = [S, [S[0] + 12 * u, S[1] - 0.16 * HH], [300 + 6 * u, chin - 0.3 * HH]]; far = [S, [S[0] + 8 * u, S[1] - 0.18 * HH], [300 + 2 * u, chin - 0.36 * HH]]; }
@@ -1013,7 +1041,8 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     }
     near = [S, [(S[0] + hN[0]) / 2, (S[1] + hN[1]) / 2 + 0.06 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
-  } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
+  } else if (mode === "run") { const af = opts.armFlip ? -1 : 1; near = pumpArm(rad(-42) * nearFwd * af); far = pumpArm(rad(42) * nearFwd * af); }
+  else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
   else { const af = opts.armFlip ? -1 : 1; near = swingArm(rad(-30) * nearFwd * af); far = mode === "march" ? swingArm(rad(30) * nearFwd * af) : null; }
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
   p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
@@ -1038,7 +1067,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
   p.rot = null;
-  LAST_SIDE.ank = legs.map((L) => L.ank); LAST_SIDE.stance = stanceOf.length ? stanceOf : legs.map(() => true); LAST_SIDE.hip = hip; LAST_SIDE.hands = far ? [near[2], far[2]] : [near[2]]; LAST_SIDE.nearFwd = nearFwd;
+  LAST_SIDE.ank = legs.map((L) => L.ank); LAST_SIDE.stance = stanceOf.length ? stanceOf : legs.map(() => true); LAST_SIDE.hip = hip; LAST_SIDE.hands = far ? [near[2], far[2]] : [near[2]]; LAST_SIDE.elbows = far ? [near[1], far[1]] : [near[1]]; LAST_SIDE.shoulder = S; LAST_SIDE.nearFwd = nearFwd; LAST_SIDE.legLen = legLen;
 };
 
 /** rope + seat + seated kid on a 700 x 2300 canvas; the pivot is design (350, 20); kid drawn at 0.92 scale */

@@ -26,6 +26,7 @@ import { BKPose, PSW as BPSW, PSH as BPSH } from "./videos/bakersEmu/PoseSheet";
 import { BakersFilm, BAKERS_S } from "./videos/bakersEmu/film";
 import { ItterFilm, ITTER_S } from "./videos/itterEmu/film";
 import { RigWalk, RIGWALK_S } from "./craft/locomotion/RigWalk";
+import { RigRun, RIGRUN_S } from "./craft/locomotion/RigRun";
 import { SleeveSweep, SWW, SWH, SW_N } from "./craft/roberts3d/SleeveSweep";
 import { Alcatraz3D, PROV_S, Alcatraz3DFilm, FILM_S as FILM3D_S, DummyCard } from "./craft/alcatraz3d/Alcatraz3D";
 // the older flat films (style2d: no 3D, no card figures)
@@ -40,6 +41,7 @@ export const Root: React.FC = () => (
     <Composition id="SleeveSheet" component={SleeveSheet} durationInFrames={2} fps={30} width={SSW} height={SSH} />
     <Composition id="PirateSheet" component={PirateSheet} durationInFrames={PIRATE_FRAMES} fps={30} width={PSW} height={PSH} />
     <Composition id="RumSheet" component={RumSheet} durationInFrames={3} fps={30} width={RSW} height={RSH} />
+    <Composition id="RigRun" component={RigRun} durationInFrames={Math.round(RIGRUN_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="RigWalk" component={RigWalk} durationInFrames={Math.round(RIGWALK_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="RobertsFilm" component={RobertsFilm} durationInFrames={Math.round(ROBERTS_EMU_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="BlackbeardFilm" component={BlackbeardFilm} defaultProps={{ muted: true }} durationInFrames={Math.round(BLACKBEARD_S * 30)} fps={30} width={1080} height={1920} />

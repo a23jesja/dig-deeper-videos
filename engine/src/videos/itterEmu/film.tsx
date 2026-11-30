@@ -120,7 +120,7 @@ const S15A: Shot = { id: "s15a", blur: 1.2, focus: 8, drift: [1.0, 1.04, 0, 0], 
 const S15B_T = 0.18;
 const glassClip = (id: string): P2[] => { const a = P(id, [498.9, -1.4, Z0 + 2.6]), b = P(id, [498.9, 1.4, Z0 + 2.6]), c = P(id, [498.9, 1.4, Z0 + 5.4]), d = P(id, [498.9, -1.4, Z0 + 5.4]); return [a, b, c, d]; };
 const S15B: Shot = { id: "s15b", blur: 1.0, focus: 3, drift: [1.0, 1.03, 0, 0], capY: 260,
-  actors: [{ o: BERET, h: MANH, seed: 47, sharp: true, at: () => [499.6, 0.25], clip: () => glassClip("s15b"),
+  actors: [{ o: BERET, h: MANH, seed: 47, sharp: true, at: () => [499.6, 0.75], clip: () => glassClip("s15b"),      /* (v8: in the left pane, clear of the window's middle bar, which stands in front of him) */
     lift: (t) => Z0 + 1.25 - 1.5 * soft((t - S15B_T - 0.14) / 0.34),      /* (only his chest and head above the sill; down until even the beret is below it) */      /* (he drops below the sill after the crack: his knees bend out of sight) */
     f: (t) => stand({ facing: 0, expr: t < S15B_T + 0.1 ? "stern" : "startled", look: t < S15B_T + 0.1 ? -0.6 : 0, reachL: arcAt(BERET, stand({ facing: 0 }), 0, 95, 0.88), reachR: arcAt(BERET, stand({ facing: 0 }), 1, 85, 0.88), headTilt: t > S15B_T + 0.1 ? 8 : 0 }), talk: () => 0 }],
   over: (g, t) => { const p = new Pen(g), hit = P("s15b", [498.89, 0.55, Z0 + 4.4]), from = P("s15b", [493.0, -2.5, Z0 + 3.4]); tracer(p, from, hit, (t - S15B_T + 0.1) / 0.1, 0.5, 7);
@@ -319,7 +319,7 @@ const S11: Shot = { id: "s11", blur: 1.3, focus: 20, drift: [1.0, 1.05, 0, 0], c
 // ---- s10 (21.0-22.4, "...That's it?"), v8 J: the elder at the hall window at dusk, peering over his glasses, brows up; lowered so the sill
 //      hides him from the waist down (in v7 his short legs stood on the sill) ----
 const S10: Shot = { id: "s10", blur: 1.0, focus: 3, drift: [1.0, 1.05, 0, 0], capY: 260, tint: "rgba(70,40,110,0.28)",
-  actors: [fig(ELDER, 499.6, 0.0, Z0 + 1.25, (t) => stand({ facing: 0, expr: t < 0.3 ? "neutral" : "doubt", look: -0.6, headTilt: -6 + 3 * Math.sin(t * 3), reachL: arcAt(ELDER, stand({ facing: 0 }), 0, 92, 0.9), reachR: arcAt(ELDER, stand({ facing: 0 }), 1, 88, 0.9) }), 53,
+  actors: [fig(ELDER, 499.6, 0.75, Z0 + 1.25,      /* (in the left pane, clear of the window's middle bar) */ (t) => stand({ facing: 0, expr: t < 0.3 ? "neutral" : "doubt", look: -0.6, headTilt: -6 + 3 * Math.sin(t * 3), reachL: arcAt(ELDER, stand({ facing: 0 }), 0, 92, 0.9), reachR: arcAt(ELDER, stand({ facing: 0 }), 1, 88, 0.9) }), 53,
     { clip: () => glassClip("s10"), talk: (t) => talkOfIt(["d7"], t + 21.0), hold: (p) => glassesOn(p, 0, 7) })],
   over: (g) => glassOver(g, "s10") };
 
@@ -368,7 +368,7 @@ const S18B: Shot = { id: "s18b", blur: 1.0, focus: 4, drift: [1.0, 1.03, 0, 0], 
 //      SS rifle flashes from the pines come before the bursts and stop one by one; the smoke drifts away ----
 const S20_SHOTS = [0.5, 1.3, 2.1], treeFoot = (j: number, h = 1.2): P2 => { const [x, y] = TREES[j % TREES.length]; return P("s20", [x, y, mz(x, y) + h]); };
 /** the burst for a tank's shot: a pine in the picture's right part, to the right of that tank's muzzle, 4 m up its trunk */
-const target20 = (m: P2, i: number): P2 => { const right = TREES.map((_, j) => ({ j, b: treeFoot(j, 4) })).filter((q) => q.b[0] > m[0] + 120 && q.b[0] < 1050).sort((a, b) => b.b[0] - a.b[0]); const q = right.length ? right[i % right.length] : { b: treeFoot(i, 4) }; return q.b; };
+const target20 = (m: P2, i: number): P2 => { const right = TREES.map((_, j) => ({ j, b: treeFoot(j, 4) })).filter((q) => q.b[0] > m[0] + 120 && q.b[0] < 1050).sort((a, b) => b.b[0] - a.b[0]); return right.length ? right[i % right.length].b : [1320, m[1] - 140] as P2; };      /* (a tank with no pines to its right inside the picture fires off the right edge: its burst out of the picture, never back to the left) */
 const S20: Shot = { id: "s20", blur: 1.3, focus: 40, drift: [1.0, 1.05, 0, 0], capY: 260, actors: [], shake: (t) => { const k = S20_SHOTS.reduce((m, s) => Math.max(m, t > s && t < s + 0.15 ? 1 : 0), 0); return [k * 3.5 * Math.sin(t * 60), k * 2.5 * Math.cos(t * 55)]; },
   over: (g, t) => { const p = new Pen(g);
     [[0.05, 2], [0.3, 6], [0.7, 9], [0.95, 4], [1.5, 11], [1.75, 7]].forEach(([t0, j]) => flash(p, treeFoot(j), 16, (t - t0) / 0.15, 180));      /* (SS rifles in the pines, fewer and then none after the bursts) */

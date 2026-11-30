@@ -121,7 +121,7 @@ for r in range(10):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.22, depth=PX1 - PX0 - 0.6, location=((PX0 + PX1) / 2, y, 0.5), rotation=(0, math.radians(90), 0), vertices=10); rr = bpy.context.active_object; rr.name = f"pw row{r}"; rr.scale = (1, 1, 1); rr.data.materials.append(EARTH); OBJ[rr.name] = "floor"
     x = PX0 + 0.6
     while x < PX1 - 0.6:
-        if not (CX - 1.9 < x < CX - 0.1 and y > PY1 - 3.0):      # (a path to the door left clear)
+        if not (CX - 1.9 < x < CX + 1.9 and y > PY1 - 3.2):      # (a bare yard in front of the door and the window: nothing nearer than the pig in shot 4 stands over its feet)
             plant(f"pw plant{r}_{int(x * 10)}", x + rp.uniform(-0.08, 0.08), y + rp.uniform(-0.1, 0.1), rp.uniform(0.32, 0.5))
         x += 0.55
 # a woodpile at the patch's edge (shot 6 only: it hides the pig; every other shot hides it): split logs stacked in three rows along x

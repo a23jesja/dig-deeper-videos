@@ -90,6 +90,7 @@ export const ShotView: React.FC<{ shot: Shot; spec: ShotSpec; t: number; words: 
   const capY = shot.capForce ?? [shot.capY ?? 1460, 1600, 1720, 1460, 1320, 1180, 380, 260].find((y) => zones.every((z) => !hit(band(y), z))) ?? (shot.capY ?? 1460);
   return <AbsoluteFill style={{ background: "#070a14", overflow: "hidden" }}>
     <AbsoluteFill style={{ transform: `translate(${dx + (shot.shake?.(t)[0] ?? 0)}px, ${dy + (shot.shake?.(t)[1] ?? 0)}px) scale(${sc})${shot.flip ? " scaleX(-1)" : ""}`, transformOrigin: "50% 60%" }}>
+      {shot.black ? null : <Img src={staticFile(`pig/${spec.plate ?? spec.id}/0001.jpg`)} style={{ position: "absolute", width: W, height: H }} />}      {/* (the Pig War: an unblurred copy under the blurred plate, so the blur's edge blends into the picture and not into black) */}
       {shot.black ? null : plateMix(spec, t).map(([n, op]) => <Img key={n} src={staticFile(`pig/${spec.plate ?? spec.id}/${String(n).padStart(4, "0")}.jpg`)} style={{ position: "absolute", width: W, height: H, opacity: op, filter: `blur(${shot.blur ?? 2.5}px) brightness(${shot.bright ?? 1})` }} />)}
       {shot.tint ? <AbsoluteFill style={{ background: shot.tint }} /> : null}
       <AbsoluteFill><canvas width={W} height={H} ref={(cv) => { if (!cv) return; const g = cv.getContext("2d")!; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);

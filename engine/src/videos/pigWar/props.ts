@@ -88,7 +88,7 @@ export const slateBoard = (g: CanvasRenderingContext2D, c: P2, w: number, lines:
 export const slateNib = (g: CanvasRenderingContext2D, c: P2, w: number, lines: string[], i: number, n: number): P2 => { const h = w * 0.7; g.save(); g.font = `900 ${Math.round(w * 0.14)}px 'Comic Sans MS', 'Segoe Print', sans-serif`;
   const l = lines[i], x0 = -g.measureText(l).width / 2, x = x0 + g.measureText(l.slice(0, n)).width; g.restore(); return [c[0] + x, c[1] + h * (0.3 + i * 0.32) - w * 0.05]; };
 /** a sleeve and a hand coming in from below (picture), the hand at h, len the sleeve's length, ang its tilt; col the sleeve, cuff the turned-back cuff */
-export const armIn = (g: CanvasRenderingContext2D, h: P2, len: number, ang: number, col: string, cuff: string, sc = 1) => { const p = new Pen(g); g.save(); g.translate(h[0], h[1]); g.rotate(rad(ang)); g.scale(sc, sc);
+export const armIn = (g: CanvasRenderingContext2D, h: P2, len: number, ang: number, col: string, cuff: string, sc = 1) => { const p = new Pen(g); g.save(); g.translate(h[0], h[1]); g.rotate(rad(ang)); g.scale(sc, sc); len = Math.max(len, 3400 / sc);      // (the sleeve always runs on out of the frame: never a forearm ending in mid-picture)
   p.poly([[-95, len], [-70, 70], [70, 70], [105, len]], col, 9); p.poly([[-78, 120], [-70, 52], [72, 52], [82, 120]], cuff, 8); p.ell(0, 0, 58, 52, SKINH, 9); g.restore(); };
 /** a little flag token on a wooden base (top-down chart): its base's centre at q, s px per unit; tipped 0-1 (lying on its side) */
 export const token = (g: CanvasRenderingContext2D, q: P2, s: number, kind: "uk" | "us", tip = 0) => { g.save(); g.translate(q[0], q[1]); g.rotate(rad(80) * ease(tip)); g.scale(s, s); const p = new Pen(g);

@@ -39,7 +39,8 @@ export const MANAGER: Outfit = { jacket: "#7a5a3a", pants: "#5a4a3a", boots: "#2
 /** the young US soldier (Will): small and freckled, a navy kepi too big for him, a blue jacket */
 export const YOUNGSOL: Outfit = { jacket: "#3a4e86", pants: "#7a8ab0", boots: "#2a2220", hat: "peaked", cap: "#26325a", buttons: "#d9b05a", belt: "#2a2220", build: "kid", skin: "#f4caa4" };
 /** the old British admiral (Robert Baynes; no line): a navy officer's peaked cap, white side-whiskers, a dark blue coat, gold epaulettes (white hair read as an egg on a phone: sweep A) */
-export const ADMIRAL: Outfit = { jacket: "#1e2a4e", pants: "#f0ece0", boots: "#1a171d", hat: "peaked", cap: "#1a2244", whiskers: "#eeeeea", buttons: GOLD, build: "stout", skin: "#f2c4a8" };
+export const ADMIRAL: Outfit = { jacket: "#1e2a4e", pants: "#f0ece0", boots: "#1a171d", hat: "peaked", cap: "#f4f2ea", whiskers: "#eeeeea",      // (the Royal Navy's white summer cap cover: not the US soldier's navy kepi)
+   buttons: GOLD, build: "stout", skin: "#f2c4a8" };
 /** the Kaiser (Wilhelm I, 1872; no line): white hair and a white beard, a Prussian-blue tunic; his spiked helmet is on the desk */
 export const KAISER: Outfit = { jacket: "#1f3466", pants: "#1a1a22", boots: "#141218", hat: null, beard: "#ecece8", whiskers: "#ecece8", buttons: GOLD, build: "adult", skin: "#f0c4a4" };      // (bald on top, as Wilhelm I was; white whiskers into his beard)
 /** US soldiers in the wide shots: blue jackets, navy kepis */

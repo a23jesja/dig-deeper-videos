@@ -1,0 +1,54 @@
+{
+ "line": "The British wanted a hundred dollars for it. The farmer refused.",
+ "take": 0,
+ "word_errors": 0.2727272727272727,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "British",
+   "a": 0.2,
+   "b": 0.44
+  },
+  {
+   "w": "wanted",
+   "a": 0.44,
+   "b": 0.8
+  },
+  {
+   "w": "$100",
+   "a": 0.8,
+   "b": 1.18
+  },
+  {
+   "w": "for",
+   "a": 1.18,
+   "b": 1.7
+  },
+  {
+   "w": "it.",
+   "a": 1.7,
+   "b": 1.96
+  },
+  {
+   "w": "The",
+   "a": 2.46,
+   "b": 2.56
+  },
+  {
+   "w": "farmer",
+   "a": 2.56,
+   "b": 2.84
+  },
+  {
+   "w": "refused.",
+   "a": 2.84,
+   "b": 3.34
+  }
+ ],
+ "character_count_before": 7660,
+ "character_count_after": 7660
+}

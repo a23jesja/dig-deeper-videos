@@ -1,0 +1,39 @@
+{
+ "line": "A pig nearly started a war.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "A",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "pig",
+   "a": 0.16,
+   "b": 0.36
+  },
+  {
+   "w": "nearly",
+   "a": 0.36,
+   "b": 0.66
+  },
+  {
+   "w": "started",
+   "a": 0.66,
+   "b": 1.06
+  },
+  {
+   "w": "a",
+   "a": 1.06,
+   "b": 1.22
+  },
+  {
+   "w": "war.",
+   "a": 1.22,
+   "b": 1.52
+  }
+ ],
+ "character_count_before": 7465,
+ "character_count_after": 7465
+}

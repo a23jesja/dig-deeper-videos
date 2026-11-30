@@ -29,6 +29,7 @@ import { RigWalk, RIGWALK_S } from "./craft/locomotion/RigWalk";
 import { RigRun, RIGRUN_S } from "./craft/locomotion/RigRun";
 import { RigSit, RIGSIT_S } from "./craft/locomotion/RigSit";
 import { RigPillory, RIGPIL_S } from "./craft/locomotion/RigPillory";
+import { PigSheet, PIGSHEET_S } from "./videos/pigWar/PigSheet";
 import { SleeveSweep, SWW, SWH, SW_N } from "./craft/roberts3d/SleeveSweep";
 import { Alcatraz3D, PROV_S, Alcatraz3DFilm, FILM_S as FILM3D_S, DummyCard } from "./craft/alcatraz3d/Alcatraz3D";
 // the older flat films (style2d: no 3D, no card figures)
@@ -44,6 +45,7 @@ export const Root: React.FC = () => (
     <Composition id="PirateSheet" component={PirateSheet} durationInFrames={PIRATE_FRAMES} fps={30} width={PSW} height={PSH} />
     <Composition id="RumSheet" component={RumSheet} durationInFrames={3} fps={30} width={RSW} height={RSH} />
     <Composition id="RigPillory" component={RigPillory} durationInFrames={Math.round(RIGPIL_S * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="PigSheet" component={PigSheet} durationInFrames={Math.round(PIGSHEET_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="RigSit" component={RigSit} durationInFrames={Math.round(RIGSIT_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="RigRun" component={RigRun} durationInFrames={Math.round(RIGRUN_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="RigWalk" component={RigWalk} durationInFrames={Math.round(RIGWALK_S * 30)} fps={30} width={1080} height={1920} />

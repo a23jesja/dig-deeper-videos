@@ -1,0 +1,69 @@
+{
+ "line": "San Juan Island, 1859. Britain and the United States both claimed it.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "San",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "Juan",
+   "a": 0.28,
+   "b": 0.6
+  },
+  {
+   "w": "Island,",
+   "a": 0.6,
+   "b": 1.04
+  },
+  {
+   "w": "1859.",
+   "a": 1.18,
+   "b": 2.1
+  },
+  {
+   "w": "Britain",
+   "a": 2.88,
+   "b": 3.0
+  },
+  {
+   "w": "and",
+   "a": 3.0,
+   "b": 3.3
+  },
+  {
+   "w": "the",
+   "a": 3.3,
+   "b": 3.4
+  },
+  {
+   "w": "United",
+   "a": 3.4,
+   "b": 3.6
+  },
+  {
+   "w": "States",
+   "a": 3.6,
+   "b": 4.08
+  },
+  {
+   "w": "both",
+   "a": 4.08,
+   "b": 4.32
+  },
+  {
+   "w": "claimed",
+   "a": 4.32,
+   "b": 4.68
+  },
+  {
+   "w": "it.",
+   "a": 4.68,
+   "b": 4.92
+  }
+ ],
+ "character_count_before": 7465,
+ "character_count_after": 7465
+}

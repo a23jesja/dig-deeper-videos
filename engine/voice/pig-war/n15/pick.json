@@ -1,0 +1,54 @@
+{
+ "line": "Both sides shared the island for over a decade.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Both",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "sides",
+   "a": 0.26,
+   "b": 0.6
+  },
+  {
+   "w": "shared",
+   "a": 0.6,
+   "b": 0.94
+  },
+  {
+   "w": "the",
+   "a": 0.94,
+   "b": 1.12
+  },
+  {
+   "w": "island",
+   "a": 1.12,
+   "b": 1.4
+  },
+  {
+   "w": "for",
+   "a": 1.4,
+   "b": 1.66
+  },
+  {
+   "w": "over",
+   "a": 1.66,
+   "b": 1.9
+  },
+  {
+   "w": "a",
+   "a": 1.9,
+   "b": 2.08
+  },
+  {
+   "w": "decade.",
+   "a": 2.08,
+   "b": 2.36
+  }
+ ],
+ "character_count_before": 7999,
+ "character_count_after": 7999
+}

@@ -1,0 +1,34 @@
+{
+ "line": "They threatened to arrest him.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "threatened",
+   "a": 0.22,
+   "b": 0.48
+  },
+  {
+   "w": "to",
+   "a": 0.48,
+   "b": 0.74
+  },
+  {
+   "w": "arrest",
+   "a": 0.74,
+   "b": 1.04
+  },
+  {
+   "w": "him.",
+   "a": 1.04,
+   "b": 1.28
+  }
+ ],
+ "character_count_before": 7783,
+ "character_count_after": 7783
+}

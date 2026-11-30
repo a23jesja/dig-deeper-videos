@@ -1,0 +1,69 @@
+{
+ "line": "The Americans dug in. Soon there were 461 of them, with cannons.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Americans",
+   "a": 0.18,
+   "b": 0.58
+  },
+  {
+   "w": "dug",
+   "a": 0.58,
+   "b": 0.92
+  },
+  {
+   "w": "in.",
+   "a": 0.92,
+   "b": 1.34
+  },
+  {
+   "w": "Soon",
+   "a": 1.86,
+   "b": 1.96
+  },
+  {
+   "w": "there",
+   "a": 1.96,
+   "b": 2.16
+  },
+  {
+   "w": "were",
+   "a": 2.16,
+   "b": 2.28
+  },
+  {
+   "w": "461",
+   "a": 2.28,
+   "b": 3.06
+  },
+  {
+   "w": "of",
+   "a": 3.06,
+   "b": 3.28
+  },
+  {
+   "w": "them",
+   "a": 3.28,
+   "b": 3.44
+  },
+  {
+   "w": "with",
+   "a": 3.44,
+   "b": 3.7
+  },
+  {
+   "w": "cannons.",
+   "a": 3.7,
+   "b": 4.0
+  }
+ ],
+ "character_count_before": 7888,
+ "character_count_after": 7888
+}

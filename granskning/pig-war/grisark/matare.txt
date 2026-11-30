@@ -1,0 +1,11 @@
+== pig plant 0
+120 frames logged, 120 frames read; CLEAN
+== pig plant 1
+120 frames logged, 120 frames read; 2 fault(s)
+  frames 30-50: the potato not held between the jaws: it floats (log)
+  frames 30-50: the drawn potato not where the log puts it (pixels)
+== pig plant 9
+120 frames logged, 120 frames read; 3 fault(s)
+  frames 0-119: the drawn hoof bottom not on the ground (pixels)
+  frames 0-119: the pig's drawn top not where the log puts it (pixels)
+  frames 0-71: the drawn potato not where the log puts it (pixels)

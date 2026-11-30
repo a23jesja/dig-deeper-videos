@@ -1,0 +1,29 @@
+{
+ "line": "...They brought more ships!",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "brought",
+   "a": 0.32,
+   "b": 0.6
+  },
+  {
+   "w": "more",
+   "a": 0.6,
+   "b": 0.9
+  },
+  {
+   "w": "ships.",
+   "a": 0.9,
+   "b": 1.24
+  }
+ ],
+ "character_count_before": 7888,
+ "character_count_after": 7888
+}

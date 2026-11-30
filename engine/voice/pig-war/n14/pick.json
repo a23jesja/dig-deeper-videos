@@ -1,0 +1,49 @@
+{
+ "line": "He called it a squabble about a pig.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "called",
+   "a": 0.18,
+   "b": 0.36
+  },
+  {
+   "w": "it",
+   "a": 0.36,
+   "b": 0.5
+  },
+  {
+   "w": "a",
+   "a": 0.5,
+   "b": 0.62
+  },
+  {
+   "w": "squabble",
+   "a": 0.62,
+   "b": 1.0
+  },
+  {
+   "w": "about",
+   "a": 1.0,
+   "b": 1.2
+  },
+  {
+   "w": "a",
+   "a": 1.2,
+   "b": 1.38
+  },
+  {
+   "w": "pig.",
+   "a": 1.38,
+   "b": 1.62
+  }
+ ],
+ "character_count_before": 7999,
+ "character_count_after": 7999
+}

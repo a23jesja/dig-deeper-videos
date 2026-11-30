@@ -1,0 +1,120 @@
+pre-count: 27 characters x 3 takes = 81 (cap 81)
+character_count before: 7465 of 40000
+character_count after: 7465 (used 0)
+take0: 'A pig nearly started a war.' word errors 0.00
+take1: 'A pig nearly started a war.' word errors 0.00
+take2: 'A pig nearly started a war.' word errors 0.00
+picked take0
+pre-count: 69 characters x 3 takes = 207 (cap 207)
+character_count before: 7465 of 40000
+character_count after: 7465 (used 0)
+take0: 'San Juan Island, 1859. Britain and the United States both claimed it.' word errors 0.00
+take1: 'San Juan Island, 1859. Britain and the United States both claimed it.' word errors 0.00
+take2: 'San Juan Island, 1859.  Britain and the United States both claimed it.' word errors 0.00
+picked take0
+pre-count: 47 characters x 3 takes = 141 (cap 141)
+character_count before: 7582 of 40000
+character_count after: 7582 (used 0)
+take0: 'An American farmer found a pig in his potatoes.' word errors 0.00
+take1: 'An American farmer found a pig in his potatoes.' word errors 0.00
+take2: 'An American farmer found a pig in his potatoes.' word errors 0.00
+picked take0
+pre-count: 11 characters x 3 takes = 33 (cap 33)
+character_count before: 7582 of 40000
+character_count after: 7582 (used 0)
+take0: 'he shot it.' word errors 0.00
+take1: 'He shot it.' word errors 0.00
+take2: 'He shot it.' word errors 0.00
+picked take0
+pre-count: 8 characters x 3 takes = 24 (cap 24)
+character_count before: 7582 of 40000
+character_count after: 7582 (used 0)
+take0: 'Oops.' word errors 0.00
+take1: 'Oops.' word errors 0.00
+take2: 'Yeesh, oops.' word errors 1.00
+picked take0
+pre-count: 38 characters x 3 takes = 114 (cap 114)
+character_count before: 7660 of 40000
+character_count after: 7660 (used 0)
+take0: 'The pig belonged to a British company.' word errors 0.00
+take1: 'The pig belonged to a British company.' word errors 0.00
+take2: 'The pig belonged to a British company.' word errors 0.00
+picked take0
+pre-count: 64 characters x 3 takes = 192 (cap 192)
+character_count before: 7660 of 40000
+character_count after: 7660 (used 0)
+take0: 'The British wanted $100 for it.  The farmer refused.' word errors 0.27
+take1: 'The British wanted $100 for it, the farmer refused.' word errors 0.27
+take2: 'The British wanted $100 for it, the farmer refused.' word errors 0.27
+picked take0
+pre-count: 30 characters x 3 takes = 90 (cap 90)
+character_count before: 7783 of 40000
+character_count after: 7783 (used 0)
+take0: 'They threatened to arrest him.' word errors 0.00
+take1: 'They threatened to arrest him.' word errors 0.00
+take2: 'They threatened to arrest him.' word errors 0.00
+picked take0
+pre-count: 34 characters x 3 takes = 102 (cap 102)
+character_count before: 7783 of 40000
+character_count after: 7783 (used 0)
+take0: 'so the U.S. Army landed 64 soldiers.' word errors 0.33
+take1: 'so the U.S. Army landed 64 soldiers.' word errors 0.33
+take2: 'so the U.S. Army landed 64 soldiers.' word errors 0.33
+picked take0
+pre-count: 22 characters x 3 takes = 66 (cap 66)
+character_count before: 7783 of 40000
+character_count after: 7783 (used 0)
+take0: 'Britain sent warships.' word errors 0.00
+take1: 'Britain sent warships.' word errors 0.00
+take2: 'Britain sent warships.' word errors 0.00
+picked take0
+pre-count: 64 characters x 3 takes = 192 (cap 192)
+character_count before: 7888 of 40000
+character_count after: 7888 (used 0)
+take0: 'The Americans dug in.  Soon there were 461 of them with cannons.' word errors 0.00
+take1: 'The Americans dug in.  Soon there were 461 of them with cannons.' word errors 0.00
+take2: 'The Americans dug in. Soon there were 461 of them with cannons.' word errors 0.00
+picked take0
+pre-count: 27 characters x 3 takes = 81 (cap 81)
+character_count before: 7888 of 40000
+character_count after: 7888 (used 0)
+take0: 'They brought more ships.' word errors 0.00
+take1: 'They brought more ships.' word errors 0.00
+take2: 'They brought more ships.' word errors 0.00
+picked take0
+pre-count: 38 characters x 3 takes = 114 (cap 114)
+character_count before: 7999 of 40000
+character_count after: 7999 (used 0)
+take0: 'The British Admiral refused to attack.' word errors 0.00
+take1: 'the British Admiral refused to attack.' word errors 0.00
+take2: 'The British Admiral refused to attack.' word errors 0.00
+picked take0
+pre-count: 36 characters x 3 takes = 108 (cap 108)
+character_count before: 7999 of 40000
+character_count after: 7999 (used 0)
+take0: 'He called it a squabble about a pig.' word errors 0.00
+take1: 'He called it a squabble about a pig.' word errors 0.00
+take2: 'He called it a squabble about a pig.' word errors 0.00
+picked take0
+pre-count: 47 characters x 3 takes = 141 (cap 141)
+character_count before: 7999 of 40000
+character_count after: 7999 (used 0)
+take0: 'Both sides shared the island for over a decade.' word errors 0.00
+take1: 'Both sides shared the island for over a decade.' word errors 0.00
+take2: 'Both sides shared the island for over a decade.' word errors 0.00
+picked take0
+pre-count: 82 characters x 3 takes = 246 (cap 246)
+character_count before: 8143 of 40000
+character_count after: 8143 (used 0)
+take0: "In 1872, Germany's Kaiser had the final say.  The island went to the United States." word errors 0.00
+take1: "In 1872, Germany's Kaiser had the final say.  The island went to the United States." word errors 0.00
+take2: "In 1872, Germany's Kaiser had the final say.  The island went to the United States." word errors 0.00
+picked take0
+pre-count: 27 characters x 3 takes = 81 (cap 81)
+character_count before: 8143 of 40000
+character_count after: 8143 (used 0)
+take0: 'The only casualty? The pig.' word errors 0.00
+take1: 'The only casualty, the pig.' word errors 0.00
+take2: 'The only casualty? The pig.' word errors 0.00
+picked take0
+all done

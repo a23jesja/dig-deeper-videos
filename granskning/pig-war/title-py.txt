@@ -1,0 +1,12 @@
+
+  "1859: A Pig Nearly Started a War"
+  32 chars   score 100/100
+    ok              32 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1859)
+
+  "A Pig Nearly Started a War Between the US and Britain"
+  53 chars   score 76/100
+    x  mobile       a mobile feed shows about "A Pig Nearly Started a War Between the..." - check the subject survives
+    x  no-number    no number, date or name - the most reliable single fix
+    ok              53 characters, inside the 60-character desktop cut
+

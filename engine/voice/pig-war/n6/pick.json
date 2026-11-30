@@ -1,0 +1,44 @@
+{
+ "line": "The pig belonged to a British company.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "pig",
+   "a": 0.2,
+   "b": 0.4
+  },
+  {
+   "w": "belonged",
+   "a": 0.4,
+   "b": 0.7
+  },
+  {
+   "w": "to",
+   "a": 0.7,
+   "b": 0.94
+  },
+  {
+   "w": "a",
+   "a": 0.94,
+   "b": 1.04
+  },
+  {
+   "w": "British",
+   "a": 1.04,
+   "b": 1.22
+  },
+  {
+   "w": "company.",
+   "a": 1.22,
+   "b": 1.64
+  }
+ ],
+ "character_count_before": 7660,
+ "character_count_after": 7660
+}

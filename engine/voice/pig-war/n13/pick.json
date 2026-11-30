@@ -1,0 +1,39 @@
+{
+ "line": "The British admiral refused to attack.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "British",
+   "a": 0.18,
+   "b": 0.44
+  },
+  {
+   "w": "Admiral",
+   "a": 0.44,
+   "b": 0.82
+  },
+  {
+   "w": "refused",
+   "a": 0.82,
+   "b": 1.2
+  },
+  {
+   "w": "to",
+   "a": 1.2,
+   "b": 1.48
+  },
+  {
+   "w": "attack.",
+   "a": 1.48,
+   "b": 1.8
+  }
+ ],
+ "character_count_before": 7999,
+ "character_count_after": 7999
+}

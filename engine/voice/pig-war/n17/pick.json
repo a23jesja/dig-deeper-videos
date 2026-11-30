@@ -1,0 +1,34 @@
+{
+ "line": "The only casualty? The pig.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "only",
+   "a": 0.2,
+   "b": 0.34
+  },
+  {
+   "w": "casualty?",
+   "a": 0.34,
+   "b": 0.94
+  },
+  {
+   "w": "The",
+   "a": 1.58,
+   "b": 1.72
+  },
+  {
+   "w": "pig.",
+   "a": 1.72,
+   "b": 1.94
+  }
+ ],
+ "character_count_before": 8143,
+ "character_count_after": 8143
+}

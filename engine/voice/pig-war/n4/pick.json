@@ -1,0 +1,24 @@
+{
+ "line": "He shot it.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "he",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "shot",
+   "a": 0.18,
+   "b": 0.4
+  },
+  {
+   "w": "it.",
+   "a": 0.4,
+   "b": 0.64
+  }
+ ],
+ "character_count_before": 7582,
+ "character_count_after": 7582
+}

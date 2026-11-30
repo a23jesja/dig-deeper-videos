@@ -3,8 +3,13 @@
 // plate's own camera, props in their hands, effects, and the spoken words one at a time. Additions: a face seed per actor (every side
 // character his own face), the slow matches' smoke time, a shot may stand on another shot's plate.
 import React from "react";
-import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
-import { Pen, bodyFront, setTalk, setMatchT, LAST_HANDS, type Outfit, type FrontOpts } from "../emu/toon";
+import { AbsoluteFill, Img, staticFile, useCurrentFrame, getInputProps } from "remotion";
+import { Pen, bodyFront, setTalk, setMatchT, LAST_HANDS, LAST_ARMS, LAST_REST, curve, type Outfit, type FrontOpts } from "../emu/toon";
+/** v13 measuring: with the render prop armlog, each figure's arms and each drawn hand are written to the console in picture px (no pixel changes) */
+const ARMLOG = (() => { try { return !!(getInputProps() as { armlog?: boolean }).armlog; } catch { return false; } })();
+let LOGCTX = { id: "", T: 0, sc: 1, dx: 0, dy: 0 };
+const picOf = (q: [number, number]): [number, number] => [(q[0] - 540) * LOGCTX.sc + 540 + LOGCTX.dx, (q[1] - 1152) * LOGCTX.sc + 1152 + LOGCTX.dy];
+export const armlog = (tag: string, hands: [number, number][]) => { if (ARMLOG) console.log("ARMLOG " + JSON.stringify({ id: LOGCTX.id, T: LOGCTX.T, tag, hands: hands.map(picOf) })); };
 import SPEC from "./shots.json";
 import CAMS from "./cams.json";
 
@@ -52,7 +57,10 @@ const drawActor = (g: CanvasRenderingContext2D, id: string, a: Actor, t: number,
   if (blur > 0.4) g.filter = `blur(${blur / k}px)`;
   setTalk(a.talk?.(t) ?? 0); setMatchT(t); const p = new Pen(g); bodyFront(p, a.o, { seed: a.seed ?? 1, ...a.f(t) }); setTalk(0);
   const r = ((a.rot?.(t) ?? 0) * Math.PI) / 180, toD = (q: P2): P2 => { const dx = q[0] - ft[0], dy = q[1] - ft[1], c = Math.cos(-r), s = Math.sin(-r); return [(dx * c - dy * s) / k + 300, (dx * s + dy * c) / k + SOLE]; };
-  const hands = LAST_HANDS.slice(); if (a.hold) a.hold(p, hands, t, toD); if (a.fx) a.fx(p, t, toD);
+  const hands = LAST_HANDS.slice();
+  if (ARMLOG) { const r0 = r, toC = (q: P2): [number, number] => { const ox = (q[0] - 300) * k, oy = (q[1] - SOLE) * k; return [ft[0] + ox * Math.cos(r0) - oy * Math.sin(r0), ft[1] + ox * Math.sin(r0) + oy * Math.cos(r0)]; };
+    console.log("ARMLOG " + JSON.stringify({ id: LOGCTX.id, T: LOGCTX.T, tag: "seed" + (a.seed ?? 1), arms: LAST_ARMS.map((A, i) => { const c = curve(A[0], A[1], A[2], 24).map(toC).map(picOf); let L = 0; for (let j = 1; j < c.length; j++) L += Math.hypot(c[j][0] - c[j - 1][0], c[j][1] - c[j - 1][1]); return { S: c[0], H: c[c.length - 1], L, rest: (LAST_REST[i] ?? 0) * k * LOGCTX.sc }; }) })); }
+  if (a.hold) a.hold(p, hands, t, toD); if (a.fx) a.fx(p, t, toD);
   g.restore(); };
 
 /** a shot's plates as its lanterns go out: each next one faded in over 4 frames */
@@ -76,7 +84,7 @@ export const ShotView: React.FC<{ shot: Shot; spec: ShotSpec; t: number; words: 
       {shot.black ? null : plateMix(spec, t).map(([n, op]) => <Img key={n} src={staticFile(`bemu/${spec.plate ?? spec.id}/${String(n).padStart(4, "0")}.jpg`)} style={{ position: "absolute", width: W, height: H, opacity: op, filter: `blur(${shot.blur ?? 2.5}px)` }} />)}
       {shot.tint ? <AbsoluteFill style={{ background: shot.tint }} /> : null}
       <AbsoluteFill><canvas width={W} height={H} ref={(cv) => { if (!cv) return; const g = cv.getContext("2d")!; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
-        shot.under?.(g, t);
+        LOGCTX = { id: spec.id, T: spec.t0 + t, sc, dx, dy }; shot.under?.(g, t);
         const order = shot.actors.map((a) => ({ a, z: proj(spec.id, [...a.at(t), 0] as V3)[2] })).sort((p, q) => q.z - p.z);
         for (const { a } of order) { if (!shot.moon) { drawActor(g, spec.id, a, t, focus); continue; }
           const f0 = proj(spec.id, [...a.at(t), 0] as V3), f1 = proj(spec.id, [...a.at(t), a.h] as V3); if (f0[1] - f1[1] < 260) { drawActor(g, spec.id, a, t, focus); continue; }

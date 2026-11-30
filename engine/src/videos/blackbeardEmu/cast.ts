@@ -128,4 +128,5 @@ export const plumedHat = (g: CanvasRenderingContext2D, c: P2, w: number, a = 0) 
 /** a cutlass from its grip at h, along angle a; out 0-1 how much of the blade shows (half-drawn from a scabbard at the hip) */
 export const cutlass = (p: Pen, h: P2, a: number, out = 1) => rot(p, h, a, 1, () => { const L = 230 * out; p.poly([[-6, -10], [6, -10], [16, -10 - L * 0.85], [-2, -10 - L], [-8, -10 - L * 0.85]], "#d8dde2", 6); p.poly([[-26, -10], [26, -10], [26, 4], [-26, 4]], GOLD, 5); p.poly([[-8, 4], [8, 4], [8, 40], [-8, 40]], "#3a2a1a", 4); });
 /** a lit taper (a thin burning stick) held at h along angle a */
-export const taper = (p: Pen, h: P2, a: number, t: number) => rot(p, h, a, 1, () => { p.poly([[-5, 10], [5, 10], [4, -90], [-4, -90]], "#e8dcb0", 4); const f = 1 + 0.15 * Math.sin(t * 30); p.ell(0, -104, 9 * f, 16 * f, "#ffb040", 3); p.ell(0, -100, 4, 8, "#fff2a0", 0); });
+/** a lit taper in the hand at h, turned a degrees; len: its length above the fist (s19 v13: a longer one, so his arm keeps its length as the flame meets the match) */
+export const taper = (p: Pen, h: P2, a: number, t: number, len = 90) => rot(p, h, a, 1, () => { p.poly([[-5, 10], [5, 10], [4, -len], [-4, -len]], "#e8dcb0", 4); const f = 1 + 0.15 * Math.sin(t * 30); p.ell(0, -len - 14, 9 * f, 16 * f, "#ffb040", 3); p.ell(0, -len - 10, 4, 8, "#fff2a0", 0); });

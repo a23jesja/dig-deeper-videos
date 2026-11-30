@@ -581,6 +581,8 @@ export type FrontOpts = {
   hatOff?: [number, number, number];
   /** Short 2: which slow matches are not lit yet (0 the left one, 1 the right): no glow, no smoke */
   unlit?: number[];
+  /** Short 2 v13: a reaching arm keeps the length of this figure's hanging arm: the elbow bends for a near point, the hand stops short of a far one (off by default) */
+  armKeep?: boolean;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -596,6 +598,9 @@ export let LAST_TIPS: P2[] = [];
 let UNLIT: number[] = [];
 /** Short 2: each arm's shoulder, elbow and hand as the last bodyFront drew them (design space) */
 export let LAST_ARMS: P2[][] = [];
+/** Short 2 v13: the length along each hanging arm (design units), the figure's arm length at rest */
+export let LAST_REST: number[] = [];
+const arcLen = (q: P2[]) => q.reduce((s, v, i) => (i ? s + Math.hypot(v[0] - q[i - 1][0], v[1] - q[i - 1][1]) : 0), 0);
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
     light = DEF_LIGHT, facing = 0, seed = 1, point, cheer, shrug } = opts;
@@ -690,7 +695,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else arms.push({ pts: hang(1, sw), front: false });
   }
   // (a hand aimed at a point (design space), opts.reachL / reachR: the elbow bowed out and down from the line, Roberts' bedtime's props)
-  for (const [i, tgt] of [[0, opts.reachL], [1, opts.reachR]] as [number, P2 | undefined][]) if (tgt && arms[i]) { const S = arms[i].pts[0], side = i ? 1 : -1, mx = (S[0] + tgt[0]) / 2 + side * 10 * u, my = (S[1] + tgt[1]) / 2 + 12 * u; arms[i] = { pts: [S, [mx, my], tgt], front: opts.reachFront ?? (Math.abs(tgt[0] - tcx) < 1.45 * T.a && tgt[1] > S[1]) }; }      // (a hand over the body is in front of it: behind it, the arm was hidden and the prop in the hand floated, the reviewer 28 Nov)
+  const rest = [-1, 1].map((side) => { const q = hang(side, 0); return arcLen(curve(q[0], q[1], q[2], 24)); }); LAST_REST = rest;
+  for (const [i, tgt0] of [[0, opts.reachL], [1, opts.reachR]] as [number, P2 | undefined][]) if (tgt0 && arms[i]) { let tgt: P2 = tgt0; const S = arms[i].pts[0], side = i ? 1 : -1; let mx = (S[0] + tgt[0]) / 2 + side * 10 * u, my = (S[1] + tgt[1]) / 2 + 12 * u;
+    if (opts.armKeep) {      /* (the arm's length along it stays the hanging arm's: a far point is reached only as far as the straight arm goes; a near one bends the elbow out) */
+      const L = rest[i], d0 = Math.hypot(tgt[0] - S[0], tgt[1] - S[1]), dmax = 0.97 * L; if (d0 > dmax) tgt = [S[0] + ((tgt[0] - S[0]) * dmax) / d0, S[1] + ((tgt[1] - S[1]) * dmax) / d0];
+      const d = Math.max(1e-6, Math.hypot(tgt[0] - S[0], tgt[1] - S[1])), nx0 = -(tgt[1] - S[1]) / d, ny0 = (tgt[0] - S[0]) / d, bx = side * 10 * u, by = 12 * u, sg = nx0 * bx + ny0 * by >= 0 ? 1 : -1, nx = nx0 * sg, ny = ny0 * sg, cx = (S[0] + tgt[0]) / 2, cy = (S[1] + tgt[1]) / 2;
+      let lo = 0, hi = L; for (let k = 0; k < 40; k++) { const h = (lo + hi) / 2; if (arcLen(curve(S, [cx + nx * h, cy + ny * h], tgt, 24)) < L) lo = h; else hi = h; } mx = cx + nx * lo; my = cy + ny * lo; }
+    arms[i] = { pts: [S, [mx, my], tgt], front: opts.reachFront ?? (Math.abs(tgt[0] - tcx) < 1.45 * T.a && tgt[1] > S[1]) }; }      // (a hand over the body is in front of it: behind it, the arm was hidden and the prop in the hand floated, the reviewer 28 Nov)
   LAST_HANDS = arms.map((a) => a.pts[2]); LAST_ARMS = arms.map((a) => a.pts.map((q) => [q[0], q[1]] as P2));
   const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
   // behind the body: rifle, sword, arms

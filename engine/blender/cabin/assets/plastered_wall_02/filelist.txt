@@ -1,0 +1,6 @@
+plastered_wall_02_diff_2k.jpg	1713014	927533b695ab50bbbdfeaf6f0519fa3f	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_02/plastered_wall_02_diff_2k.jpg
+plastered_wall_02_nor_gl_2k.jpg	3842550	86090c056cc823f6e0125be0e05add82	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_02/plastered_wall_02_nor_gl_2k.jpg
+plastered_wall_02_rough_2k.jpg	812325	346ae12db0d37287eb7df2be1848ab0e	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_02/plastered_wall_02_rough_2k.jpg
+plastered_wall_02_ao_2k.jpg	2492495	24fd6e1a65b81ca4dd92467c0f1f19e9	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_02/plastered_wall_02_ao_2k.jpg
+plastered_wall_02_arm_2k.jpg	2258378	53e0b772755cdcb493be7d302e1d435e	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_02/plastered_wall_02_arm_2k.jpg
+plastered_wall_02_disp_2k.jpg	1448092	e6d9f4d2031d6a46d5916a24e6f38b89	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_02/plastered_wall_02_disp_2k.jpg

@@ -1,0 +1,6 @@
+castle_wall_slates_diff_2k.jpg	2381426	abec73c50e2f2052d9c92f7ac10b8dbd	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_diff_2k.jpg
+castle_wall_slates_nor_gl_2k.jpg	4054865	2d0f79ec91411413d25b03cd81db8e6a	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_nor_gl_2k.jpg
+castle_wall_slates_rough_2k.jpg	2005253	b92cfe31c812710075c8405b0c5dd34f	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_rough_2k.jpg
+castle_wall_slates_ao_2k.jpg	1653941	796ae0e9ec4f723e35a655f8a0e24b2e	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_ao_2k.jpg
+castle_wall_slates_arm_2k.jpg	1149678	0109e42dafa4e1675ac13e87e86e0466	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_arm_2k.jpg
+castle_wall_slates_disp_2k.jpg	568574	adcaefa9d54b27ba5940351b3ec7602e	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_disp_2k.jpg

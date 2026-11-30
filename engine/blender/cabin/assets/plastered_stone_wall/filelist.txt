@@ -1,0 +1,6 @@
+plastered_stone_wall_diff_2k.jpg	2877659	3a7eacd687ab3bf02c72f82c4441224a	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_stone_wall/plastered_stone_wall_diff_2k.jpg
+plastered_stone_wall_nor_gl_2k.jpg	3940544	04540496a051f6049e34b4046fb73184	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_stone_wall/plastered_stone_wall_nor_gl_2k.jpg
+plastered_stone_wall_rough_2k.jpg	2160495	6bb318697a5f2d2811317fae9c7121c5	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_stone_wall/plastered_stone_wall_rough_2k.jpg
+plastered_stone_wall_ao_2k.jpg	2390940	378122310c40590e1c211d8c6698e3e8	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_stone_wall/plastered_stone_wall_ao_2k.jpg
+plastered_stone_wall_arm_2k.jpg	2788901	fc67447c96efa02b7ea4153c6955c42f	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_stone_wall/plastered_stone_wall_arm_2k.jpg
+plastered_stone_wall_disp_2k.jpg	968462	ca84f9fb8fb7fdcb9b1f95851b6676ef	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_stone_wall/plastered_stone_wall_disp_2k.jpg

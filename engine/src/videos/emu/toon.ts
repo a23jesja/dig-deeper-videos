@@ -85,6 +85,9 @@ export const townsfolk = (v = 0): Outfit => {
 let SIR = false, TALK = 0, BACK = false;
 /** 0..1 mouth opening for lip-sync (overrides the expression's mouth while > 0.12) */
 export const setTalk = (t: number) => { TALK = t; };
+/** Short 4, opt-in: round wire glasses over the eyes (this frame colour) for the next figures drawn; null for none (the default) */
+let GLASSES: string | null = null;
+export const setGlasses = (c: string | null) => { GLASSES = c; };
 let MATCH_T = 0;
 /** the time the slow matches' smoke is drawn at (seconds; Short 2) */
 export const setMatchT = (t: number) => { MATCH_T = t; };
@@ -343,6 +346,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
   }
+  if (GLASSES) { for (const side of [-1, 1]) p.ell(fx + side * ex, ey, 9.5 * u, 8.5 * u, null, 2.4 * u); p.stroke([[fx - ex + 9.5 * u, ey - 1 * u], [fx + ex - 9.5 * u, ey - 1 * u]], 2.2 * u); }
   const mx = cx + 8 * u * facing, my = cy + (SIR ? 29 : 20) * u;
   if (TALK > 0.12 && F.mouth !== "O" && F.mouth !== "laugh" && F.mouth !== "teeth") {
     const k = Math.min(1, TALK);
@@ -555,6 +559,23 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       for (let i = 1; i < 9; i++) { const x = cx - 1.06 * H.a + (2.12 * H.a * i) / 9; p.stroke(R([[x, cut - 0.06 * HH], [x, cut + 0.04 * HH]]), 1.3 * u, shade(col, 0.6)); }
       const [kx, ky] = R([[cx, crown - 2 * u]])[0]; p.ell(kx, ky, 0.07 * W, 0.04 * HH, shade(col, 0.9), 2 * u);
     }
+  } else if (o.hat === "helmet") {      // (Short 4, opt-in: the US M1 steel helmet: a dome a little wider than the skull, low over the brows, a flat rim; olive drab)
+    const col = o.cap ?? "#5a6440", cut = crown + 0.27 * HH;
+    const dome = R(Array.from({ length: 19 }, (_, i): P2 => { const t = Math.PI * (1 + i / 18); return [cx + H.a * 1.12 * Math.cos(t), cut + (cut - crown + 7 * u) * Math.sin(t)]; }));
+    p.shadedFill(dome, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(dome, null, ow);
+    const rim = R([[cx - 1.22 * H.a, cut - 0.02 * HH], [cx + 1.22 * H.a, cut - 0.02 * HH], [cx + 1.18 * H.a, cut + 0.03 * HH], [cx - 1.18 * H.a, cut + 0.03 * HH]]);
+    p.shadedFill(rim, shade(col, 0.85), mul(col, SH_FELT), light, H.a, 0.3); p.poly(rim, null, ow * 0.9);
+  } else if (o.hat === "fieldcap") {      // (Short 4, opt-in: the German M43 field cap: a soft crown with a short visor; field grey)
+    const col = o.cap ?? "#6a6e62", cut = crown + 0.24 * HH;
+    const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.0 * Math.cos(t), cut + (cut - crown + 4 * u) * Math.sin(t)]; }));
+    p.shadedFill(top, col, mul(col, SH_CLOTH), light, H.a, 0.3); p.poly(top, null, ow);
+    const vx = cx + (facing || 0) * 0.25 * H.a, vis = R([[vx - 0.62 * H.a, cut - 0.01 * HH], [vx + 0.62 * H.a, cut - 0.01 * HH], [vx + 0.5 * H.a, cut + 0.035 * HH], [vx - 0.5 * H.a, cut + 0.035 * HH]]);
+    p.shadedFill(vis, shade(col, 0.7), mul(col, SH_CLOTH), light, H.a, 0.3); p.poly(vis, null, ow * 0.9);
+  } else if (o.hat === "beret") {      // (Short 4, opt-in: a black Basque beret, flat, tilted to one side, a little stalk on top)
+    const col = o.cap ?? "#1e1e24", cut = crown + 0.12 * HH;
+    const b = R(Array.from({ length: 21 }, (_, i): P2 => { const t = (2 * Math.PI * i) / 20; return [cx + 0.22 * H.a + H.a * 1.08 * Math.cos(t), cut + 0.07 * HH * Math.sin(t) - 0.03 * HH * Math.cos(t)]; }));
+    p.shadedFill(b, col, mul(col, SH_FELT), light, H.a, 0.3); p.poly(b, null, ow);
+    p.stroke(R([[cx + 0.22 * H.a, cut - 0.07 * HH], [cx + 0.24 * H.a, cut - 0.1 * HH]]), 2.5 * u);
   } else if (o.hat === "coif") {      // (Short 3: the baker's white linen coif: a soft close cap over the crown, its edge rolled; no side flaps (they read as a helmet, the sweeps 30 Nov))
     const col = o.cap ?? "#f4f1e8", cut = crown + 0.27 * HH;
     const top = R(Array.from({ length: 17 }, (_, i): P2 => { const t = Math.PI * (1 + i / 16); return [cx + H.a * 1.02 * Math.cos(t), cut + (cut - crown + 2 * u) * Math.sin(t)]; }));

@@ -1,0 +1,5 @@
+boulder_01_1k.gltf	2773	26e2eef4a1f68c9557c65cd375b21d6c	https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf
+textures/boulder_01_arm_1k.jpg	659386	d632159982cc3121ed3d69b89a122146	https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_arm_1k.jpg
+textures/boulder_01_diff_1k.jpg	987467	25f8a843f13369d56d37f49db05ea8c3	https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_diff_1k.jpg
+boulder_01.bin	2938808	27a19fa031d8b4c3a09261f19c444dc5	https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/boulder_01/boulder_01.bin
+textures/boulder_01_nor_gl_1k.jpg	1183552	0c4da644d901144b53e4fe2446f3c389	https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_nor_gl_1k.jpg

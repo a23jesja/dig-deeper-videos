@@ -1,0 +1,6 @@
+sparse_grass_diff_2k.jpg	3733797	b181e9c61bae87c1bb9b14eecd767d65	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_diff_2k.jpg
+sparse_grass_nor_gl_2k.jpg	5892473	8ec54ff3b639e6e044ea83792d7c49b0	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_nor_gl_2k.jpg
+sparse_grass_rough_2k.jpg	1729786	446cbe6254b1b210de44ef7c53da6204	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_rough_2k.jpg
+sparse_grass_ao_2k.jpg	3904928	f820543f1984a5b7e19de4f454fff698	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_ao_2k.jpg
+sparse_grass_arm_2k.jpg	3835537	d30e667f7d576bc19fface66e98f7ce2	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_arm_2k.jpg
+sparse_grass_disp_2k.jpg	2312240	eee6c221c24fa7825cea74df55be6a91	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_disp_2k.jpg

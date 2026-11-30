@@ -1,0 +1,6 @@
+snow_02_diff_2k.jpg	1314409	5541e5601951b071691238ddc70632c0	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_diff_2k.jpg
+snow_02_nor_gl_2k.jpg	4761595	ef128fbdf1b31932c792eb6472c84574	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_nor_gl_2k.jpg
+snow_02_rough_2k.jpg	628467	8b9787b4c7b1d7390a4b4a1ae67728b1	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_rough_2k.jpg
+snow_02_ao_2k.jpg	1356103	7d41f091dd46e66d6023804d030e682c	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_ao_2k.jpg
+snow_02_arm_2k.jpg	390341	888201f385b78e06ddd205a352c8ce7d	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_arm_2k.jpg
+snow_02_disp_2k.jpg	432399	c7c8e7848b76819012cbac660a90a61c	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_disp_2k.jpg

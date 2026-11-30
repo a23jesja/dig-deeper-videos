@@ -1,0 +1,6 @@
+medieval_wall_01_diff_2k.jpg	2195783	a3b07276541bf7b53c58813300b55bc1	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wall_01/medieval_wall_01_diff_2k.jpg
+medieval_wall_01_nor_gl_2k.jpg	2780004	51102394f80ffad76ccefcf11bdc4eaa	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wall_01/medieval_wall_01_nor_gl_2k.jpg
+medieval_wall_01_rough_2k.jpg	781179	6178423d88ba8084606cfc72e891e897	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wall_01/medieval_wall_01_rough_2k.jpg
+medieval_wall_01_ao_2k.jpg	1375914	93736fca815d0e319ba8edd8ba445f4f	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wall_01/medieval_wall_01_ao_2k.jpg
+medieval_wall_01_arm_2k.jpg	503638	2f5482e42ef935c49c189b2e996d7415	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wall_01/medieval_wall_01_arm_2k.jpg
+medieval_wall_01_disp_2k.jpg	404541	f62bc4c49b4242508a342c80d56e0fa9	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wall_01/medieval_wall_01_disp_2k.jpg

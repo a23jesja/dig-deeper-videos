@@ -1,0 +1,5 @@
+rock_09_1k.gltf	2745	d12ac6e8433fe1346fe6945154269f66	https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_09/rock_09_1k.gltf
+textures/rock_09_arm_1k.jpg	322950	323d7cca17cd87656e7f80230a372368	https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_arm_1k.jpg
+textures/rock_09_nor_gl_1k.jpg	757031	dc1a208133a23006582f792a309c2dcc	https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_nor_gl_1k.jpg
+textures/rock_09_diff_1k.jpg	595103	07f92b23d6e05fbd28cbabecdd98b321	https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_diff_1k.jpg
+rock_09.bin	286592	6f2f71c9ca594566c1a3b29da27293a1	https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_09/rock_09.bin

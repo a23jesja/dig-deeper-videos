@@ -1,0 +1,6 @@
+rock_tile_floor_diff_2k.jpg	4465991	8aa39c972dc22650694781784d4bc851	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_tile_floor/rock_tile_floor_diff_2k.jpg
+rock_tile_floor_nor_gl_2k.jpg	4130338	ee864ce733c6ded5fd7b5ebeb99acb69	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_tile_floor/rock_tile_floor_nor_gl_2k.jpg
+rock_tile_floor_rough_2k.jpg	2491370	372fce1b134945b55268e67b584b0cca	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_tile_floor/rock_tile_floor_rough_2k.jpg
+rock_tile_floor_ao_2k.jpg	2973471	08ddb9f93dad8444a2903770f56e84a5	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_tile_floor/rock_tile_floor_ao_2k.jpg
+rock_tile_floor_arm_2k.jpg	3089985	df7e4477596aa9f3d5379d3575acb649	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_tile_floor/rock_tile_floor_arm_2k.jpg
+rock_tile_floor_disp_2k.jpg	1262813	b33055ca2b9b525a96af401378837a7b	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_tile_floor/rock_tile_floor_disp_2k.jpg

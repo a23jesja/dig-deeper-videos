@@ -1,0 +1,6 @@
+cobblestone_square_diff_2k.jpg	2585506	1aaa1ed345fa084aea5f64a5b0d7b41f	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_square/cobblestone_square_diff_2k.jpg
+cobblestone_square_nor_gl_2k.jpg	1770896	99ad6e0ad2103e2ff0e3b0538d0425fb	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_square/cobblestone_square_nor_gl_2k.jpg
+cobblestone_square_rough_2k.jpg	2130237	6c0c82fbe166d8aad781530f62d6720b	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_square/cobblestone_square_rough_2k.jpg
+cobblestone_square_ao_2k.jpg	837999	d15a801bb102909e74016213ecc62d4d	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_square/cobblestone_square_ao_2k.jpg
+cobblestone_square_arm_2k.jpg	1157801	2aa2659da793b0bb203308cbb0527ed2	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_square/cobblestone_square_arm_2k.jpg
+cobblestone_square_disp_2k.jpg	484753	fa2f71bc12682277a69ccba2193d8b01	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_square/cobblestone_square_disp_2k.jpg

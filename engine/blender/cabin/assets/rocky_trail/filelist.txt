@@ -1,0 +1,6 @@
+rocky_trail_diff_2k.jpg	4208713	7327bf7d48d33688fb12465222ee3f22	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail/rocky_trail_diff_2k.jpg
+rocky_trail_nor_gl_2k.jpg	5525906	4642b3c833d526b23c96baa84f5bf429	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail/rocky_trail_nor_gl_2k.jpg
+rocky_trail_rough_2k.jpg	2748294	f731e8566945924c07679de4af9b7460	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail/rocky_trail_rough_2k.jpg
+rocky_trail_ao_2k.jpg	3482653	f7f7a96dd82bc2944917dd082c9eebb8	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail/rocky_trail_ao_2k.jpg
+rocky_trail_arm_2k.jpg	3986946	97daa9ca7cc355d7fe3389a1b555a407	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail/rocky_trail_arm_2k.jpg
+rocky_trail_disp_2k.jpg	1244065	a284765925e99896b088b791e4b1b0ad	https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail/rocky_trail_disp_2k.jpg

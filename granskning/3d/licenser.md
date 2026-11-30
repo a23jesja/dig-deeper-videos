@@ -28,3 +28,20 @@ Every asset is noted here (URL, licence, date) before it is used. Only environme
 | white_rough_plaster | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/white_rough_plaster](https://polyhaven.com/a/white_rough_plaster) | 2026-11-30 |
 | castle_brick_02_white | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/castle_brick_02_white](https://polyhaven.com/a/castle_brick_02_white) | 2026-11-30 |
 | stacked_brick_wall | texture 2k | Amal Kumar | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/stacked_brick_wall](https://polyhaven.com/a/stacked_brick_wall) | 2026-11-30 |
+| medieval_wall_01 | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/medieval_wall_01](https://polyhaven.com/a/medieval_wall_01) | 2026-11-30 |
+| plastered_stone_wall | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/plastered_stone_wall](https://polyhaven.com/a/plastered_stone_wall) | 2026-11-30 |
+| rock_face_03 | texture 2k | Dario Barresi, Rico Cilliers | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/rock_face_03](https://polyhaven.com/a/rock_face_03) | 2026-11-30 |
+| snow_02 | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/snow_02](https://polyhaven.com/a/snow_02) | 2026-11-30 |
+| sparse_grass | texture 2k | Amal Kumar | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/sparse_grass](https://polyhaven.com/a/sparse_grass) | 2026-11-30 |
+| rocky_trail | texture 2k | Amal Kumar | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/rocky_trail](https://polyhaven.com/a/rocky_trail) | 2026-11-30 |
+| clay_roof_tiles_02 | texture 2k | Amal Kumar | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/clay_roof_tiles_02](https://polyhaven.com/a/clay_roof_tiles_02) | 2026-11-30 |
+| cobblestone_square | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/cobblestone_square](https://polyhaven.com/a/cobblestone_square) | 2026-11-30 |
+| rock_tile_floor | texture 2k | Charlotte Baglioni | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/rock_tile_floor](https://polyhaven.com/a/rock_tile_floor) | 2026-11-30 |
+| plastered_wall_02 | texture 2k | Charlotte Baglioni | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/plastered_wall_02](https://polyhaven.com/a/plastered_wall_02) | 2026-11-30 |
+| fir_tree_01 | model 1k | Rob Tuytel, Rico Cilliers | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/fir_tree_01](https://polyhaven.com/a/fir_tree_01) | 2026-11-30 **Deleted the same day, not used:** too large for the repository (465 MB and 914 MB). The conifers are built from our own parts. |
+| pine_tree_01 | model 1k | Rob Tuytel, Rico Cilliers | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/pine_tree_01](https://polyhaven.com/a/pine_tree_01) | 2026-11-30 **Deleted the same day, not used:** too large for the repository (465 MB and 914 MB). The conifers are built from our own parts. |
+| boulder_01 | model 1k | Rico Cilliers | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/boulder_01](https://polyhaven.com/a/boulder_01) | 2026-11-30 |
+| rock_09 | model 1k | Jenelle van Heerden | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/rock_09](https://polyhaven.com/a/rock_09) | 2026-11-30 |
+| lantern_chandelier_01 | model 1k | Kirill Sannikov | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/lantern_chandelier_01](https://polyhaven.com/a/lantern_chandelier_01) | 2026-11-30 |
+| fancy_picture_frame_01 | model 1k | Rob Tuytel, Rico Cilliers | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/fancy_picture_frame_01](https://polyhaven.com/a/fancy_picture_frame_01) | 2026-11-30 |
+| castle_wall_slates | texture 2k | Rob Tuytel | CC0 1.0 (polyhaven.com/license) | [polyhaven.com/a/castle_wall_slates](https://polyhaven.com/a/castle_wall_slates) | 2026-11-30 |

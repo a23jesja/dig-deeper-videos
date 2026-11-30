@@ -54,23 +54,23 @@ const MAPC: P2 = [540, 980], MAPW = 820;
 const tokPic = (q: P2): P2 => [MAPC[0] + q[0] * MAPW, MAPC[1] + q[1] * MAPW * 1.25];
 const s2: Shot = { id: "s2", blur: 1.5, focus: 1, drift: [1.0, 1.04, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
   over: (g, t) => { islandMap(g, MAPC[0], MAPC[1], MAPW, "1859");
-    const uk = mixP([0.62, 0.05], [-0.035, -0.04], ease((t - 0.15) / 0.55)), bump = ease((t - 1.85) / 0.12), us = mixP(mixP([-0.62, 0.1], [0.07, -0.03], ease((t - 1.15) / 0.55)), [0.035, -0.035], bump);
+    const uk = mixP([0.62, 0.05], [-0.05, -0.04], ease((t - 0.15) / 0.55)), bump = ease((t - 1.85) / 0.12), us = mixP(mixP([-0.62, 0.1], [0.1, -0.03], ease((t - 1.15) / 0.55)), [0.045, -0.035], bump);
     const tip = ease((t - 2.2) / 0.18);
-    token(g, tokPic(uk), 1.15, "uk"); token(g, tokPic(us), 1.15, "us", tip);
-    const ukHand = t < 0.7 ? tokPic(uk) : mixP(tokPic([-0.035, -0.04]), tokPic([0.75, 0.3]), ease((t - 0.75) / 0.35)), usHand = t < 1.15 ? tokPic([-0.75, 0.35]) : t < 2.0 ? tokPic(us) : mixP(tokPic([0.035, -0.035]), tokPic([-0.75, 0.35]), ease((t - 2.05) / 0.35));
+    token(g, tokPic(uk), 2.0, "uk"); token(g, tokPic(us), 2.0, "us", tip);
+    const ukHand = t < 0.7 ? tokPic(uk) : mixP(tokPic([-0.05, -0.04]), tokPic([0.75, 0.3]), ease((t - 0.75) / 0.35)), usHand = t < 1.15 ? tokPic([-0.75, 0.35]) : t < 2.0 ? tokPic(us) : mixP(tokPic([0.045, -0.035]), tokPic([-0.75, 0.35]), ease((t - 2.05) / 0.35));
     if (t > 0.0 && t < 1.15) armIn(g, [ukHand[0] + 20, ukHand[1] + 40], 1400, 35, "#b8262c", "#f1efe6", 0.8);      // (a British red sleeve from the lower right)
     if (t > 1.0) armIn(g, [usHand[0] - 20, usHand[1] + 40], 1400, -35, "#3a4e86", "#d9b05a", 0.8); } };      // (a US blue sleeve from the lower left)
 
 // ==== s3 (4.90-7.70) / s9 (15.6-17.7) / s10 (17.7-19.7): the two-shot at the fence, the gate between them ====
-const MAN_XY: [number, number] = [2990.3, 33.3], CUT_XY: [number, number] = [2990.3, 34.95];
-const s3: Shot = { id: "s3", blur: 1.6, focus: 4.2, drift: [1.0, 1.04, 0, 0],
-  actors: [MAN(still(...MAN_XY), (t) => stand({ facing: 1, expr: t < 0.95 ? "stern" : "shout", point: ease(t / 0.2) * (1 - ease((t - 1.5) / 0.3)), hatOff: hatJump(t, 0.95), look: 0.4 })),
+const MAN_XY: [number, number] = [2990.3, 33.62], CUT_XY: [number, number] = [2990.3, 34.58];
+const s3: Shot = { id: "s3", blur: 1.6, focus: 4.2, drift: [1.0, 1.12, 0, 40],
+  actors: [MAN(still(...MAN_XY), (t) => stand({ facing: 1, expr: t < 0.95 ? "stern" : "shout", reachR: mixP([395, 640], [600, 440 + 25 * Math.sin(t * 7)], ease(t / 0.25) * (1 - ease((t - 1.5) / 0.3))), hatOff: hatJump(t, 0.95), look: 0.4, headTilt: 5 * Math.sin(t * 5) })),
     CUT(still(...CUT_XY), (t) => { const pt = ease((t - 1.55) / 0.2), jab = 30 * (pulse(t, 2.15, 0.18) + pulse(t, 2.45, 0.18)); return stand({ facing: -1, expr: t < 1.5 ? "doubt" : "stern", look: -0.4, reachL: pt > 0.01 ? mixP([215, 640], [40 - jab, 430], pt) : undefined }); })] };
-const s9: Shot = { id: "s9", blur: 1.6, focus: 4.2, drift: [1.02, 1.06, 0, 0],
-  actors: [MAN(still(...MAN_XY), (t) => { const up = ease((t - 0.2) / 0.25), tap = pulse(t, 0.9, 0.2) + pulse(t, 1.4, 0.2); return stand({ facing: 1, expr: "stern", look: 0.5, reachR: mixP([395, 640], [470, 430], up), reachL: up > 0.5 ? mixP([250, 560], [430, 470], tap) : undefined }); },
+const s9: Shot = { id: "s9", blur: 1.6, focus: 4.2, drift: [1.0, 1.12, -30, 40],
+  actors: [MAN(still(...MAN_XY), (t) => { const up = ease((t - 0.2) / 0.25), tap = pulse(t, 0.9, 0.2) + pulse(t, 1.4, 0.2); return stand({ facing: 1, expr: "stern", look: 0.5, headTilt: 4 * Math.sin(t * 6), reachR: mixP([395, 640], [470 + 35 * Math.sin(t * 7) * ease((t - 0.5) / 0.2), 430], up), reachL: up > 0.5 ? mixP([250, 560], [430, 470], tap) : undefined }); },
     { hold: (p, h, t) => { if (t > 0.15) { bill(p, h[1], 1.15); fist(p, h[1]); } } }),
     CUT(still(...CUT_XY), (t) => stand({ facing: -1, expr: t < 1.7 ? "doubt" : "shock", tilt: -7 * ease((t - 1.7) / 0.2), look: -0.4 }))] };
-const s10: Shot = { id: "s10", blur: 1.6, focus: 4.2, drift: [1.06, 1.08, 0, 0],
+const s10: Shot = { id: "s10", blur: 1.6, focus: 4.2, drift: [1.14, 1.0, 30, 0],
   actors: [MAN(still(...MAN_XY), (t) => stand({ facing: 1, expr: t < 1.7 ? "stern" : "shout", look: 0.5, hatOff: hatJump(t, 1.7) })),
     CUT(still(...CUT_XY), (t) => { const shake = t > 0.1 && t < 0.9, pt = ease((t - 1.2) / 0.2); return stand({ facing: shake ? (Math.sin((t - 0.1) * 16) > 0 ? -1 : 0) : -1, expr: t < 1.2 ? "stern" : "shout", reachL: pt > 0.01 ? mixP([215, 640], [60, 420], pt) : undefined, talk: 0 } as FrontOpts); })] };
 
@@ -82,26 +82,28 @@ const s4: Shot = { id: "s4", blur: 1.4, focus: 15, drift: [1.0, 1.05, 0, 0],
 // ==== s5 (9.30-10.75): close: the pig looks up, cheeks stuffed, a potato leaf on his snout; a blink ====
 const S5PIG: V3 = [3001.7, 46.83, ZG];
 const s5: Shot = { id: "s5", blur: 2.0, focus: 2, drift: [1.0, 1.05, 0, 0], actors: [],
-  over: (g, t) => pigAt(g, "s5", S5PIG, { chew: (t * 1.4) % 1, jawAmp: 0.15, lift: ease((t - 0.1) / 0.35), cheeks: 1, leaf: true, blink: t > 0.9 && t < 1.03 ? 1 : 0 }, 60) };
+  over: (g, t) => pigAt(g, "s5", S5PIG, { chew: (t * 1.4) % 1, jawAmp: 0.15, lift: ease((t - 0.1) / 0.35), cheeks: 1, leaf: true, blink: t > 0.9 && t < 1.03 ? 1 : 0 }, -170) };
 
 // ==== s6 (10.75-12.10): the cabin side-on: a flash and a puff at the window; a potato pops up out of the plants and flies on along the shot's line ====
 const WIN: V3 = [3001.3, 57.78, 1.95], S6FIRE = 0.25;
-const s6Pot = (t: number): V3 => { const u = clamp((t - S6FIRE - 0.05) / 0.55); return [3001.4, lerp(49.2, 42.6, u), 0.9 + 2.6 * u - 2.9 * u * u]; };
-const s6: Shot = { id: "s6", blur: 1.4, focus: 12, drift: [1.0, 1.03, 0, 0], actors: [],
+const s6Pot = (t: number): V3 => { const u = clamp((t - S6FIRE - 0.05) / 0.55); return [lerp(3001.3, 3001.7, u), lerp(51.4, 47.2, u), 1.0 + 1.6 * u - 1.3 * u * u]; };      // (knocked out of his mouth by the ball: onward from the window, up over the woodpile, toward us)
+const s6: Shot = { id: "s6", blur: 1.4, focus: 6, drift: [1.0, 1.03, 0, 0], actors: [],
   over: (g, t) => { const p = new Pen(g), w = P("s6", WIN), s = pxm("s6", WIN); flash(p, [w[0] - s * 0.3, w[1]], s * 0.9, (t - S6FIRE) / 0.12, 180); puff(p, [w[0] - s * 0.5, w[1] - s * 0.1], s * 0.8, (t - S6FIRE - 0.04) / 1.0, "#e6e6e6");
-    if (t > S6FIRE + 0.05 && t < S6FIRE + 0.62) { const q = s6Pot(t); potato(p, P("s6", q), pxm("s6", q) * 0.07, t * 14); } } };
+    if (t > S6FIRE + 0.05 && t < S6FIRE + 0.62) { const q = s6Pot(t), a = P("s6", [3000.2, 49.55, 1.33]), b = P("s6", [3001.7, 49.55, 1.33]), sl = (b[1] - a[1]) / (b[0] - a[0]);
+      g.save(); if (q[1] > 49.55) { g.beginPath(); g.moveTo(-50, a[1] + sl * (-50 - a[0])); g.lineTo(1130, a[1] + sl * (1130 - a[0])); g.lineTo(1130, -10); g.lineTo(-50, -10); g.closePath(); g.clip(); }      // (behind the woodpile it shows only above the pile's top)
+      potato(p, P("s6", q), pxm("s6", q) * 0.07, t * 14); g.restore(); } } };
 
 // ==== s7 (12.10-13.20): close: the farmer at the window, smoke drifting by: brows up, mouth an O ("...Oops."), eyes dart ====
 const winClip = (id: string) => (): P2[] => [[3000.7, 57.84, 1.5], [3001.9, 57.84, 1.5], [3001.9, 57.84, 2.4], [3000.7, 57.84, 2.4]].map((q) => P(id, q as V3));
 const s7: Shot = { id: "s7", blur: 1.6, focus: 3.2, drift: [1.0, 1.05, 0, 0],
   actors: [{ o: CUTLAR, h: CUT_H, seed: 61, sharp: true, at: still(3001.3, 58.9), lift: () => 0.42, floor: () => 0.42, clip: winClip("s7"),
     f: (t) => stand({ facing: 0, expr: t < 0.05 ? "neutral" : "shock", look: t < 0.8 ? -0.1 : 0.7 }), talk: (t) => talkOf(["d5"], t + 12.1) }],
-  over: (g, t) => { const p = new Pen(g), w = P("s7", [3001.9, 57.7, 2.3]), s = pxm("s7", WIN); puff(p, [w[0] + s * 0.1 + t * s * 0.3, w[1] - s * 0.05], s * 0.35, 0.3 + t * 0.5, "#e6e6e6"); } };      // (the last of the smoke at the window's top corner, drifting off to the right: never over his face)
+};
 
 // ==== s8 (13.20-15.60): the company's sign; the British flag runs up the farm's pole, a farmhand hauling hand over hand ====
 const POLE: V3 = [2966.5, 49.0, ZG], POLE_H = 9.0;
 const s8Up = (t: number) => ease((t - 0.7) / 1.1);
-const s8: Shot = { id: "s8", blur: 1.4, focus: 4, drift: [1.0, 1.05, 0, 0],
+const s8: Shot = { id: "s8", blur: 1.4, focus: 4, drift: [1.0, 1.16, 40, 60],
   under: (g, t) => { const f0 = P("s8", POLE), f1 = P("s8", [POLE[0], POLE[1], ZG + POLE_H]), s = pxm("s8", POLE); flagPole(g, f0, f1, s8Up(t), "uk", s * 1.4, t, f0[1] - s * (1.0 + 0.4 * Math.sin(t * 9))); },
   actors: [onGround({ jacket: "#6a5a44", pants: "#4a3a2a", boots: "#2a2220", hat: "slouch", cap: "#6a5a3a", build: "adult" }, 1.75, 181, still(2966.9, 48.55), (t) => { const haul = t > 0.7 && t < 1.8, ph = t * 9; const hx = toDes(frameOf("s8", 2966.9, 48.55, 1.75), P("s8", [POLE[0] + 0.12, POLE[1], ZG + 1.2]))[0];
     return stand({ facing: -1, expr: haul ? "pained" : "neutral", reachL: haul ? [hx, 470 + 80 * Math.sin(ph)] : undefined, reachR: haul ? [hx + 14, 470 - 80 * Math.sin(ph)] : undefined }); })],
@@ -137,32 +139,32 @@ const s17: Shot = { id: "s17", blur: 2.2, focus: 2.4, drift: [1.05, 1.08, 0, 0],
     armIn(g, [h[0] + 30, h[1] + 30], 1600, 30, "#3a4e86", "#d9b05a", 0.55); } } as Shot;
 
 // ==== s14 (24.75-26.60) / s19 (33.40-34.60): the bay: the frigate glides in; ports bang open one after another; guns run out; then two more ships ====
-const FR1 = (t: number): V3 => [lerp(2985, 3042, ease(t / 0.9)), -220, 0];
+const FR1 = (t: number): V3 => [lerp(3030, 3070, ease(t / 0.9)), -130, 0];
 const portsAt = (t: number, t0: number) => Array.from({ length: 9 }, (_, k) => clamp((t - t0 - Math.floor(k / 3) * 0.3) / 0.1));
 const s14: Shot = { id: "s14", blur: 1.0, focus: 200, drift: [1.0, 1.04, 0, 0], actors: [],
   under: (g, t) => { const q = FR1(t); frigate(g, P("s14", q), pxm("s14", q), -1, { ports: portsAt(t, 0.55), guns: ease((t - 1.45) / 0.3), wake: 1 - ease((t - 0.7) / 0.5), t }); } };
 const s19: Shot = { id: "s19", blur: 1.0, focus: 200, drift: [1.04, 1.07, 0, 0], actors: [],
   under: (g, t) => { const all = Array(9).fill(1);
-    const q3: V3 = [lerp(2930, 2972, ease((t - 0.6) / 0.5)), -390, 0], q2: V3 = [lerp(2950, 3002, ease((t - 0.1) / 0.5)), -300, 0], q1: V3 = [3042, -220, 0];
+    const q3: V3 = [lerp(2950, 3012, ease((t - 0.6) / 0.5)), -400, 0], q2: V3 = [lerp(3190, 3128, ease((t - 0.1) / 0.5)), -400, 0], q1: V3 = [3070, -400, 0];      // (three in a line far out across the bay: the first in the middle, one sliding in from each side)
     if (t > 0.6) frigate(g, P("s19", q3), pxm("s19", q3), -1, { ports: all, guns: 1, wake: 1 - ease((t - 0.9) / 0.3), t });
-    if (t > 0.1) frigate(g, P("s19", q2), pxm("s19", q2), -1, { ports: all, guns: 1, wake: 1 - ease((t - 0.4) / 0.3), t });
+    if (t > 0.1) frigate(g, P("s19", q2), pxm("s19", q2), 1, { ports: all, guns: 1, wake: 1 - ease((t - 0.4) / 0.3), t });
     frigate(g, P("s19", q1), pxm("s19", q1), -1, { ports: all, guns: 1, t }); } };
 
 // ==== s15 (26.60-28.60): the earth wall from the beach: a spadeful of dirt flies off a blade over the top every 0.5 s; the hands stay behind ====
 const CREST_Y = -30.6, CREST_Z = 1.93;
-const throws = [[0.2, 3116.4], [0.7, 3121.0], [1.2, 3118.6], [1.7, 3123.4]] as [number, number][];
-const s15: Shot = { id: "s15", blur: 1.2, focus: 9, drift: [1.0, 1.04, 0, 0], actors: [],
+const throws = [[0.15, 3119.1], [0.45, 3120.9], [0.8, 3119.8], [1.1, 3120.5], [1.4, 3119.4], [1.7, 3120.8]] as [number, number][];
+const s15: Shot = { id: "s15", blur: 1.2, focus: 9, drift: [1.0, 1.1, 0, 30], actors: [],
   over: (g, t) => { const p = new Pen(g), a = P("s15", [3100, CREST_Y, CREST_Z]), b = P("s15", [3140, CREST_Y, CREST_Z]);
     for (const [t0, x] of throws) { const u = t - t0; if (u < 0 || u > 1.0) continue;
-      const rise = ease(u / 0.15) * (1 - ease((u - 0.3) / 0.2)), tipA = -70 * ease((u - 0.12) / 0.08), z = CREST_Z - 0.5 + 0.75 * rise, q: V3 = [x, -29.9, z], s = pxm("s15", q);
+      const rise = ease(u / 0.15) * (1 - ease((u - 0.3) / 0.2)), tipA = -35 * ease((u - 0.12) / 0.08)      /* (tipped only so far that the shaft still runs down behind the crest, to the hands we never see) */, z = CREST_Z - 0.4 + 0.95 * rise, q: V3 = [x, -29.9, z], s = pxm("s15", q);
       g.save(); g.beginPath(); g.moveTo(a[0] - 2000, a[1] - (b[1] - a[1]) / (b[0] - a[0]) * 2000); g.lineTo(b[0] + 2000, b[1] + (b[1] - a[1]) / (b[0] - a[0]) * 2000); g.lineTo(b[0] + 2000, -10); g.lineTo(a[0] - 2000, -10); g.closePath(); g.clip();      // (the blade shows only above the wall's crest)
       spade(p, P("s15", q), 180 + tipA, s, u < 0.2 ? 1 : 0); g.restore();
-      const du = (u - 0.2) / 0.55; if (du > 0 && du < 1) { const dq: V3 = [x, -29.9 - 2.4 * du, z + 0.15 + 1.6 * du - 3.1 * du * du]; dirt(p, P("s15", dq), pxm("s15", dq) * 0.12, du, x); } } } };      // (the earth leaves the blade as it tips, along the blade's swing: up, out toward us, down onto the wall's face)
+      const du = (u - 0.2) / 0.55; if (du > 0 && du < 1) { const dq: V3 = [x, -29.9 - 2.4 * du, z + 0.15 + 1.6 * du - 3.1 * du * du]; dirt(p, P("s15", dq), pxm("s15", dq) * 0.2, du, x); } } } };      // (the earth leaves the blade as it tips, along the blade's swing: up, out toward us, down onto the wall's face)
 
 // ==== s16 (28.60-29.90): behind the wall: a soldier shoves a cannon to the embrasure; it rolls on from his hand; a row of soldiers behind ====
 const s16Run = (t: number) => ease((t - 0.1) / 0.9), S16C0: V3 = [3128.0, -25.8, ZG], S16C1: V3 = [3128.0, -28.0, ZG];
 const s16C = (t: number): V3 => [S16C0[0], lerp(S16C0[1], S16C1[1], s16Run(t)), ZG];
-const s16: Shot = { id: "s16", blur: 1.4, focus: 6, drift: [1.0, 1.04, 0, 0],
+const s16: Shot = { id: "s16", blur: 1.4, focus: 6, drift: [1.0, 1.14, -60, 40],
   under: (g, t) => { const q = s16C(t); cannon(g, P("s16", q), pxm("s16", q) / 330, 0, -1); },
   actors: [onGround(usSoldier(7), 1.75, 201, still(3128.0, -25.0), (t) => { const F = frameOf("s16", 3128.0, -25.0, 1.75), q = s16C(Math.min(t, 0.25)), s = pxm("s16", q) / 330, br = toDes(F, [P("s16", q)[0] + 150 * s, P("s16", q)[1] - 100 * s]);
       return stand({ facing: -1, expr: t < 0.3 ? "pained" : "grin", reachL: t < 0.25 ? br : mixP(br, [215, 640], ease((t - 0.25) / 0.25)) }); }),
@@ -170,8 +172,8 @@ const s16: Shot = { id: "s16", blur: 1.4, focus: 6, drift: [1.0, 1.04, 0, 0],
 
 // ==== s18 (31.35-33.40): close: the young soldier at the wall: head turns, brows up, points out over the bay, steps back once ====
 const s18Back = (t: number) => ease((t - 1.55) / 0.4) * 0.35;
-const s18: Shot = { id: "s18", blur: 2.0, focus: 3, drift: [1.0, 1.05, 0, 0],
-  actors: [onGround(YOUNGSOL, YS_H, 221, (t) => [3129.6, -27.2 + s18Back(t)], (t) => stand({ facing: t < 0.05 ? 1 : -1, expr: t < 0.25 ? "neutral" : "shock", look: t < 0.85 ? -0.8 : 0, point: ease((t - 0.85) / 0.2),
+const s18: Shot = { id: "s18", blur: 2.0, focus: 3, drift: [1.0, 1.12, 0, 40],
+  actors: [onGround(YOUNGSOL, YS_H, 221, (t) => [3129.6, -27.2 + s18Back(t)], (t) => stand({ facing: t < 0.05 ? 1 : -1, expr: t < 0.25 ? "neutral" : "shock", look: t < 0.85 ? -0.8 : 0, headTilt: 5 * Math.sin(t * 6), reachR: mixP([395, 640], [600, 440 + 20 * Math.sin(t * 9) * ease((t - 1.05) / 0.1)], ease((t - 0.85) / 0.25)),
       mode: t > 1.55 && t < 1.95 ? "march" : "stand", phase: (t - 1.55) * 2, lift: 50 } as FrontOpts), { talk: (t) => talkOf(["w12"], t + 31.35) })] };
 
 // ==== s20 (34.60-36.90): the admiral's great cabin: he holds up the dispatch, shakes his head; his whiskers twitch ====
@@ -198,7 +200,7 @@ const deskFront = (g: CanvasRenderingContext2D, id: string, x0: number, x1: numb
   p.poly([q(x0, y - d, zt), q(x1, y - d, zt), q(x1, y + d, zt), q(x0, y + d, zt)], "#7a4e2e", 6); p.poly([q(x0, y - d, zt), q(x1, y - d, zt), q(x1, y - d, 0), q(x0, y - d, 0)], "#5a3820", 7); p.poly([q(x0 + 0.15, y - d, zt - 0.12), q(x1 - 0.15, y - d, zt - 0.12), q(x1 - 0.15, y - d, zt - 0.2), q(x0 + 0.15, y - d, zt - 0.2)], "#6a4428", 4); };
 const s23: Shot = { id: "s23", blur: 1.6, focus: 2.4, drift: [1.0, 1.05, 0, 0],
   actors: [{ o: KAISER, h: KAI_H, seed: 241, sharp: true, at: still(4201.0, 0.9), f: (t) => stand({ facing: 0, expr: t < 0.75 ? "neutral" : "stern", headTilt: 8 * ease((t - 0.1) / 0.25) + 7 * pulse(t, 0.8, 0.3), look: 0, reachL: [230, 640], reachR: [370, 640] }) }],
-  over: (g) => { deskFront(g, "s23", 4199.9, 4202.1, 0.25, 0.4, 0.78); const c = P("s23", [4201.8, 0.2, 0.78]); pickelhaube(new Pen(g), c, pxm("s23", [4201.8, 0.2, 0.78]) * 0.3); } };
+  over: (g) => { deskFront(g, "s23", 4199.9, 4202.1, 0.25, 0.4, 0.95); const c = P("s23", [4200.45, 0.3, 0.95]); pickelhaube(new Pen(g), c, pxm("s23", [4200.45, 0.3, 0.95]) * 0.3); } };
 
 // ==== s24 (42.90-44.60): hands: the seal presses into the wax on a document dated 1872, then lifts ====
 const s24: Shot = { id: "s24", blur: 1.5, focus: 1, drift: [1.0, 1.04, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
@@ -209,19 +211,19 @@ const s24: Shot = { id: "s24", blur: 1.5, focus: 1, drift: [1.0, 1.04, 0, 0], ac
 // ==== s25 (44.60-46.60): the map: a quill draws the line through the strait; a hand slides the British token off; the US token stays ====
 const s25: Shot = { id: "s25", blur: 1.5, focus: 1, drift: [1.04, 1.08, 0, 0], actors: [], extraZones: () => [[100, 420, 980, 1540]],
   over: (g, t) => { const lu = ease((t - 0.1) / 0.8); islandMap(g, MAPC[0], MAPC[1], MAPW, "1872", lu); const p = new Pen(g);
-    const off = ease((t - 1.2) / 0.5), uk = mixP([-0.035, -0.04], [-0.38, -0.02], off); token(g, tokPic(uk), 1.15, "uk"); token(g, tokPic([0.04, -0.03]), 1.15, "us");
+    const off = ease((t - 1.2) / 0.5), uk = mixP([-0.05, -0.04], [-0.38, -0.02], off); token(g, tokPic(uk), 2.0, "uk"); token(g, tokPic([0.06, -0.03]), 2.0, "us");
     const nib: P2 = tokPic([lerp(-0.17, -0.2, lu), lerp(-0.47 / 1.25 * 1.25 * 0.8, 0.47 * 0.8, lu)]);
     if (t < 1.05) { quill(p, nib, 25, 3.2); armIn(g, [nib[0] + 60, nib[1] + 90], 1600, 30, "#1f3466", "#d9b05a", 0.8); }
-    else { const h = t < 1.2 ? mixP([1200, 1900], tokPic([-0.035, -0.04]), ease((t - 1.05) / 0.15)) : t < 1.75 ? tokPic(uk) : mixP(tokPic(uk), [1200, 1900], ease((t - 1.75) / 0.25)); armIn(g, [h[0] + 20, h[1] + 40], 1400, 35, "#1f3466", "#d9b05a", 0.8); } } };
+    else { const h = t < 1.2 ? mixP([1200, 1900], tokPic([-0.05, -0.04]), ease((t - 1.05) / 0.15)) : t < 1.75 ? tokPic(uk) : mixP(tokPic(uk), [1200, 1900], ease((t - 1.75) / 0.25)); armIn(g, [h[0] + 20, h[1] + 40], 1400, 35, "#1f3466", "#d9b05a", 0.8); } } };
 
 // ==== s26 (46.60-47.95): the British camp: the Union Jack runs down its pole; a marine in a longboat on the cove waves ====
 const s26Down = (t: number) => 1 - ease((t - 0.1) / 0.9) * 0.88;
-const s26: Shot = { id: "s26", blur: 1.3, focus: 60, drift: [1.0, 1.04, 0, 0],
+const s26: Shot = { id: "s26", blur: 1.3, focus: 60, drift: [1.0, 1.16, 30, 60],
   under: (g, t) => { const f0 = P("s26", [2884, 490, ZG]), f1 = P("s26", [2884, 490, ZG + 8]), s = pxm("s26", [2884, 490, ZG]); flagPole(g, f0, f1, s26Down(t), "uk", s * 1.6, t, f0[1] - s * (1.0 + 0.4 * Math.sin(t * 9)));
     const bq: V3 = [2876, 452, 0]; longboat(new Pen(g), P("s26", bq), pxm("s26", bq), 1); },
   actors: [onGround(MARINE, 1.75, 251, still(2884.4, 489.6), (t) => { const haul = t > 0.1 && t < 1.0, ph = t * 9; return stand({ facing: -1, expr: "neutral", reachL: haul ? [150, 470 + 80 * Math.sin(ph)] : undefined, reachR: haul ? [170, 470 - 80 * Math.sin(ph)] : undefined }); }),
     { o: MARINE, h: 1.75, seed: 253, sharp: true, at: still(2876.2, 452.0), lift: () => 0.25, floor: () => 0.25, clip: () => { const a = P("s26", [2870, 452, 0.55]), b = P("s26", [2882, 452, 0.55]); return [[a[0], -10], [b[0], -10], [b[0], a[1]], [a[0], a[1]]]; },
-      f: (t) => stand({ facing: 1, expr: "smile", wave: t > 0.4 ? (t - 0.4) * 2.4 : 0 }) }] };      // (seated in the boat: shown from the gunwale up)
+      f: (t) => stand({ facing: 1, expr: "smile", reachR: mixP([395, 640], [560 + 45 * Math.sin((t - 0.4) * 10), 330], ease((t - 0.4) / 0.2)) }) }] };      /* (waving: the hand side to side at head height, the arm at its own length) */      // (seated in the boat: shown from the gunwale up)
 
 // ==== s27 (47.95-49.40): the potato patch, quiet: one potato rolls to a stop; the camera pushes in ====
 const s27: Shot = { id: "s27", blur: 2.0, focus: 2, drift: [1.0, 1.12, 0, 30], actors: [],

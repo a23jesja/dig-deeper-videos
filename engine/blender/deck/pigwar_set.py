@@ -124,6 +124,10 @@ for r in range(10):
         if not (CX - 1.9 < x < CX - 0.1 and y > PY1 - 3.0):      # (a path to the door left clear)
             plant(f"pw plant{r}_{int(x * 10)}", x + rp.uniform(-0.08, 0.08), y + rp.uniform(-0.1, 0.1), rp.uniform(0.32, 0.5))
         x += 0.55
+# a woodpile at the patch's edge (shot 6 only: it hides the pig; every other shot hides it): split logs stacked in three rows along x
+for r, (n, z) in enumerate(((5, 0.62), (4, 0.9), (3, 1.18))):
+    for k in range(n):
+        o = cyl(f"pw woodpile {r}_{k}", CX + 0.95 + (k - (n - 1) / 2) * 0.3, 50.35, z - 0.8, z + 0.8, 0.15, LOG, rot=(0, math.radians(90), 0)); o.rotation_euler = (0, math.radians(90), math.radians(90)); o.location = (CX + 0.95 + (k - (n - 1) / 2) * 0.3, 50.35, z); OBJ[o.name] = "prop"
 # ---- the fence between Cutlar's land and the company's (north-south at x = X0 - 12), a gate at y = 34 ----
 FX = X0 - 12.0
 for k in range(36):

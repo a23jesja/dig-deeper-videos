@@ -39,7 +39,7 @@ const artistActor = (at: (t: number) => [number, number], f: (t: number) => Fron
 // ==== s1 (0-2.07) / s24 (49.66-51.90): the field at dawn: the artist's finger on the rubber tank's side; the poke; the wobble ====
 const TK1: V3 = [6998.5, 30.6, ZG], ART1: [number, number] = [7001.55, 29.6];
 const pokeShot = (id: string, poke: number, drift: [number, number, number, number]): Shot => ({ id, blur: 1.4, focus: 3, drift,
-  under: (g, t) => rubberAt(tank, g, id, TK1, -1, { wob: -wobAt(t, poke + 0.05), dent: t > poke && t < poke + 0.35 ? [-2.6, 1 - (t - poke) / 0.35] : undefined, star: 1 }),
+  under: (g, t) => rubberAt(tank, g, id, TK1, -1, { wob: -wobAt(t, poke + 0.05), star: 1 }),      // (no crease: beside his shoulder it read as a ghost arm)
   actors: [artistActor(still(...ART1), (t) => { const F = frameOf(id, ART1[0], ART1[1], AH), side = toDes(F, P(id, [TK1[0] + 2.62, TK1[1], 1.42])), push = 26 * pulse(t, poke, 0.12);
     return stand({ facing: -1, expr: t > poke + 0.8 && t < poke + 1.45 ? "smile" : "neutral", look: -0.5, reachR: [side[0] - push, side[1]] }); })] });      // (the near arm, in front of his body; the smile gone again before the loop's seam)      // (his hand on the tank from the first frame: the poke is a short push in and out along the side)
 const s1 = pokeShot("s1", 0.0, [1.0, 1.12, 0, 30]), s24 = pokeShot("s24", 0.54, [1.12, 1.0, 0, 0]);      // (shot 24 pulls back to frame 1's framing: the loop's seam meets at scale 1, no pan)
@@ -57,7 +57,7 @@ const s2: Shot = { id: "s2", blur: 2.2, focus: 2, drift: [1.0, 1.12, 0, 30], act
   over: (g, t) => { const p = new Pen(g); secretBoard(p, [540, 420], 560);
     p.poly([[180, 1180], [900, 1180], [900, 1400], [180, 1400]], "#8a6a46", 6); p.stroke([[180, 1290], [900, 1290]], 3, "#6a4e34");      // (the crate)
     const inkAt: P2 = [540, 1140 - 6 * 4.2 + 9 * 4.2]; let ink = 0; const draw = () => { ink = stamping(g, t, inkAt, 72 * 4.2, 0.05, -100); };
-    folder(p, [540, 1140], 420, [["TOP SECRET", "#b8262c", t > 0.7 ? clamp((t - 0.7) / 0.04) : 0]]); draw(); void ink; } };      // (the arm from the right, clear of the board; the ink as the stamp lifts)
+    folder(p, [540, 1140], 420, [["TOP SECRET", "#b8262c", t > 0.76 ? clamp((t - 0.76) / 0.04) : 0]]); draw(); void ink; } };      // (the arm from the right, clear of the board; the ink as the stamp lifts)
 
 // ==== s3 (3.77-5.97): the camp, wide: rows of GIs standing; a sign 1,100 MEN; they snap to attention; two at the front turn heads ====
 const CROWD = [...[0, 1, 2, 3, 4].map((k) => ({ x: 6987.6 + 0.95 * k, y: -47 })), ...[0, 1, 2, 3, 4].map((k) => ({ x: 6988.08 + 0.95 * k, y: -50 })), ...[0, 1, 2, 3, 4, 5].map((k) => ({ x: 6987.6 + 0.95 * k, y: -53 }))].map((q, i) => ({ ...q, i }));      // (rows staggered by half a place: each head in the row behind shows between two in front)      // (three rows on the frame's left half; the sign on its right)
@@ -66,14 +66,14 @@ const s3: Shot = { id: "s3", blur: 1.2, focus: 25, drift: [1.0, 1.14, 70, 30],
   actors: CROWD.map(({ x, y, i }) => onGround(gi(i), GH, 300 + i, still(x, y), (t) => stand({ facing: 0, expr: t > 0.43 ? "stern" : "neutral", tilt: 5 * pulse(t, 0.3 + 0.04 * i, 0.25) + 2.5 * Math.sin(t * 2.6 + i * 1.7), headTilt: 5 * Math.sin(t * 3.1 + i), look: (i === 1 ? 0.7 * window01(t, 1.43, 2.1) : i === 2 ? -0.7 * window01(t, 1.43, 2.1) : 0) + 0.45 * Math.sin(t * 2.2 + i * 2.3) * (t < 0.43 ? 1 : 0.4) }))) };
 
 // ==== s4 (5.97-8.21): close: the artist paints the white star on the rubber tank; the star shows behind the brush's tip ====
-const TK4: V3 = [6990.8, 31.6, ZG], ART4: [number, number] = [6993.0, 29.8], STAR4R = 0.3, STAR4X = -0.6;      // (the star 0.7 m from him: clear of his body, its far edge within his arm and the brush)      // (he stands beside the star, painting at arm's length with a long brush: never in front of it)
+const TK4: V3 = [6990.8, 31.6, ZG], ART4: [number, number] = [6992.75, 29.6], STAR4R = 0.22, STAR4X = -0.4;      // (the star's far edge within 0.8 of his reach, clear of his body)      // (the star 0.7 m from him: clear of his body, its far edge within his arm and the brush)      // (he stands beside the star, painting at arm's length with a long brush: never in front of it)
 const brushU = (t: number) => clamp((t - 0.13) / 1.45);      // (the brush's sweep, the star's right edge to its left)
 const STAR4Y = 1.12;      // (the star low on the hull: his hand paints at chest height, the brush below his face)
 const s4Star = (t: number) => { const s = pxm("s4", TK4), c = P("s4", TK4), r = STAR4R * s, sc: P2 = [c[0] - STAR4X * s, c[1] - STAR4Y * s], u = brushU(t);
   const tip: P2 = [sc[0] + 1.1 * r - 2.2 * r * u, sc[1] + 0.95 * r * Math.sin(u * Math.PI * 8 + Math.PI / 2)]; return { sc, r, tip, reveal: clamp((sc[0] + 1.1 * r - tip[0]) / (2.2 * r)) }; };
 const BRUSH_DIR: P2 = [-0.93, -0.36], BRUSH_M = 0.48;      // (from the hand to the bristle tip, and the brush's length)
 const s4: Shot = { id: "s4", blur: 1.6, focus: 4, drift: [1.0, 1.12, 0, 30],
-  under: (g, t) => rubberAt(tank, g, "s4", TK4, -1, { star: s4Star(t).reveal, starX: STAR4X, starY: STAR4Y, starR: STAR4R }),      // (turned so its star faces the artist; painted from its right edge leftward, only behind the bristle tip)
+  under: (g, t) => rubberAt(tank, g, "s4", TK4, -1, { star: 1, starX: STAR4X, starY: STAR4Y, starR: STAR4R, paint: { path: Array.from({ length: Math.max(0, Math.floor((t - 0.13) * 30)) + 1 }, (_, i) => s4Star(Math.min(t, 0.13 + i / 30)).tip), w: 0.55 * STAR4R * pxm("s4", TK4) } }),      // (turned so its star faces the artist; painted from its right edge leftward, only behind the bristle tip)
   actors: [artistActor(still(...ART4), (t) => { const F = frameOf("s4", ART4[0], ART4[1], AH), L = BRUSH_M * pxm("s4", [ART4[0], ART4[1], 1.2]), { tip } = s4Star(t), lean = window01(t, 1.7, 9);
       return stand({ facing: -1, expr: t > 1.7 ? "smile" : "neutral", look: -0.4, tilt: -5 * lean, reachR: toDes(F, [tip[0] - BRUSH_DIR[0] * L, tip[1] - BRUSH_DIR[1] * L]) }); },
     { hold: (p, h) => { const b = h[1], Lb = (BRUSH_M * 835) / AH, e: P2 = [b[0] + BRUSH_DIR[0] * Lb, b[1] + BRUSH_DIR[1] * Lb], m: P2 = [b[0] + BRUSH_DIR[0] * Lb * 0.72, b[1] + BRUSH_DIR[1] * Lb * 0.72];
@@ -85,7 +85,7 @@ const s5: Shot = { id: "s5", blur: 1.2, focus: 12, drift: [1.0, 1.12, 0, 30], ac
   under: (g, t) => { rubberAt(plane, g, "s5", PL5, -1, { infl: (t - 2.09) / 0.6 }); rubberAt(truck, g, "s5", TR5, 1, { infl: (t - 1.64) / 0.6 }); rubberAt(tank, g, "s5", TK5, 1, { infl: (t - 0.39) / 1.0, star: 1 }); },
   over: (g, t) => { const p = new Pen(g), c = P("s5", CMP), s = pxm("s5", CMP), run = t > 0.04, ex = compressor(p, c, s, run ? 0.03 * Math.sin(t * 60) : 0, run ? 0.02 * Math.abs(Math.sin(t * 47)) : 0);
     for (let b = 0.06; b < t; b += 0.35) puff(p, [ex[0], ex[1] - (t - b) * 70], s * 0.5, (t - b) / 1.0);      // (exhaust puffs from the moment it runs)
-    const nz: P2 = [c[0] - 0.7 * s, c[1] - 0.6 * s]; for (const [q, dx] of [[TK5, 2.6], [TR5, -2.4], [PL5, 1.5]] as [V3, number][]) { const e = P("s5", [q[0] + dx, q[1], 0.9]); hose(p, nz, e, c[1] + 4, Math.max(3, s * 0.05)); } } };
+    const nz: P2 = [c[0] - 0.7 * s, c[1] - 0.6 * s], nzR: P2 = [c[0] + 0.7 * s, c[1] - 0.6 * s]; for (const [q, dx, from] of [[TK5, 2.6, nz], [TR5, 2.9, nz], [PL5, -4.2, nzR]] as [V3, number, P2][]) { const e = P("s5", [q[0] + dx, q[1], 1.2]); hose(p, from, e, c[1] + 4, Math.max(3, s * 0.05)); } } };      // (each swelling thing joined to the compressor by its own hose: the plane from its right side)
 
 // ==== s6 (10.95-13.11): very wide: a row of rubber tanks under nets reads as real; a plane with no markings passes over, its shadow slides ====
 const ROW6 = Array.from({ length: 7 }, (_, i) => [6973 + i * 9, 52 + (i % 2) * 3, ZG] as V3);
@@ -135,14 +135,15 @@ const s11: Shot = { id: "s11", blur: 0.8, focus: 300, drift: [1.0, 1.16, -80, 30
 // ==== s12 (24.64-26.68): close on the radio set: the microphone stands on the set; the artist talks into it hands free; one hand turns the dial ====
 const ART12: [number, number] = [6992.3, 27.1];
 const turn12 = (t: number) => 0.9 * ease((t - 0.16) / 0.3) - 0.8 * ease((t - 1.06) / 0.3);
-const radioAt = (): { c: P2; w: number } => { const q: V3 = [ART12[0] - 0.05, ART12[1] - 0.45, 1.05], c = P("s12", q); return { c, w: 0.55 * pxm("s12", q) }; };      // (on a crate in front of him, at his waist)
-const s12: Shot = { id: "s12", blur: 3.0, focus: 2, drift: [1.0, 1.15, 60, 30],
+const radioAt = (): { c: P2; w: number } => { const F = frameOf("s12", ART12[0], ART12[1], AH), rh = restHands(ARTIST, stand({ facing: 0 }))[1], hp: P2 = [F.ft[0] + (rh[0] - 300) * F.k, F.ft[1] + (rh[1] - 985) * F.k], w = 0.55 * pxm("s12", [ART12[0], ART12[1] - 0.45, 1.05]), k = w / 100;
+  return { c: [hp[0] - 6 + 25 * k, hp[1] - 4 + 12 * k], w }; };      // (the set placed so its dial's knob is where his hand rests: his hand on it, turning it)
+const s12: Shot = { id: "s12", blur: 3.0, focus: 2, drift: [1.0, 1.12, -50, 30],
   actors: [artistActor(still(...ART12), (t) => { const F = frameOf("s12", ART12[0], ART12[1], AH), { c, w } = radioAt(), k = w / 100, kc: P2 = [c[0] - 25 * k, c[1] - 12 * k];
       return stand({ facing: 0, expr: "neutral", look: 0.1 + 0.2 * Math.sin(t * 2.5), headTilt: 6 * Math.sin(t * 5.2), tilt: 2 * Math.sin(t * 3.3), reachR: toDes(F, [kc[0] + 0.25 * k * 10 * Math.sin(turn12(t) - Math.PI / 2) * 0, kc[1]]) }); }, { talk: (t) => 0.45 + 0.45 * Math.abs(Math.sin(t * 13)) })],
   over: (g, t) => { const { c, w } = radioAt(), p = new Pen(g); p.poly([[c[0] - w * 0.6, c[1] + w * 0.1], [c[0] + w * 0.6, c[1] + w * 0.1], [c[0] + w * 0.6, c[1] + w * 1.4], [c[0] - w * 0.6, c[1] + w * 1.4]], "#8a6a46", 4); radio(p, c, w, t, turn12(t)); } };      // (the crate, the set on it; his hand on the dial's knob)
 
 // ==== s13 (26.68-29.88): the cafe counter: a GI talks loudly, flinging his arm across his body; behind him the spy holds up a newspaper, his eyes dart ====
-const CG: [number, number] = [7999.45, 0.75], SP: [number, number] = [8000.75, 2.05];
+const CG: [number, number] = [7999.7, 0.75], SP: [number, number] = [8000.75, 2.05];
 const s13: Shot = { id: "s13", blur: 1.6, focus: 2.5, drift: [1.0, 1.12, 0, 30],
   actors: [onGround(SPY, 1.8, 701, still(...SP), (t) => stand({ facing: 0, expr: "doubt", look: 0.8 * Math.sin((t - 0.9) * 6) * window01(t, 0.95, 9), reachL: [210, 560], reachR: [390, 560] }), { lift: () => 0, floor: () => 0, hold: (p, h) => { newspaper(p, [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2 - 10], Math.abs(h[1][0] - h[0][0]) + 40); p.dot(h[0][0], h[0][1], 14); p.dot(h[1][0], h[1][1], 14); } }),
     onGround(CAFEGI, 1.78, 702, still(...CG), (t) => stand({ facing: 1, expr: "shout", look: 0.3, reachL: mixP(restHands(CAFEGI, stand({ facing: 1 }))[0], [600, 470], pulse(t, 0.28, 0.85) + pulse(t, 1.68, 0.85)) }), { lift: () => 0, floor: () => 0, talk: (t) => 0.5 + 0.5 * Math.abs(Math.sin(t * 12)) })] };
@@ -156,15 +157,15 @@ const frontMap = (g: CanvasRenderingContext2D, date: string) => { const p = new 
 // ==== s14 (29.88-32.14): SEPT 1944: a gap in the line of unit tokens; a hand fetches three balloon-tank tokens from a pile one at a time and slides each into the gap ====
 const LINE14 = [-0.38, -0.27, -0.16, 0.17, 0.28, 0.39].map((y) => [-0.18, y] as P2), GAP14 = [-0.05, 0.03, 0.11].map((y) => [-0.18, y] as P2), PILE14: P2 = [-0.42, 0.3];
 const s14Hand = (t: number): { at: P2; carry: number } => {      // (in from the left 0-0.4 s; then per token k: to the pile, slide to the gap, back; out at the end)
-  for (let k = 0; k < 3; k++) { const a = 0.4 + 0.6 * k; if (t < a + 0.25) { const from = k === 0 ? PILE14 : GAP14[k - 1]; return { at: mixP(from, PILE14, ease((t - a + (k === 0 ? 0.25 : 0)) / 0.25)), carry: -1 }; }
-    if (t < a + 0.6) return { at: mixP(PILE14, GAP14[k], ease((t - a - 0.25) / 0.35)), carry: k }; }
+  for (let k = 0; k < 3; k++) { const a = 0.4 + 0.55 * k; if (t < a + 0.23) { const from = k === 0 ? PILE14 : GAP14[k - 1]; return { at: mixP(from, PILE14, ease((t - a + (k === 0 ? 0.23 : 0)) / 0.23)), carry: -1 }; }
+    if (t < a + 0.55) return { at: mixP(PILE14, GAP14[k], ease((t - a - 0.23) / 0.32)), carry: k }; }
   return { at: GAP14[2], carry: -1 }; };
 const s14: Shot = { id: "s14", blur: 1.5, focus: 1, drift: [1.0, 1.07, 0, 0], actors: [],
   over: (g, t) => { frontMap(g, "SEPT 1944"); const p = new Pen(g), hd = s14Hand(t);
     for (const q of LINE14) unitToken(p, mapPt(q), 1.6, "unit"); for (const y of [-0.3, -0.1, 0.1, 0.3]) unitToken(p, mapPt([0.3, y]), 1.6, "enemy", Math.PI);
-    for (let k = 0; k < 3; k++) { const placed = t >= 0.4 + 0.6 * k + 0.6; if (placed) unitToken(p, mapPt(GAP14[k]), 1.6, "balloon"); else if (hd.carry !== k) { for (let j = k; j < 3; j++) if (!(t >= 0.4 + 0.6 * j + 0.25 && hd.carry === j)) { unitToken(p, mapPt([PILE14[0], PILE14[1] + 0.02 * (j - k)]), 1.6, "balloon"); } break; } }
+    for (let k = 0; k < 3; k++) { const placed = t >= 0.4 + 0.55 * k + 0.55; if (placed) unitToken(p, mapPt(GAP14[k]), 1.6, "balloon"); else if (hd.carry !== k) { for (let j = k; j < 3; j++) if (!(t >= 0.4 + 0.55 * j + 0.23 && hd.carry === j)) { unitToken(p, mapPt([PILE14[0], PILE14[1] + 0.02 * (j - k)]), 1.6, "balloon"); } break; } }
     if (hd.carry >= 0) unitToken(p, mapPt(hd.at), 1.6, "balloon");
-    const hp = mapPt(hd.at), k3 = t < 0.4 ? 1 - ease(t / 0.4) : t > 1.95 ? ease((t - 1.95) / 0.4) : 0, hand = alongArm([hp[0] - 34, hp[1]], 90, k3); armIn(g, hand, 1500, 90, SLEEVE, CUFF, 0.8); } };      // (the arm from the left at the map's height, clear of the captions; the hand on each token it carries)
+    const hp = mapPt(hd.at), k3 = t < 0.4 ? 1 - ease(t / 0.4) : t > 2.06 ? ease((t - 2.06) / 0.45) : 0, hand = alongArm([hp[0] - 34, hp[1]], 90, k3); /* (it leaves only once the last token is down) */ armIn(g, hand, 1500, 90, SLEEVE, CUFF, 0.8); } };      // (the arm from the left at the map's height, clear of the captions; the hand on each token it carries)
 
 // ==== s15 (32.14-34.41): night, wide: rubber tanks fill the gap; the loudspeaker truck booms, rings; flashes light the far hills ====
 const ROW15 = Array.from({ length: 6 }, (_, i) => [6982 + i * 7.5, 46 + (i % 2) * 4, ZG] as V3);
@@ -179,17 +180,19 @@ const s16: Shot = { id: "s16", blur: 1.6, focus: 3, drift: [1.0, 1.12, 0, 30], m
   under: (g, t) => rubberAt(tank, g, "s16", TK16, 1, { col: "#4a4e3a", wob: wobAt(t, PAT + 0.05, 0.22), dent: t > PAT && t < PAT + 0.4 ? [-2.4, 1 - (t - PAT) / 0.4] : undefined, star: 1 }),
   actors: [onGround(YOUNGGI, YH, 601, still(...YG16), (t) => { const F = frameOf("s16", YG16[0], YG16[1], YH), side = toDes(F, P("s16", [TK16[0] + 2.5, TK16[1], 1.35])), lift = 40 * (pulse(t, PAT - 0.12, 0.12) - 0.4 * pulse(t, PAT, 0.1));
     return stand({ facing: -1, expr: "smile", look: 0.5, reachL: [side[0], side[1] - lift] }); }, { talk: (t) => talkOf(["w10"], t + 34.41) })],      // (his hand on the tank from the first frame: the pat lifts it and brings it down)
-  over: (g, t) => { farFlashes(g, t, [[0.05, 860, 640]]); const k = (t - 0.09) / 0.6; if (k > 0 && k < 1) { g.fillStyle = `rgba(255,214,150,${(0.16 * Math.sin(Math.PI * k)).toFixed(3)})`; g.fillRect(0, 0, 1080, 1920); } } };      // (the far flash on the horizon first, then its light on everything)
+  over: (g, t) => { farFlashes(g, t, [[0.05, 930, 470]]); const k = (t - 0.09) / 0.6; if (k > 0 && k < 1) { g.fillStyle = `rgba(255,214,150,${(0.16 * Math.sin(Math.PI * k)).toFixed(3)})`; g.fillRect(0, 0, 1080, 1920); } } };      // (the far flash on the horizon first, then its light on everything)
 
 // ==== s17 (36.07-37.87): night by the river: rows of rubber tanks; a GI holds a stencil on a truck door and dabs paint through it; the badge shows when he lifts it ====
-const TR17: V3 = [7001.4, 270.6, -12.0], G17: [number, number] = [7000.95, 269.5], LIFT17 = 1.43;      // (beside the cab door, his arm out to his side: the stencil clear of his face)      // (beside the cab door, in front of the truck)
+const TR17: V3 = [7002.9, 270.6, -12.0], G17: [number, number] = [7002.45, 269.5], LIFT17 = 1.43;      // (the door in the frame's left third, the GI beside it)      // (beside the cab door, his arm out to his side: the stencil clear of his face)      // (beside the cab door, in front of the truck)
 const s17: Shot = { id: "s17", blur: 1.4, focus: 4, drift: [1.0, 1.12, 0, 30], moon: true,
   under: (g, t) => { for (let i = 0; i < 5; i++) { const q = [6988 + i * 8, 281 + (i % 2) * 3, -12.0] as V3; rubberAt(tank, g, "s17", q, 1, { col: "#4a4e3a" }); }
     rubberAt(truck, g, "s17", TR17, -1, { badge: t > LIFT17 ? 1 : 0, col: "#5a5a40" }); },
-  actors: [onGround(gi(2), GH, 801, still(...G17), (t) => { const F = frameOf("s17", G17[0], G17[1], GH, -12.0), door = toDes(F, P("s17", [TR17[0] - 1.65, TR17[1] - 0.2, -12.0 + 1.45])), off = 120 * ease((t - LIFT17) / 0.3);
-    return stand({ facing: -1, expr: "neutral", look: -0.4, reachL: [door[0] - off * 0.2, door[1] - off * 0.5], reachR: [door[0] + 40 + 30 * Math.sin(t * 14) * window01(t, 0.13, 1.33), door[1] + 30] }); },
-    { lift: () => -12.0, floor: () => -12.0, hold: (p, h) => { stencil(p, h[0], 120); p.dot(h[0][0], h[0][1], 12); } })] };
+  actors: [onGround(gi(2), GH, 801, still(...G17), (t) => { const F = frameOf("s17", G17[0], G17[1], GH, -12.0), d = s17Door(), off = 140 * ease((t - LIFT17) / 0.3), edge: P2 = [d.c[0] + d.r * 1.9, d.c[1]];
+    return stand({ facing: -1, expr: "neutral", look: -0.4, reachL: toDes(F, [edge[0] + off * 0.6, edge[1] - off * 0.4]), reachR: toDes(F, [d.c[0] + 10 + 14 * Math.sin(t * 14) * window01(t, 0.13, 1.33), d.c[1] + 6]) }); },      // (one hand holds the stencil by its edge, the other dabs paint through the hole)
+    { lift: () => -12.0, floor: () => -12.0, hold: (p, h, t, toD) => { const d = s17Door(), off = 140 * ease((t - LIFT17) / 0.3), c = toD([d.c[0] + off * 0.6, d.c[1] - off * 0.4]), cr = toD([d.c[0] + d.r, d.c[1]]), w = ((cr[0] - c[0]) / 26) * 100; stencil(p, c, w); p.dot(h[0][0], h[0][1], 12); p.dot(h[1][0], h[1][1], 12); } })] };
 
+/** the badge's place on the truck's cab door (picture px) and its radius: the stencil's hole sits exactly over it */
+const s17Door = () => { const s = pxm("s17", TR17), c0 = P("s17", TR17); return { c: [c0[0] - 1.65 * s, c0[1] - 1.45 * s] as P2, r: 0.24 * s }; };
 // ==== s18 (37.87-39.65): very wide, night: rows and rows of rubber tanks and trucks (two blocks); a compressor puffs, one more swells; rings ====
 const BLK18 = Array.from({ length: 16 }, (_, i) => ({ q: [6975 + (i % 8) * 7 + (i >= 8 ? 3 : 0), 276 + Math.floor(i / 8) * 6, -12.0] as V3, i }));
 const s18: Shot = { id: "s18", blur: 0.8, focus: 60, drift: [1.0, 1.15, 80, 30], actors: [], moon: true,
@@ -202,7 +205,7 @@ const TK19: V3 = [6994.6, 279.5, -12.0];
 const s19: Shot = { id: "s19", blur: 1.2, focus: 8, drift: [1.0, 1.12, 0, 30], actors: [], moon: true,
   under: (g, t) => { rubberAt(tank, g, "s19", [6986, 284, -12.0], 1, { col: "#4a4e3a" }); rubberAt(tank, g, "s19", TK19, 1, { col: "#4a4e3a", sag: ease((t - 0.55) / 0.8), star: 1 }); },
   over: (g, t) => { const p = new Pen(g), b = P("s19", [6990.4, 278, -11.6]), s = pxm("s19", TK19); flash(p, b, s * 2.4, (t - 0.25) / 0.35); puff(p, [b[0], b[1] - s * 0.8], s * 2.0, (t - 0.3) / 1.6, "#6a6a6a");
-    const hole = P("s19", [TK19[0] - 1.6, TK19[1] - 0.6, -12.0 + 1.5]); hiss(g, hole, Math.PI + 0.4, (t - 0.55) / 0.8, s); } };
+    const sg = ease((t - 0.55) / 0.8), hole = P("s19", [TK19[0] - 1.6, TK19[1] - 0.6, -12.0 + 1.5 * (1 - 0.72 * sg)]); hiss(g, hole, Math.PI + 0.4, (t - 0.55) / 0.8, s); } };      // (the hole on the surface as it sinks)
 
 // ==== s20 (41.61-43.59): far up the river in the dark: boats cross the quiet water, soldiers standing in them ====
 const s20: Shot = { id: "s20", blur: 0.8, focus: 60, drift: [1.0, 1.15, -80, 30], actors: [], moon: true,
@@ -213,9 +216,9 @@ const ARROW21: P2[] = [[-0.3, -0.25], [0.0, -0.27], [0.32, -0.25]], FAKE21: P2 =
 const s21: Shot = { id: "s21", blur: 1.5, focus: 1, drift: [1.0, 1.07, 0, 0], actors: [],
   over: (g, t) => { frontMap(g, "MARCH 1945"); const p = new Pen(g);
     for (const y of [0.18, 0.26, 0.34]) unitToken(p, mapPt([-0.24, y]), 1.6, "balloon"); for (const y of [0.0, 0.14, 0.28, 0.42]) { const q = mapPt([0.3, y]), f = mapPt(FAKE21); unitToken(p, q, 1.6, "enemy", Math.atan2(f[1] - q[1], f[0] - q[0])); }
-    const u = ease((t - 0.38) / 0.75), pts: P2[] = []; for (let k = 0; k <= 30; k++) { const v = (k / 30) * u * 2, i = Math.min(1, Math.floor(v)), w = v - i; pts.push(mapPt(mixP(ARROW21[i], ARROW21[i + 1] ?? ARROW21[i], w))); }
-    if (u > 0.01) p.line(pts, "#b8262c", 14, false); if (u > 0.97) { const e = mapPt(ARROW21[2]); p.poly([[e[0] + 30, e[1]], [e[0] - 10, e[1] - 24], [e[0] - 10, e[1] + 24]], "#b8262c", 0); }
-    const tip = pts[pts.length - 1], k3 = t < 0.35 ? 1 - ease(t / 0.35) : t > 1.13 ? ease((t - 1.13) / 0.45) : 0, qa = 25, grip: P2 = [12 * 3.2 * Math.cos((qa * Math.PI) / 180) + 60 * 3.2 * Math.sin((qa * Math.PI) / 180), 12 * 3.2 * Math.sin((qa * Math.PI) / 180) - 60 * 3.2 * Math.cos((qa * Math.PI) / 180)];
+    const u = ease((t - 0.47) / 0.68), pts: P2[] = []; for (let k = 0; k <= 30; k++) { const v = (k / 30) * u * 2, i = Math.min(1, Math.floor(v)), w = v - i; pts.push(mapPt(mixP(ARROW21[i], ARROW21[i + 1] ?? ARROW21[i], w))); }
+    if (u > 0.01) p.line(pts, "#b8262c", 14, false); if (u > 0.995) { const e = mapPt(ARROW21[2]); p.poly([[e[0], e[1]], [e[0] - 40, e[1] - 24], [e[0] - 40, e[1] + 24]], "#b8262c", 0); }      // (its tip at the line's end, where the nib is)
+    const tip = pts[pts.length - 1], k3 = t < 0.45 ? 1 - ease(t / 0.45) : t > 1.16 ? ease((t - 1.16) / 0.45) : 0, qa = 25, grip: P2 = [12 * 3.2 * Math.cos((qa * Math.PI) / 180) + 60 * 3.2 * Math.sin((qa * Math.PI) / 180), 12 * 3.2 * Math.sin((qa * Math.PI) / 180) - 60 * 3.2 * Math.cos((qa * Math.PI) / 180)];
     const hand = alongArm([tip[0] + grip[0], tip[1] + grip[1]], -95, k3); quill(p, [hand[0] - grip[0], hand[1] - grip[1]], qa, 3.2); armIn(g, hand, 1600, -95, SLEEVE, CUFF, 0.8); } };      // (the quill's nib at the arrow's tip: the line grows behind it)
 
 // ==== s22 (45.07-47.03): dawn on the far bank: a column of open trucks rolls away over a pontoon bridge, GIs standing in the backs; one waves ====
@@ -227,8 +230,8 @@ const s22: Shot = { id: "s22", blur: 0.9, focus: 40, drift: [1.0, 1.15, 60, 40],
 
 // ==== s23 (47.03-49.66): the office: a hand stamps CLASSIFIED on the folder on the cabinet; the drawer's label flips 1945 -> 1996; a hand pulls the drawer open and light spills out ====
 const s23: Shot = { id: "s23", blur: 2.0, focus: 2, drift: [1.0, 1.12, 0, 30], actors: [],
-  over: (g, t) => { const p = new Pen(g), lbl = t < 1.64 ? "1945" : "1996", flip = pulse(t, 1.56, 0.16), out = ease((t - 2.07) / 0.3), glow = ease((t - 2.17) / 0.3);
-    folder(p, [540, 640], 520, [["CLASSIFIED", "#b8262c", t > 0.7 ? clamp((t - 0.7) / 0.04) : 0]]); drawer(p, [540, 1040], 640, out, flip > 0.5 ? "" : lbl, glow);
+  over: (g, t) => { const p = new Pen(g), lbl = "UNTIL 1996", flip = 0, out = ease((t - 2.07) / 0.3), glow = ease((t - 2.17) / 0.3);      // (the label says so from the start: nothing changes by itself)
+    folder(p, [540, 640], 520, [["CLASSIFIED", "#b8262c", t > 0.76 ? clamp((t - 0.76) / 0.04) : 0]]); drawer(p, [540, 1040], 640, out, flip > 0.5 ? "" : lbl, glow);
     if (t < 1.6) stamping(g, t, [540, 640 - 6 * 5.2 + 9 * 5.2], 72 * 5.2, 0.05, 160);      // (the stamping hand comes down from the top and leaves)
     if (t > 1.55) { const handle: P2 = [540, 1040 + out * 36 * 6.4 + 9 * 6.4], k = t < 2.02 ? 1 - ease((t - 1.55) / 0.45) : t > 2.4 ? ease((t - 2.4) / 0.45) : 0; armIn(g, alongArm(handle, -95, k), 1600, -95, SLEEVE, CUFF, 0.8); } } };      /* (from the right, level: clear of the caption band) */      // (the other hand comes to the drawer's handle and pulls it open)
 

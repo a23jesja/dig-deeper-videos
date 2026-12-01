@@ -31,7 +31,7 @@ CUES = [("munch", 0.0, 0.9, -0.2), ("munch", 0.62, 0.6, -0.2), ("munch", 1.25, 0
         ("munch", 9.4, 0.7, 0.2), ("munch", 9.98, 0.6, 0.2), ("munch", 10.4, 0.5, 0.2),                                          # s5 the stuffed pig chewing
         ("crack", 11.0, 1.0, 0.3), ("whoosh", 11.08, 0.5, -0.3),                                                                  # s6 the shot at the window, the potato flying
         ("rope", 13.92, 0.4, 0.2),                                                                                                # s8 the halyard hauled
-        ("paper", 15.85, 0.6, -0.3), ("tap", 16.5, 0.6, -0.3), ("tap", 17.0, 0.6, -0.3),                                          # s9 the bill held up and tapped
+        ("paper", 15.85, 0.6, -0.3),                                                                                      # s9 the bill held up (v24b: no tap)
         ("whoosh", 19.4, 0.35, -0.3),                                                                                             # s10 the top hat jumping
         ("rattle", 20.2, 0.6, 0.2), ("spray", 20.75, 0.5, -0.4), ("spray", 21.25, 0.5, 0.4), ("spray", 21.45, 0.45, -0.4),     # s11 the handcuffs; steam from his ears
         ("scratch", 23.45, 0.6, 0.2), ("scratch", 23.8, 0.6, 0.2), ("scratch", 24.15, 0.6, 0.2),                                 # s13 the chalk

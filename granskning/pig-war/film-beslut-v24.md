@@ -64,3 +64,33 @@
 - **What to send:** with shot 9 fixed, I would send it to Jesper.
 
 I cannot judge sound. Nothing is published without Jesper's own yes.
+
+---
+
+# v24b (d4824c7), decision (1 Dec)
+
+**GODKÄND from my side. It goes to Jesper with the soft notes above.**
+
+## What was checked
+
+- **Commit and files:**
+  - d4824c7 is on origin/main.
+  - The key scan of the diff 17336e9..d4824c7 found 0 hits.
+  - The phone copy is `leverans/pig-war/pig-war-v24b-telefon.mp4`, md5 `1b2c1454dc9fe6905282634c8f2d9e32`, as in the note.
+- **My own diff against v24:** both phone copies are re-encoded, so I measured the PSNR of each frame.
+  - Only frames 491-520 (shot 9) fall under 40 dB.
+  - Every other frame is at 45.6 dB or higher, which is encoder noise.
+- **Stillness:** 1 of 50 s (second 26), the same as v24.
+- **Shot 9, my own look:** every 4th frame from 488 to 524. The cuffs are in the manager's hand in every frame, and each hand is traced to its own arm.
+- **b5's fresh agent:** all 63 frames of shot 9, CLEAN.
+
+## The fix
+
+- Change (a) was chosen: the cuffs stay in the hand, and the bill is not tapped.
+- The two tap sounds were removed with the taps.
+
+## Soft note added
+
+- The cuffs' upper ring stands above the hand instead of hanging. This is the same cuff drawing as in shots 10 and 11, and it does not pop.
+
+I cannot judge sound. Nothing is published without Jesper's own yes.

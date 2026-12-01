@@ -63,9 +63,55 @@ mix2 = n.new("ShaderNodeMix"); mix2.data_type = "RGBA"; L.new(snow, mix2.inputs[
 L.new(mix2.outputs[2], bs.inputs["Base Color"]); TER.data.materials.append(mt)
 
 HN_PLACES = {}
-def at(x, y, dz=0.0): return (HX + x, HY + y, hh(x, y) + dz)
-def place(name, x, y): HN_PLACES[name] = at(x, y)
-# ---- the places (found on the terrain by their camera checks; small dressing of our own) ----
-place("ridge", 1300, 1000); place("valley", 0, 0); place("cliff", 500, 300); place("gorge", -120, 700); place("summit", 900, 200); place("ice", 400, -600); place("plain", 0, -2400)
-for k in range(24):      # (rocks along the valley and on the summit, Poly Haven CC0)
-    x = rh.uniform(-500, 1200); y = rh.uniform(-900, 1200); imp("rock_09" if k % 2 else "boulder_01", at(x, y, -0.5), rh.uniform(0, 360), rh.uniform(2.0, 6.0))
+HN_EDGES = {}      # (each hiding edge's top polyline in the world: the film projects it to clip the marchers' legs)
+HN_ROCK = pbr("rock_face_03", 0.08, "#9a948c"); HN_SNOW = pbr("snow_02", 0.2, "#f2f5f8"); HN_STONE = pbr("rocky_trail", 0.25, "#a8a094"); HN_WOOD = pbr("dark_wooden_planks", 0.5, "#9a7a5a")
+HN_ICE = flat("hn ice", "#cfe2ee", 0.12)
+def mound(name, c, s, mat, kind="floor"):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0, location=c); o = bpy.context.active_object; o.name = name; o.scale = s; o.data.materials.append(mat); OBJ[name] = kind
+    for p in o.data.polygons: p.use_smooth = True
+    return o
+box("hn far land", HX - 20000, HX + 24000, -20000, 20000, -40.0, -1.0, flat("hn far land", "#6f8a48", 0.95), "floor")      # (the land far round everything, under the terrain's edges)
+# ---- the summit (shots 1, 12-15, 20, 23): a snowy saddle above the peaks at the terrain's north edge, looking south over them to the plains ----
+SX, SY, SZ = HX, 3300.0, 1000.0
+mound("hn summit", (SX, SY, SZ - 12), (34, 22, 14), HN_SNOW)      # (a small saddle, its top at SZ + 2: the view south drops away past its edge)
+imp("boulder_01", (SX + 6, SY - 4, SZ + 1.6), 30, 2.2)      # (the rock Hannibal stands on, shot 14)
+mound("hn drift", (SX - 4, SY - 10, SZ + 0.2), (12, 1.6, 2.4), HN_SNOW)      # (the drift the column passes behind, shot 15)
+HN_EDGES["drift"] = [(SX - 4 + 12 * math.cos(math.pi * k / 12), SY - 10 - 1.6, SZ + 0.2 + 2.4 * math.sin(math.pi * k / 12) ** 0.5) for k in range(13)]
+HN_PLACES["summit"] = (SX, SY, SZ + 2.0)
+# ---- the cliff (shots 5-7): a rock face along y = CY at x HX + 4200, a ledge path halfway up, the top edge above it ----
+CX, CY, CZ = HX + 4200, 0.0, 300.0
+box("hn cliff", CX - 60, CX + 60, CY, CY + 40, 0, CZ + 60, HN_ROCK, "wall")      # (the face at y = CY, its top at CZ + 60)
+box("hn ledge", CX - 60, CX + 60, CY - 3.2, CY, CZ - 0.6, CZ, HN_STONE, "floor")      # (the path: 3.2 m deep at height CZ)
+box("hn ledge lip", CX - 60, CX + 60, CY - 3.4, CY - 3.0, CZ, CZ + 1.1, HN_STONE, "wall")      # (a low lip along its outer edge, 1.1 m: it hides the elephants' legs from below)
+HN_EDGES["lip"] = [(CX - 60 + k * 10, CY - 3.4, CZ + 1.1) for k in range(13)]
+box("hn cliff below", CX - 60, CX + 60, CY - 3.4, CY + 40, 0, CZ - 0.6, HN_ROCK, "wall")      # (the drop under the path)
+HN_PLACES["ledge"] = (CX, CY - 1.6, CZ); HN_PLACES["clifftop"] = (CX, CY + 6, CZ + 60)
+# ---- the gorge (shots 8-11): two rock walls 24 m apart along x, a stony floor ----
+GX, GY = HX + 4200, -900.0
+box("hn gorge floor", GX - 80, GX + 80, GY - 30, GY + 30, -1.0, 0.0, HN_STONE, "floor")
+box("hn gorge north", GX - 80, GX + 80, GY + 12, GY + 40, 0, 45, HN_ROCK, "wall"); box("hn gorge south", GX - 80, GX + 80, GY - 40, GY - 12, 0, 38, HN_ROCK, "wall")
+for k in range(10): imp("rock_09" if k % 2 else "boulder_01", (GX - 60 + k * 13, GY + rh.uniform(-9, 9), 0.0), rh.uniform(0, 360), rh.uniform(0.6, 1.4))
+HN_PLACES["gorge"] = (GX, GY, 0.0); HN_PLACES["gorgetop"] = (GX, GY + 14, 45)
+# ---- the icy path (shots 16-19): a steep icy slope down to the south, a narrow path cut across it, a rock wall above ----
+IX, IY, IZ = HX + 4200, -2200.0, 500.0
+bpy.ops.mesh.primitive_cube_add(size=1, location=(IX, IY - 2.5 - 30 * math.cos(math.radians(28)), IZ - 0.5 - 30 * math.sin(math.radians(28)))); o = bpy.context.active_object; o.name = "hn ice slope"; o.scale = (120, 60, 1.0); o.rotation_euler = (math.radians(28), 0, 0); o.data.materials.append(HN_ICE); OBJ["hn ice slope"] = "floor"
+box("hn ice path", IX - 60, IX + 60, IY - 2.5, IY + 1.0, IZ - 0.5, IZ, HN_SNOW, "floor")
+box("hn ice wall", IX - 60, IX + 60, IY + 1.0, IY + 20, IZ, IZ + 40, HN_ROCK, "wall")
+HN_PLACES["ice"] = (IX, IY - 0.8, IZ)
+# ---- the valley floor (shots 3, 4, 21, 22): at the mountains' south foot; a rocky band to hide the column's legs (shot 4) ----
+VX, VY, VZ = HX, -3600.0, 60.0
+box("hn valley floor", VX - 300, VX + 300, VY - 300, VY + 300, VZ - 2, VZ, pbr("sparse_grass", 0.35, "#a8c47a"), "floor")
+box("hn valley band", VX - 120, VX + 120, VY + 39.0, VY + 41.0, VZ, VZ + 1.3, HN_ROCK, "wall")      # (its top at VZ + 1.3 along y = VY + 39)
+HN_EDGES["band"] = [(VX - 120 + k * 20, VY + 39.0, VZ + 1.3) for k in range(13)]
+HN_PLACES["valley"] = (VX, VY, VZ)
+# ---- the map table (shot 2) ----
+TX0 = HX + 6000.0
+box("hn table", TX0 - 1.2, TX0 + 1.2, -0.8, 0.8, 0.0, 0.9, HN_WOOD, "floor")
+HN_PLACES["table"] = (TX0, 0.0, 0.9)
+def rough(name, strength=2.5, scale=6.0, cuts=40):      # (a rock or ice face given real shape: subdivided and pushed in and out by noise)
+    o = bpy.data.objects[name]; sb = o.modifiers.new("sub", "SUBSURF"); sb.subdivision_type = "SIMPLE"; sb.levels = sb.render_levels = 6
+    tx = bpy.data.textures.new(name + " tex", "CLOUDS"); tx.noise_scale = scale; tx.noise_depth = 2; m = o.modifiers.new("disp", "DISPLACE"); m.texture = tx; m.strength = strength; m.texture_coords = "GLOBAL"
+    for p in o.data.polygons: p.use_smooth = True
+for nm, s in (("hn cliff", 3.0), ("hn cliff below", 3.0), ("hn gorge north", 2.5), ("hn gorge south", 2.5), ("hn ice wall", 2.0)): rough(nm, s)
+rough("hn ice slope", 0.12, 10.0, 30)      # (only a faint ripple on the ice: more tore the slab through the path)
+import json as _j; _j.dump({"places": HN_PLACES, "edges": HN_EDGES}, open(os.path.join(ENGINE, SPEC_DIR, "places.json"), "w"), indent=1)      # (for the film)

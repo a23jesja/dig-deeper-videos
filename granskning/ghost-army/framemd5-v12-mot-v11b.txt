@@ -1,0 +1,27 @@
+# The Ghost Army v12 against v11b: framemd5 per shot, video only (a frame counts as changed when its max diff > 100 and > 1000 px differ by more than 40)
+# shot  frames      identical  max diff  pixels>40 (worst frame)  v12 md5 of the shot's framemd5 list  verdict
+s1       0-  61    0/ 62  238  196225  af1aa6f8b859  content changed  (changed frames 0-61, 62)
+s2      62- 112   50/ 51  220    5225  6f7d369603fa  content changed  (changed frames 62-62, 1)
+s3     113- 178   66/ 66    0       0  2c40a9b12c84  bit-identical
+s4     179- 245   34/ 67   53       3  6e782033e506  encoder noise only
+s5     246- 327    0/ 82  255  2751721  1366cab497bf  content changed  (changed frames 247-327, 81)
+s6     328- 392    0/ 65  212  2711020  7732445bcbb8  content changed  (changed frames 328-392, 65)
+s7     393- 477    0/ 85  244  1229011  8eec7026d205  content changed  (changed frames 393-477, 85)
+s8     478- 541   63/ 64  237  1230879  43bc0d94fee0  content changed  (changed frames 478-478, 1)
+s9     542- 605   64/ 64    0       0  d19c60edc8f3  bit-identical
+s10    606- 675   70/ 70    0       0  5aeaa51c319e  bit-identical
+s11    676- 738   63/ 63    0       0  c9e8b6654435  bit-identical
+s12    739- 799   61/ 61    0       0  f553469e2866  bit-identical
+s13    800- 895   96/ 96    0       0  8f160109f7a2  bit-identical
+s14    896- 963   63/ 68   46      24  993da3741eee  encoder noise only
+s15    964-1031    0/ 68  236  477291  f2640ffe5433  content changed  (changed frames 965-1031, 67)
+s16   1032-1081   49/ 50  154  479345  fecac0b4b16e  content changed  (changed frames 1032-1032, 1)
+s17   1082-1135   15/ 54   42       1  bdcf31a252e8  encoder noise only
+s18   1136-1189   53/ 54   27       0  d0e9bbd3ba60  encoder noise only
+s19   1190-1247   58/ 58    0       0  8edeb8b4ad67  bit-identical
+s20   1248-1307   60/ 60    0       0  5b5cf6bab4cb  bit-identical
+s21   1308-1351   44/ 44    0       0  59a210437cb2  bit-identical
+s22   1352-1410   46/ 59   46       3  d99f98eb7090  encoder noise only
+s23   1411-1489    0/ 79  242  192269  b782a7ff64d3  content changed  (changed frames 1411-1489, 79)
+s24   1490-1556    0/ 67  243  202209  8c5d3216e4e8  content changed  (changed frames 1490-1556, 67)
+# frames 62, 478 and 1032 (counted under shots 2, 8 and 16) are the last frames of shots 1, 7 and 15, one frame past the rounded cut time

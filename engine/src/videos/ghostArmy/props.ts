@@ -19,6 +19,8 @@ const rubberMap = (c: P2, s: number, f: number, o: Rubber, half: number) => {
   return (x: number, y: number): P2 => { const dip = (o.sag ?? 0) * 0.45 * Math.max(0, 1 - (x / half) ** 2) * Math.min(1, y / 1.2) + (1 - Math.min(1, u)) * 0.25 * Math.sin(x * 3.1) * Math.min(1, y);
     const yy = Math.max(0, y * hz - dip), xx = x * hx + w * 0.36 * yy; return [c[0] + f * s * xx * (1 + 0.05 * Math.abs(w)), c[1] - s * yy * (1 - 0.14 * Math.abs(w))]; };
 };
+/** v12: a point on a rubber thing's own outline (its local metres), where the drawing puts it at this inflation: hoses end on it exactly */
+export const rubberPoint = (c: P2, s: number, f: number, o: Rubber, half: number, x: number, y: number): P2 => rubberMap(c, s, f, o, half)(x, y);
 /** an M4 Sherman made of rubber, side on, its gun to the right if f = 1 (5.8 m long, 2.7 m high) */
 export const tank = (p: Pen, c: P2, s: number, f: 1 | -1, o: Rubber = {}) => {
   const M = rubberMap(c, s, f, o, 3.0), col = o.col ?? RUBBER, lw = Math.max(2, s * 0.045), u = Math.max(0, o.infl ?? 1), sag = o.sag ?? 0;
@@ -57,7 +59,7 @@ export const plane = (p: Pen, c: P2, s: number, f: 1 | -1, o: Rubber & { marking
   p.poly(pts([[0.6, 2.35], [2.2, 2.35], [1.8, 2.75], [1.0, 2.75]]), "#2a2e30", Math.max(1, lw * 0.6));      // (the canopy)
   p.poly(pts([[-1.2, 1.5], [2.4, 1.5], [2.0, 1.25], [-0.9, 1.25]]), "#5e6042", lw);      // (the wing, edge on)
   for (const x of [1.4]) { const a = M(x, 1.3), b = M(x, 0.45); p.stroke([a, b], Math.max(2, s * 0.08), INK); const q = M(x, 0.35); p.ell(q[0], q[1], s * 0.38, s * 0.38 * Math.max(0.05, Math.min(1, o.infl ?? 1)), "#2a2a24", lw); }
-  { const a = M(4.7, 2.3), b = M(4.7, 1.0); p.stroke([a, b], Math.max(2, s * 0.06), "#3a3a30"); }      // (the propeller)
+  { const a = M(4.64, 2.3), b = M(4.64, 1.0), hb = M(4.6, 1.65); p.stroke([a, b], Math.max(2, s * 0.06), "#3a3a30"); p.dot(hb[0], hb[1], Math.max(2, s * 0.09), "#3a3a30"); }      // (the propeller, on the nose by its hub)
 };
 /** the flying plane overhead in shot 6: a dark silhouette with no markings at all, seen from below (wings spread), w px wide */
 export const flyer = (p: Pen, c: P2, w: number) => { const k = w / 100;
@@ -112,8 +114,8 @@ export const drawer = (p: Pen, c: P2, w: number, out: number, label: string, glo
   if (out > 0.02) { p.poly([[c[0] - 46 * k, c[1] - 22 * k], [c[0] + 46 * k, c[1] - 22 * k], [c[0] + 46 * k, c[1] - 22 * k + dy], [c[0] - 46 * k, c[1] - 22 * k + dy]], "#3a4438", 2 * k);      // (the drawer's sides as it comes out toward us)
     if (glow > 0) { const gr = g.createRadialGradient(c[0], c[1] - 22 * k, 4 * k, c[0], c[1] - 60 * k, 120 * k); gr.addColorStop(0, `rgba(255,236,170,${(0.9 * glow).toFixed(3)})`); gr.addColorStop(1, "rgba(255,236,170,0)"); g.fillStyle = gr; g.fillRect(c[0] - 140 * k, c[1] - 182 * k, 280 * k, 264 * k); /* (the light's own falloff on every side: no hard edge) */ } }
   const fy = c[1] + dy; p.poly([[c[0] - 50 * k, fy - 24 * k], [c[0] + 50 * k, fy - 24 * k], [c[0] + 50 * k, fy + 24 * k], [c[0] - 50 * k, fy + 24 * k]], "#6a7a6a", 2.5 * k);
-  p.poly([[c[0] - 14 * k, fy - 16 * k], [c[0] + 14 * k, fy - 16 * k], [c[0] + 14 * k, fy - 4 * k], [c[0] - 14 * k, fy - 4 * k]], "#f2efe4", 1.5 * k);
-  g.fillStyle = "#2a1a10"; g.textAlign = "center"; g.font = `900 ${(label.length > 5 ? 4.0 : 9) * k}px Georgia, serif`; g.fillText(label, c[0], fy - 7 * k);
+  const lw2 = label.length > 5 ? 38 : 14, lh = label.length > 5 ? 19 : 12; p.poly([[c[0] - lw2 * k, fy - (4 + lh) * k], [c[0] + lw2 * k, fy - (4 + lh) * k], [c[0] + lw2 * k, fy - 4 * k], [c[0] - lw2 * k, fy - 4 * k]], "#f2efe4", 1.5 * k);      // (v12: a long label gets a plate wide enough for big letters, readable at 360 px)
+  g.fillStyle = "#2a1a10"; g.textAlign = "center"; g.font = `900 ${(label.length > 5 ? 9.5 : 9) * k}px Georgia, serif`; g.fillText(label, c[0], fy - (label.length > 5 ? 7.5 : 7) * k);
   p.poly([[c[0] - 12 * k, fy + 6 * k], [c[0] + 12 * k, fy + 6 * k], [c[0] + 12 * k, fy + 12 * k], [c[0] - 12 * k, fy + 12 * k]], "#c8c0a8", 1.5 * k); };
 /** a newspaper held open (picture px, w wide), headline lines of grey */
 export const newspaper = (p: Pen, c: P2, w: number) => { const k = w / 100; p.poly([[c[0] - 50 * k, c[1] - 36 * k], [c[0] + 50 * k, c[1] - 36 * k], [c[0] + 50 * k, c[1] + 36 * k], [c[0] - 50 * k, c[1] + 36 * k]], "#efeadc", 2 * k);
@@ -135,6 +137,8 @@ export const unitToken = (p: Pen, q: P2, s: number, kind: "unit" | "balloon" | "
   g.restore(); };
 /** a rubber thing's wobble after a poke or a pat at t0 (signed shear): a damped bounce, about 2.4 a second, gone within about 1.3 s */
 export const wobAt = (t: number, t0: number, A = 0.8, easeIn = false) => (t < t0 ? 0 : A * Math.exp(-2.8 * (t - t0)) * Math.sin(2 * Math.PI * 2.4 * (t - t0)) * (easeIn ? Math.min(1, ((t - t0) / 0.3) ** 2) : 1));      // (easeIn: no jolt from rest; used by the poke in shots 1 and 24 only, so the other shots stay as approved)
+/** v12: the hook's balloon wobble (shots 1 and 24 only): it starts at once, eased in over 0.12 s, slower and softer than wobAt (1.7 Hz), dying out by the shot's end */
+export const wobBalloon = (t: number, t0: number, A = 0.45) => (t < t0 ? 0 : A * Math.exp(-2.2 * (t - t0)) * Math.sin(2 * Math.PI * 1.3 * (t - t0)) * Math.min(1, ((t - t0) / 0.04) ** 2));      // (slow and soft: at most about 25 px a frame on the hatch; moving from the frame after the touch)
 /** hiss lines from a hole at h (picture px) while k (0-1) runs: short white strokes streaming out along `dir` */
 export const hiss = (g: CanvasRenderingContext2D, h: P2, dir: number, k: number, s: number) => { if (k <= 0 || k >= 1) return; g.save(); g.strokeStyle = `rgba(255,255,255,${(0.8 * (1 - k)).toFixed(3)})`; g.lineWidth = Math.max(1.5, s * 0.03);
   for (let i = 0; i < 4; i++) { const a = dir + (i - 1.5) * 0.25, r0 = s * (0.15 + ((k * 3 + i * 0.27) % 1) * 0.6); g.beginPath(); g.moveTo(h[0] + Math.cos(a) * r0, h[1] + Math.sin(a) * r0); g.lineTo(h[0] + Math.cos(a) * (r0 + s * 0.25), h[1] + Math.sin(a) * (r0 + s * 0.25)); g.stroke(); } g.restore(); };

@@ -46,7 +46,7 @@ export const truck = (p: Pen, c: P2, s: number, f: 1 | -1, o: Rubber & { badge?:
   for (let k = 1; k < 4; k++) { const a = M(-3.2 + k * 1.02, 1.1), b = M(-3.2 + k * 1.02, 2.8); p.stroke([a, b], Math.max(1, lw * 0.5), OLIVE_D); }
   p.poly(pts([[1.1, 1.1], [3.2, 1.1], [3.25, 1.7], [2.6, 1.8], [2.4, 2.5], [1.1, 2.5]]), col, lw);      // (the cab)
   p.poly(pts([[1.35, 1.85], [2.2, 1.85], [2.2, 2.35], [1.35, 2.35]]), "#2a2e30", Math.max(1, lw * 0.6));      // (its window)
-  if ((o.badge ?? 0) > 0) { const q = M(1.65, 1.45), g = p.g; g.save(); g.globalAlpha = Math.min(1, o.badge ?? 0); p.ell(q[0], q[1], s * 0.24, s * 0.24 * u, WHITE, Math.max(1, lw * 0.5)); p.ell(q[0], q[1], s * 0.12, s * 0.12 * u, "#b8262c", 0); g.restore(); }      // (the stencilled unit badge on the door)
+  if ((o.badge ?? 0) > 0) { const q = M(1.65, 1.45), g = p.g; g.save(); g.globalAlpha = Math.min(1, o.badge ?? 0); const r = s * 0.24, st: P2[] = Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.42 : r; return [q[0] + rr * Math.cos(a), q[1] + rr * Math.sin(a) * u] as P2; }); p.poly(st, WHITE, Math.max(1, lw * 0.5)); g.restore(); }      /* (the stencilled unit marking: a white US star) */      // (the stencilled unit badge on the door)
   for (const x of [-2.4, -1.4, 2.4]) { const q = M(x, 0.5); p.ell(q[0], q[1], s * 0.5 * (0.6 + 0.4 * u), s * 0.5 * (0.25 + 0.75 * u), "#2a2a24", lw); p.dot(q[0], q[1], s * 0.15 * u, "#6a6a5a"); }
 };
 /** a rubber fighter plane (an L-5 / P-47 shape), side on, its nose to the right if f = 1 (10 m long, 3 m high) */
@@ -113,7 +113,7 @@ export const drawer = (p: Pen, c: P2, w: number, out: number, label: string, glo
     if (glow > 0) { const gr = g.createRadialGradient(c[0], c[1] - 22 * k, 4 * k, c[0], c[1] - 60 * k, 120 * k); gr.addColorStop(0, `rgba(255,236,170,${(0.9 * glow).toFixed(3)})`); gr.addColorStop(1, "rgba(255,236,170,0)"); g.fillStyle = gr; g.fillRect(c[0] - 140 * k, c[1] - 182 * k, 280 * k, 264 * k); /* (the light's own falloff on every side: no hard edge) */ } }
   const fy = c[1] + dy; p.poly([[c[0] - 50 * k, fy - 24 * k], [c[0] + 50 * k, fy - 24 * k], [c[0] + 50 * k, fy + 24 * k], [c[0] - 50 * k, fy + 24 * k]], "#6a7a6a", 2.5 * k);
   p.poly([[c[0] - 14 * k, fy - 16 * k], [c[0] + 14 * k, fy - 16 * k], [c[0] + 14 * k, fy - 4 * k], [c[0] - 14 * k, fy - 4 * k]], "#f2efe4", 1.5 * k);
-  g.fillStyle = "#2a1a10"; g.textAlign = "center"; g.font = `900 ${(label.length > 5 ? 5.2 : 9) * k}px Georgia, serif`; g.fillText(label, c[0], fy - 7 * k);
+  g.fillStyle = "#2a1a10"; g.textAlign = "center"; g.font = `900 ${(label.length > 5 ? 4.0 : 9) * k}px Georgia, serif`; g.fillText(label, c[0], fy - 7 * k);
   p.poly([[c[0] - 12 * k, fy + 6 * k], [c[0] + 12 * k, fy + 6 * k], [c[0] + 12 * k, fy + 12 * k], [c[0] - 12 * k, fy + 12 * k]], "#c8c0a8", 1.5 * k); };
 /** a newspaper held open (picture px, w wide), headline lines of grey */
 export const newspaper = (p: Pen, c: P2, w: number) => { const k = w / 100; p.poly([[c[0] - 50 * k, c[1] - 36 * k], [c[0] + 50 * k, c[1] - 36 * k], [c[0] + 50 * k, c[1] + 36 * k], [c[0] - 50 * k, c[1] + 36 * k]], "#efeadc", 2 * k);

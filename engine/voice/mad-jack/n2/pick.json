@@ -1,0 +1,39 @@
+{
+ "line": "They called him Mad Jack Churchill.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "called",
+   "a": 0.2,
+   "b": 0.4
+  },
+  {
+   "w": "him",
+   "a": 0.4,
+   "b": 0.58
+  },
+  {
+   "w": "Mad",
+   "a": 0.58,
+   "b": 0.86
+  },
+  {
+   "w": "Jack",
+   "a": 0.86,
+   "b": 1.14
+  },
+  {
+   "w": "Churchill.",
+   "a": 1.14,
+   "b": 1.62
+  }
+ ],
+ "character_count_before": 9214,
+ "character_count_after": 9214
+}

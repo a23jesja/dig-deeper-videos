@@ -1,0 +1,85 @@
+{
+ "line": "In Italy, he took 42 German prisoners. He had his sword and one other man.",
+ "take": 2,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Italy,",
+   "a": 0.18,
+   "b": 0.46
+  },
+  {
+   "w": "he",
+   "a": 0.74,
+   "b": 0.8
+  },
+  {
+   "w": "took",
+   "a": 0.8,
+   "b": 0.96
+  },
+  {
+   "w": "42",
+   "a": 0.96,
+   "b": 1.54
+  },
+  {
+   "w": "German",
+   "a": 1.54,
+   "b": 1.92
+  },
+  {
+   "w": "prisoners.",
+   "a": 1.92,
+   "b": 2.4
+  },
+  {
+   "w": "He",
+   "a": 3.06,
+   "b": 3.16
+  },
+  {
+   "w": "had",
+   "a": 3.16,
+   "b": 3.3
+  },
+  {
+   "w": "his",
+   "a": 3.3,
+   "b": 3.44
+  },
+  {
+   "w": "sword",
+   "a": 3.44,
+   "b": 3.74
+  },
+  {
+   "w": "and",
+   "a": 3.74,
+   "b": 3.98
+  },
+  {
+   "w": "one",
+   "a": 3.98,
+   "b": 4.14
+  },
+  {
+   "w": "other",
+   "a": 4.14,
+   "b": 4.32
+  },
+  {
+   "w": "man.",
+   "a": 4.32,
+   "b": 4.62
+  }
+ ],
+ "character_count_before": 9505,
+ "character_count_after": 9505,
+ "picked_by_ear_rule": "the cleanest stop between its two sentences (0.66 s against 0.54 and 0.60)"
+}

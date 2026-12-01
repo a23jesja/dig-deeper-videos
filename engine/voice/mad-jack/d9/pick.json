@@ -1,0 +1,25 @@
+{
+ "line": "Hands up! ...Please?",
+ "take": 1,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Hands",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "up,",
+   "a": 0.3,
+   "b": 0.62
+  },
+  {
+   "w": "please.",
+   "a": 1.14,
+   "b": 1.18
+  }
+ ],
+ "character_count_before": 9646,
+ "character_count_after": 9646,
+ "picked_by_ear_rule": "the clearest beat before 'Please?' (0.52 s against 0.26 and 0.36)"
+}

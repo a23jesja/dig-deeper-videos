@@ -1,0 +1,29 @@
+# Mad Jack v9 against v6 (the last version swept as a whole): framemd5 per shot, video only (a frame counts as changed when its max diff > 100 and > 1000 px differ by more than 40)
+# shot  frames      identical  max diff  pixels>40 (worst frame)  v9 md5 of the shot's framemd5 list  verdict
+s1       0-  45    0/ 46  221  114568  b2db6fda707e  content changed  (changed frames 0-45, 46)
+s2      46-  73    0/ 28  181   40880  54aecb683901  content changed  (changed frames 46-46, 1)
+s3      74- 140    0/ 67   58     114  22f8cb5594d3  encoder noise only
+s4     141- 195    0/ 55   44       3  e1ca04d87914  encoder noise only
+s5     196- 257    0/ 62  251  787187  b0b3a413e050  content changed  (changed frames 197-257, 61)
+s6     258- 326   69/ 69    0       0  3a7da5337fe0  bit-identical
+s7     327- 377   51/ 51    0       0  29d1ab371a1a  bit-identical
+s8     378- 431   54/ 54    0       0  9fa8185aaa6a  bit-identical
+s9     432- 488   57/ 57    0       0  08b62ed61586  bit-identical
+s10    489- 553   65/ 65    0       0  b38353f7a1dc  bit-identical
+s11    554- 609   34/ 56   31       0  eee01d178ac8  encoder noise only
+s12    610- 657   47/ 48   18       0  1144c055f9a9  encoder noise only
+s13    658- 697   40/ 40    0       0  be010c107ab2  bit-identical
+s14    698- 782   85/ 85    0       0  b46c6354a60c  bit-identical
+s15    783- 855   73/ 73    0       0  17f77edd2faa  bit-identical
+s16    856- 919   64/ 64    0       0  4037e5a311f8  bit-identical
+s17    920-1007   88/ 88    0       0  72a3225eda07  bit-identical
+s18   1008-1064   57/ 57    0       0  ecdf1f528935  bit-identical
+s19   1065-1124   60/ 60    0       0  f724be43d533  bit-identical
+s20   1125-1178   54/ 54    0       0  15b7bb904740  bit-identical
+s21   1179-1211   33/ 33    0       0  4695ed950660  bit-identical
+s22   1212-1250    1/ 39  236   24297  d4f9d531f22f  content changed  (changed frames 1216-1250, 35)
+s23   1251-1289    0/ 39   60      12  8610cc61d316  encoder noise only
+s24   1290-1325    0/ 36   54       3  f5a144348529  encoder noise only
+s25   1326-1417   26/ 92  234  309795  0c4ad691e076  content changed  (changed frames 1400-1417, 18)
+s26   1418-1489    0/ 72  191   90885  d12fcebaab28  content changed  (changed frames 1418-1489, 72)
+# frame 46 (counted under s2) is s1's last frame, one past the rounded cut time

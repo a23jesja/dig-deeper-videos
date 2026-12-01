@@ -1,0 +1,54 @@
+{
+ "line": "Then he drew his sword and led the charge.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Then",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "he",
+   "a": 0.22,
+   "b": 0.36
+  },
+  {
+   "w": "drew",
+   "a": 0.36,
+   "b": 0.54
+  },
+  {
+   "w": "his",
+   "a": 0.54,
+   "b": 0.76
+  },
+  {
+   "w": "sword",
+   "a": 0.76,
+   "b": 1.06
+  },
+  {
+   "w": "and",
+   "a": 1.06,
+   "b": 1.3
+  },
+  {
+   "w": "led",
+   "a": 1.3,
+   "b": 1.46
+  },
+  {
+   "w": "the",
+   "a": 1.46,
+   "b": 1.66
+  },
+  {
+   "w": "charge.",
+   "a": 1.66,
+   "b": 2.02
+  }
+ ],
+ "character_count_before": 9505,
+ "character_count_after": 9505
+}

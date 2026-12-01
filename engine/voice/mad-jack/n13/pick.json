@@ -1,0 +1,59 @@
+{
+ "line": "When the war ended, he was sorry it was over.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "When",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "the",
+   "a": 0.22,
+   "b": 0.32
+  },
+  {
+   "w": "war",
+   "a": 0.32,
+   "b": 0.54
+  },
+  {
+   "w": "ended,",
+   "a": 0.54,
+   "b": 0.92
+  },
+  {
+   "w": "he",
+   "a": 1.24,
+   "b": 1.28
+  },
+  {
+   "w": "was",
+   "a": 1.28,
+   "b": 1.42
+  },
+  {
+   "w": "sorry",
+   "a": 1.42,
+   "b": 1.66
+  },
+  {
+   "w": "it",
+   "a": 1.66,
+   "b": 1.86
+  },
+  {
+   "w": "was",
+   "a": 1.86,
+   "b": 1.98
+  },
+  {
+   "w": "over.",
+   "a": 1.98,
+   "b": 2.26
+  }
+ ],
+ "character_count_before": 9838,
+ "character_count_after": 9838
+}

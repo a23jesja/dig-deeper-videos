@@ -33,6 +33,8 @@ import { PigSheet, PIGSHEET_S } from "./videos/pigWar/PigSheet";
 import { PigWarFilm, PIGWAR_S } from "./videos/pigWar/film";
 import { FxSheet, FXSHEET_S } from "./videos/ghostArmy/FxSheet";
 import { GhostArmyFilm, GHOSTARMY_S } from "./videos/ghostArmy/film";
+import { MadJackFilm, MADJACK_S } from "./videos/madJack/film";
+import { PipesSheet, PIPESHEET_S } from "./videos/madJack/PipesSheet";
 import { SleeveSweep, SWW, SWH, SW_N } from "./craft/roberts3d/SleeveSweep";
 import { Alcatraz3D, PROV_S, Alcatraz3DFilm, FILM_S as FILM3D_S, DummyCard } from "./craft/alcatraz3d/Alcatraz3D";
 // the older flat films (style2d: no 3D, no card figures)
@@ -50,6 +52,8 @@ export const Root: React.FC = () => (
     <Composition id="RigPillory" component={RigPillory} durationInFrames={Math.round(RIGPIL_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="PigSheet" component={PigSheet} durationInFrames={Math.round(PIGSHEET_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="GhostArmyFilm" component={GhostArmyFilm} durationInFrames={Math.round(GHOSTARMY_S * 30)} fps={30} width={1080} height={1920} defaultProps={{ muted: true }} />
+    <Composition id="MadJackFilm" component={MadJackFilm} durationInFrames={Math.round(MADJACK_S * 30)} fps={30} width={1080} height={1920} defaultProps={{ muted: true }} />
+    <Composition id="MadJackPipesSheet" component={PipesSheet} durationInFrames={Math.round(PIPESHEET_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="GhostFxSheet" component={FxSheet} durationInFrames={Math.round(FXSHEET_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="PigWarFilm" component={PigWarFilm} durationInFrames={Math.round(PIGWAR_S * 30)} fps={30} width={1080} height={1920} defaultProps={{ muted: true }} />
     <Composition id="RigSit" component={RigSit} durationInFrames={Math.round(RIGSIT_S * 30)} fps={30} width={1080} height={1920} />

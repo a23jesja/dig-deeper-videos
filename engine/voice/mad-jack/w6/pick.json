@@ -1,0 +1,29 @@
+{
+ "line": "Is he... playing music?",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Is",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "he",
+   "a": 0.18,
+   "b": 0.38
+  },
+  {
+   "w": "playing",
+   "a": 0.38,
+   "b": 0.88
+  },
+  {
+   "w": "music?",
+   "a": 0.88,
+   "b": 1.18
+  }
+ ],
+ "character_count_before": 9412,
+ "character_count_after": 9412
+}

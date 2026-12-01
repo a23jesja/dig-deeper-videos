@@ -1,0 +1,49 @@
+{
+ "line": "He fought World War Two with a sword.",
+ "take": 0,
+ "word_errors": 0.125,
+ "words": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "fought",
+   "a": 0.16,
+   "b": 0.38
+  },
+  {
+   "w": "World",
+   "a": 0.38,
+   "b": 0.64
+  },
+  {
+   "w": "War",
+   "a": 0.64,
+   "b": 0.9
+  },
+  {
+   "w": "II",
+   "a": 0.9,
+   "b": 1.14
+  },
+  {
+   "w": "with",
+   "a": 1.14,
+   "b": 1.34
+  },
+  {
+   "w": "a",
+   "a": 1.34,
+   "b": 1.46
+  },
+  {
+   "w": "sword.",
+   "a": 1.46,
+   "b": 1.72
+  }
+ ],
+ "character_count_before": 9169,
+ "character_count_after": 9169
+}

@@ -1,0 +1,59 @@
+{
+ "line": "He was captured. He escaped, was caught, and escaped again.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "was",
+   "a": 0.18,
+   "b": 0.3
+  },
+  {
+   "w": "captured,",
+   "a": 0.3,
+   "b": 0.7
+  },
+  {
+   "w": "he",
+   "a": 1.02,
+   "b": 1.1
+  },
+  {
+   "w": "escaped,",
+   "a": 1.1,
+   "b": 1.48
+  },
+  {
+   "w": "was",
+   "a": 1.64,
+   "b": 1.76
+  },
+  {
+   "w": "caught",
+   "a": 1.76,
+   "b": 2.04
+  },
+  {
+   "w": "and",
+   "a": 2.04,
+   "b": 2.28
+  },
+  {
+   "w": "escaped",
+   "a": 2.28,
+   "b": 2.6
+  },
+  {
+   "w": "again.",
+   "a": 2.6,
+   "b": 2.98
+  }
+ ],
+ "character_count_before": 9838,
+ "character_count_after": 9838
+}

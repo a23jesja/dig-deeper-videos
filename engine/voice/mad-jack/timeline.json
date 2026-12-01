@@ -1,0 +1,90 @@
+{
+ "voices": [
+  {
+   "id": "n1",
+   "start": 0.05,
+   "dur": 2.18,
+   "take": 0
+  },
+  {
+   "id": "n2",
+   "start": 2.48,
+   "dur": 2.09,
+   "take": 0
+  },
+  {
+   "id": "n3",
+   "start": 4.82,
+   "dur": 3.53,
+   "take": 0
+  },
+  {
+   "id": "n4",
+   "start": 8.75,
+   "dur": 5.39,
+   "take": 0
+  },
+  {
+   "id": "n5",
+   "start": 14.49,
+   "dur": 3.81,
+   "take": 0
+  },
+  {
+   "id": "w6",
+   "start": 18.55,
+   "dur": 1.67,
+   "take": 0
+  },
+  {
+   "id": "n7",
+   "start": 20.47,
+   "dur": 2.46,
+   "take": 0
+  },
+  {
+   "id": "n8",
+   "start": 23.33,
+   "dur": 5.06,
+   "take": 2
+  },
+  {
+   "id": "d9",
+   "start": 28.64,
+   "dur": 1.67,
+   "take": 1
+  },
+  {
+   "id": "n10",
+   "start": 30.81,
+   "dur": 6.55,
+   "take": 0
+  },
+  {
+   "id": "n11",
+   "start": 37.61,
+   "dur": 2.46,
+   "take": 0
+  },
+  {
+   "id": "n12",
+   "start": 40.52,
+   "dur": 3.44,
+   "take": 0
+  },
+  {
+   "id": "n13",
+   "start": 44.21,
+   "dur": 2.74,
+   "take": 0
+  },
+  {
+   "id": "n14",
+   "start": 47.4,
+   "dur": 1.67,
+   "take": 0
+  }
+ ],
+ "end": 49.67,
+ "note": "gaps 0.25 s; beats 0.35-0.5 s after lines 3, 4, 7, 9 (the joke before Brac, the longest), 11 and 13"
+}

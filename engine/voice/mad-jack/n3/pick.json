@@ -1,0 +1,59 @@
+{
+ "line": "His motto: an officer without a sword is improperly dressed.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "His",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "motto,",
+   "a": 0.2,
+   "b": 0.54
+  },
+  {
+   "w": "an",
+   "a": 0.8,
+   "b": 0.9
+  },
+  {
+   "w": "officer",
+   "a": 0.9,
+   "b": 1.14
+  },
+  {
+   "w": "without",
+   "a": 1.14,
+   "b": 1.48
+  },
+  {
+   "w": "a",
+   "a": 1.48,
+   "b": 1.68
+  },
+  {
+   "w": "sword,",
+   "a": 1.68,
+   "b": 1.98
+  },
+  {
+   "w": "is",
+   "a": 2.06,
+   "b": 2.16
+  },
+  {
+   "w": "improperly",
+   "a": 2.16,
+   "b": 2.5
+  },
+  {
+   "w": "dressed.",
+   "a": 2.5,
+   "b": 3.0
+  }
+ ],
+ "character_count_before": 9256,
+ "character_count_after": 9256
+}

@@ -1,0 +1,99 @@
+pre-count: 37 characters x 3 takes = 111 (cap 111)
+character_count before: 9169 of 40000
+character_count after: 9169 (used 0)
+take0: 'He fought World War II with a sword.' word errors 0.12
+take1: 'He fought World War II with a sword.' word errors 0.12
+take2: 'He fought World War II with a sword.' word errors 0.12
+picked take0
+pre-count: 35 characters x 3 takes = 105 (cap 105)
+character_count before: 9214 of 40000
+character_count after: 9214 (used 0)
+take0: 'They called him Mad Jack Churchill.' word errors 0.00
+take1: 'They called him Mad Jack Churchill.' word errors 0.00
+take2: 'They called him Mad Jack Churchill.' word errors 0.00
+picked take0
+pre-count: 60 characters x 3 takes = 180 (cap 180)
+character_count before: 9256 of 40000
+character_count after: 9256 (used 0)
+take0: 'His motto, an officer without a sword, is improperly dressed.' word errors 0.00
+take1: 'His motto, An Officer Without a Sword, is improperly dressed.' word errors 0.00
+take2: 'His motto, an officer without a sword, is improperly dressed.' word errors 0.00
+picked take0
+pre-count: 71 characters x 3 takes = 213 (cap 213)
+character_count before: 9256 of 40000
+character_count after: 9256 (used 0)
+take0: 'In 1940, he carried a longbow.  One story says he shot a German with it.' word errors 0.00
+take1: 'In 1940, he carried a longbow.  One story says he shot a German with it.' word errors 0.00
+take2: 'In 1940, he carried a longbow.  One story says he shot a German with it.' word errors 0.00
+picked take0
+pre-count: 55 characters x 3 takes = 165 (cap 165)
+character_count before: 9412 of 40000
+character_count after: 9412 (used 0)
+take0: 'In 1941, he came ashore in Norway playing the bagpipes.' word errors 0.00
+take1: 'In 1941, he came ashore in Norway playing the bagpipes.' word errors 0.00
+take2: 'In 1941, he came ashore in Norway playing the bagpipes.' word errors 0.00
+picked take0
+pre-count: 23 characters x 3 takes = 69 (cap 69)
+character_count before: 9412 of 40000
+character_count after: 9412 (used 0)
+take0: 'Is he playing music?' word errors 0.00
+take1: 'Is he playing music?' word errors 0.00
+take2: 'Is he playing music?' word errors 0.00
+picked take0
+pre-count: 42 characters x 3 takes = 126 (cap 126)
+character_count before: 9505 of 40000
+character_count after: 9505 (used 0)
+take0: 'Then he drew his sword and led the charge.' word errors 0.00
+take1: 'Then he drew his sword and led the charge.' word errors 0.00
+take2: 'Then he drew his sword and led the charge.' word errors 0.00
+picked take0
+pre-count: 74 characters x 3 takes = 222 (cap 222)
+character_count before: 9505 of 40000
+character_count after: 9505 (used 0)
+take0: 'In Italy he took 42 German prisoners, he had his sword and one other man.' word errors 0.00
+take1: 'In Italy he took 42 German prisoners, he had his sword and one other man.' word errors 0.00
+take2: 'In Italy, he took 42 German prisoners.  He had his sword and one other man.' word errors 0.00
+picked take0
+pre-count: 20 characters x 3 takes = 60 (cap 60)
+character_count before: 9646 of 40000
+character_count after: 9646 (used 0)
+take0: 'Hands up, please.' word errors 0.00
+take1: 'Hands up, please.' word errors 0.00
+take2: 'Hands up, please.' word errors 0.00
+picked take0
+pre-count: 95 characters x 3 takes = 285 (cap 285)
+character_count before: 9646 of 40000
+character_count after: 9646 (used 0)
+take0: 'In 1944, on the island of Braj, his attack went wrong.  He ended up almost alone on the hilltop.' word errors 0.06
+take1: 'In 1944, on the island of Braj, his attack went wrong.  He ended up almost alone on the hilltop.' word errors 0.06
+take2: 'In 1944, on the island of Braj, his attack went wrong.  He ended up almost alone on the hilltop.' word errors 0.06
+picked take0
+pre-count: 45 characters x 3 takes = 135 (cap 135)
+character_count before: 9784 of 40000
+character_count after: 9784 (used 0)
+take0: 'He played his pipes until he was knocked out.' word errors 0.00
+take1: 'He played his pipes until he was knocked out.' word errors 0.00
+take2: 'He played his pipes until he was knocked out.' word errors 0.00
+picked take0
+pre-count: 59 characters x 3 takes = 177 (cap 177)
+character_count before: 9838 of 40000
+character_count after: 9838 (used 0)
+take0: 'He was captured, he escaped, was caught and escaped again.' word errors 0.00
+take1: 'He was captured, he escaped, was caught and escaped again.' word errors 0.00
+take2: 'He was captured, he escaped, was caught and escaped again.' word errors 0.00
+picked take0
+pre-count: 45 characters x 3 takes = 135 (cap 135)
+character_count before: 9838 of 40000
+character_count after: 9838 (used 0)
+take0: 'When the war ended, he was sorry it was over.' word errors 0.00
+take1: 'When the war ended, he was sorry it was over.' word errors 0.00
+take2: 'When the war ended, he was sorry it was over.' word errors 0.00
+picked take0
+pre-count: 29 characters x 3 takes = 87 (cap 87)
+character_count before: 9964 of 40000
+character_count after: 9964 (used 0)
+take0: 'properly dressed to the end.' word errors 0.00
+take1: 'properly dressed to the end.' word errors 0.00
+take2: 'properly dressed to the end.' word errors 0.00
+picked take0
+all done

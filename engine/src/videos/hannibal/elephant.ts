@@ -37,12 +37,13 @@ export const elephant = (g: CanvasRenderingContext2D, o: EleOpts = {}) => {
   const earF = 1 + 0.35 * ear;
   g.save(); g.translate(108, -228); g.scale(earF, 1); blob(g, [[0, 0], [-58, -12], [-74, 40], [-48, 92], [-6, 70], [10, 30]], SKIN); g.restore();      // (the big ear behind the head, flapping out)
   // the trunk: a chain from the face, hanging (curving down) to raised and curled up
-  const segs = 9; let x = 186, y = -196, a = Math.PI / 2 - 0.15 - tr * 2.4; const pts: P2[] = [[x, y]], ws: number[] = [];
+  const segs = 10; let x = 172, y = -192, a = Math.PI / 2 - 0.15 - tr * 2.4; const pts: P2[] = [[x, y]], ws: number[] = [];
   for (let i = 0; i < segs; i++) { const sl = 15; a += (0.05 - tr * 0.06) + tr * 0.11 * (i / segs) * 3.2 - 0.02; x += Math.cos(a) * sl; y += Math.sin(a) * sl; pts.push([x, y]); }
-  for (let i = 0; i <= segs; i++) ws.push(30 - 18 * (i / segs));
+  for (let i = 0; i <= segs; i++) ws.push(36 - 24 * (i / segs));
   const left: P2[] = [], right: P2[] = [];
   for (let i = 0; i <= segs; i++) { const p = pts[i], q = pts[Math.min(segs, i + 1)], r = pts[Math.max(0, i - 1)], dx = q[0] - r[0], dy = q[1] - r[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L; left.push([p[0] + nx * ws[i] / 2, p[1] + ny * ws[i] / 2]); right.push([p[0] - nx * ws[i] / 2, p[1] - ny * ws[i] / 2]); }
   g.beginPath(); g.moveTo(left[0][0], left[0][1]); for (const p of left) g.lineTo(p[0], p[1]); for (const p of right.slice().reverse()) g.lineTo(p[0], p[1]); g.closePath(); g.fillStyle = SKIN; g.fill(); ink(g, 6); g.stroke();
+  { const b = pts[0]; g.beginPath(); g.arc(b[0], b[1], ws[0] / 2 + 4, 0, 2 * Math.PI); g.fillStyle = SKIN; g.fill(); }      // (the root rounded, under the head)
   { const e = pts[segs], r = ws[segs] / 2; g.beginPath(); g.arc(e[0], e[1], r, 0, 2 * Math.PI); g.fillStyle = SKIN; g.fill(); ink(g, 5); g.stroke(); }      // (a round tip)
   blob(g, [[100, -250], [150, -262], [190, -236], [196, -196], [176, -168], [130, -160], [100, -190]], SKIN);      // (the head over the trunk's root)
   for (let i = 2; i < segs; i += 2) { const p = pts[i]; g.strokeStyle = SHADE; g.lineWidth = 2.5; g.beginPath(); g.moveTo(left[i][0] * 0.8 + p[0] * 0.2, left[i][1] * 0.8 + p[1] * 0.2); g.lineTo(right[i][0] * 0.8 + p[0] * 0.2, right[i][1] * 0.8 + p[1] * 0.2); g.stroke(); }      // (its wrinkles)
@@ -52,5 +53,5 @@ export const elephant = (g: CanvasRenderingContext2D, o: EleOpts = {}) => {
   g.fillStyle = INK; g.beginPath(); g.arc(160, -222, 6, 0, 2 * Math.PI); g.fill(); ink(g, 4); g.beginPath(); g.moveTo(148, -236); g.quadraticCurveTo(160, -242, 172, -236); g.stroke();      // (the eye and its brow)
   g.restore(); };
 /** where the trunk's tip is (design units), for its trumpet blast's lines */
-export const trunkTip = (o: EleOpts): P2 => { const tr = o.trunk ?? 0; let x = 186, y = -196, a = Math.PI / 2 - 0.15 - tr * 2.4;
-  for (let i = 0; i < 9; i++) { a += (0.05 - tr * 0.06) + tr * 0.11 * (i / 9) * 3.2 - 0.02; x += Math.cos(a) * 15; y += Math.sin(a) * 15; } return [x, y]; };
+export const trunkTip = (o: EleOpts): P2 => { const tr = o.trunk ?? 0; let x = 172, y = -192, a = Math.PI / 2 - 0.15 - tr * 2.4;
+  for (let i = 0; i < 10; i++) { a += (0.05 - tr * 0.06) + tr * 0.11 * (i / 10) * 3.2 - 0.02; x += Math.cos(a) * 15; y += Math.sin(a) * 15; } return [x, y]; };

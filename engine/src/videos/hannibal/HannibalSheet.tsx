@@ -24,12 +24,12 @@ export const HannibalSheet: React.FC = () => {
       // ---- bottom: the march behind the ridge, legs hidden ----
       g.fillStyle = "#1b1420"; g.fillText("march behind the ridge (legs hidden)", 40, 1000);
       const clipAbove = (extra = 0) => { g.beginPath(); g.moveTo(0, 0); g.lineTo(1080, 0); for (let x = 1080; x >= 0; x -= 20) g.lineTo(x, RIDGE(x) + extra); g.closePath(); g.clip(); };
-      const V = 120, xs = [ -260, 0, 260 ].map((x0) => x0 + V * t), step = (x: number) => 4 * Math.abs(Math.sin(x / 26)), sway = (x: number) => 0.035 * Math.sin(x / 26);      // (one speed for all; the bob 4 px and a slight sway at each step)
+      const V = 120, xs = [ -260, 0, 260 ].map((x0) => x0 + V * t), step = (x: number) => 9 * Math.abs(Math.sin(t * Math.PI * 2.5 + x * 0.01)), sway = (x: number) => 0.045 * Math.sin(t * Math.PI * 2.5 + x * 0.01);      // (one speed for all; a 9 px bob every 12 frames and a sway with each step)
       xs.forEach((x, i) => { const foot = RIDGE(x) + 150, y = foot - step(x + i * 40), k = 0.52;
         g.save(); clipAbove(); g.translate(x, y); g.rotate(sway(x + i * 40)); g.scale(k, k); g.translate(-300, -985); bodyFront(new Pen(g), SOLDIER(i), { mode: "stand", light: 2.3, facing: 1, seed: 70 + i, expr: "stern" }); g.restore();
       });
-      { const x = 600 + V * t, y = RIDGE(x) + 105 - 4 * Math.abs(Math.sin(x / 26)); g.save(); clipAbove(); g.translate(x, y); g.scale(1.3, 1.3); elephant(g, { walk: t * 0.7, head: 3 * Math.sin(t * 4.2) }); g.restore(); }
-      g.fillStyle = "#5a5048"; g.strokeStyle = "#1b1420"; g.lineWidth = 8; g.beginPath(); g.moveTo(-10, 1930); for (let x = 0; x <= 1080; x += 20) g.lineTo(x, RIDGE(x)); g.lineTo(1090, 1930); g.closePath(); g.fill(); g.stroke();      // (the ridge in front)
+      { const x = 600 + V * t, y = RIDGE(x) + 105 - 7 * Math.abs(Math.sin(t * Math.PI * 1.6)); g.save(); clipAbove(); g.translate(x, y); g.scale(1.3, 1.3); elephant(g, { walk: t * 0.8, head: 3 * Math.sin(t * 5), trunk: 0.32 + 0.06 * Math.sin(t * 3) });      /* (its trunk carried a little raised: the tip clear above the ridge) */ g.restore(); }
+      g.fillStyle = "#5a5048"; g.strokeStyle = "#1b1420"; g.lineWidth = 8; g.beginPath(); g.moveTo(-30, 1950); for (let x = -20; x <= 1100; x += 20) g.lineTo(x, RIDGE(x)); g.lineTo(1110, 1950); g.closePath(); g.fill(); g.stroke();      // (the ridge in front)
       { const x = xs[1], y = RIDGE(x) + 150 - step(x + 40), k = 0.52; if (t >= 3.0 && t < 3.7) { g.save(); g.translate(x, y); g.scale(k, k); g.translate(-300, -985); g.fillStyle = "#5a3e26"; g.strokeStyle = "#1b1420"; g.lineWidth = 9; g.beginPath(); g.ellipse(330, 985 - 260, 46, 18, 0, 0, 2 * Math.PI); g.fill(); g.stroke(); g.restore(); } }      // (THE PLANTED FAULT, in front of the ridge: the second soldier's foot just below its edge, sliding with him)
       g.fillStyle = "#e8eef4"; for (let x = 0; x <= 1080; x += 20) { g.beginPath(); g.ellipse(x, RIDGE(x) + 6, 16, 6, 0, 0, Math.PI); g.fill(); }      // (snow on its top)
     }} /></AbsoluteFill>

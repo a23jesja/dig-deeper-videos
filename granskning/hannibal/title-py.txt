@@ -1,0 +1,19 @@
+
+  "Hannibal Took 37 Elephants Over the Alps"
+  40 chars   score 100/100
+    ok              40 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (37)
+
+  "218 BC: He Took 37 Elephants Over the Alps"
+  42 chars   score 98/100
+    x  mobile       a mobile feed shows about "218 BC: He Took 37 Elephants Over the..." - check the subject survives
+    ok              42 characters, inside the 60-character desktop cut
+    ok              1 all-caps word for emphasis
+    ok              carries a concrete figure (218, 37)
+
+  "He Took 37 Elephants Over the Alps to Attack Rome"
+  49 chars   score 94/100
+    x  mobile       a mobile feed shows about "He Took 37 Elephants Over the Alps to..." - check the subject survives
+    ok              49 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (37)
+

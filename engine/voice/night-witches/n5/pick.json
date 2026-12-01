@@ -1,0 +1,54 @@
+{
+ "line": "They flew only at night. Many missions, every night.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "flew",
+   "a": 0.24,
+   "b": 0.46
+  },
+  {
+   "w": "only",
+   "a": 0.46,
+   "b": 0.8
+  },
+  {
+   "w": "at",
+   "a": 0.8,
+   "b": 0.96
+  },
+  {
+   "w": "night,",
+   "a": 0.96,
+   "b": 1.3
+  },
+  {
+   "w": "many",
+   "a": 1.7,
+   "b": 1.9
+  },
+  {
+   "w": "missions",
+   "a": 1.9,
+   "b": 2.3
+  },
+  {
+   "w": "every",
+   "a": 2.3,
+   "b": 2.84
+  },
+  {
+   "w": "night.",
+   "a": 2.84,
+   "b": 3.2
+  }
+ ],
+ "character_count_before": 10722,
+ "character_count_after": 10722
+}

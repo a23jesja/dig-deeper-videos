@@ -1,0 +1,49 @@
+{
+ "line": "Then back to base, to load more bombs.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Then",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "back",
+   "a": 0.26,
+   "b": 0.46
+  },
+  {
+   "w": "to",
+   "a": 0.46,
+   "b": 0.66
+  },
+  {
+   "w": "base",
+   "a": 0.66,
+   "b": 0.94
+  },
+  {
+   "w": "to",
+   "a": 0.94,
+   "b": 1.2
+  },
+  {
+   "w": "load",
+   "a": 1.2,
+   "b": 1.4
+  },
+  {
+   "w": "more",
+   "a": 1.4,
+   "b": 1.68
+  },
+  {
+   "w": "bombs.",
+   "a": 1.68,
+   "b": 1.98
+  }
+ ],
+ "character_count_before": 11050,
+ "character_count_after": 11050
+}

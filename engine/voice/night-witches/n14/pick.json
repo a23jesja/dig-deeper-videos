@@ -1,0 +1,59 @@
+{
+ "line": "They flew it all in planes of wood and canvas.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "flew",
+   "a": 0.22,
+   "b": 0.44
+  },
+  {
+   "w": "it",
+   "a": 0.44,
+   "b": 0.58
+  },
+  {
+   "w": "all",
+   "a": 0.58,
+   "b": 0.82
+  },
+  {
+   "w": "in",
+   "a": 0.82,
+   "b": 1.02
+  },
+  {
+   "w": "planes",
+   "a": 1.02,
+   "b": 1.36
+  },
+  {
+   "w": "of",
+   "a": 1.36,
+   "b": 1.58
+  },
+  {
+   "w": "wood",
+   "a": 1.58,
+   "b": 1.8
+  },
+  {
+   "w": "and",
+   "a": 1.8,
+   "b": 2.0
+  },
+  {
+   "w": "canvas.",
+   "a": 2.0,
+   "b": 2.42
+  }
+ ],
+ "character_count_before": 11149,
+ "character_count_after": 11149
+}

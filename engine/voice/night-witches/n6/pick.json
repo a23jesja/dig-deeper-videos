@@ -1,0 +1,44 @@
+{
+ "line": "Enemy guns hunted them in the dark.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Enemy",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "guns",
+   "a": 0.26,
+   "b": 0.6
+  },
+  {
+   "w": "hunted",
+   "a": 0.6,
+   "b": 0.92
+  },
+  {
+   "w": "them",
+   "a": 0.92,
+   "b": 1.12
+  },
+  {
+   "w": "in",
+   "a": 1.12,
+   "b": 1.24
+  },
+  {
+   "w": "the",
+   "a": 1.24,
+   "b": 1.36
+  },
+  {
+   "w": "dark.",
+   "a": 1.36,
+   "b": 1.68
+  }
+ ],
+ "character_count_before": 10843,
+ "character_count_after": 10843
+}

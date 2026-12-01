@@ -1,0 +1,99 @@
+pre-count: 35 characters x 3 takes = 105 (cap 105)
+character_count before: 10522 of 40000
+character_count after: 10522 (used 0)
+take0: 'Their bombers were wood and canvas.' word errors 0.00
+take1: 'Their bombers were wood and canvas.' word errors 0.00
+take2: 'Their bombers were wood and canvas.' word errors 0.00
+picked take0
+pre-count: 42 characters x 3 takes = 126 (cap 126)
+character_count before: 10522 of 40000
+character_count after: 10598 (used 76)
+take0: 'The Germans called them the Night Witches.' word errors 0.00
+take1: 'The Germans called them the Night Witches.' word errors 0.00
+take2: 'The Germans called them the Night Witches.' word errors 0.00
+picked take0
+pre-count: 64 characters x 3 takes = 192 (cap 192)
+character_count before: 10598 of 40000
+character_count after: 10598 (used 0)
+take0: 'They were an all-female Soviet bomber regiment in World War II.' word errors 0.08
+take1: 'They were an all-female Soviet bomber regiment in World War II.' word errors 0.08
+take2: 'They were an all-female Soviet bomber regiment in World War II.' word errors 0.08
+picked take0
+pre-count: 72 characters x 3 takes = 216 (cap 216)
+character_count before: 10598 of 40000
+character_count after: 10722 (used 124)
+take0: 'Their planes were old trainers, open cockpits, no parachutes, no radios.' word errors 0.00
+take1: 'Their planes were old trainers, open cockpits, no parachutes, no radios.' word errors 0.00
+take2: 'Their planes were old trainers, open cockpits, no parachutes, no radios.' word errors 0.00
+picked take0
+pre-count: 52 characters x 3 takes = 156 (cap 156)
+character_count before: 10722 of 40000
+character_count after: 10722 (used 0)
+take0: 'They flew only at night, many missions every night.' word errors 0.00
+take1: 'They flew only at night, many missions every night.' word errors 0.00
+take2: 'They flew only at night, many missions every night.' word errors 0.00
+picked take0
+pre-count: 35 characters x 3 takes = 105 (cap 105)
+character_count before: 10843 of 40000
+character_count after: 10843 (used 0)
+take0: 'Enemy guns hunted them in the dark.' word errors 0.00
+take1: 'enemy guns hunted them in the dark.' word errors 0.00
+take2: 'enemy guns hunted them in the dark.' word errors 0.00
+picked take0
+pre-count: 50 characters x 3 takes = 150 (cap 150)
+character_count before: 10843 of 40000
+character_count after: 10843 (used 0)
+take0: 'so they glided in on their targets, almost silent.' word errors 0.00
+take1: 'so they glided in on their targets, almost silent.' word errors 0.00
+take2: 'so they glide it in on their targets, almost silent.' word errors 0.22
+picked take0
+pre-count: 26 characters x 3 takes = 78 (cap 78)
+character_count before: 10843 of 40000
+character_count after: 10843 (used 0)
+take0: 'Did you hear something?' word errors 0.00
+take1: 'Did you hear something?' word errors 0.00
+take2: 'Did you hear something?' word errors 0.00
+picked take0
+pre-count: 55 characters x 3 takes = 165 (cap 165)
+character_count before: 10843 of 40000
+character_count after: 10843 (used 0)
+take0: 'The Germans had almost no warning. Then the bombs fell.' word errors 0.00
+take1: 'The Germans had almost no warning.  Then the bombs fell.' word errors 0.00
+take2: 'The Germans had almost no warning. Then the bombs fell.' word errors 0.00
+picked take0
+pre-count: 8 characters x 3 takes = 24 (cap 24)
+character_count before: 11041 of 40000
+character_count after: 11041 (used 0)
+take0: 'Witches.' word errors 0.00
+take1: 'Witches.' word errors 0.00
+take2: 'Witches.' word errors 0.00
+picked take0
+pre-count: 38 characters x 3 takes = 114 (cap 114)
+character_count before: 11050 of 40000
+character_count after: 11050 (used 0)
+take0: 'Then back to base to load more bombs.' word errors 0.00
+take1: 'Then back to base to load more bombs.' word errors 0.00
+take2: 'Then back to base, to load more bombs.' word errors 0.00
+picked take0
+pre-count: 45 characters x 3 takes = 135 (cap 135)
+character_count before: 11050 of 40000
+character_count after: 11050 (used 0)
+take0: 'night after night until 1945.' word errors 0.43
+take1: 'night after night until 1945.' word errors 0.43
+take2: 'night after night until 1945.' word errors 0.43
+picked take0
+pre-count: 50 characters x 3 takes = 150 (cap 150)
+character_count before: 11149 of 40000
+character_count after: 11149 (used 0)
+take0: 'HistoryNet counts 30 of them killed in action.' word errors 0.12
+take1: 'HistoryNet counts 30 of them killed in action.' word errors 0.12
+take2: 'HistoryNet counts 30 of them killed in action.' word errors 0.12
+picked take0
+pre-count: 46 characters x 3 takes = 138 (cap 138)
+character_count before: 11149 of 40000
+character_count after: 11149 (used 0)
+take0: 'They flew it all in planes of wood and canvas.' word errors 0.00
+take1: 'They flew it all in planes of wood and canvas.' word errors 0.00
+take2: 'They flew it all in planes of wood and canvas.' word errors 0.00
+picked take0
+all done

@@ -1,0 +1,64 @@
+{
+ "line": "Their planes were old trainers. Open cockpits. No parachutes. No radios.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Their",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "planes",
+   "a": 0.24,
+   "b": 0.56
+  },
+  {
+   "w": "were",
+   "a": 0.56,
+   "b": 0.78
+  },
+  {
+   "w": "old",
+   "a": 0.78,
+   "b": 1.06
+  },
+  {
+   "w": "trainers,",
+   "a": 1.06,
+   "b": 1.5
+  },
+  {
+   "w": "open",
+   "a": 1.96,
+   "b": 2.2
+  },
+  {
+   "w": "cockpits,",
+   "a": 2.2,
+   "b": 2.84
+  },
+  {
+   "w": "no",
+   "a": 3.16,
+   "b": 3.26
+  },
+  {
+   "w": "parachutes,",
+   "a": 3.26,
+   "b": 3.9
+  },
+  {
+   "w": "no",
+   "a": 4.24,
+   "b": 4.36
+  },
+  {
+   "w": "radios.",
+   "a": 4.36,
+   "b": 4.78
+  }
+ ],
+ "character_count_before": 10598,
+ "character_count_after": 10722
+}

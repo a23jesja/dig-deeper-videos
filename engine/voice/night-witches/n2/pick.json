@@ -1,0 +1,44 @@
+{
+ "line": "The Germans called them the Night Witches.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Germans",
+   "a": 0.18,
+   "b": 0.46
+  },
+  {
+   "w": "called",
+   "a": 0.46,
+   "b": 0.8
+  },
+  {
+   "w": "them",
+   "a": 0.8,
+   "b": 1.02
+  },
+  {
+   "w": "the",
+   "a": 1.02,
+   "b": 1.16
+  },
+  {
+   "w": "Night",
+   "a": 1.16,
+   "b": 1.36
+  },
+  {
+   "w": "Witches.",
+   "a": 1.36,
+   "b": 1.66
+  }
+ ],
+ "character_count_before": 10522,
+ "character_count_after": 10598
+}

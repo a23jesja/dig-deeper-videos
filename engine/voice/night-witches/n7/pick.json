@@ -1,0 +1,54 @@
+{
+ "line": "So they glided in on their targets, almost silent.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "so",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "they",
+   "a": 0.2,
+   "b": 0.36
+  },
+  {
+   "w": "glided",
+   "a": 0.36,
+   "b": 0.72
+  },
+  {
+   "w": "in",
+   "a": 0.72,
+   "b": 0.92
+  },
+  {
+   "w": "on",
+   "a": 0.92,
+   "b": 1.08
+  },
+  {
+   "w": "their",
+   "a": 1.08,
+   "b": 1.24
+  },
+  {
+   "w": "targets,",
+   "a": 1.24,
+   "b": 1.68
+  },
+  {
+   "w": "almost",
+   "a": 2.0,
+   "b": 2.22
+  },
+  {
+   "w": "silent.",
+   "a": 2.22,
+   "b": 2.72
+  }
+ ],
+ "character_count_before": 10843,
+ "character_count_after": 10843
+}

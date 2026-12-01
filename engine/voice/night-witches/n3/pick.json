@@ -1,0 +1,69 @@
+{
+ "line": "They were an all-female Soviet bomber regiment in World War Two.",
+ "take": 0,
+ "word_errors": 0.08333333333333333,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "were",
+   "a": 0.24,
+   "b": 0.36
+  },
+  {
+   "w": "an",
+   "a": 0.36,
+   "b": 0.5
+  },
+  {
+   "w": "all",
+   "a": 0.5,
+   "b": 0.66
+  },
+  {
+   "w": "-female",
+   "a": 0.66,
+   "b": 1.02
+  },
+  {
+   "w": "Soviet",
+   "a": 1.02,
+   "b": 1.5
+  },
+  {
+   "w": "bomber",
+   "a": 1.5,
+   "b": 1.84
+  },
+  {
+   "w": "regiment",
+   "a": 1.84,
+   "b": 2.2
+  },
+  {
+   "w": "in",
+   "a": 2.2,
+   "b": 2.46
+  },
+  {
+   "w": "World",
+   "a": 2.46,
+   "b": 2.68
+  },
+  {
+   "w": "War",
+   "a": 2.68,
+   "b": 2.94
+  },
+  {
+   "w": "II.",
+   "a": 2.94,
+   "b": 3.28
+  }
+ ],
+ "character_count_before": 10598,
+ "character_count_after": 10598
+}

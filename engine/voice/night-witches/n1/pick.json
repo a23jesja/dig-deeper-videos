@@ -1,0 +1,39 @@
+{
+ "line": "Their bombers were wood and canvas.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Their",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "bombers",
+   "a": 0.26,
+   "b": 0.54
+  },
+  {
+   "w": "were",
+   "a": 0.54,
+   "b": 0.78
+  },
+  {
+   "w": "wood",
+   "a": 0.78,
+   "b": 0.98
+  },
+  {
+   "w": "and",
+   "a": 0.98,
+   "b": 1.16
+  },
+  {
+   "w": "canvas.",
+   "a": 1.16,
+   "b": 1.56
+  }
+ ],
+ "character_count_before": 10522,
+ "character_count_after": 10522
+}

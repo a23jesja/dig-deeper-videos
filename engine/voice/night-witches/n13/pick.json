@@ -1,0 +1,49 @@
+{
+ "line": "HistoryNet counts thirty of them killed in action.",
+ "take": 0,
+ "word_errors": 0.125,
+ "words": [
+  {
+   "w": "HistoryNet",
+   "a": 0.0,
+   "b": 0.58
+  },
+  {
+   "w": "counts",
+   "a": 0.58,
+   "b": 0.94
+  },
+  {
+   "w": "30",
+   "a": 0.94,
+   "b": 1.3
+  },
+  {
+   "w": "of",
+   "a": 1.3,
+   "b": 1.48
+  },
+  {
+   "w": "them",
+   "a": 1.48,
+   "b": 1.64
+  },
+  {
+   "w": "killed",
+   "a": 1.64,
+   "b": 1.86
+  },
+  {
+   "w": "in",
+   "a": 1.86,
+   "b": 2.08
+  },
+  {
+   "w": "action.",
+   "a": 2.08,
+   "b": 2.32
+  }
+ ],
+ "character_count_before": 11149,
+ "character_count_after": 11149
+}

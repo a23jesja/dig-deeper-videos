@@ -1,0 +1,29 @@
+{
+ "line": "...Did you hear something?",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Did",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "you",
+   "a": 0.32,
+   "b": 0.44
+  },
+  {
+   "w": "hear",
+   "a": 0.44,
+   "b": 0.62
+  },
+  {
+   "w": "something?",
+   "a": 0.62,
+   "b": 0.9
+  }
+ ],
+ "character_count_before": 10843,
+ "character_count_after": 10843
+}

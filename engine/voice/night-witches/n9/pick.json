@@ -1,0 +1,59 @@
+{
+ "line": "The Germans had almost no warning. Then the bombs fell.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "Germans",
+   "a": 0.22,
+   "b": 0.46
+  },
+  {
+   "w": "had",
+   "a": 0.46,
+   "b": 0.72
+  },
+  {
+   "w": "almost",
+   "a": 0.72,
+   "b": 0.94
+  },
+  {
+   "w": "no",
+   "a": 0.94,
+   "b": 1.24
+  },
+  {
+   "w": "warning.",
+   "a": 1.24,
+   "b": 1.6
+  },
+  {
+   "w": "Then",
+   "a": 2.24,
+   "b": 2.38
+  },
+  {
+   "w": "the",
+   "a": 2.38,
+   "b": 2.5
+  },
+  {
+   "w": "bombs",
+   "a": 2.5,
+   "b": 2.78
+  },
+  {
+   "w": "fell.",
+   "a": 2.78,
+   "b": 3.1
+  }
+ ],
+ "character_count_before": 10843,
+ "character_count_after": 10843
+}

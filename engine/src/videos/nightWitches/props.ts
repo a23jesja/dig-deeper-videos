@@ -20,7 +20,7 @@ export const goggles = (p: Pen, h: Head, facing: number, k: number) => {
   for (const c of [L, R]) { p.ell(c[0], c[1] + dy, 10.5 * u, 9 * u * sq, "#8a7448", 2.2 * u); p.ell(c[0], c[1] + dy, 7.5 * u, 6.2 * u * sq, "#26323e", 1.2 * u); p.ell(c[0] - 2.5 * u, c[1] + dy - 2.2 * u * sq, 2.2 * u, 1.5 * u * sq, "#9fb4c8", 0); }
   g.strokeStyle = "#8a7448"; g.lineWidth = 3 * u; g.beginPath(); g.moveTo(L[0] + 10 * u, L[1] + dy); g.lineTo(R[0] - 10 * u, R[1] + dy); g.stroke(); g.restore(); };
 /** the pilot's dark braid out from under the helmet at the nape, down behind the far shoulder (only when she is turned: facing -1 or 1) */
-export const braid = (p: Pen, h: Head, facing: number, col = "#3a2418") => { if (!facing) return;
+export const braid = (p: Pen, h: Head, facing0: number, col = "#3a2418") => { const facing = facing0 || -1;      // (facing us, it lies over her right shoulder: the same place as when she looks left, so it never jumps)
   const x0 = h.x - facing * h.a * 0.62, y0 = h.y + h.b * 0.55, u = h.a / 50;
   for (let i = 0; i < 4; i++) { const y = y0 + i * 15 * u, x = x0 - facing * i * 2.5 * u; p.ell(x, y, 8.5 * u - i * 0.6 * u, 9 * u, col, 1.6 * u); }
   p.ell(x0 - facing * 11 * u, y0 + 62 * u, 4.5 * u, 3 * u, "#a0302a", 1.2 * u); p.ell(x0 - facing * 11 * u, y0 + 70 * u, 5 * u, 6 * u, col, 1.4 * u); };
@@ -106,10 +106,11 @@ export const cockpitInside = (p: Pen, c: P2, rx: number, ry: number, t: number) 
   p.poly([[c[0] - rx * 0.9, c[1] - ry * 0.95], [c[0] + rx * 0.9, c[1] - ry * 0.95], [c[0] + rx * 0.85, c[1] - ry * 0.35], [c[0] - rx * 0.85, c[1] - ry * 0.35]], "#6a4e34", 3);      // (the plain wooden board)
   for (const dx of [-0.5, 0.0]) { p.ell(c[0] + dx * rx, c[1] - ry * 0.64, rx * 0.13, rx * 0.13, "#e8e2d0", 3); p.line([[c[0] + dx * rx, c[1] - ry * 0.64], [c[0] + dx * rx + rx * 0.08, c[1] - ry * 0.7]], INK, 3); }
   const bx = c[0] + rx * 0.5, by = c[1] - ry * 0.62; p.line([[bx - rx * 0.16, by - ry * 0.12], [bx - rx * 0.16, by + ry * 0.12], [bx + rx * 0.16, by + ry * 0.12], [bx + rx * 0.16, by - ry * 0.12]], "#8a8c8e", 5);      // (the empty bracket)
+  g.save(); g.setLineDash([10, 8]); g.strokeStyle = "rgba(240,236,220,0.85)"; g.lineWidth = 3; g.strokeRect(bx - rx * 0.15, by - ry * 0.42, rx * 0.3, ry * 0.32); g.restore();      // (a dashed outline where the radio would sit: none)
   const sw = Math.sin(t * 3.4) * 0.9; g.strokeStyle = "#c0302a"; g.lineWidth = 4; g.lineCap = "round"; g.beginPath(); g.moveTo(bx, by + ry * 0.12); g.quadraticCurveTo(bx + Math.sin(sw) * rx * 0.08, by + ry * 0.3, bx + Math.sin(sw) * rx * 0.16, by + ry * 0.42); g.stroke();      // (the cut wire swinging)
   const sx = c[0] - rx * 0.3, sy = c[1] + ry * 0.25; p.ell(sx, sy, rx * 0.15, rx * 0.15, "#d8d2be", 3); p.dot(sx, sy - rx * 0.17, rx * 0.03, "#8a8c8e");
   const ha = -Math.PI / 2 + Math.floor(t * 4) * (Math.PI / 15); p.line([[sx, sy], [sx + Math.cos(ha) * rx * 0.12, sy + Math.sin(ha) * rx * 0.12]], "#c0302a", 3);      // (the stopwatch's hand ticking)
-  const tx = c[0] + rx * 0.3 + Math.sin(t * 1.6) * rx * 0.14, ty = c[1] + ry * 0.45; g.translate(tx, ty); g.rotate(Math.sin(t * 1.6) * 1.2); p.poly([[-rx * 0.18, -ry * 0.05], [rx * 0.12, -ry * 0.05], [rx * 0.12, ry * 0.05], [-rx * 0.18, ry * 0.05]], "#4a5a3a", 2.5); p.ell(rx * 0.15, 0, rx * 0.04, ry * 0.08, "#f6e6a0", 2.5);
+  const tx = c[0] + rx * 0.3, ty = c[1] + ry * 0.45; g.translate(tx, ty); g.rotate(0.3);      // (the torch lies still on the bare seat) p.poly([[-rx * 0.18, -ry * 0.05], [rx * 0.12, -ry * 0.05], [rx * 0.12, ry * 0.05], [-rx * 0.18, ry * 0.05]], "#4a5a3a", 2.5); p.ell(rx * 0.15, 0, rx * 0.04, ry * 0.08, "#f6e6a0", 2.5);
   g.restore(); };
 /** a tiny biplane silhouette (seen through the hut window, far off), L its length in px, nose toward dir (1 right, -1 left), climbing by ang */
 export const tinyPlane = (g: CanvasRenderingContext2D, c: P2, L: number, dir: number, ang: number, col = "#0a0e18") => { g.save(); g.translate(c[0], c[1]); g.rotate(-dir * ang); g.scale(dir, 1); g.fillStyle = col; g.strokeStyle = col; g.lineWidth = Math.max(1.2, L * 0.03);

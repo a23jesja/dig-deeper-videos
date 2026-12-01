@@ -1,0 +1,89 @@
+{
+ "line": "The Germans looked the wrong way. The real army crossed the Rhine. It met little resistance.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "Germans",
+   "a": 0.2,
+   "b": 0.46
+  },
+  {
+   "w": "looked",
+   "a": 0.46,
+   "b": 0.8
+  },
+  {
+   "w": "the",
+   "a": 0.8,
+   "b": 0.98
+  },
+  {
+   "w": "wrong",
+   "a": 0.98,
+   "b": 1.14
+  },
+  {
+   "w": "way.",
+   "a": 1.14,
+   "b": 1.64
+  },
+  {
+   "w": "The",
+   "a": 1.96,
+   "b": 2.08
+  },
+  {
+   "w": "real",
+   "a": 2.08,
+   "b": 2.32
+  },
+  {
+   "w": "army",
+   "a": 2.32,
+   "b": 2.66
+  },
+  {
+   "w": "crossed",
+   "a": 2.66,
+   "b": 2.94
+  },
+  {
+   "w": "the",
+   "a": 2.94,
+   "b": 3.2
+  },
+  {
+   "w": "Rhine.",
+   "a": 3.2,
+   "b": 3.54
+  },
+  {
+   "w": "It",
+   "a": 3.94,
+   "b": 4.02
+  },
+  {
+   "w": "met",
+   "a": 4.02,
+   "b": 4.2
+  },
+  {
+   "w": "little",
+   "a": 4.2,
+   "b": 4.48
+  },
+  {
+   "w": "resistance.",
+   "a": 4.48,
+   "b": 4.92
+  }
+ ],
+ "character_count_before": 8908,
+ "character_count_after": 8908
+}

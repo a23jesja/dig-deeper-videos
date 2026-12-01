@@ -1,0 +1,64 @@
+{
+ "line": "Loudspeakers blasted tank noises. You could hear them 15 miles away.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Loudspeakers",
+   "a": 0.0,
+   "b": 0.7
+  },
+  {
+   "w": "blasted",
+   "a": 0.7,
+   "b": 1.1
+  },
+  {
+   "w": "tank",
+   "a": 1.1,
+   "b": 1.52
+  },
+  {
+   "w": "noises,",
+   "a": 1.52,
+   "b": 1.92
+  },
+  {
+   "w": "you",
+   "a": 2.34,
+   "b": 2.44
+  },
+  {
+   "w": "could",
+   "a": 2.44,
+   "b": 2.54
+  },
+  {
+   "w": "hear",
+   "a": 2.54,
+   "b": 2.72
+  },
+  {
+   "w": "them",
+   "a": 2.72,
+   "b": 2.9
+  },
+  {
+   "w": "15",
+   "a": 2.9,
+   "b": 3.28
+  },
+  {
+   "w": "miles",
+   "a": 3.28,
+   "b": 3.54
+  },
+  {
+   "w": "away.",
+   "a": 3.54,
+   "b": 3.94
+  }
+ ],
+ "character_count_before": 8572,
+ "character_count_after": 8572
+}

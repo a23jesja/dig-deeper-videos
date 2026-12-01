@@ -1,0 +1,34 @@
+{
+ "line": "This army's tanks were balloons.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "This",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "army's",
+   "a": 0.24,
+   "b": 0.64
+  },
+  {
+   "w": "tanks",
+   "a": 0.64,
+   "b": 0.88
+  },
+  {
+   "w": "were",
+   "a": 0.88,
+   "b": 1.12
+  },
+  {
+   "w": "balloons.",
+   "a": 1.12,
+   "b": 1.42
+  }
+ ],
+ "character_count_before": 8275,
+ "character_count_after": 8275
+}

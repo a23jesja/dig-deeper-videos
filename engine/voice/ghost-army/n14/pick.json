@@ -1,0 +1,29 @@
+{
+ "line": "Not bad, for balloons.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Not",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "bad",
+   "a": 0.22,
+   "b": 0.48
+  },
+  {
+   "w": "for",
+   "a": 0.48,
+   "b": 0.74
+  },
+  {
+   "w": "balloons.",
+   "a": 0.74,
+   "b": 1.04
+  }
+ ],
+ "character_count_before": 9055,
+ "character_count_after": 9055
+}

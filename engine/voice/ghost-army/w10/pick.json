@@ -1,0 +1,19 @@
+{
+ "line": "Act natural!",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Act",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "natural.",
+   "a": 0.22,
+   "b": 0.66
+  }
+ ],
+ "character_count_before": 8875,
+ "character_count_after": 8875
+}

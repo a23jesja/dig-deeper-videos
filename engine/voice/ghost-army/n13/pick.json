@@ -1,0 +1,64 @@
+{
+ "line": "They saved thousands of lives. Their files stayed classified until 1996.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "saved",
+   "a": 0.2,
+   "b": 0.52
+  },
+  {
+   "w": "thousands",
+   "a": 0.52,
+   "b": 0.86
+  },
+  {
+   "w": "of",
+   "a": 0.86,
+   "b": 1.12
+  },
+  {
+   "w": "lives.",
+   "a": 1.12,
+   "b": 1.52
+  },
+  {
+   "w": "Their",
+   "a": 1.96,
+   "b": 2.04
+  },
+  {
+   "w": "files",
+   "a": 2.04,
+   "b": 2.36
+  },
+  {
+   "w": "stayed",
+   "a": 2.36,
+   "b": 2.7
+  },
+  {
+   "w": "classified",
+   "a": 2.7,
+   "b": 3.2
+  },
+  {
+   "w": "until",
+   "a": 3.2,
+   "b": 3.6
+  },
+  {
+   "w": "1996.",
+   "a": 3.6,
+   "b": 4.34
+  }
+ ],
+ "character_count_before": 9055,
+ "character_count_after": 9055
+}

@@ -1,0 +1,34 @@
+{
+ "line": "The Americans are very strong.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Americans",
+   "a": 0.18,
+   "b": 0.54
+  },
+  {
+   "w": "are",
+   "a": 0.54,
+   "b": 0.8
+  },
+  {
+   "w": "very",
+   "a": 0.8,
+   "b": 1.08
+  },
+  {
+   "w": "strong.",
+   "a": 1.08,
+   "b": 1.48
+  }
+ ],
+ "character_count_before": 8572,
+ "character_count_after": 8572
+}

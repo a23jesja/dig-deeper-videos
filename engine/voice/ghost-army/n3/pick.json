@@ -1,0 +1,44 @@
+{
+ "line": "They inflated rubber tanks, trucks and planes.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "inflated",
+   "a": 0.24,
+   "b": 0.68
+  },
+  {
+   "w": "rubber",
+   "a": 0.68,
+   "b": 1.0
+  },
+  {
+   "w": "tanks,",
+   "a": 1.0,
+   "b": 1.42
+  },
+  {
+   "w": "trucks",
+   "a": 1.64,
+   "b": 1.86
+  },
+  {
+   "w": "and",
+   "a": 1.86,
+   "b": 2.12
+  },
+  {
+   "w": "planes.",
+   "a": 2.12,
+   "b": 2.44
+  }
+ ],
+ "character_count_before": 8314,
+ "character_count_after": 8314
+}

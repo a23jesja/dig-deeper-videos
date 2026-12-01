@@ -1,0 +1,39 @@
+{
+ "line": "From a distance, they looked real.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "from",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "a",
+   "a": 0.2,
+   "b": 0.34
+  },
+  {
+   "w": "distance",
+   "a": 0.34,
+   "b": 0.68
+  },
+  {
+   "w": "they",
+   "a": 0.68,
+   "b": 0.96
+  },
+  {
+   "w": "looked",
+   "a": 0.96,
+   "b": 1.16
+  },
+  {
+   "w": "real.",
+   "a": 1.16,
+   "b": 1.46
+  }
+ ],
+ "character_count_before": 8452,
+ "character_count_after": 8452
+}

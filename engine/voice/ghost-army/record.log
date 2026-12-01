@@ -1,0 +1,99 @@
+pre-count: 32 characters x 3 takes = 96 (cap 96)
+character_count before: 8275 of 40000
+character_count after: 8275 (used 0)
+take0: "This army's tanks were balloons." word errors 0.00
+take1: "This army's tanks were balloons." word errors 0.00
+take2: "This army's tanks were balloons." word errors 0.00
+picked take0
+pre-count: 70 characters x 3 takes = 210 (cap 210)
+character_count before: 8314 of 40000
+character_count after: 8314 (used 0)
+take0: 'In 1944, America formed a secret unit of one hundred hundred men.  Many were artists.' word errors 0.27
+take1: 'In 1944, America formed a secret unit of 1,000,100 men.  Many were artists.' word errors 0.00
+take2: 'In 1944, America formed a secret unit of one hundred hundred men.  Many were artists.' word errors 0.27
+picked take1
+pre-count: 46 characters x 3 takes = 138 (cap 138)
+character_count before: 8314 of 40000
+character_count after: 8314 (used 0)
+take0: 'They inflated rubber tanks, trucks and planes.' word errors 0.00
+take1: 'They inflated rubber tanks, trucks and planes.' word errors 0.00
+take2: 'They inflated rubber tanks, trucks and planes.' word errors 0.00
+picked take0
+pre-count: 34 characters x 3 takes = 102 (cap 102)
+character_count before: 8452 of 40000
+character_count after: 8452 (used 0)
+take0: 'from a distance they looked real.' word errors 0.00
+take1: 'from a distance they looked real.' word errors 0.00
+take2: 'From a distance, they looked real.' word errors 0.00
+picked take0
+pre-count: 66 characters x 3 takes = 198 (cap 198)
+character_count before: 8452 of 40000
+character_count after: 8452 (used 0)
+take0: 'World War II magazine says two Frenchmen once saw GIs lift a tank.' word errors 0.00
+take1: 'World War II magazine says two Frenchmen once saw GIs lift a tank.' word errors 0.00
+take2: 'World War II magazine says two Frenchmen once saw GIs lift a tank.' word errors 0.00
+picked take0
+pre-count: 30 characters x 3 takes = 90 (cap 90)
+character_count before: 8572 of 40000
+character_count after: 8572 (used 0)
+take0: 'The Americans are very strong.' word errors 0.00
+take1: 'The Americans are very strong.' word errors 0.00
+take2: 'The Americans are very strong.' word errors 0.00
+picked take0
+pre-count: 68 characters x 3 takes = 204 (cap 204)
+character_count before: 8572 of 40000
+character_count after: 8572 (used 0)
+take0: 'Loudspeakers blasted tank noises, you could hear them 15 miles away.' word errors 0.00
+take1: 'loudspeakers blasted tank noises, you could hear them 15 miles away.' word errors 0.00
+take2: 'loudspeakers blasted tank noises, you could hear them 15 miles away.' word errors 0.00
+picked take0
+pre-count: 77 characters x 3 takes = 231 (cap 231)
+character_count before: 8689 of 40000
+character_count after: 8689 (used 0)
+take0: 'Radio men faked messages, others told fake stories in cafes for German spies.' word errors 0.00
+take1: 'Radio men faked messages. Others told fake stories in cafes for German spies.' word errors 0.00
+take2: 'Radio men faked messages, others told fake stories in cafes for German spies,' word errors 0.00
+picked take0
+pre-count: 77 characters x 3 takes = 231 (cap 231)
+character_count before: 8689 of 40000
+character_count after: 8689 (used 0)
+take0: 'In September 1944, they held a gap in the front line with balloons and noise.' word errors 0.00
+take1: 'In September 1944, they held a gap in the front line with balloons and noise.' word errors 0.00
+take2: 'In September 1944, they held a gap in the front line with balloons and noise.' word errors 0.00
+picked take0
+pre-count: 12 characters x 3 takes = 36 (cap 36)
+character_count before: 8875 of 40000
+character_count after: 8875 (used 0)
+take0: 'Act natural.' word errors 0.00
+take1: 'Act natural.' word errors 0.00
+take2: 'Act natural.' word errors 0.00
+picked take0
+pre-count: 46 characters x 3 takes = 138 (cap 138)
+character_count before: 8875 of 40000
+character_count after: 8908 (used 33)
+take0: 'In March 1945, they faked two whole divisions.' word errors 0.00
+take1: 'In March 1945, they faked two whole divisions.' word errors 0.00
+take2: 'In March 1945, they faked two whole divisions.' word errors 0.00
+picked take0
+pre-count: 92 characters x 3 takes = 276 (cap 276)
+character_count before: 8908 of 40000
+character_count after: 8908 (used 0)
+take0: 'The Germans looked the wrong way. The real army crossed the Rhine. It met little resistance.' word errors 0.00
+take1: 'The Germans looked the wrong way.  The real army crossed the Rhine.  It met little resistance.' word errors 0.00
+take2: 'The Germans looked the wrong way. The real army crossed the Rhine. It met little resistance.' word errors 0.00
+picked take0
+pre-count: 72 characters x 3 takes = 216 (cap 216)
+character_count before: 9055 of 40000
+character_count after: 9055 (used 0)
+take0: 'They saved thousands of lives. Their files stayed classified until 1996.' word errors 0.00
+take1: 'They saved thousands of lives. Their files stayed classified until 1996.' word errors 0.00
+take2: 'They saved thousands of lives. Their files stayed classified until 1996.' word errors 0.00
+picked take0
+pre-count: 22 characters x 3 takes = 66 (cap 66)
+character_count before: 9055 of 40000
+character_count after: 9055 (used 0)
+take0: 'Not bad for balloons.' word errors 0.00
+take1: 'Not bad for balloons.' word errors 0.00
+take2: 'Not bad for balloons.' word errors 0.00
+picked take0
+all done

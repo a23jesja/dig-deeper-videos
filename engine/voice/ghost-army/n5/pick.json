@@ -1,0 +1,74 @@
+{
+ "line": "World War II magazine says two Frenchmen once saw GIs lift a tank.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "World",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "War",
+   "a": 0.32,
+   "b": 0.54
+  },
+  {
+   "w": "II",
+   "a": 0.54,
+   "b": 0.86
+  },
+  {
+   "w": "magazine",
+   "a": 0.86,
+   "b": 1.28
+  },
+  {
+   "w": "says",
+   "a": 1.28,
+   "b": 1.56
+  },
+  {
+   "w": "two",
+   "a": 1.56,
+   "b": 1.86
+  },
+  {
+   "w": "Frenchmen",
+   "a": 1.86,
+   "b": 2.44
+  },
+  {
+   "w": "once",
+   "a": 2.44,
+   "b": 2.84
+  },
+  {
+   "w": "saw",
+   "a": 2.84,
+   "b": 3.12
+  },
+  {
+   "w": "GIs",
+   "a": 3.12,
+   "b": 3.66
+  },
+  {
+   "w": "lift",
+   "a": 3.66,
+   "b": 3.9
+  },
+  {
+   "w": "a",
+   "a": 3.9,
+   "b": 4.08
+  },
+  {
+   "w": "tank.",
+   "a": 4.08,
+   "b": 4.36
+  }
+ ],
+ "character_count_before": 8452,
+ "character_count_after": 8452
+}

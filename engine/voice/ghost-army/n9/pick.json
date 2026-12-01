@@ -1,0 +1,84 @@
+{
+ "line": "In September 1944, they held a gap in the front line with balloons and noise.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "September",
+   "a": 0.2,
+   "b": 0.54
+  },
+  {
+   "w": "1944,",
+   "a": 0.54,
+   "b": 1.34
+  },
+  {
+   "w": "they",
+   "a": 1.82,
+   "b": 1.9
+  },
+  {
+   "w": "held",
+   "a": 1.9,
+   "b": 2.08
+  },
+  {
+   "w": "a",
+   "a": 2.08,
+   "b": 2.26
+  },
+  {
+   "w": "gap",
+   "a": 2.26,
+   "b": 2.42
+  },
+  {
+   "w": "in",
+   "a": 2.42,
+   "b": 2.62
+  },
+  {
+   "w": "the",
+   "a": 2.62,
+   "b": 2.74
+  },
+  {
+   "w": "front",
+   "a": 2.74,
+   "b": 2.88
+  },
+  {
+   "w": "line",
+   "a": 2.88,
+   "b": 3.2
+  },
+  {
+   "w": "with",
+   "a": 3.2,
+   "b": 3.42
+  },
+  {
+   "w": "balloons",
+   "a": 3.42,
+   "b": 3.74
+  },
+  {
+   "w": "and",
+   "a": 3.74,
+   "b": 4.0
+  },
+  {
+   "w": "noise.",
+   "a": 4.0,
+   "b": 4.28
+  }
+ ],
+ "character_count_before": 8689,
+ "character_count_after": 8689
+}

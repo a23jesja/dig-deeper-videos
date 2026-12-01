@@ -1,0 +1,74 @@
+{
+ "line": "Radio men faked messages. Others told fake stories in cafes for German spies.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Radio",
+   "a": 0.0,
+   "b": 0.42
+  },
+  {
+   "w": "men",
+   "a": 0.42,
+   "b": 0.7
+  },
+  {
+   "w": "faked",
+   "a": 0.7,
+   "b": 0.98
+  },
+  {
+   "w": "messages,",
+   "a": 0.98,
+   "b": 1.58
+  },
+  {
+   "w": "others",
+   "a": 2.04,
+   "b": 2.22
+  },
+  {
+   "w": "told",
+   "a": 2.22,
+   "b": 2.48
+  },
+  {
+   "w": "fake",
+   "a": 2.48,
+   "b": 2.78
+  },
+  {
+   "w": "stories",
+   "a": 2.78,
+   "b": 3.12
+  },
+  {
+   "w": "in",
+   "a": 3.12,
+   "b": 3.4
+  },
+  {
+   "w": "cafes",
+   "a": 3.4,
+   "b": 3.74
+  },
+  {
+   "w": "for",
+   "a": 3.74,
+   "b": 4.02
+  },
+  {
+   "w": "German",
+   "a": 4.02,
+   "b": 4.3
+  },
+  {
+   "w": "spies.",
+   "a": 4.3,
+   "b": 4.74
+  }
+ ],
+ "character_count_before": 8689,
+ "character_count_after": 8689
+}

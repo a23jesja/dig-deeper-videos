@@ -52,6 +52,8 @@ export type Shot = { id: string; actors: Actor[]; bright?: number; /** the capti
   back?: (g: CanvasRenderingContext2D, t: number) => void;
   /** the Night Witches: the biplane sprites at time t (drawn after back, before under and the figures) */
   sprites?: (t: number) => Sprite[];
+  /** the Night Witches: sprites over the figures' canvas (the near struts in front of the pilot and the propeller, shot 11) */
+  spritesOver?: (t: number) => Sprite[];
   moon?: boolean;      // (a moonlit shot: each figure cooled a little and given a pale rim on the moon's side, the cloud session's point 8)      // (faces drawn in over(): the eyes in the dark, the parchment, the book)
 };
 
@@ -120,6 +122,8 @@ export const ShotView: React.FC<{ shot: Shot; spec: ShotSpec; t: number; words: 
           r.globalCompositeOperation = "source-in"; r.fillStyle = "rgba(190,210,255,0.85)"; r.fillRect(0, 0, W, H); r.globalCompositeOperation = "source-over";
           g.drawImage(OFF, 0, 0); g.drawImage(RIMC, 0, 0); }
         shot.over?.(g, t); }} /></AbsoluteFill>
+      {(shot.spritesOver?.(t) ?? []).map((s, i) => <Img key={"so" + i} src={staticFile(`nightwitches/sprites/${s.name}.png`)} style={{ position: "absolute", left: 0, top: 0, width: s.w, height: s.h, opacity: s.op ?? 1,
+        transformOrigin: "0 0", transform: `translate(${s.at[0]}px, ${s.at[1]}px) rotate(${s.rot ?? 0}deg) scale(${(s.flip ? -1 : 1) * s.s}, ${s.s}) translate(${-s.anchor[0]}px, ${-s.anchor[1]}px)`, filter: s.black ? "brightness(0)" : undefined }} />)}
     </AbsoluteFill>
     {word ? <div style={{ position: "absolute", left: 0, right: 0, top: capY, textAlign: "center", fontFamily: "'Arial Black', Arial, sans-serif", fontWeight: 900, fontSize: 104, color: "#ffffff", WebkitTextStroke: "14px #1b1420", paintOrder: "stroke fill", letterSpacing: 1 }}>{(/^([A-Z]\.)+$/.test(word.w) ? word.w : word.w.replace(/[.,!?]+$/, ""))}</div> : null}
   </AbsoluteFill>; };

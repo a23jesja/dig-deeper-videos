@@ -54,7 +54,8 @@ def make_po2(name, loc=(0, 0, 0), rotz=0.0, ground=True):
     made.append(_cyl(name + " hub", (0.42, 0, 1.05), (0.62, 0, 1.05), 0.08, M["metal"], root))
     # the two open cockpits: dark holes with a leather rim, the front one (pilot) and the rear one (navigator)
     for nm, x in (("front", -2.75), ("rear", -3.85)):      # (both behind the upper wing's trailing edge (-2.3), as on the Po-2: the pilot seen in the close shots)
-        made.append(_box(name + f" cockpit {nm}", (x, 0, 1.57), (0.62, 0.62, 0.06), M["cock"], root)); made.append(_cyl(name + f" rim {nm}", (x, 0, 1.58), (x, 0, 1.62), 0.36, M["leather"], root, 16))
+        made.append(_box(name + f" cockpit {nm}", (x, 0, 1.5), (0.62, 0.62, 0.2), M["cock"], root))      # (the dark opening, its top just under the rim)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.34, minor_radius=0.045, major_segments=24, minor_segments=8, location=(x, 0, 1.62 + LIFT[0])); o = bpy.context.active_object; o.name = name + f" rim {nm}"; o.data.materials.append(M["leather"]); o.parent = root; made.append(o)      # (a leather ring round the opening, not a lid)
     # the wings: upper (span 11.4) and lower (span 11.0), chord 1.6, thin canvas slabs with rib lines and darker patches
     import random; rg = random.Random(588)
     for nm, zc, span, x0 in (("upper", 2.35, 11.4, -1.5), ("lower", 0.55, 11.0, -1.85)):
@@ -92,6 +93,6 @@ def make_po2(name, loc=(0, 0, 0), rotz=0.0, ground=True):
     root.location = loc; root.rotation_euler = (0, 0, rotz)
     def pit(q):      # (a point of the plane's frame after the pitch about W)
         x, y, z = q[0] + 0.7, q[1], q[2]; c, s = math.cos(phi), math.sin(phi); return (x * c + z * s - 0.7, y, -x * s + z * c)
-    keys = {"nose": (0.62, 0, UP + 1.05), "cockpit_front": (-2.75, 0, UP + 1.62), "cockpit_rear": (-3.85, 0, UP + 1.62), "rack_L": (-1.85, 1.6, UP + 0.48), "rack_R": (-1.85, -1.6, UP + 0.48), "wheels": (-0.7, 0, 0.0), "tail": (-7.9, 0, 0.05)}
+    keys = {"nose": (0.62, 0, UP + 1.05), "cockpit_front": (-2.75, 0, UP + 1.62), "cockpit_rear": (-3.85, 0, UP + 1.62), "rack_L": (-1.2, 1.6, UP + 0.48), "rack_R": (-1.2, -1.6, UP + 0.48), "wheels": (-0.7, 0, 0.0), "tail": (-7.9, 0, 0.05)}
     keys = {k: pit(v) for k, v in keys.items()}
     return made, keys

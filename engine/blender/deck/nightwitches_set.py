@@ -42,6 +42,7 @@ _mo.hide_render = not NIGHT
 # ---- the airfield at x = 15000 ----
 AX = 15000.0
 box("nw field", AX - 600, AX + 600, -600, 600, -3.0, 0.5, NW_GRASS, "floor")
+box("nw land", AX - 20000, AX + 22000, -20000, 20000, -3.0, 0.48, flat("nw land", "#202a1c", 0.95), "floor")      # (the land far round both places, just under them: no edge at the horizon from the air)
 for k in range(3):      # (three huts north of the field, doors and lit windows on the south side)
     hx = AX - 40 + k * 22
     box(f"nw hut{k}", hx - 6, hx + 6, 40, 47, 0.5, 3.2, NW_HUT, "wall"); nw_gable(f"nw hut{k} roof", hx - 6.3, hx + 6.3, 39.7, 47.3, 3.2, 4.8, NW_ROOF)
@@ -51,9 +52,15 @@ ROW = [(AX - 50 + k * 14, 22.0) for k in range(5)]      # (the row of five bipla
 for k, (x, y) in enumerate(ROW): nw_plane(f"nw row{k}", (x, y, 0.5), -math.pi / 2)
 HERO = (AX + 40.0, 0.0, 0.5); HERO_ROT = math.pi      # (the crew's biplane, nose west; its left side (pilot's left) faces south, toward the cameras)
 nw_plane("nw hero", HERO, HERO_ROT)
-cyl("nw sock pole", AX + 70, -30, 0.5, 6.5, 0.06, NW_SOCK); OBJ["nw sock pole"] = "wall"      # (the windsock itself is drawn by the film, so it can swing)
+cyl("nw sock pole", AX - 43, 26, 0.5, 6.5, 0.06, NW_SOCK)      # (behind the parked row, in the gap between two wings: seen down the row in shot 4); OBJ["nw sock pole"] = "wall"      # (the windsock itself is drawn by the film, so it can swing)
+SOCK_TOP = (AX - 43, 26, 6.5)
+LANTERN = (HERO[0] - 1.4, -3.3)      # (a work lantern on a crate by the crew's biplane: it lights the bomb loading at night, shot 18)
+imp("wooden_crate_01", (LANTERN[0], LANTERN[1], 0.5), 10, 1.0); imp("wooden_lantern_01", (LANTERN[0], LANTERN[1], 0.5 + 0.62), 0, 0.9)
+if NIGHT:
+    _wl = bpy.data.lights.new("nw work lantern", "POINT"); _wl.energy = 140; _wl.color = (1.0, 0.62, 0.3); _wl.shadow_soft_size = 0.08
+    _wo = bpy.data.objects.new("nw work lantern", _wl); sc.collection.objects.link(_wo); _wo.location = (LANTERN[0], LANTERN[1], 0.5 + 0.95)
 for k in range(4):      # (crates of small bombs by the hero plane)
-    imp("wooden_crate_01", (HERO[0] - 3.5 + (k % 2) * 0.75, -4.2 - (k // 2) * 0.75, 0.5), rn.uniform(-8, 8), 1.0)
+    imp("wooden_crate_01", (HERO[0] + 2.6 + (k % 2) * 0.75, -3.6 - (k // 2) * 0.75, 0.5), rn.uniform(-8, 8), 1.0)      # (behind the lower wing: never in front of the women in shot 3)
 for k in range(60):      # (the treeline round the field: north behind the huts, west and east at the field's ends)
     if k < 34: x, y = AX - 170 + k * 10 + rn.uniform(-3, 3), 75 + rn.uniform(0, 30)
     elif k < 47: x, y = AX - 190 - rn.uniform(0, 20), -120 + (k - 34) * 15

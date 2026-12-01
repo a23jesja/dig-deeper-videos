@@ -539,7 +539,7 @@ if SHOTS_MODE:
         shipObjs = build_town(shot["town"]) if "town" in shot else []
         for sp in shot.get("ships", []):
             before = set(sc.objects); imp("dutch_ship_medium", tuple(sp["at"]), sp.get("rot", 0), sp.get("s", 1.0)); shipObjs += [o for o in sc.objects if o not in before]
-        hidden = [o for o in sc.objects if o.name.split(".")[0] in shot.get("hide", [])]
+        hidden = [o for o in sc.objects if o.name.split(".")[0] in shot.get("hide", []) or any(h.endswith("*") and o.name.startswith(h[:-1]) for h in shot.get("hide", []))]      # (the Night Witches: "nw hero*" hides every part of the crew's biplane)
         def _near(o):      # (Short 3: box() bakes its place into the mesh, so judge by the world bounding box's centre; Short 2 keeps the origin test)
             if not BAKERS or o.type != "MESH": return o.matrix_world.translation.length < 30
             cs = [o.matrix_world @ Vector(c) for c in o.bound_box]; return (sum(cs, Vector()) / 8).length < 30

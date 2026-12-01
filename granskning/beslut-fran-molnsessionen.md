@@ -26,3 +26,16 @@ corrected to describe what is seen, and the next seated figure gets a seat no hi
 3. The feet cast a soft shadow on the floor below them, so they read as hanging, not floating.
 4. No foot under the lid or inside the chest.
 Fixes 1-6 for v6d are approved; above all point 1: the bite lands at the lips.
+
+## 2026-12-01, Ghost Army v11b: recommend a v12 before Jesper publishes
+
+The best gag does not read: the GIs lifting a tank is tiny and far away; only the farmers' reaction is big. Prepare v12
+with only these shots redone (voice unchanged, same checks):
+1. Shot 1 (the hook): a soldier pokes the tank and it wobbles like a balloon on frame 1.
+2. The lift: medium or close shot, two GIs holding the tank at waist height, wobbling, the farmers at the fence in the
+   same picture. This is the film's high point.
+3. 8-16 s: closer cameras on the compressor and the row of tanks.
+4. The loudspeaker truck whole in frame.
+5. "UNTIL 1996" readable on a phone.
+Wait for Jesper's choice; if he has not answered within an hour, go ahead by the one-hour rule. Mad Jack comes after,
+unless it can run alongside without slowing v12.

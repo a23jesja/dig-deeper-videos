@@ -14,13 +14,13 @@ import film_music  # noqa: E402
 from dsp import SR, ns, dbg, integrated, true_peak, write_wav, st  # noqa: E402
 
 FPS = 30
-TLJ = json.load(open("voice/mad-jack/timeline.json")); TL = TLJ["voices"]; DUR = TLJ["end"]
+TLJ = json.load(open("voice/mad-jack/timeline.json", encoding="utf8")); TL = TLJ["voices"]; DUR = TLJ["end"]
 WHO = {"n": "narrator", "w": "young", "d": "partner"}
 
 def decode(f):
     return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", f, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.float32).astype(np.float64)
 def take(name):
-    p = json.load(open(f"voice/mad-jack/{name}/pick.json")); a = decode(f"voice/mad-jack/{name}/take{p['take']}.mp3")
+    p = json.load(open(f"voice/mad-jack/{name}/pick.json", encoding="utf8")); a = decode(f"voice/mad-jack/{name}/take{p['take']}.mp3")
     a = a[: min(len(a), int((p["words"][-1]["b"] + 0.3) * SR))].copy(); fo = min(len(a), int(0.08 * SR)); a[-fo:] *= np.linspace(1, 0, fo)
     return a, p["line"]
 

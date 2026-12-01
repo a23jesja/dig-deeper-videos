@@ -1,0 +1,29 @@
+# Mad Jack v9b against v9: framemd5 per shot, picture only (a frame counts as changed when its max diff > 100 and > 1000 px differ by more than 40; the box: where the changes lie)
+# shot  frames      identical  max diff  pixels>40 (worst frame)  v9b md5 of the shot's framemd5 list  verdict
+s1       0-  45   46/ 46    0       0  b2db6fda707e  bit-identical
+s2      46-  73   28/ 28    0       0  54aecb683901  bit-identical
+s3      74- 140   31/ 67   35       0  dc9fa3a829d5  encoder noise only
+s4     141- 195   29/ 55   35       0  664505bd1c23  encoder noise only
+s5     196- 257    0/ 62   50       5  d730b5ba3965  encoder noise only
+s6     258- 326    5/ 69  239   34356  fe263807c6cc  content changed  (changed frames 292-300, 3; box x 243-835, y 1491-1581)
+s7     327- 377    0/ 51  255  515831  19acdece4426  content changed  (changed frames 327-377, 51; box x 0-1079, y 0-1919)
+s8     378- 431    0/ 54  255   26060  d891b4b5e951  content changed  (changed frames 378-419, 34; box x 256-820, y 1628-1721)
+s9     432- 488    0/ 57  255   29350  2c017c93f126  content changed  (changed frames 468-484, 8; box x 293-790, y 1491-1581)
+s10    489- 553    0/ 65  255   49198  17f476ee179e  content changed  (changed frames 489-551, 32; box x 162-916, y 749-1602)
+s11    554- 609   30/ 56   36       0  73a516f9489e  encoder noise only
+s12    610- 657    0/ 48  249   59811  ed4151d8abea  content changed  (changed frames 611-657, 47; box x 0-770, y 641-1554)
+s13    658- 697    0/ 40  232   59785  b86947a1d95e  content changed  (changed frames 658-658, 1; box x 0-771, y 740-1448)
+s14    698- 782    0/ 85  255   33567  b1cc61704299  content changed  (changed frames 698-782, 85; box x 268-1079, y 927-1595)
+s15    783- 855    0/ 73  255   30513  2e3397fa0b2b  content changed  (changed frames 790-848, 9; box x 261-826, y 1489-1581)
+s16    856- 919   63/ 64   13       0  9a2d3993080c  encoder noise only
+s17    920-1007    1/ 88  255   28402  06b5e30b30db  content changed  (changed frames 957-1003, 23; box x 166-908, y 1491-1581)
+s18   1008-1064    0/ 57  255   23383  d6cb6a6ad75f  content changed  (changed frames 1008-1064, 57; box x 256-828, y 767-1595)
+s19   1065-1124    0/ 60  255   25869  8e399b9c99a3  content changed  (changed frames 1065-1124, 57; box x 248-829, y 747-1594)
+s20   1125-1178   54/ 54    0       0  15b7bb904740  bit-identical
+s21   1179-1211   33/ 33    0       0  4695ed950660  bit-identical
+s22   1212-1250   39/ 39    0       0  d4f9d531f22f  bit-identical
+s23   1251-1289   15/ 39   49       2  33fcf5b25d27  encoder noise only
+s24   1290-1325    0/ 36   24       0  7f08acb44fe1  encoder noise only
+s25   1326-1417   92/ 92    0       0  0c4ad691e076  bit-identical
+s26   1418-1489   72/ 72    0       0  d12fcebaab28  bit-identical
+# s6, s8, s9, s10, s15, s17: only the captions (y about 1490-1720) move, the four new lines' words on new times; frame 658 (under s13) is s12's last frame; frame 489's box in s10 is s9's last frame

@@ -1,84 +1,85 @@
 {
- "line": "In 1940, he carried a longbow. One story says he shot a German with it.",
- "take": 0,
- "word_errors": 0.0,
+ "line": "In nineteen forty, he carried a longbow. One story says he shot a German with it.",
+ "take": 1,
+ "word_errors": 0.125,
  "words": [
   {
    "w": "In",
    "a": 0.0,
-   "b": 0.2
+   "b": 0.18
   },
   {
    "w": "1940,",
-   "a": 0.2,
-   "b": 0.72
+   "a": 0.18,
+   "b": 0.8
   },
   {
    "w": "he",
-   "a": 1.24,
-   "b": 1.32
+   "a": 1.26,
+   "b": 1.28
   },
   {
    "w": "carried",
-   "a": 1.32,
+   "a": 1.28,
    "b": 1.56
   },
   {
    "w": "a",
    "a": 1.56,
-   "b": 1.74
+   "b": 1.72
   },
   {
    "w": "longbow.",
-   "a": 1.74,
-   "b": 2.2
+   "a": 1.72,
+   "b": 2.16
   },
   {
    "w": "One",
-   "a": 2.96,
-   "b": 3.1
+   "a": 2.9,
+   "b": 3.04
   },
   {
    "w": "story",
-   "a": 3.1,
-   "b": 3.4
+   "a": 3.04,
+   "b": 3.32
   },
   {
    "w": "says",
-   "a": 3.4,
-   "b": 3.74
+   "a": 3.32,
+   "b": 3.62
   },
   {
    "w": "he",
-   "a": 3.74,
-   "b": 3.96
+   "a": 3.62,
+   "b": 3.8
   },
   {
    "w": "shot",
-   "a": 3.96,
-   "b": 4.16
+   "a": 3.8,
+   "b": 3.98
   },
   {
    "w": "a",
-   "a": 4.16,
-   "b": 4.34
+   "a": 3.98,
+   "b": 4.12
   },
   {
    "w": "German",
-   "a": 4.34,
-   "b": 4.58
+   "a": 4.12,
+   "b": 4.38
   },
   {
    "w": "with",
-   "a": 4.58,
-   "b": 4.82
+   "a": 4.38,
+   "b": 4.62
   },
   {
    "w": "it.",
-   "a": 4.82,
-   "b": 5.0
+   "a": 4.62,
+   "b": 4.8
   }
  ],
- "character_count_before": 9256,
- "character_count_after": 9256
+ "character_count_before": 10114,
+ "character_count_after": 10114,
+ "note": "v9b: the numbers written as words in the voice text (DAILY-RULES pronunciation); the old take with digits is kept in n4-v9"
 }

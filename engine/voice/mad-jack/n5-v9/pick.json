@@ -1,0 +1,59 @@
+{
+ "line": "In 1941, he came ashore in Norway playing the bagpipes.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "1941,",
+   "a": 0.2,
+   "b": 0.84
+  },
+  {
+   "w": "he",
+   "a": 1.28,
+   "b": 1.36
+  },
+  {
+   "w": "came",
+   "a": 1.36,
+   "b": 1.52
+  },
+  {
+   "w": "ashore",
+   "a": 1.52,
+   "b": 1.8
+  },
+  {
+   "w": "in",
+   "a": 1.8,
+   "b": 2.06
+  },
+  {
+   "w": "Norway",
+   "a": 2.06,
+   "b": 2.34
+  },
+  {
+   "w": "playing",
+   "a": 2.34,
+   "b": 2.66
+  },
+  {
+   "w": "the",
+   "a": 2.66,
+   "b": 2.84
+  },
+  {
+   "w": "bagpipes.",
+   "a": 2.84,
+   "b": 3.38
+  }
+ ],
+ "character_count_before": 9412,
+ "character_count_after": 9412
+}

@@ -40,3 +40,30 @@ The weak stretch at 8-16 s is fixed:
 I recommend v12 over v11b.
 
 I cannot judge sound. Nothing is published without Jesper's own yes.
+
+---
+
+# v12b (eba21d1), decision (1 Dec): only the voice of line 2
+
+**GODKÄND from my side.** It replaces v12 as the version to give Jesper, because it fixes the one fault he heard ("the voice says 1100 wrong at the start").
+
+## What was checked
+
+- **Commit and files:**
+  - eba21d1 is on origin/main, and the key scan found 0 hits.
+  - The phone copy is `leverans/ghost-army/ghost-army-v12b-telefon.mp4`, md5 `c90820d339b9b86e6080982d19e513e4`, as in the note. It has 1557 frames, the same as v12.
+- **The picture against v12 (my own PSNR):**
+  - Frames under 40 dB fall only in 63-238.
+  - A difference picture shows the change lies only in the caption band. The captions still show 1944 and 1,100, now on the new word times.
+  - Everything else is unchanged.
+- **The sound against v12 (my own sample diff, per second):**
+  - The voice changes only in seconds 2-7.
+  - Seconds 14, 33, 39 and 40 differ by 5-10 % of the peak. That is the mix's level, not new content.
+- **My own transcription (faster-whisper medium.en, numbers written out as words):**
+  - **v12:** "...a secret unit of one thousand and hundred men". This is Jesper's fault, reproduced.
+  - **v12b:** "In nineteen forty-four, America formed a secret unit of eleven hundred men. Many were artists."
+- **The second check:** the picture changed only in the caption band. My own transcription is the independent check of the voice, alongside b5's. No fresh agent was used.
+
+## For Jesper
+
+Listen to the first 8 s. I cannot judge how natural the voice sounds. Nothing is published without Jesper's own yes.

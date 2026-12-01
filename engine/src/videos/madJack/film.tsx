@@ -39,11 +39,11 @@ const pipesTune = (t: number, a: number) => 0.8 + 0.2 * Math.sin(t * 9 + a);    
 const J1: [number, number] = [3380, -38];
 /** the draw from frame 0 (the hook: movement at once): out along the scabbard's line, then the blade swung down and round (never up past his
  *  face) to point across his body */
-const drawPath = (t: number, t0: number): { h: P2; out: boolean; ang: number } => {
+const drawPath = (t: number, t0: number, endAng = 288, point: P2 = [150, 420]): { h: P2; out: boolean; ang: number } => {
   const hilt: P2 = [SCAB_M[0] - SCAB_AX[0] * 30, SCAB_M[1] - SCAB_AX[1] * 30], pulled: P2 = [SCAB_M[0] - SCAB_AX[0] * 300, SCAB_M[1] - SCAB_AX[1] * 300];
   const u1 = ease((t - t0) / 0.42), u2 = ease((t - t0 - 0.45) / 0.35);
   if (u2 <= 0) return { h: mixP(hilt, pulled, u1), out: false, ang: 0 };
-  const point: P2 = [150, 420]; const a0 = (Math.atan2(SCAB_M[0] - pulled[0], -(SCAB_M[1] - pulled[1])) * 180) / Math.PI; return { h: mixP(pulled, point, u2), out: true, ang: lerp(a0, 288, u2) }; };
+  const a0 = (Math.atan2(SCAB_M[0] - pulled[0], -(SCAB_M[1] - pulled[1])) * 180) / Math.PI; return { h: mixP(pulled, point, u2), out: true, ang: lerp(a0, endAng, u2) }; };
 const drawHold = (p: Pen, h: P2, d: { out: boolean; ang: number }) => { if (!d.out) drawFromScabbard(p, h); else { scabbard(p); claymore(p, h, d.ang); } p.dot(h[0], h[1], 15, INK); };
 const s1: Shot = { id: "s1", blur: 1.8, focus: 3, drift: [1.0, 1.08, 0, 30],
   under: (g, t) => { farFlashes(g, t, [[-0.04, 820, 1250, 18], [0.7, 215, 1252, 16], [1.15, 580, 1250, 18]], 0.4); },      // (on the far shore: just above the snow line (y 1272), in the gaps between the pine trunks)      // (frame 1: the far blast's flash with its sound)
@@ -100,14 +100,19 @@ const s6: Shot = { id: "s6", blur: 1.6, focus: 3, drift: [1.0, 1.15, -30, 30],
   actors: [jack(ZF, still(...J6), (t) => stand({ facing: -1, expr: t < 1.2 ? "neutral" : "stern", look: t < 1.2 ? 0.4 : 0.9, headTilt: t > 1.2 ? -4 : 2 * Math.sin(t * 2), reachR: [430, 470 + 8 * Math.sin(t * 1.7)] }),
     { hold: (p, h, t) => { sheathed(p); longbow(p, h[1], lerp(30, 2, ease((t - 0.15) / 0.45)) - 6 * ease((t - 1.2) / 0.3)); p.dot(h[1][0], h[1][1], 15, INK); } })] };
 
-// ==== s7 (10.90-12.60): an arrow flies across the field into the hedge on "shot"; leaves burst; a bird flies up out of it; no one is shown hit ====
-const AR7a: V3 = [6994.5, 88, 1.9], AR7b: V3 = [7006.5, 95.2, 1.65];
-const ar7 = (u: number): V3 => [lerp(AR7a[0], AR7b[0], u), lerp(AR7a[1], AR7b[1], u), lerp(AR7a[2], AR7b[2], u) + 0.6 * Math.sin(Math.PI * u)];
-const s7: Shot = { id: "s7", blur: 1.4, focus: 6, drift: [1.0, 1.14, 50, 0], actors: [],
-  over: (g, t) => { const p = new Pen(g), u = clamp((t - 0.55) / 0.5);
-    if (u > 0 && u < 1) { const q = ar7(u), c = P("s7", q), c2 = P("s7", ar7(u + 0.02)); arrow(p, c, Math.atan2(c2[1] - c[1], c2[0] - c[0]), pxm("s7", q) * 2.2); }      // (twice its size: it reads on a phone)
-    const hit = P("s7", AR7b), s = pxm("s7", AR7b); if (t > 1.05) { const k = clamp((t - 1.05) / 0.6); g.save(); g.globalAlpha = 1 - k; for (let i = 0; i < 12; i++) { const a = -Math.PI * (0.08 + (0.84 * i) / 11); p.ell(hit[0] + Math.cos(a) * s * 1.1 * k, hit[1] + Math.sin(a) * s * 0.9 * k + 9.8 * s * 0.06 * k * k, s * 0.12, s * 0.06, i % 2 ? "#4a7a3a" : "#6a9a4a", 2); } g.restore(); }
-    if (t > 1.12) { const k = t - 1.12; bird(p, [hit[0] - s * 0.3 - k * 300, hit[1] - s * 0.5 - k * 340 + 40 * k * k], s * 0.3, t); } } };
+// ==== s7 (10.90-12.60): closer: Jack, his longbow up at his side (not drawn); an arrow leaves from the bow, flies in an arc across the field
+//      into the hedge on "shot"; leaves burst; a bird flies up out of it; no one is shown hit ====
+const J7: [number, number] = [6998.6, 90.4], AR7b: V3 = [7006.9, 95.2, 1.65], AR7S = 0.5;      // (AR7S: the arrow's drawn size, about 130 px long as it leaves the bow)
+const s7: Shot = { id: "s7", blur: 1.4, focus: 4, drift: [1.0, 1.1, 0, 20],
+  actors: [jack(ZF, still(...J7), (t) => stand({ facing: 1, expr: t < 0.6 ? "stern" : "grin", look: t < 0.55 ? 0.5 : 1, headTilt: 2 * Math.sin(t * 2), reachR: [430, 470] }),
+    { hold: (p, h, t) => { sheathed(p); longbow(p, h[1], 2 + 5 * pulse(t, 0.57, 0.18)); p.dot(h[1][0], h[1][1], 15, INK); } })],      // (the bow jumps a little as the arrow leaves it)
+  over: (g, t) => { const p = new Pen(g), F = frameOf("s7", J7[0], J7[1], JH, ZF), sA = pxm("s7", [J7[0], J7[1], ZF]), str = fromDes(F, [466, 430]); let hit = P("s7", AR7b); const s = pxm("s7", AR7b), u = clamp((t - 0.55) / 0.5) ** 1.25;
+    const Lend = 0.75 * s * AR7S, tailEnd: P2 = [hit[0] - Lend * 0.94, hit[1] + Lend * 0.34];      // (stuck: its head in the hedge, its tail back along the flight)
+    const tl = (v: number): P2 => [lerp(str[0], tailEnd[0], v), lerp(str[1], tailEnd[1], v) - 140 * Math.sin(Math.PI * v)];      // (the TAIL's path: from the bowstring, in an arc)
+    const hit0 = hit; { const e = tl(1), e0 = tl(0.98), dd = Math.atan2(e[1] - e0[1], e[0] - e0[0]), L1 = 0.75 * s * AR7S; hit = [e[0] + Math.cos(dd) * L1, e[1] + Math.sin(dd) * L1]; } void hit0;      /* (the burst and the bird at the arrow's own point, where it stopped) */
+    if (t >= 0.55) { const uu = Math.min(u, 1), c = tl(uu), c2 = tl(Math.min(1, uu + 0.02)), c0 = tl(Math.max(0, uu - 0.02)), dir = Math.atan2(c2[1] - c0[1], c2[0] - c0[0]), grow = Math.min(1, (t - 0.55) / 0.1 + 0.15), L = 0.75 * lerp(sA, s, uu) * AR7S * grow; const tip: P2 = [c[0] + Math.cos(dir) * L, c[1] + Math.sin(dir) * L]; if (uu >= 1) { const r = L * 0.18; g.save(); g.beginPath(); g.rect(0, 0, 1080, 1920); g.moveTo(tip[0] + r, tip[1]); g.arc(tip[0], tip[1], r, 0, 2 * Math.PI, true); g.closePath(); g.clip("evenodd"); }      /* (only the head hidden in the hedge: the shaft and fletching stay) */ arrow(p, tip, dir, lerp(sA, s, uu) * AR7S * grow); if (uu >= 1) g.restore(); }      /* (it grows out from the string over three frames as it leaves the bow) */      // (its head ahead of the tail along the flight; stuck, its head is hidden in the hedge)
+    if (t > 1.05) { const k = clamp((t - 1.05) / 0.6); g.save(); g.globalAlpha = 1 - k; for (let i = 0; i < 12; i++) { const r1 = ((i * 37) % 11) / 11, r2 = ((i * 53) % 7) / 7, an = -Math.PI * (0.05 + 0.9 * r1), rr = 0.6 + 0.8 * r2; g.save(); g.translate(hit[0] + Math.cos(an) * s * rr * k, hit[1] + Math.sin(an) * s * 0.8 * rr * k + 9.8 * s * 0.06 * k * k); g.rotate(i * 1.3 + k * 4); const lz = Math.min(1, 0.25 + k * 3); p.ell(0, 0, s * 0.1 * lz, s * 0.05 * lz, i % 2 ? "#4a7a3a" : "#6a9a4a", 2); g.restore(); }      /* (the leaves start small and grow as they burst out) */      /* (scattered, each its own way and turning) */ g.restore(); }
+    if (t > 1.1) { const k = t - 1.1; bird(p, [hit[0] - s * 0.1 - k * 300, hit[1] - s * 0.1 - k * 340 + 40 * k * k], s * 0.3 * Math.min(1, k / 0.15), t); } } };      // (the bird starts small inside the burst and grows as it flies out)
 
 // ==== s8 (12.60-14.40): an extreme close: his eyes narrow, glance left, back ====
 const J8: [number, number] = [7000, 92.6];
@@ -143,16 +148,20 @@ const s11: Shot = { id: "s11", blur: 1.4, focus: 3, drift: [1.0, 1.06, 0, 0],
 // ==== s12 (20.35-21.95): he takes the blowpipe from his mouth, swings the pipes down to hang at his side from their strap, and draws his sword ====
 //      (the bag moves as one rigid piece about his left hand, turning so the drones point up and out, away from his body)
 const J12: [number, number] = [3392, -47.6];
-const TUCK: P2 = [320, 680];      // (the left hand under the bag, the pipes lowered 48 from playing: the blowpipe below his mouth, the drones still over the far shoulder)
+const TUCK: P2 = [320, 680], S12TILT = 0;      // (the left hand under the bag, the pipes lowered 48 from playing: the blowpipe below his mouth, the drones still over the far shoulder)
 /** the pipes tucked in the left hand at hl: the whole set moved rigidly with the hand from where it was while he played */
-const tucked = (p: Pen, hl: P2, m: P2) => { const dx = hl[0] - 348, dy = hl[1] - 592; bagpipes(p, [262 + dx, 600 + dy], [348 + dx, 592 + dy], [m[0] + dx, m[1] + dy], 0.3, false); };
+const tucked = (p: Pen, hl: P2, m: P2, k = 1) => { const dx = hl[0] - 348, dy = hl[1] - 592, out: P2 = [305 + dx - 130, 590 + dy + 40], end = mixP([m[0] + dx, m[1] + dy], out, k); bagpipes(p, [262 + dx, 600 + dy], [348 + dx, 592 + dy], end, 0.3, false); };      // (v9b: not playing, the blowpipe hangs down and out from the bag, clear of his face; k: how far it has swung out of his mouth)
 const s12L = (t: number): P2 => mixP([348, 592], TUCK, ease((t - 0.08) / 0.3));
-const s12R = (t: number): P2 => { const hilt: P2 = [SCAB_M[0] - SCAB_AX[0] * 30, SCAB_M[1] - SCAB_AX[1] * 30]; if (t < 0.4) return mixP([262, 600], [392, 700], ease((t - 0.08) / 0.3)); if (t < 0.62) return mixP([392, 700], hilt, ease((t - 0.4) / 0.22)); return drawPath(t, 0.62).h; };
+const AX12: P2 = [0.751, 0.661];      // (shot 12's scabbard hangs flatter: drawn along it, the hilt passes below his chin, never across his jaw)
+const s12Draw = (t: number): { h: P2; out: boolean; ang: number } => { const hilt: P2 = [SCAB_M[0] - AX12[0] * 30, SCAB_M[1] - AX12[1] * 30], pulled: P2 = [SCAB_M[0] - AX12[0] * 300, SCAB_M[1] - AX12[1] * 300];
+  const u1 = ease((t - 0.62) / 0.42), u2 = ease((t - 1.07) / 0.35); if (u2 <= 0) return { h: mixP(hilt, pulled, u1), out: false, ang: 0 };
+  const a0 = (Math.atan2(AX12[0], -AX12[1]) * 180) / Math.PI; return { h: mixP(pulled, [165, 470], u2), out: true, ang: lerp(a0, 200, u2) }; };      // (then the blade swung down to hang ready at his side)
+const s12R = (t: number): P2 => { const hilt: P2 = [SCAB_M[0] - AX12[0] * 30, SCAB_M[1] - AX12[1] * 30]; if (t < 0.4) return mixP([262, 600], [392, 700], ease((t - 0.08) / 0.3)); if (t < 0.62) return mixP([392, 700], hilt, ease((t - 0.4) / 0.22)); return s12Draw(t).h; };
 const s12: Shot = { id: "s12", blur: 1.4, focus: 3, drift: [1.0, 1.08, 0, 30],
   under: (g) => { const c0 = P("s12", LC), s0 = pxm("s12", LC); landingCraft(new Pen(g), c0, s0, 1, 0); },
-  actors: [jack(zN(J12[1]), still(...J12), (t) => stand({ facing: 1, expr: t < 0.08 ? "whistle" : t < 0.5 ? "neutral" : "stern", look: t < 0.5 ? 0.3 : -0.2, reachL: s12L(t), reachR: s12R(t) }),
-    { hold: (p, h, t) => { kilt(p, 0.5 * Math.sin(t * 3)); const m = mouthOf(LAST_HEAD); if (t < 0.08) bagpipes(p, h[1], h[0], m, 0.6); else tucked(p, h[0], m);
-      if (t < 0.62) { sheathed(p); p.dot(h[1][0], h[1][1], 15, INK); } else drawHold(p, h[1], drawPath(t, 0.62)); } }, true)],
+  actors: [jack(zN(J12[1]), still(...J12), (t) => stand({ facing: 1, expr: t < 0.32 ? "whistle" : t < 0.5 ? "neutral" : "stern", look: t < 0.5 ? 0.3 : -0.2, headTilt: S12TILT * Math.sin(Math.PI * clamp((t - 0.8) / 0.5)), reachL: s12L(t), reachR: s12R(t) }),
+    { hold: (p, h, t) => { kilt(p, 0.5 * Math.sin(t * 3)); const m = mouthOf(LAST_HEAD); if (t < 0.1) bagpipes(p, h[1], h[0], m, 0.6); else { tucked(p, h[0], m, ease((t - 0.1) / 0.2)); p.dot(h[0][0], h[0][1], 15, INK); }      // (the hand that holds the bag stays on it, in front, as while he played)
+      if (t < 0.62) { sheathed(p, AX12); p.dot(h[1][0], h[1][1], 15, INK); }      /* (his right hand drawn throughout: it never vanishes or jumps in front) */ else { const d = s12Draw(t); if (!d.out) drawFromScabbard(p, h[1], AX12); else { scabbard(p, AX12); claymore(p, h[1], d.ang); } p.dot(h[1][0], h[1][1], 15, INK); } } }, true)],      // (the hand drawn over only once it is clear of the bag)
   over: (g, t) => snow(g, t + 20.35, 0.5) };
 
 // ==== s13 (21.95-23.25): wide from the water: flashes and smoke along the shore batteries; no attacker figures ====
@@ -161,18 +170,17 @@ const s13: Shot = { id: "s13", blur: 0.8, focus: 20, drift: [1.0, 1.06, 0, 0], a
     for (const [at, q] of F) { const c = P("s13", q), s = pxm("s13", q); puff(p, [c[0], c[1] - s * 0.3], s * 2.2, (t - at - 0.1) / 1.2, "#8a8a8a"); }
     farFlashes(g, t, F.map(([at, q]) => { const c = P("s13", q); return [at, c[0], c[1], 75] as [number, number, number, number]; })); snow(g, t + 21.95, 0.45); } };
 
+const swordLow = (p: Pen, h: P2[]) => { scabbard(p); claymore(p, h[1], 145); p.dot(h[1][0], h[1][1], 15, INK); };      // (held low and out at an angle: never upright beside his legs, where it read as a third leg)
 // ==== s14 (23.25-26.10): Italy, a farmyard, from above: three German soldiers in plain grey, hands up at shoulder height, trembling; Jack points
 //      his sword along the row; the barn door behind them has 42 chalked on it ====
 const GER14: [number, number][] = [[6961.3, 48.6], [6962.2, 48.75], [6963.1, 48.6]], J14: [number, number] = [6964.2, 47.9];
 const s14: Shot = { id: "s14", blur: 1.4, focus: 6, drift: [1.0, 1.15, 40, 30],
   under: (g) => { const q = [[6960.6, 50.0, 3.4], [6963.0, 50.0, 3.4], [6963.0, 50.0, 0.5], [6960.6, 50.0, 0.5]].map((v) => P("s14", v as V3)); barnDoor(new Pen(g), q, "42", 1); },
   actors: [...GER14.map(([x, y], i) => person(german(i), GH, 101 + i * 7, ZF, still(x, y), (t) => { const tr = 7 * Math.sin(t * 9 + i * 1.7); return stand({ facing: 1, expr: i % 2 ? "nervous" : "shock", look: lerp(1, -0.4, ease((t - 0.8 - i * 0.25) / 0.3)), headTilt: 4 * Math.sin(t * 3 + i), reachL: [144, 440 - tr], reachR: [456, 440 + tr] }); })),
-    jack(ZF, still(...J14), (t) => { const sweep = ease((t - 0.6) / 1.4); return stand({ facing: -1, expr: "stern", look: -1, headTilt: 3 * Math.sin(t * 2), reachR: [lerp(140, 170, sweep), lerp(470, 500, sweep)], reachL: [372, 600] }); },
-      { hold: (p, h, t) => { scabbard(p); claymore(p, h[1], lerp(-80, -105, ease((t - 0.6) / 1.4))); p.dot(h[1][0], h[1][1], 15, INK); } })] };
+    jack(ZF, still(...J14), (t) => stand({ facing: -1, expr: "stern", look: -1, headTilt: 3 * Math.sin(t * 2), reachR: [400, 640] }), { hold: (p, h) => swordLow(p, h) })] };      // (v9b: the sword held low at his side, its point down and away: no threat to a defenceless man)
 
 // ==== s15 (26.10-28.55): Jack and his runner; the runner raises a hand before him toward the prisoners and shouts; Jack glances, grins and nods ====
 const J15: [number, number] = [6978.0, 50.5], R15: [number, number] = [6979.6, 50.5];
-const swordLow = (p: Pen, h: P2[]) => { scabbard(p); claymore(p, h[1], 145); p.dot(h[1][0], h[1][1], 15, INK); };      // (held low and out at an angle: never upright beside his legs, where it read as a third leg)
 const s15: Shot = { id: "s15", blur: 1.4, focus: 3, drift: [1.0, 1.14, -40, 20],
   actors: [jack(ZF, still(...J15), (t) => stand({ facing: 1, expr: t < 1.4 ? "stern" : "grin", look: t < 1.2 ? -0.8 : 0.9, headTilt: t > 1.3 ? 6 * Math.sin((t - 1.3) * 10) * (1 - ease((t - 1.8) / 0.3)) : 0, reachR: [400, 640] }), { hold: (p, h) => swordLow(p, h) }),
     person(RUNNER, RH, 83, ZF, still(...R15), (t) => { const up = ease((t - 0.35) / 0.3) * (1 - ease((t - 1.6) / 0.3)); return stand({ facing: -1, expr: t < 0.35 ? "neutral" : "shout", look: -1, reachL: mixP([208, 700], [304, 470], up) }); })] };

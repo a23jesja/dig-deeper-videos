@@ -1,7 +1,7 @@
 {
- "line": "In 1941, he came ashore in Norway playing the bagpipes.",
+ "line": "In nineteen forty-one, he came ashore in Norway playing the bagpipes.",
  "take": 0,
- "word_errors": 0.0,
+ "word_errors": 0.25,
  "words": [
   {
    "w": "In",
@@ -11,49 +11,50 @@
   {
    "w": "1941,",
    "a": 0.2,
-   "b": 0.84
+   "b": 0.88
   },
   {
    "w": "he",
-   "a": 1.28,
-   "b": 1.36
+   "a": 1.4,
+   "b": 1.48
   },
   {
    "w": "came",
-   "a": 1.36,
-   "b": 1.52
+   "a": 1.48,
+   "b": 1.66
   },
   {
    "w": "ashore",
-   "a": 1.52,
-   "b": 1.8
+   "a": 1.66,
+   "b": 1.98
   },
   {
    "w": "in",
-   "a": 1.8,
-   "b": 2.06
+   "a": 1.98,
+   "b": 2.22
   },
   {
    "w": "Norway",
-   "a": 2.06,
-   "b": 2.34
+   "a": 2.22,
+   "b": 2.52
   },
   {
    "w": "playing",
-   "a": 2.34,
-   "b": 2.66
+   "a": 2.52,
+   "b": 2.9
   },
   {
    "w": "the",
-   "a": 2.66,
-   "b": 2.84
+   "a": 2.9,
+   "b": 3.1
   },
   {
    "w": "bagpipes.",
-   "a": 2.84,
-   "b": 3.38
+   "a": 3.1,
+   "b": 3.66
   }
  ],
- "character_count_before": 9412,
- "character_count_after": 9412
+ "character_count_before": 10114,
+ "character_count_after": 10294,
+ "note": "v9b: the numbers written as words in the voice text (DAILY-RULES pronunciation); the old take with digits is kept in n5-v9"
 }

@@ -1,0 +1,34 @@
+{
+ "line": "The elephants scared them off.",
+ "take": 1,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "elephants",
+   "a": 0.2,
+   "b": 0.5
+  },
+  {
+   "w": "scared",
+   "a": 0.5,
+   "b": 0.86
+  },
+  {
+   "w": "them",
+   "a": 0.86,
+   "b": 1.04
+  },
+  {
+   "w": "off.",
+   "a": 1.04,
+   "b": 1.28
+  }
+ ],
+ "character_count_before": 11614,
+ "character_count_after": 11614
+}

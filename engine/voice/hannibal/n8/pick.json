@@ -1,0 +1,54 @@
+{
+ "line": "Then snow. On day nine, they reached the top.",
+ "take": 0,
+ "word_errors": 0.1111111111111111,
+ "words": [
+  {
+   "w": "then",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "snow.",
+   "a": 0.24,
+   "b": 0.68
+  },
+  {
+   "w": "on",
+   "a": 1.18,
+   "b": 1.3
+  },
+  {
+   "w": "day",
+   "a": 1.3,
+   "b": 1.46
+  },
+  {
+   "w": "9",
+   "a": 1.46,
+   "b": 1.82
+  },
+  {
+   "w": "they",
+   "a": 1.82,
+   "b": 2.0
+  },
+  {
+   "w": "reached",
+   "a": 2.0,
+   "b": 2.2
+  },
+  {
+   "w": "the",
+   "a": 2.2,
+   "b": 2.44
+  },
+  {
+   "w": "top.",
+   "a": 2.44,
+   "b": 2.68
+  }
+ ],
+ "character_count_before": 11668,
+ "character_count_after": 11668
+}

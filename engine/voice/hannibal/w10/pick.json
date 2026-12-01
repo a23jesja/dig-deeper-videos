@@ -1,0 +1,24 @@
+{
+ "line": "Is that Italy?",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Is",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "that",
+   "a": 0.16,
+   "b": 0.36
+  },
+  {
+   "w": "Italy?",
+   "a": 0.36,
+   "b": 0.66
+  }
+ ],
+ "character_count_before": 11761,
+ "character_count_after": 11761
+}

@@ -1,0 +1,34 @@
+{
+ "line": "Hannibal showed them Italy below.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Hannibal",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "showed",
+   "a": 0.3,
+   "b": 0.62
+  },
+  {
+   "w": "them",
+   "a": 0.62,
+   "b": 0.8
+  },
+  {
+   "w": "Italy",
+   "a": 0.8,
+   "b": 1.12
+  },
+  {
+   "w": "below.",
+   "a": 1.12,
+   "b": 1.48
+  }
+ ],
+ "character_count_before": 11668,
+ "character_count_after": 11668
+}

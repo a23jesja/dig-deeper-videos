@@ -1,0 +1,39 @@
+{
+ "line": "He took elephants over the Alps.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "took",
+   "a": 0.16,
+   "b": 0.32
+  },
+  {
+   "w": "elephants",
+   "a": 0.32,
+   "b": 0.7
+  },
+  {
+   "w": "over",
+   "a": 0.7,
+   "b": 1.02
+  },
+  {
+   "w": "the",
+   "a": 1.02,
+   "b": 1.18
+  },
+  {
+   "w": "Alps.",
+   "a": 1.18,
+   "b": 1.5
+  }
+ ],
+ "character_count_before": 11263,
+ "character_count_after": 11263
+}

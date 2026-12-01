@@ -1,0 +1,44 @@
+{
+ "line": "He had crossed the Alps. With elephants.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "had",
+   "a": 0.18,
+   "b": 0.28
+  },
+  {
+   "w": "crossed",
+   "a": 0.28,
+   "b": 0.5
+  },
+  {
+   "w": "the",
+   "a": 0.5,
+   "b": 0.72
+  },
+  {
+   "w": "Alps",
+   "a": 0.72,
+   "b": 1.04
+  },
+  {
+   "w": "with",
+   "a": 1.04,
+   "b": 1.64
+  },
+  {
+   "w": "elephants.",
+   "a": 1.64,
+   "b": 1.98
+  }
+ ],
+ "character_count_before": 12094,
+ "character_count_after": 12094
+}

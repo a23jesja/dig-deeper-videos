@@ -1,0 +1,113 @@
+pre-count: 32 characters x 3 takes = 96 (cap 96)
+character_count before: 11263 of 40000
+character_count after: 11263 (used 0)
+take0: 'He took elephants over the Alps.' word errors 0.00
+take1: 'He took elephants over the Alps.' word errors 0.00
+take2: 'He took elephants over the Alps.' word errors 0.00
+picked take0
+pre-count: 74 characters x 3 takes = 222 (cap 222)
+character_count before: 11263 of 40000
+character_count after: 11263 (used 0)
+take0: '218 BC. Hannibal of Carthage, set out to invade Italy.' word errors 0.31
+take1: '218 BC. Hannibal of Carthage, set out to invade Italy.' word errors 0.31
+take2: '218 BC. Hannibal of Carthage, set out to invade Italy.' word errors 0.31
+picked take0
+pre-count: 60 characters x 3 takes = 180 (cap 180)
+character_count before: 11263 of 40000
+character_count after: 11263 (used 0)
+take0: 'He had tens of thousands of men and 37 elephants.' word errors 0.18
+take1: 'He had tens of thousands of men and 37 elephants.' word errors 0.18
+take2: 'He had tens of thousands of men and 37 elephants.' word errors 0.18
+picked take0
+pre-count: 74 characters x 3 takes = 222 (cap 222)
+character_count before: 11464 of 40000
+character_count after: 11464 (used 0)
+take0: 'Mountain tribes attacked from above. Men and animals fell from the cliffs.' word errors 0.00
+take1: 'Mountain tribes attacked from above. Men and animals fell from the cliffs.' word errors 0.00
+take2: 'Mountain tribes attacked from above. Men and animals fell from the cliffs.' word errors 0.00
+picked take0
+pre-count: 51 characters x 3 takes = 153 (cap 153)
+character_count before: 11464 of 40000
+character_count after: 11464 (used 0)
+take0: 'Another tribe offered peace, then it ambushed them.' word errors 0.00
+take1: 'Another tribe offered peace, then it ambushed them.' word errors 0.00
+take2: 'Another tribe offered peace, then it ambushed them.' word errors 0.00
+picked take0
+pre-count: 30 characters x 3 takes = 90 (cap 90)
+character_count before: 11614 of 40000
+character_count after: 11614 (used 0)
+take0: 'The elephant scared them off.' word errors 0.20
+take1: 'The elephants scared them off.' word errors 0.00
+take2: 'The elephant scared them off.' word errors 0.20
+picked take1
+pre-count: 16 characters x 3 takes = 48 (cap 48)
+character_count before: 11614 of 40000
+character_count after: 11614 (used 0)
+take0: 'What is that?' word errors 0.00
+take1: 'What is that?' word errors 0.00
+take2: 'What is that?' word errors 0.00
+picked take0
+pre-count: 45 characters x 3 takes = 135 (cap 135)
+character_count before: 11668 of 40000
+character_count after: 11668 (used 0)
+take0: 'then snow. on day 9 they reached the top.' word errors 0.11
+take1: 'Then snow, on day 9, they reached the top.' word errors 0.11
+take2: 'Then snow. On day 9, they reached the top.' word errors 0.11
+picked take0
+pre-count: 33 characters x 3 takes = 99 (cap 99)
+character_count before: 11668 of 40000
+character_count after: 11668 (used 0)
+take0: 'Hannibal showed them Italy below.' word errors 0.00
+take1: 'Hannibal showed them Italy below.' word errors 0.00
+take2: 'Hannibal showed them Italy below.' word errors 0.00
+picked take0
+pre-count: 14 characters x 3 takes = 42 (cap 42)
+character_count before: 11761 of 40000
+character_count after: 11761 (used 0)
+take0: 'Is that Italy?' word errors 0.00
+take1: 'Is that Italy?' word errors 0.00
+take2: 'Is that Italy?' word errors 0.00
+picked take0
+pre-count: 57 characters x 3 takes = 171 (cap 171)
+character_count before: 11761 of 40000
+character_count after: 11761 (used 0)
+take0: 'The way down was worse, men and animals slipped and slid.' word errors 0.00
+take1: 'The way down was worse, men and animals slipped and slid.' word errors 0.00
+take2: 'The way down was worse. Men and animals slipped and slid.' word errors 0.00
+picked take0
+pre-count: 92 characters x 3 takes = 276 (cap 276)
+character_count before: 11848 of 40000
+character_count after: 11848 (used 0)
+take0: 'Livy says they split a boulder blocking the path, with fire and sour wine. It may be legend.' word errors 0.00
+take1: 'Livy says they split a boulder blocking the path with fire and sour wine. It may be legend.' word errors 0.00
+take2: 'Livy says they split a boulder blocking the path with fire and sour wine. It may be legend.' word errors 0.00
+picked take0
+pre-count: 38 characters x 3 takes = 114 (cap 114)
+character_count before: 11848 of 40000
+character_count after: 11848 (used 0)
+take0: 'Many of his men died in the mountains.' word errors 0.00
+take1: 'Many of his men died in the mountains.' word errors 0.00
+take2: 'Many of his men died in the mountains.' word errors 0.00
+picked take0
+pre-count: 35 characters x 3 takes = 105 (cap 105)
+character_count before: 12004 of 40000
+character_count after: 12004 (used 0)
+take0: 'In about two weeks he was through.' word errors 0.00
+take1: 'In about two weeks, he was through.' word errors 0.00
+take2: 'In about two weeks, he was through.' word errors 0.00
+picked take0
+pre-count: 40 characters x 3 takes = 120 (cap 120)
+character_count before: 12004 of 40000
+character_count after: 12004 (used 0)
+take0: 'Then he beat the Romans again and again.' word errors 0.00
+take1: 'Then he beat the Romans again and again.' word errors 0.00
+take2: 'Then he beat the Romans again and again.' word errors 0.00
+picked take0
+pre-count: 40 characters x 3 takes = 120 (cap 120)
+character_count before: 12094 of 40000
+character_count after: 12094 (used 0)
+take0: 'He had crossed the Alps with elephants.' word errors 0.00
+take1: 'He had crossed the Alps with elephants.' word errors 0.00
+take2: 'He had crossed the Alps, with elephants.' word errors 0.00
+picked take0
+all done

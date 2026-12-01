@@ -1,0 +1,49 @@
+{
+ "line": "Many of his men died in the mountains.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Many",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "of",
+   "a": 0.24,
+   "b": 0.4
+  },
+  {
+   "w": "his",
+   "a": 0.4,
+   "b": 0.48
+  },
+  {
+   "w": "men",
+   "a": 0.48,
+   "b": 0.78
+  },
+  {
+   "w": "died",
+   "a": 0.78,
+   "b": 1.06
+  },
+  {
+   "w": "in",
+   "a": 1.06,
+   "b": 1.3
+  },
+  {
+   "w": "the",
+   "a": 1.3,
+   "b": 1.4
+  },
+  {
+   "w": "mountains.",
+   "a": 1.4,
+   "b": 1.74
+  }
+ ],
+ "character_count_before": 11848,
+ "character_count_after": 11848
+}

@@ -1,0 +1,59 @@
+{
+ "line": "Two hundred and eighteen BC. Hannibal of Carthage set out to invade Italy.",
+ "take": 0,
+ "word_errors": 0.3076923076923077,
+ "words": [
+  {
+   "w": "218",
+   "a": 0.0,
+   "b": 0.74
+  },
+  {
+   "w": "BC.",
+   "a": 0.74,
+   "b": 1.46
+  },
+  {
+   "w": "Hannibal",
+   "a": 2.2,
+   "b": 2.38
+  },
+  {
+   "w": "of",
+   "a": 2.38,
+   "b": 2.6
+  },
+  {
+   "w": "Carthage,",
+   "a": 2.6,
+   "b": 3.1
+  },
+  {
+   "w": "set",
+   "a": 3.32,
+   "b": 3.42
+  },
+  {
+   "w": "out",
+   "a": 3.42,
+   "b": 3.64
+  },
+  {
+   "w": "to",
+   "a": 3.64,
+   "b": 3.8
+  },
+  {
+   "w": "invade",
+   "a": 3.8,
+   "b": 4.1
+  },
+  {
+   "w": "Italy.",
+   "a": 4.1,
+   "b": 4.46
+  }
+ ],
+ "character_count_before": 11263,
+ "character_count_after": 11263
+}

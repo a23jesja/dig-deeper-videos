@@ -1,0 +1,64 @@
+{
+ "line": "The way down was worse. Men and animals slipped and slid.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "way",
+   "a": 0.18,
+   "b": 0.34
+  },
+  {
+   "w": "down",
+   "a": 0.34,
+   "b": 0.58
+  },
+  {
+   "w": "was",
+   "a": 0.58,
+   "b": 0.76
+  },
+  {
+   "w": "worse,",
+   "a": 0.76,
+   "b": 1.14
+  },
+  {
+   "w": "men",
+   "a": 1.56,
+   "b": 1.66
+  },
+  {
+   "w": "and",
+   "a": 1.66,
+   "b": 1.84
+  },
+  {
+   "w": "animals",
+   "a": 1.84,
+   "b": 2.14
+  },
+  {
+   "w": "slipped",
+   "a": 2.14,
+   "b": 2.48
+  },
+  {
+   "w": "and",
+   "a": 2.48,
+   "b": 2.74
+  },
+  {
+   "w": "slid.",
+   "a": 2.74,
+   "b": 3.02
+  }
+ ],
+ "character_count_before": 11761,
+ "character_count_after": 11761
+}

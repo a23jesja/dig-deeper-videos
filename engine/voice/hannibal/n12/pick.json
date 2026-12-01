@@ -1,0 +1,99 @@
+{
+ "line": "Livy says they split a boulder blocking the path, with fire and sour wine. It may be legend.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Livy",
+   "a": 0.0,
+   "b": 0.38
+  },
+  {
+   "w": "says",
+   "a": 0.38,
+   "b": 0.52
+  },
+  {
+   "w": "they",
+   "a": 0.52,
+   "b": 0.74
+  },
+  {
+   "w": "split",
+   "a": 0.74,
+   "b": 1.0
+  },
+  {
+   "w": "a",
+   "a": 1.0,
+   "b": 1.16
+  },
+  {
+   "w": "boulder",
+   "a": 1.16,
+   "b": 1.4
+  },
+  {
+   "w": "blocking",
+   "a": 1.4,
+   "b": 1.78
+  },
+  {
+   "w": "the",
+   "a": 1.78,
+   "b": 2.02
+  },
+  {
+   "w": "path,",
+   "a": 2.02,
+   "b": 2.3
+  },
+  {
+   "w": "with",
+   "a": 2.6,
+   "b": 2.68
+  },
+  {
+   "w": "fire",
+   "a": 2.68,
+   "b": 3.04
+  },
+  {
+   "w": "and",
+   "a": 3.04,
+   "b": 3.3
+  },
+  {
+   "w": "sour",
+   "a": 3.3,
+   "b": 3.6
+  },
+  {
+   "w": "wine.",
+   "a": 3.6,
+   "b": 4.02
+  },
+  {
+   "w": "It",
+   "a": 4.72,
+   "b": 4.8
+  },
+  {
+   "w": "may",
+   "a": 4.8,
+   "b": 4.94
+  },
+  {
+   "w": "be",
+   "a": 4.94,
+   "b": 5.08
+  },
+  {
+   "w": "legend.",
+   "a": 5.08,
+   "b": 5.34
+  }
+ ],
+ "character_count_before": 11848,
+ "character_count_after": 11848
+}

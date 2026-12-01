@@ -1,0 +1,44 @@
+{
+ "line": "In about two weeks, he was through.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "about",
+   "a": 0.16,
+   "b": 0.36
+  },
+  {
+   "w": "two",
+   "a": 0.36,
+   "b": 0.58
+  },
+  {
+   "w": "weeks",
+   "a": 0.58,
+   "b": 0.84
+  },
+  {
+   "w": "he",
+   "a": 0.84,
+   "b": 1.04
+  },
+  {
+   "w": "was",
+   "a": 1.04,
+   "b": 1.16
+  },
+  {
+   "w": "through.",
+   "a": 1.16,
+   "b": 1.42
+  }
+ ],
+ "character_count_before": 12004,
+ "character_count_after": 12004
+}

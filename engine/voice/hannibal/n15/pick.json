@@ -1,0 +1,49 @@
+{
+ "line": "Then he beat the Romans again and again.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Then",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "he",
+   "a": 0.22,
+   "b": 0.34
+  },
+  {
+   "w": "beat",
+   "a": 0.34,
+   "b": 0.5
+  },
+  {
+   "w": "the",
+   "a": 0.5,
+   "b": 0.68
+  },
+  {
+   "w": "Romans",
+   "a": 0.68,
+   "b": 0.94
+  },
+  {
+   "w": "again",
+   "a": 0.94,
+   "b": 1.3
+  },
+  {
+   "w": "and",
+   "a": 1.3,
+   "b": 1.48
+  },
+  {
+   "w": "again.",
+   "a": 1.48,
+   "b": 1.78
+  }
+ ],
+ "character_count_before": 12004,
+ "character_count_after": 12004
+}

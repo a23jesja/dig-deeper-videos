@@ -23,7 +23,7 @@ def take(name):
     return a, p["line"]
 # every sound on its visible cause (film seconds), shot by shot as film.tsx draws it
 CUES = [("squelch", 0.0, 1.0, 0.2), ("tap", 0.05, 0.4, 0.2),                                                          # s1 the poke: the rubber squelches (frame 1: the hook's hit)
-        ("paper", 2.2, 0.6, 0.0), ("thunk", 2.62, 0.8, 0.0),                                                                # s2 the folder, the stamp coming down
+        ("paper", 2.2, 0.6, 0.0), ("thunk", 2.78, 0.8, 0.0),                                                                # s2 the folder, the stamp coming down
         ("scratch", 6.1, 0.5, -0.2), ("scratch", 6.6, 0.5, -0.2), ("scratch", 7.1, 0.5, -0.2),                               # s4 the brush strokes
         ("spray", 8.6, 0.7, 0.2), ("spray", 9.85, 0.6, -0.2), ("spray", 10.3, 0.6, 0.3),                                     # s5 air into the tank, the truck, the plane
         ("whoosh", 11.3, 0.7, -0.4), ("whoosh", 12.1, 0.6, 0.4),                                                             # s6 the plane passing over
@@ -31,18 +31,18 @@ CUES = [("squelch", 0.0, 1.0, 0.2), ("tap", 0.05, 0.4, 0.2),                    
         ("rattle", 23.0, 0.35, 0.2), ("flap", 23.25, 0.6, 0.3), ("flap", 23.45, 0.5, 0.4),                                   # s11 the far shutter, the birds
         ("tap", 24.8, 0.6, 0.1), ("tap", 25.7, 0.6, 0.1),                                                                    # s12 the dial turned
         ("paper", 27.7, 0.4, 0.3),                                                                                           # s13 the spy's newspaper
-        ("tap", 30.65, 0.7, -0.1), ("tap", 31.25, 0.7, -0.1), ("tap", 31.85, 0.7, -0.1),                                     # s14 each balloon token set down
+        ("tap", 30.88, 0.7, -0.1), ("tap", 31.48, 0.7, -0.1), ("tap", 32.08, 0.7, -0.1),                                     # s14 each balloon token set down
         ("thunk", 32.8, 0.35, -0.3), ("thunk", 33.6, 0.35, 0.3),                                                             # s15 the far flashes, faint
         ("squelch", 34.8, 0.9, -0.1),                                                                                        # s16 the pat: the tank dents and squeaks
         ("tap", 36.3, 0.4, 0.2), ("tap", 36.7, 0.4, 0.2), ("tap", 37.1, 0.4, 0.2), ("paper", 37.5, 0.4, 0.2),                # s17 the dabs through the stencil, the stencil lifted
         ("spray", 38.3, 0.5, -0.2), ("thunk", 38.0, 0.3, 0.3),                                                               # s18 one more tank swelling; a far flash
         ("blast", 39.9, 0.8, -0.2), ("spray", 40.2, 0.7, 0.1),                                                               # s19 the shell; the hiss as the tank sags
-        ("scratch", 43.75, 0.5, 0.2), ("scratch", 44.1, 0.5, 0.2), ("scratch", 44.45, 0.5, 0.2),                             # s21 the quill drawing the arrow
-        ("thunk", 47.42, 0.8, 0.0), ("paper", 48.6, 0.5, 0.1), ("thunk", 49.15, 0.5, 0.1),                                   # s23 the stamp, the label flipping, the drawer pulled
+        ("scratch", 44.0, 0.5, 0.2), ("scratch", 44.3, 0.5, 0.2), ("scratch", 44.6, 0.5, 0.2),                             # s21 the quill drawing the arrow
+        ("thunk", 47.78, 0.8, 0.0), ("paper", 48.6, 0.5, 0.1), ("thunk", 49.15, 0.5, 0.1),                                   # s23 the stamp, the label flipping, the drawer pulled
         ("squelch", 50.2, 1.0, 0.2), ("tap", 50.25, 0.4, 0.2)]                                                               # s24 the poke again (the loop)
 BEDS = [("birds", 0.0, 2.07, 0.4), ("wind", 2.07, 5.97, 0.5), ("birds", 5.97, 11.0, 0.4), ("rumble", 8.25, 10.95, 0.4), ("birds", 13.11, 20.2, 0.4),
         ("rumble", 21.3, 22.54, 0.55), ("wind", 22.54, 24.64, 0.6), ("crowd", 26.68, 29.88, 0.25), ("rumble", 32.3, 34.41, 0.45), ("wind", 34.41, 41.61, 0.45),
-        ("rumble", 38.9, 39.65, 0.4), ("lap", 41.61, 43.59, 0.6), ("rumble", 45.07, 47.03, 0.45), ("birds", 49.66, 52.4, 0.4)]      # (frame 1's bed runs on past the end: no dip at the loop's seam)
+        ("rumble", 38.9, 39.65, 0.4), ("lap", 41.61, 43.59, 0.6), ("rumble", 45.07, 47.03, 0.45), ("birds", 49.66, 52.4, 0.9), ("wind", 49.66, 52.4, 0.6)]      # (frame 1's bed runs on past the end: no dip at the loop's seam)
 
 def main():
     N = ns(DUR + 0.3); buses = {k: np.zeros(N) for k in ("narrator", "young")}; placed = []

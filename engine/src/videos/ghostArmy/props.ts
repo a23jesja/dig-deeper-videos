@@ -11,7 +11,7 @@ const easeOutBack = (u: number) => { const x = Math.max(0, Math.min(1, u)), c1 =
 /** how a rubber thing is drawn this frame: wob = the shear of its wobble (signed, about -1..1, from a poke or a pat); infl = 0 a flat heap
  *  of rubber, 1 full (it overshoots a little as it fills); sag = 0 full, 1 collapsed (deflating); dent = a dent at x metres along its side,
  *  0-1 deep; star = 0-1 of the white star painted (left to right, the brush's edge); nets = camouflage nets over it */
-export type Rubber = { wob?: number; infl?: number; sag?: number; dent?: [number, number]; star?: number; nets?: boolean; col?: string; badge?: number };
+export type Rubber = { wob?: number; infl?: number; sag?: number; dent?: [number, number]; star?: number; starX?: number; starY?: number; starR?: number; nets?: boolean; col?: string; badge?: number };
 /** the rubber thing's map from its own metres (x along, y up) to the picture: height from inflation and sag, the sag dipping its middle,
  *  the wobble shearing it about its base (the ground line never moves) */
 const rubberMap = (c: P2, s: number, f: number, o: Rubber, half: number) => {
@@ -30,9 +30,9 @@ export const tank = (p: Pen, c: P2, s: number, f: 1 | -1, o: Rubber = {}) => {
   for (let k = 0; k < 5; k++) { const q = M(-2.1 + k * 1.05, 0.42); p.ell(q[0], q[1], s * 0.32 * (0.6 + 0.4 * Math.min(1, u)), s * 0.32 * (0.2 + 0.8 * Math.min(1, u)) * (1 - 0.6 * sag), "#3a3a2a", lw); }      // (road wheels)
   p.poly(pts([[-2.75, 0.9], [2.55, 0.9], [2.95, 1.35], [2.2, 1.95], [-2.45, 1.95], [-2.9, 1.42]]), col, lw);      // (the hull)
   p.poly(pts([[-1.3, 1.95], [1.0, 1.95], [0.95, 2.4], [0.4, 2.65], [-1.0, 2.65], [-1.45, 2.35]]), col, lw);      // (the turret)
-  { const q = M(-0.45, 2.75); p.ell(q[0], q[1], s * 0.28, s * 0.12 * Math.min(1, u), OLIVE_L, lw); }      // (the hatch)
+  p.poly(pts([[-0.75, 2.64], [-0.15, 2.64], [-0.25, 2.84], [-0.65, 2.84]]), OLIVE_L, lw);      // (the hatch, on the turret roof through the same map: it never floats)
   if ((o.star ?? 0) > 0) {      // (the white star on the hull, painted left to right: shown only behind the brush's edge)
-    const sc = M(-0.9, 1.42), r = s * 0.42 * Math.min(1, u), g = p.g, star: P2[] = Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.42 : r; return [sc[0] + rr * Math.cos(a), sc[1] + rr * Math.sin(a)] as P2; });
+    const sc = M(o.starX ?? -0.9, o.starY ?? 1.42), r = s * (o.starR ?? 0.42) * Math.min(1, u) * (1 - 0.7 * sag), g = p.g, star: P2[] = Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.42 : r; return [sc[0] + rr * Math.cos(a), sc[1] + rr * Math.sin(a)] as P2; });
     g.save(); g.beginPath(); const x0 = sc[0] - r * 1.1 * f, x1 = x0 + f * 2.2 * r * (o.star ?? 0); g.rect(Math.min(x0, x1), sc[1] - r * 1.2, Math.abs(x1 - x0), r * 2.4); g.clip(); p.poly(star, WHITE, Math.max(1.5, lw * 0.6)); g.restore(); }
   if (o.dent) { const [dx, dd] = o.dent, q = M(dx, 1.4); p.stroke([[q[0] - s * 0.25, q[1] - s * 0.18 * dd], [q[0], q[1] + s * 0.05 * dd], [q[0] + s * 0.25, q[1] - s * 0.18 * dd]], Math.max(1.5, lw * 0.7), OLIVE_D); }      // (the dent: a crease where it was pressed)
   if (o.nets) { const g = p.g; g.save(); g.strokeStyle = "rgba(40,48,28,0.75)"; g.lineWidth = Math.max(1, s * 0.03);      // (a camouflage net draped over it)
@@ -99,7 +99,7 @@ export const radio = (p: Pen, c: P2, w: number, t: number, turn: number): P2 => 
 export const secretBoard = (p: Pen, c: P2, w: number) => { const g = p.g, k = w / 100; p.stroke([[c[0], c[1]], [c[0], c[1] + 160 * k]], 9 * k, "#5a3e28");
   p.poly([[c[0] - 50 * k, c[1]], [c[0] + 50 * k, c[1]], [c[0] + 50 * k, c[1] + 62 * k], [c[0] - 50 * k, c[1] + 62 * k]], "#a07a4e", 3 * k);
   p.poly([[c[0] - 45 * k, c[1] + 6 * k], [c[0] + 6 * k, c[1] + 6 * k], [c[0] + 6 * k, c[1] + 30 * k], [c[0] - 45 * k, c[1] + 30 * k]], "#f2efe4", 2 * k);
-  g.fillStyle = "#b8262c"; g.textAlign = "center"; g.font = `900 ${8.5 * k}px Georgia, serif`; g.fillText("TOP SECRET", c[0] - 19.5 * k, c[1] + 21.5 * k);
+  g.fillStyle = "#b8262c"; g.textAlign = "center"; g.font = `900 ${7.0 * k}px Georgia, serif`; g.fillText("TOP SECRET", c[0] - 19.5 * k, c[1] + 21 * k);
   p.poly([[c[0] + 12 * k, c[1] + 6 * k], [c[0] + 45 * k, c[1] + 6 * k], [c[0] + 45 * k, c[1] + 56 * k], [c[0] + 12 * k, c[1] + 56 * k]], "#f8f6ee", 2 * k);
   p.poly([[c[0] + 12 * k, c[1] + 6 * k], [c[0] + 45 * k, c[1] + 6 * k], [c[0] + 45 * k, c[1] + 18 * k], [c[0] + 12 * k, c[1] + 18 * k]], "#b8262c", 2 * k);
   g.fillStyle = "#2a1a10"; g.font = `900 ${13 * k}px Georgia, serif`; g.fillText("1944", c[0] + 28.5 * k, c[1] + 43 * k); g.font = `700 ${6 * k}px Georgia, serif`; g.fillStyle = "#f8f6ee"; g.fillText("JAN", c[0] + 28.5 * k, c[1] + 15 * k); };
@@ -110,7 +110,7 @@ export const folder = (p: Pen, c: P2, w: number, inks: [string, string, number][
 /** a filing drawer's front in its cabinet (picture px, w wide): pulled out by `out` (0-1); its label card shows `label`; light spills from it */
 export const drawer = (p: Pen, c: P2, w: number, out: number, label: string, glow = 0) => { const g = p.g, k = w / 100, dy = out * 36 * k;
   if (out > 0.02) { p.poly([[c[0] - 46 * k, c[1] - 22 * k], [c[0] + 46 * k, c[1] - 22 * k], [c[0] + 46 * k, c[1] - 22 * k + dy], [c[0] - 46 * k, c[1] - 22 * k + dy]], "#3a4438", 2 * k);      // (the drawer's sides as it comes out toward us)
-    if (glow > 0) { const gr = g.createRadialGradient(c[0], c[1] - 22 * k, 4 * k, c[0], c[1] - 60 * k, 120 * k); gr.addColorStop(0, `rgba(255,236,170,${(0.9 * glow).toFixed(3)})`); gr.addColorStop(1, "rgba(255,236,170,0)"); g.fillStyle = gr; g.fillRect(c[0] - 140 * k, c[1] - 180 * k, 280 * k, 180 * k); } }
+    if (glow > 0) { const gr = g.createRadialGradient(c[0], c[1] - 22 * k, 4 * k, c[0], c[1] - 60 * k, 120 * k); gr.addColorStop(0, `rgba(255,236,170,${(0.9 * glow).toFixed(3)})`); gr.addColorStop(1, "rgba(255,236,170,0)"); g.fillStyle = gr; g.fillRect(c[0] - 140 * k, c[1] - 182 * k, 280 * k, 264 * k); /* (the light's own falloff on every side: no hard edge) */ } }
   const fy = c[1] + dy; p.poly([[c[0] - 50 * k, fy - 24 * k], [c[0] + 50 * k, fy - 24 * k], [c[0] + 50 * k, fy + 24 * k], [c[0] - 50 * k, fy + 24 * k]], "#6a7a6a", 2.5 * k);
   p.poly([[c[0] - 14 * k, fy - 16 * k], [c[0] + 14 * k, fy - 16 * k], [c[0] + 14 * k, fy - 4 * k], [c[0] - 14 * k, fy - 4 * k]], "#f2efe4", 1.5 * k);
   g.fillStyle = "#2a1a10"; g.textAlign = "center"; g.font = `900 ${9 * k}px Georgia, serif`; g.fillText(label, c[0], fy - 6.5 * k);
@@ -136,3 +136,12 @@ export const wobAt = (t: number, t0: number, A = 0.8) => (t < t0 ? 0 : A * Math.
 /** hiss lines from a hole at h (picture px) while k (0-1) runs: short white strokes streaming out along `dir` */
 export const hiss = (g: CanvasRenderingContext2D, h: P2, dir: number, k: number, s: number) => { if (k <= 0 || k >= 1) return; g.save(); g.strokeStyle = `rgba(255,255,255,${(0.8 * (1 - k)).toFixed(3)})`; g.lineWidth = Math.max(1.5, s * 0.03);
   for (let i = 0; i < 4; i++) { const a = dir + (i - 1.5) * 0.25, r0 = s * (0.15 + ((k * 3 + i * 0.27) % 1) * 0.6); g.beginPath(); g.moveTo(h[0] + Math.cos(a) * r0, h[1] + Math.sin(a) * r0); g.lineTo(h[0] + Math.cos(a) * (r0 + s * 0.25), h[1] + Math.sin(a) * (r0 + s * 0.25)); g.stroke(); } g.restore(); };
+/** a rubber stamp seen from the side (picture px): its face fw wide, the wooden block and knob above, the face's bottom edge centred at c */
+export const rubberStamp = (p: Pen, c: P2, fw: number) => { const k = fw / 100; p.poly([[c[0] - 50 * k, c[1] - 6 * k], [c[0] + 50 * k, c[1] - 6 * k], [c[0] + 50 * k, c[1]], [c[0] - 50 * k, c[1]]], "#6a2a22", 2 * k);
+  p.poly([[c[0] - 46 * k, c[1] - 22 * k], [c[0] + 46 * k, c[1] - 22 * k], [c[0] + 46 * k, c[1] - 6 * k], [c[0] - 46 * k, c[1] - 6 * k]], "#a07040", 2 * k); p.poly([[c[0] - 6 * k, c[1] - 46 * k], [c[0] + 6 * k, c[1] - 46 * k], [c[0] + 6 * k, c[1] - 22 * k], [c[0] - 6 * k, c[1] - 22 * k]], "#8a5a34", 2 * k); p.ell(c[0], c[1] - 50 * k, 12 * k, 9 * k, "#8a5a34", 2 * k); };
+/** an open army truck seen from behind (picture px, s per metre at its tailgate): the tailgate, wheels, and n GIs standing in the open bed */
+export const truckRear = (p: Pen, c: P2, s: number, n: number, waveK = -1, t = 0) => { const lw = Math.max(1.5, s * 0.04), X = (x: number) => c[0] + x * s, Y = (y: number) => c[1] - y * s;
+  for (let i = 0; i < n; i++) { const x = -0.7 + i * (1.4 / Math.max(1, n - 1)); p.poly([[X(x - 0.22), Y(1.2)], [X(x + 0.22), Y(1.2)], [X(x + 0.2), Y(2.0)], [X(x - 0.2), Y(2.0)]], OLIVE, lw); p.ell(X(x), Y(2.16), s * 0.17, s * 0.17, "#e8b898", lw); p.ell(X(x), Y(2.27), s * 0.24, s * 0.12, OLIVE_D, lw);
+    if (i === waveK) { const w = Math.sin(t * 10) * 0.12; p.stroke([[X(x + 0.2), Y(1.85)], [X(x + 0.55 + w), Y(2.1)]], Math.max(2, s * 0.08), OLIVE); p.dot(X(x + 0.55 + w), Y(2.1), s * 0.09, "#e8b898"); } }      // (the wave at shoulder height)
+  p.poly([[X(-1.1), Y(0.55)], [X(1.1), Y(0.55)], [X(1.1), Y(1.35)], [X(-1.1), Y(1.35)]], OLIVE, lw); p.stroke([[X(-1.0), Y(0.95)], [X(1.0), Y(0.95)]], Math.max(1, lw * 0.5), OLIVE_D);
+  for (const x of [-0.85, 0.85]) p.poly([[X(x - 0.22), Y(0.0)], [X(x + 0.22), Y(0.0)], [X(x + 0.22), Y(0.62)], [X(x - 0.22), Y(0.62)]], "#2a2a24", lw); };

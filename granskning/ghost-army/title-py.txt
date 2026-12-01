@@ -1,0 +1,12 @@
+
+  "1944: This Army's Tanks Were Balloons"
+  37 chars   score 100/100
+    ok              37 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1944)
+
+  "The US Army's Tanks Were Balloons: The Ghost Army"
+  49 chars   score 76/100
+    x  mobile       a mobile feed shows about "The US Army's Tanks Were Balloons: The..." - check the subject survives
+    x  no-number    no number, date or name - the most reliable single fix
+    ok              49 characters, inside the 60-character desktop cut
+

@@ -22,27 +22,31 @@ def _mats():
 
 def _obj(name, me, mat, parent):
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.data.materials.append(mat); o.parent = parent; return o
+LIFT = [0.0]      # (added to every part's z while make_po2 builds the body; 0 for the gear)
 def _box(name, c, s, mat, parent, rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=c); o = bpy.context.active_object; o.name = name; o.scale = s; o.rotation_euler = rot; o.data.materials.append(mat); o.parent = parent; return o
+    c = (c[0], c[1], c[2] + LIFT[0]); bpy.ops.mesh.primitive_cube_add(size=1, location=c); o = bpy.context.active_object; o.name = name; o.scale = s; o.rotation_euler = rot; o.data.materials.append(mat); o.parent = parent; return o
 def _cyl(name, a, b, r, mat, parent, verts=10):
-    a, b = Vector(a), Vector(b); d = b - a; bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=d.length, location=(a + b) / 2)
+    a, b = Vector(a) + Vector((0, 0, LIFT[0])), Vector(b) + Vector((0, 0, LIFT[0])); d = b - a; bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=d.length, location=(a + b) / 2)
     o = bpy.context.active_object; o.name = name; o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); o.data.materials.append(mat); o.parent = parent; return o
 
-def make_po2(name, loc=(0, 0, 0), rotz=0.0):
-    M = _mats(); root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root); made = [root]
+UP = 1.0      # (the body rides 1 m higher on long gear: parked, the bomb rack under the lower wing at about 1.19 m, at a crew woman's chest)
+GROUND_PITCH = math.atan2(UP + 0.62, 7.15)      # (on the ground the taildragger sits nose-up about its wheels (12.8 deg): the short skid's foot just on the ground)
+def make_po2(name, loc=(0, 0, 0), rotz=0.0, ground=True):
+    LIFT[0] = 0.0; M = _mats(); root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root); made = [root]
     # the fuselage: cross-sections along x (nose at +0.2, tail at -7.9), a rounded-square canvas body that tapers to the tail
     secs = [(0.2, 0.42, 0.45, 1.05), (-0.6, 0.5, 0.52, 1.1), (-2.2, 0.48, 0.5, 1.12), (-4.0, 0.4, 0.42, 1.08), (-6.0, 0.24, 0.28, 1.0), (-7.9, 0.06, 0.1, 1.1)]
     verts, faces, n = [], [], 8
     for x, hw, hh, zc in secs:
         for k in range(n):
-            a = 2 * math.pi * k / n + math.pi / n; verts.append((x, hw * math.copysign(min(1, abs(math.cos(a)) * 1.4), math.cos(a)), zc + hh * math.copysign(min(1, abs(math.sin(a)) * 1.4), math.sin(a))))
+            a = 2 * math.pi * k / n + math.pi / n; verts.append((x, hw * math.copysign(min(1, abs(math.cos(a)) * 1.4), math.cos(a)), UP + zc + hh * math.copysign(min(1, abs(math.sin(a)) * 1.4), math.sin(a))))
     for i in range(len(secs) - 1):
         for k in range(n): faces.append((i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k))
     faces.append(tuple(range(n))[::-1]); faces.append(tuple(range((len(secs) - 1) * n, len(secs) * n)))
     me = bpy.data.meshes.new(name + " fuselage"); me.from_pydata(verts, [], faces); me.update(); made.append(_obj(name + " fuselage", me, M["canvas"], root))
     # stringers on the canvas: thin darker lines along the sides
-    for zz in (0.8, 1.3): made.append(_box(name + f" stringer{zz}", (-3.6, 0.505, zz), (7.6, 0.012, 0.025), M["rib"], root))
-    for zz in (0.8, 1.3): made.append(_box(name + f" stringerR{zz}", (-3.6, -0.505, zz), (7.6, 0.012, 0.025), M["rib"], root))
+    for zz in (0.8, 1.3): made.append(_box(name + f" stringer{zz}", (-3.6, 0.505, UP + zz), (7.6, 0.012, 0.025), M["rib"], root))
+    for zz in (0.8, 1.3): made.append(_box(name + f" stringerR{zz}", (-3.6, -0.505, UP + zz), (7.6, 0.012, 0.025), M["rib"], root))
+    LIFT[0] = UP
     # the engine: a cowling ring and five cylinders round it at the nose
     made.append(_cyl(name + " cowl", (0.18, 0, 1.05), (0.42, 0, 1.05), 0.5, M["metal"], root, 16))
     for k in range(5):
@@ -71,13 +75,23 @@ def make_po2(name, loc=(0, 0, 0), rotz=0.0):
     made.append(_box(name + " stabiliser", (-7.4, 0, 1.25), (0.9, 3.0, 0.05), M["canvas"], root)); made.append(_box(name + " fin", (-7.6, 0, 1.75), (0.9, 0.05, 1.0), M["canvas"], root))
     for sy in (-1, 1):
         pts = [];
-        for k in range(10): a = math.pi / 2 + k * math.pi / 5; r = 0.28 if k % 2 == 0 else 0.11; pts.append((-7.55 + r * math.cos(a), sy * 0.03, 1.8 + r * math.sin(a)))
+        for k in range(10): a = math.pi / 2 + k * math.pi / 5; r = 0.28 if k % 2 == 0 else 0.11; pts.append((-7.55 + r * math.cos(a), sy * 0.03, UP + 1.8 + r * math.sin(a)))
         me = bpy.data.meshes.new(name + f" star{sy}"); me.from_pydata(pts, [], [tuple(range(10))]); me.update(); made.append(_obj(name + f" star{sy}", me, M["star"], root))
-    # the landing gear: two wheels on a V of struts, a tail skid
+    # the landing gear: two wheels on a V of struts, a tail skid (built on the ground: back to the plain helpers)
+    LIFT[0] = 0.0
     for sy in (-1, 1):
         made.append(_cyl(name + f" wheel{sy}", (-0.7, sy * 0.85 - 0.06, 0.35), (-0.7, sy * 0.85 + 0.06, 0.35), 0.35, M["tyre"], root, 16))
-        made.append(_cyl(name + f" leg{sy}", (-0.7, sy * 0.85, 0.35), (-0.5, sy * 0.35, 0.75), 0.03, M["metal"], root)); made.append(_cyl(name + f" legB{sy}", (-0.7, sy * 0.85, 0.35), (-1.3, sy * 0.35, 0.75), 0.03, M["metal"], root))
-    made.append(_cyl(name + " skid", (-7.6, 0, 0.75), (-7.9, 0, 0.12), 0.03, M["wood"], root))
+        made.append(_cyl(name + f" leg{sy}", (-0.7, sy * 0.85, 0.35), (-0.5, sy * 0.3, UP + 0.6), 0.035, M["metal"], root)); made.append(_cyl(name + f" legB{sy}", (-0.7, sy * 0.85, 0.35), (-1.3, sy * 0.3, UP + 0.6), 0.035, M["metal"], root))
+        made.append(_cyl(name + f" axle{sy}", (-0.7, sy * 0.85, 0.35), (-0.7, 0, 0.35), 0.03, M["metal"], root))
+    made.append(_cyl(name + " skid", (-7.6, 0, UP + 0.95), (-7.85, 0, UP + 0.62), 0.04, M["wood"], root))      # (a short skid under the tail)
+    phi = -GROUND_PITCH if ground else 0.0      # (about the wheels' contact W = (-0.7, 0, 0): nose up, the skid to the ground)
+    inner = bpy.data.objects.new(name + " pitch", None); bpy.context.scene.collection.objects.link(inner); inner.location = (-0.7, 0, 0); inner.parent = root; bpy.context.view_layer.update()
+    for o in made[1:]:
+        if o.parent is root: o.parent = inner; o.matrix_parent_inverse = inner.matrix_world.inverted()
+    inner.rotation_euler = (0, phi, 0); made.append(inner)
     root.location = loc; root.rotation_euler = (0, 0, rotz)
-    keys = {"nose": (0.62, 0, 1.05), "cockpit_front": (-2.15, 0, 1.6), "cockpit_rear": (-3.25, 0, 1.6), "bomb_L": (-1.7, 1.6, 0.45), "bomb_R": (-1.7, -1.6, 0.45), "wheels": (-0.7, 0, 0.0), "tail": (-7.9, 0, 0.1)}
+    def pit(q):      # (a point of the plane's frame after the pitch about W)
+        x, y, z = q[0] + 0.7, q[1], q[2]; c, s = math.cos(phi), math.sin(phi); return (x * c + z * s - 0.7, y, -x * s + z * c)
+    keys = {"nose": (0.62, 0, UP + 1.05), "cockpit_front": (-2.15, 0, UP + 1.62), "cockpit_rear": (-3.25, 0, UP + 1.62), "rack_L": (-1.85, 1.6, UP + 0.48), "rack_R": (-1.85, -1.6, UP + 0.48), "wheels": (-0.7, 0, 0.0), "tail": (-7.9, 0, 0.05)}
+    keys = {k: pit(v) for k, v in keys.items()}
     return made, keys

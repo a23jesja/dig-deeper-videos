@@ -82,22 +82,23 @@ const scaleAt = (id: string, q: V3, name: string) => pxm(id, q) / SM[name].ppm;
 
 // ==== s1 (0-1.9) / s21 (35.6-39.15): night, close three-quarter: the biplane glides past the moon, its propeller barely turning; the pilot
 //      over the front rim, goggles down; she turns her head to look down over the side. s21 ends on s1's frame 1 (the loop) ====
-const S1S = 1.55, s1ck = (t: number): P2 => [700 - 30 * t, 1180 + 8 * t];      // (close on the cockpit: the cockpit's path in the picture, a slow glide)
+const S1S = 2.3, s1ck = (t: number): P2 => [440 - 15 * t, 1230 + 6 * t];      // (both women in the frame: the rear cockpit 512 px right of the front)      // (close on the cockpit: the cockpit's path in the picture, a slow glide)
 /** clouds streaming past the gliding plane (it flies left, they pass to the right): soft streaks, behind it (back) and a few thin ones before it, kept off her head */
 const clouds = (g: CanvasRenderingContext2D, T: number, front: boolean) => { g.save(); g.filter = "blur(14px)";
   for (let i = 0; i < (front ? 3 : 7); i++) { const r = Math.sin(i * 77.7 + (front ? 9 : 0)) * 0.5 + 0.5, sp = (front ? 900 : 520) + 200 * r, x = ((i * 397 + T * sp) % 2200) - 560, y = front ? (i % 2 ? 1560 + 150 * r : 380 + 120 * r) : 200 + r * 1500;
     g.fillStyle = `rgba(150,165,205,${front ? 0.22 : 0.3})`; g.beginPath(); g.ellipse(x, y, 260 + 180 * r, 26 + 20 * r, 0, 0, 2 * Math.PI); g.fill(); } g.restore(); };
-const s1face = (u: number): -1 | 0 => (u > 0.45 && u < 0.95 ? 0 : -1);
-const glidePl = (ck: P2, t: number) => place("close", "cockpit_front", ck, S1S, 1.2 * Math.sin(t * 1.3));
+const s1face = (u: number): -1 | 0 => (u > 0.12 && u < 0.7 ? 0 : -1);      // (she turns to us almost at once, grins, and looks ahead again)
+const glidePl = (ck: P2, t: number) => place("close", "cockpit_front", ck, S1S, 4 * Math.sin(t * 1.1));      // (banking gently through the clouds)
 const glide = (id: string, ck: (t: number) => P2, face: (t: number) => -1 | 0 | 1, T0: number): Shot => ({ id, drift: [1.0, 1.0, 0, 0], capForce: 1720,
   back: (g, t) => clouds(g, t + T0, false),
   sprites: (t) => [glidePl(ck(t), t + T0).spr],
   spritesOver: (t) => [{ ...glidePl(ck(t), t + T0).spr, name: "close_front" }],
   actors: [],
   over: (g, t) => { const pl = glidePl(ck(t), t + T0); prop(g, pl, 0.17, 0.12, (t + T0) * 3.2 + 0.6);
-    inCockpit(g, pl, "cockpit_front", PILOT, PH, 21, { facing: face(t), expr: "stern", look: face(t) ? -0.3 : 0.5 }, "pilot", 1); clouds(g, t + T0, true); } });
+    inCockpit(g, pl, "cockpit_rear", NAVIGATOR, NH, 23, { facing: -1, expr: "stern", look: -0.4 }, "nav", 0);
+    inCockpit(g, pl, "cockpit_front", PILOT, PH, 21, { facing: face(t), expr: face(t) ? "stern" : "grin", look: face(t) ? -0.3 : 0.2 }, "pilot", 1); clouds(g, t + T0, true); } });
 const s1: Shot = glide("s1", s1ck, (t) => s1face(t / 1.9), 0);
-const s21: Shot = glide("s21", (t) => s1ck(t - 3.55), (t) => (t > 0.9 && t < 2.2 ? 0 : -1), -3.55);      // (its last frame is the frame before s1's first: the clouds too)
+const s21: Shot = glide("s21", (t) => s1ck(t - 3.55), (t) => (t > 0.5 && t < 1.5 ? 0 : t > 2.2 && t < 3.3 ? 0 : -1), -3.55);      // (its last frame is the frame before s1's first: the clouds too)
 
 // ==== s2 (1.9-3.9) and s14 (23.1-24.7): the German trench at night: the sentry by the small fire looks up, brows rising; the young soldier
 //      turns his head to the sky (s14: he shrugs and turns back to the fire; a dark shadow sweeps over them both; the sentry looks up) ====
@@ -159,7 +160,7 @@ const s6: Shot = { id: "s6", drift: [1.0, 1.07, 0, 0], under: (g) => heroProp("s
     person(NAVIGATOR, NH, 23, NF6[2], still(NF6[0], NF6[1]), (t) => stand({ facing: 0, back: true, expr: "neutral", headTilt: 5 * pulse(t, 0.8, 0.3) }), { floor: () => NF6[2], clip: () => rimClip("s6", CK_R), hold: (p) => feats(p, "nav", 0, 0, true) })] };      // (seen from behind (as Roberts v11's back view): their backs bare of parachute packs, the decision's point 2)
 
 // ==== s7 (10.4-12.6): close on the front cockpit: no radio, a cut wire swinging, a stopwatch ticking, a torch rolling on the bare seat ====
-const s7: Shot = { id: "s7", drift: [1.0, 1.2, 0, -60],
+const s7: Shot = { id: "s7", drift: [1.05, 1.45, -150, 120],      // (a strong push in on the empty radio bracket)
   under: (g, t) => { const pts = Array.from({ length: 24 }, (_, k) => P("s7", heroW([CK_F[0] + 0.3 * Math.cos((2 * Math.PI * k) / 24), 0.3 * Math.sin((2 * Math.PI * k) / 24), CK_F[2] - 0.02])));
     const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), c: P2 = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
     cockpitInside(new Pen(g), c, (Math.max(...xs) - Math.min(...xs)) / 2, (Math.max(...ys) - Math.min(...ys)) / 2, t); },
@@ -200,7 +201,7 @@ const s10: Shot = { id: "s10", drift: [1.0, 1.04, 0, 0],
 // ==== s11 (18.4-20.0): close, the cockpit in flight: her shoulder dips as her hand below the rim eases the throttle back; after it, the
 //      propeller slows to a stop ====
 const S11 = 1.5, s11ck: P2 = [760, 1150];
-const s11plane = (t: number) => place("close", "cockpit_front", [s11ck[0] + 300 * ease((t - 0.3) / 1.1), s11ck[1] + 6 * Math.sin(t * 2)], S11, 1.5 * Math.sin(t * 1.7));      // (the plane slides right in the frame: her dip first, then its nose and propeller come in)
+const s11plane = (t: number) => place("close", "cockpit_front", [s11ck[0] + 215 * ease((t - 0.3) / 1.1), s11ck[1] + 6 * Math.sin(t * 2)], S11, 1.5 * Math.sin(t * 1.7));      // (the plane slides right in the frame: her dip first, then its nose and propeller come in)
 const s11spin = (t: number) => 1 - ease((t - 0.5) / 0.85);
 const s11ang = (t: number) => { let a = 0; const n = Math.round(t * 30); for (let i = 0; i < n; i++) a += 1.33 * s11spin(i / 30); return a + 0.4; };      // (the blades' angle: the spin integrated, so they slow and stop)
 const s11: Shot = { id: "s11", drift: [1.0, 1.0, 0, 0],
@@ -258,9 +259,9 @@ const s17: Shot = { id: "s17", drift: [1.0, 1.04, 0, 0],
 
 // ==== s18 (28.6-29.8): the airfield at night: the ground-crew woman holds a small bomb at chest height and pushes it up onto the rack under
 //      the wing ====
-const CRW18: [number, number] = [AX + 40.95, -1.6];
+const CRW18: [number, number] = [AX + 40.88, -1.6];
 const RACK = heroW([-1.2, 1.6, 1.48]);      // (rack_L: the plane's left, the south side, toward the camera)
-const bomb18 = (t: number): V3 => { const u = ease((t - 0.25) / 0.5), a: V3 = [AX + 41.42, -1.6, Z0 + 0.95], b: V3 = [RACK[0], RACK[1], RACK[2] - 0.1]; return [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)]; };
+const bomb18 = (t: number): V3 => { const u = ease((t - 0.2) / 0.55), a: V3 = [AX + 41.42, -1.6, Z0 + 0.82], b: V3 = [RACK[0], RACK[1], RACK[2] - 0.1]; return [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)]; };
 const s18toD = (q: V3): [number, number] => { const ft = proj("s18", [CRW18[0], CRW18[1], Z0]), hd = proj("s18", [CRW18[0], CRW18[1], Z0 + CRH]), k = (ft[1] - hd[1]) / 835, v = P("s18", q); return [(v[0] - ft[0]) / k + 300, (v[1] - ft[1]) / k + 985]; };
 const let18 = (t: number) => 0 * t;      // (her hands stay on the hung bomb, steadying it: dropping them would cross the elbow's turning line)
 const s18: Shot = { id: "s18", drift: [1.0, 1.06, 0, 0], moon: true,
@@ -288,10 +289,10 @@ const s19: Shot = { id: "s19", drift: [1.0, 1.05, 0, 0],
 const SHELF_Z = Z0 + 0.92, SHY = IY + 2.7;
 const HELMX = [IX - 2.05, IX - 1.55, IX - 1.05, IX - 0.55];
 const PIL20: [number, number] = [IX + 0.2, IY + 2.3];
-const BOARD: V3[] = [[IX - 2.2, IY + 2.97, 2.85], [IX - 0.1, IY + 2.97, 2.85], [IX - 0.1, IY + 2.97, 1.8], [IX - 2.2, IY + 2.97, 1.8]];
+const BOARD: V3[] = [[IX - 2.05, IY + 2.97, 2.85], [IX + 0.0, IY + 2.97, 2.85], [IX + 0.0, IY + 2.97, 1.8], [IX - 2.05, IY + 2.97, 1.8]];
 const set20 = (t: number) => ease((t - 0.6) / 0.9), helm20 = (t: number): V3 => { const u = set20(t); return [lerp(IX + 0.08, IX - 0.08, u), lerp(IY + 2.02, SHY, u), lerp(Z0 + 0.8, SHELF_Z, u)]; };      // (held at her waist, never before her face; set down at the same height)
 const s20toD = (q: V3): [number, number] => { const ft = proj("s20", [PIL20[0], PIL20[1], Z0]), hd = proj("s20", [PIL20[0], PIL20[1], Z0 + PH]), k = (ft[1] - hd[1]) / 835, v = P("s20", q); return [(v[0] - ft[0]) / k + 300, (v[1] - ft[1]) / k + 985]; };
-const s20: Shot = { id: "s20", drift: [1.4, 1.0, 210, 0, -210, 0],      // (it opens close on her and pulls back to the board of thirty stars)
+const s20: Shot = { id: "s20", drift: [1.15, 1.0, 80, 0, -80, 0],      // (it opens close on her and pulls back to the board of thirty stars)
   under: (g) => { starBoard(g, BOARD.map((q) => P("s20", q))); const p = new Pen(g); for (const x of HELMX) { const c = P("s20", [x, SHY, SHELF_Z]); helmetObj(p, c, 0.34 * pxm("s20", [x, SHY, SHELF_Z])); } },
   actors: [person(PILOT_BARE, PH, 21, Z0, still(...PIL20), (t) => { const h = helm20(t), l = 0, hL = s20toD([h[0] - 0.13, h[1], h[2] + 0.06]), hR = s20toD([h[0] + 0.1, h[1], h[2] + 0.12]);
     return stand({ facing: -1, expr: "neutral", blink: t > 2.0 ? 0.55 : undefined, look: -0.5, reachR: mixP(hR, [385, 640], l), headTilt: 7 * ease((t - 2.0) / 0.5) }); void hL; }      /* (one hand, the back arm across her body, holds the helmet by its rim and sets it down: the near arm hangs, clear of its turning line) */, { hold: (p, hh, t, toD) => { feats(p, "pilotBare", -1); const h = helm20(t), c = toD(P("s20", h)), k = (toD([0, 0])[0] - toD([100, 0])[0]) / -100; helmetObj(p, c, 0.34 * pxm("s20", h) * k); p.dot(hh[1][0], hh[1][1], 15); } })],      // (the helmet in her hold: her hand dot over its rim)

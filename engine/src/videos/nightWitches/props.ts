@@ -21,7 +21,7 @@ export const goggles = (p: Pen, h: Head, facing: number, k: number) => {
   g.strokeStyle = "#8a7448"; g.lineWidth = 3 * u; g.beginPath(); g.moveTo(L[0] + 10 * u, L[1] + dy); g.lineTo(R[0] - 10 * u, R[1] + dy); g.stroke(); g.restore(); };
 /** the pilot's dark braid out from under the helmet at the nape, down behind the far shoulder (only when she is turned: facing -1 or 1) */
 export const braid = (p: Pen, h: Head, facing0: number, col = "#3a2418") => { const facing = facing0 || -1;      // (facing us, it lies over her right shoulder: the same place as when she looks left, so it never jumps)
-  const x0 = h.x - facing * h.a * 0.62, y0 = h.y + h.b * 0.55, u = h.a / 50;
+  const x0 = h.x - facing * h.a * 0.78, y0 = h.y + h.b * 0.78, u = h.a / 50;      // (from behind the head, low at the nape: not out of the cheek)
   for (let i = 0; i < 4; i++) { const y = y0 + i * 15 * u, x = x0 - facing * i * 2.5 * u; p.ell(x, y, 8.5 * u - i * 0.6 * u, 9 * u, col, 1.6 * u); }
   p.ell(x0 - facing * 11 * u, y0 + 62 * u, 4.5 * u, 3 * u, "#a0302a", 1.2 * u); p.ell(x0 - facing * 11 * u, y0 + 70 * u, 5 * u, 6 * u, col, 1.4 * u); };
 /** lashes: two short strokes out and up from each eye's outer corner */
@@ -50,7 +50,8 @@ export const propeller = (g: CanvasRenderingContext2D, c: P2, R: number, ex: num
   g.fillStyle = "#3a3c3e"; g.beginPath(); g.arc(0, 0, R * 0.09, 0, 2 * Math.PI); g.fill(); g.restore(); };
 /** a small bomb, length L px, along angle ang (radians, its nose that way): a dark body, a round nose, four fins at the tail */
 export const bomb = (p: Pen, c: P2, ang: number, L: number) => { const g = p.g; g.save(); g.translate(c[0], c[1]); g.rotate(ang);
-  p.ell(0, 0, L * 0.42, L * 0.15, "#3c4038", Math.max(1.5, L * 0.04)); p.poly([[-L * 0.38, -L * 0.04], [-L * 0.58, -L * 0.2], [-L * 0.58, L * 0.2], [-L * 0.38, L * 0.04]], "#4a4e46", Math.max(1.2, L * 0.03));
+  p.poly([[-L * 0.3, -L * 0.03], [-L * 0.56, -L * 0.2], [-L * 0.62, -L * 0.2], [-L * 0.5, -L * 0.03], [-L * 0.5, L * 0.03], [-L * 0.62, L * 0.2], [-L * 0.56, L * 0.2], [-L * 0.3, L * 0.03]], "#4a4e46", Math.max(1.2, L * 0.03));      // (big tail fins)
+  p.ell(0, 0, L * 0.44, L * 0.1, "#3c4038", Math.max(1.5, L * 0.035)); p.ell(L * 0.36, 0, L * 0.09, L * 0.085, "#2a2c28", Math.max(1.2, L * 0.03)); p.line([[L * 0.05, -L * 0.1], [L * 0.05, L * 0.1]], "#c8b040", Math.max(2, L * 0.02), false);      // (a slim body, a darker nose, a yellow band)
   p.ell(L * 0.12, -L * 0.05, L * 0.12, L * 0.03, "rgba(200,210,200,0.35)", 0); g.restore(); };
 /** a searchlight's beam from its base on the ground, sweeping (ang: radians from straight up, + to the right); soft-edged, brightest low */
 export const searchlight = (g: CanvasRenderingContext2D, base: P2, ang: number, len: number, w0: number, w1: number, al: number) => {

@@ -22,20 +22,20 @@ export const elephant = (g: CanvasRenderingContext2D, o: EleOpts = {}) => {
   const tr = o.trunk ?? 0, hd = ((o.head ?? 0) * Math.PI) / 180, ear = o.ear ?? 0, w = o.walk ?? 0, mo = o.mouth ?? 0;
   const sway = Math.sin(w * 2 * Math.PI * 2) * 3, ph = w * 2 * Math.PI;      // (the back rises a little twice a cycle: on each pair of steps)
   const legAng = (k: number) => (o.walk === undefined ? 0 : 0.16 * Math.sin(ph + k));
-  // far legs first (darker), then the tail, the body, the near legs
-  leg(g, 58, -120 + sway, legAng(Math.PI), DARK); leg(g, -92, -118 + sway, legAng(0), DARK);
+  // all four legs first (far ones darker): their tops go up under the belly, so no leg's top edge shows on the body
+  leg(g, 58, -150 + sway, legAng(Math.PI), DARK); leg(g, -92, -148 + sway, legAng(0), DARK);
+  leg(g, 92, -150 + sway, legAng(0), SKIN, 44, 40); leg(g, -62, -148 + sway, legAng(Math.PI), SKIN, 44, 40);
   g.save(); g.translate(0, sway);
   ink(g, 5); g.beginPath(); g.moveTo(-150, -190); g.quadraticCurveTo(-172, -150, -166, -110); g.stroke(); blob(g, [[-172, -116], [-160, -112], [-162, -96], [-174, -100]], DARK, 3);      // (the tail and its tuft)
   blob(g, [[-150, -150], [-150, -225], [-90, -262], [10, -270], [95, -252], [140, -205], [120, -128], [40, -108], [-60, -104], [-140, -118]], SKIN);      // (the body: a high round back, the belly)
   g.save(); g.globalAlpha = 0.35; g.fillStyle = SHADE; g.beginPath(); g.ellipse(-10, -122, 120, 22, 0, 0, 2 * Math.PI); g.fill(); g.restore();      // (the belly's shade)
   if (o.cloth !== false) { blob(g, [[-95, -250], [55, -258], [70, -168], [-90, -160]], CLOTH, 5); g.strokeStyle = GOLD; g.lineWidth = 6; g.beginPath(); g.moveTo(-88, -168); g.lineTo(66, -175); g.stroke(); }      // (a red war cloth with a gold hem)
   g.restore();
-  leg(g, 92, -122 + sway, legAng(0), SKIN, 44, 40); leg(g, -62, -120 + sway, legAng(Math.PI), SKIN, 44, 40);
+  blob(g, [[70, -255], [128, -262], [150, -200], [140, -150], [90, -140], [60, -190]], SKIN);      // (the neck: body and head joined, no notch when the head swings)
   // the head, swinging about its neck (130, -210)
   g.save(); g.translate(130, -210 + sway); g.rotate(-hd); g.translate(-130, 210);
   const earF = 1 + 0.35 * ear;
   g.save(); g.translate(108, -228); g.scale(earF, 1); blob(g, [[0, 0], [-58, -12], [-74, 40], [-48, 92], [-6, 70], [10, 30]], SKIN); g.restore();      // (the big ear behind the head, flapping out)
-  blob(g, [[100, -250], [150, -262], [190, -236], [196, -196], [176, -168], [130, -160], [100, -190]], SKIN);      // (the head: a domed brow)
   // the trunk: a chain from the face, hanging (curving down) to raised and curled up
   const segs = 9; let x = 186, y = -196, a = Math.PI / 2 - 0.15 - tr * 2.4; const pts: P2[] = [[x, y]], ws: number[] = [];
   for (let i = 0; i < segs; i++) { const sl = 15; a += (0.05 - tr * 0.06) + tr * 0.11 * (i / segs) * 3.2 - 0.02; x += Math.cos(a) * sl; y += Math.sin(a) * sl; pts.push([x, y]); }
@@ -43,8 +43,10 @@ export const elephant = (g: CanvasRenderingContext2D, o: EleOpts = {}) => {
   const left: P2[] = [], right: P2[] = [];
   for (let i = 0; i <= segs; i++) { const p = pts[i], q = pts[Math.min(segs, i + 1)], r = pts[Math.max(0, i - 1)], dx = q[0] - r[0], dy = q[1] - r[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L; left.push([p[0] + nx * ws[i] / 2, p[1] + ny * ws[i] / 2]); right.push([p[0] - nx * ws[i] / 2, p[1] - ny * ws[i] / 2]); }
   g.beginPath(); g.moveTo(left[0][0], left[0][1]); for (const p of left) g.lineTo(p[0], p[1]); for (const p of right.slice().reverse()) g.lineTo(p[0], p[1]); g.closePath(); g.fillStyle = SKIN; g.fill(); ink(g, 6); g.stroke();
+  { const e = pts[segs], r = ws[segs] / 2; g.beginPath(); g.arc(e[0], e[1], r, 0, 2 * Math.PI); g.fillStyle = SKIN; g.fill(); ink(g, 5); g.stroke(); }      // (a round tip)
+  blob(g, [[100, -250], [150, -262], [190, -236], [196, -196], [176, -168], [130, -160], [100, -190]], SKIN);      // (the head over the trunk's root)
   for (let i = 2; i < segs; i += 2) { const p = pts[i]; g.strokeStyle = SHADE; g.lineWidth = 2.5; g.beginPath(); g.moveTo(left[i][0] * 0.8 + p[0] * 0.2, left[i][1] * 0.8 + p[1] * 0.2); g.lineTo(right[i][0] * 0.8 + p[0] * 0.2, right[i][1] * 0.8 + p[1] * 0.2); g.stroke(); }      // (its wrinkles)
-  if (mo > 0) { blob(g, [[166, -170], [184, -160], [178, -146 - 10 * mo + 10], [162, -150]], "#c0606a", 4); }      // (the open mouth under the trunk, trumpeting)
+  if (mo > 0.02) { const s = mo; blob(g, [[168, -168], [168 + 16 * s, -168 + 4 * s], [168 + 12 * s, -168 + 18 * s], [168 - 2 * s, -168 + 14 * s]], "#c0606a", 3 + 1.5 * s); }      // (the mouth under the trunk opening by degrees, trumpeting)
   // the tusks: ivory, curving forward from under the trunk's root
   for (const dy of [0]) { g.beginPath(); g.moveTo(168, -172 + dy); g.quadraticCurveTo(200, -150, 224, -168); g.lineTo(218, -176); g.quadraticCurveTo(198, -166, 176, -182); g.closePath(); g.fillStyle = IVORY; g.fill(); ink(g, 4.5); g.stroke(); }
   g.fillStyle = INK; g.beginPath(); g.arc(160, -222, 6, 0, 2 * Math.PI); g.fill(); ink(g, 4); g.beginPath(); g.moveTo(148, -236); g.quadraticCurveTo(160, -242, 172, -236); g.stroke();      // (the eye and its brow)

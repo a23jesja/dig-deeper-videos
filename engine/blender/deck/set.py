@@ -440,6 +440,10 @@ MJ_OBJS = set(bpy.data.objects.keys()) - MJ_BEFORE
 NIGHTW = "nightWitches" in SPEC_DIR.replace("\\", "/"); NW_BEFORE = set(bpy.data.objects.keys())
 if NIGHTW: exec(open(os.path.join(HERE, "nightwitches_set.py"), encoding="utf8").read(), globals())
 NW_OBJS = set(bpy.data.objects.keys()) - NW_BEFORE
+# Hannibal (batch 2, Short 6): our own Alps (hannibal_set.py)
+HANNIBAL = "hannibal" in SPEC_DIR.replace("\\", "/"); HN_BEFORE = set(bpy.data.objects.keys())
+if HANNIBAL: exec(open(os.path.join(HERE, "hannibal_set.py"), encoding="utf8").read(), globals())
+HN_OBJS = set(bpy.data.objects.keys()) - HN_BEFORE
 LAMPS = []
 BARREL_LAMP = (-0.34, -1.74, 0.9)      # (Roberts' lantern on the barrel, shots 1 and 21: the barrel's lid at 0.9 m; its pool offset toward the deck)
 for k, xyz in enumerate(((-4.2, Y0), (-1.8, Y0), (1.2, Y0), (3.6, Y0), (-3.0, Y1), (0.0, Y1), (3.0, Y1), BARREL_LAMP)):      # the lanterns along both rails and on the barrel (night: lit)
@@ -498,6 +502,7 @@ def build_town(T):
 # the look camera: from aft, port side, over the hatch toward the mast and the bell
 camd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", camd); sc.collection.objects.link(cam); sc.camera = cam; camd.sensor_fit = "VERTICAL"; camd.sensor_height = 24.0; camd.lens = 18
 if ITTER: camd.clip_end = 8000.0
+if HANNIBAL: camd.clip_end = 20000.0      # (Hannibal: the far peaks)
 if NIGHTW: camd.clip_end = 50000.0      # (the Night Witches: the moon's disc 30 km off)
 if PIGWAR or GHOST or MADJACK: camd.clip_end = 12000.0      # (the Pig War: the Olympic range 5 km off, Mount Baker 7 km)      # (Short 4: the far peaks lie 1.5-1.9 km off, past the default clip distance)
 cam.location = (-5.2, -1.3, 1.6); tg = bpy.data.objects.new("tg", None); sc.collection.objects.link(tg); tg.location = (1.2, 0.5, 1.5)
@@ -549,7 +554,8 @@ if SHOTS_MODE:
         if PIGWAR: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in PW_OBJS and o not in hidden]
         if GHOST: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in GA_OBJS and o not in hidden]      # (the Ghost Army: nothing of the ship or the other films' sets)      # (the Pig War: nothing of the ship or the other films' sets)
         if MADJACK: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in MJ_OBJS and o not in hidden]
-        if NIGHTW: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in NW_OBJS and o not in hidden]      # (the Night Witches: only its own places)      # (Mad Jack: only the two reused worlds and its own places)
+        if NIGHTW: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in NW_OBJS and o not in hidden]
+        if HANNIBAL: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in HN_OBJS and o not in hidden]      # (Hannibal: only its own Alps)      # (the Night Witches: only its own places)      # (Mad Jack: only the two reused worlds and its own places)
         for o in hidden: o.hide_render = True
         def lamps_out(ks):
             for lp in LAMPS:

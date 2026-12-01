@@ -72,7 +72,8 @@ export const windsock = (p: Pen, top: P2, L: number, t: number, dir = 1) => { co
     const c0: P2 = prev, c1: P2 = [top[0] + dir * L * u1, top[1] + L * u1 * Math.sin(Math.abs(a1)) * 0.6 + L * 0.05 * Math.sin(t * 5 + i)];
     p.poly([[c0[0], c0[1] - r0], [c1[0], c1[1] - r1], [c1[0], c1[1] + r1], [c0[0], c0[1] + r0]], i % 2 ? "#f2f0ea" : "#e0602a", Math.max(1.5, L * 0.012)); prev = c1; void a0; } };
 /** the navigator's map between her hands: a sheet with fields, a river and a red route to a cross */
-export const mapSheet = (p: Pen, hL: P2, hR: P2) => { const g = p.g, cx = (hL[0] + hR[0]) / 2, cy = (hL[1] + hR[1]) / 2 - 40, w = Math.max(150, Math.abs(hR[0] - hL[0]) + 40), h = 120, ang = Math.atan2(hR[1] - hL[1], hR[0] - hL[0]);
+export const mapSheet = (p: Pen, hL: P2, hR: P2, ext = 0) => { const g = p.g, cx = (hL[0] + hR[0]) / 2 - ext / 2, cy = (hL[1] + hR[1]) / 2 - 40, w = Math.max(150, Math.abs(hR[0] - hL[0]) + 40) + ext,      // (ext: the sheet reaches further left, past her left hand)
+    h = 120, ang = Math.atan2(hR[1] - hL[1], hR[0] - hL[0]);
   g.save(); g.translate(cx, cy); g.rotate(ang); p.poly([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], "#ece2c4", 3);
   p.poly([[-w * 0.4, -h * 0.35], [-w * 0.1, -h * 0.4], [-w * 0.05, -h * 0.05], [-w * 0.42, 0]], "#b8cc9a", 0); p.poly([[w * 0.1, h * 0.05], [w * 0.42, -h * 0.1], [w * 0.4, h * 0.35], [w * 0.12, h * 0.38]], "#cdbb92", 0);
   g.strokeStyle = "#6a90b8"; g.lineWidth = 5; g.beginPath(); g.moveTo(-w / 2, h * 0.2); g.bezierCurveTo(-w * 0.1, h * 0.1, 0, h * 0.4, w / 2, h * 0.25); g.stroke();

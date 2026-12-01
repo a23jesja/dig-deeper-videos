@@ -1,0 +1,23 @@
+# The Night Witches v6b against v6: framemd5 per shot, picture only (1175 / 1175 frames; a frame counts as changed when its max diff > 100 and > 200 px differ by more than 40; the box: where the changes lie)
+# shot  frames      identical  max diff  pixels>40 (worst frame)  verdict
+s1       0-  56   57/ 57    0       0  bit-identical
+s2      57- 116   33/ 60   59       3  encoder noise only
+s3     117- 167    0/ 51  247   41264  content changed  (changed frames 117-167, 51; box x 229-716, y 869-1581)
+s4     168- 227    1/ 60  223   26535  content changed  (changed frames 207-227, 21; box x 324-973, y 584-1285)
+s5     228- 269   42/ 42    0       0  bit-identical
+s6     270- 311   42/ 42    0       0  bit-identical
+s7     312- 377   66/ 66    0       0  bit-identical
+s8     378- 434   57/ 57    0       0  bit-identical
+s9     435- 491   57/ 57    0       0  bit-identical
+s10    492- 551   60/ 60    0       0  bit-identical
+s11    552- 599   30/ 48   48       3  encoder noise only
+s12    600- 651    0/ 52  255    1677  content changed  (changed frames 604-650, 47; box x 0-1079, y 989-1570)
+s13    652- 692   38/ 41   24       0  encoder noise only
+s14    693- 740   48/ 48    0       0  bit-identical
+s15    741- 797   56/ 57    1       0  encoder noise only
+s16    798- 827   30/ 30    0       0  bit-identical
+s17    828- 857   30/ 30    0       0  bit-identical
+s18    858- 893   36/ 36    0       0  bit-identical
+s19    894- 971   78/ 78    0       0  bit-identical
+s20    972-1067   96/ 96    0       0  bit-identical
+s21   1068-1174  107/107    0       0  bit-identical

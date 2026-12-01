@@ -119,16 +119,19 @@ const s14: Shot = { id: "s14", drift: [1.05, 1.08, 0, 0], moon: true,
 
 // ==== s3 (3.9-5.6): the airfield at dusk: the pilot and the navigator before their biplane's nose; the navigator holds up the map at chest
 //      height; the pilot points along it and nods ====
-const PIL3: [number, number] = [AX + 37.78, -0.8], NAV3: [number, number] = [AX + 38.23, -1.2];      // (side by side across the camera's view: neither hides the other)
+const PIL3: [number, number] = [AX + 37.51, -1.02], NAV3: [number, number] = [AX + 38.23, -1.2];      // (the pilot a little nearer the camera: her whole arm drawn in front of the map)      // (side by side across the camera's view: neither hides the other)
 const MAPL: P2 = [215, 560], MAPR: P2 = [395, 560];
 const navL = (t: number): P2 => [MAPL[0], MAPL[1] - 10 * Math.sin(t * 2.4)], navR = (t: number): P2 => [MAPR[0], MAPR[1] + 10 * Math.sin(t * 2.4)];
 /** a figure's design point in the picture, and back: her finger on the map's near part, from where the navigator's hand holds it */
 const desPic = (id: string, at: [number, number], h: number, q: P2): P2 => { const ft = proj(id, [at[0], at[1], Z0]), hd = proj(id, [at[0], at[1], Z0 + h]), k = (ft[1] - hd[1]) / 835; return [(q[0] - 300) * k + ft[0], (q[1] - 985) * k + ft[1]]; };
 const picDes = (id: string, at: [number, number], h: number, q: P2): [number, number] => { const ft = proj(id, [at[0], at[1], Z0]), hd = proj(id, [at[0], at[1], Z0 + h]), k = (ft[1] - hd[1]) / 835; return [(q[0] - ft[0]) / k + 300, (q[1] - ft[1]) / k + 985]; };
-const s3touch = (t: number): [number, number] => { const a = desPic("s3", NAV3, NH, navL(t)), b = desPic("s3", NAV3, NH, navR(t)), u = 0.22 + 0.18 * (0.5 + 0.5 * Math.sin(t * 2.2)); return picDes("s3", PIL3, PH, [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - 40]); };
+const MAPEXT = 70;      // (the sheet reaches this far (design units of the navigator) left of her left hand: the pilot's fingertip rests there, clear of the navigator's arm)
+const s3touch = (t: number): [number, number] => { const a = desPic("s3", NAV3, NH, navL(t)), b = desPic("s3", NAV3, NH, [navL(t)[0] - MAPEXT * 0.75, navL(t)[1]]), u = 0.8 + 0.1 * Math.sin(t * 2.2); return picDes("s3", PIL3, PH, [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - 10]); };      // (on the paper just above the map's lower near corner: her elbow hangs low, clear of the navigator's upper arm)
+let S3HAND: P2 | null = null;      // (the pilot's hand as drawn, design units: its dot drawn again over the map)
 const s3: Shot = { id: "s3", drift: [1.0, 1.08, -30, 0], under: (g) => heroProp("s3", g),
-  actors: [person(PILOT, PH, 21, Z0, still(...PIL3), (t) => stand({ facing: 1, expr: t < 0.9 ? "stern" : "grin", look: 0.4, reachR: s3touch(t), headTilt: 4 * pulse(t, 1.05, 0.3) }), { hold: withFeats("pilot", () => ({ facing: 1 })) }),
-    person(NAVIGATOR, NH, 23, Z0, still(...NAV3), (t) => stand({ facing: -1, expr: t < 1.0 ? "neutral" : "smile", look: -0.3, reachL: navL(t), reachR: navR(t), headTilt: 4 * pulse(t, 1.1, 0.3) }), { hold: withFeats("nav", () => ({ facing: -1 }), () => 0, (p, h) => { mapSheet(p, h[0], h[1]); p.dot(h[0][0], h[0][1], 15); p.dot(h[1][0], h[1][1], 15); }) })] };
+  actors: [person(PILOT, PH, 21, Z0, still(...PIL3), (t) => stand({ facing: 1, expr: t < 0.9 ? "stern" : "grin", look: 0.4, reachR: s3touch(t), headTilt: 4 * pulse(t, 1.05, 0.3) }), { hold: withFeats("pilot", () => ({ facing: 1 }), () => 0, (p, h) => { S3HAND = h[1]; }) }),
+    person(NAVIGATOR, NH, 23, Z0, still(...NAV3), (t) => stand({ facing: -1, expr: t < 1.0 ? "neutral" : "smile", look: -0.3, reachL: navL(t), reachR: navR(t), headTilt: 4 * pulse(t, 1.1, 0.3) }), { hold: withFeats("nav", () => ({ facing: -1 }), () => 0, (p, h) => { mapSheet(p, h[0], h[1], MAPEXT); p.dot(h[0][0], h[0][1], 15); p.dot(h[1][0], h[1][1], 15); }) })],
+  over: (g) => { if (!S3HAND) return; const c = desPic("s3", PIL3, PH, S3HAND), e = desPic("s3", PIL3, PH, [S3HAND[0] + 15, S3HAND[1]]); new Pen(g).dot(c[0], c[1], Math.hypot(e[0] - c[0], e[1] - c[1])); } };      // (her fingertip over the map's near part)
 
 // ==== s4 (5.6-7.6): wide: the row of biplanes on the grass, crews in pairs before their noses; the windsock swings; two crews turn to their
 //      planes ====
@@ -137,7 +140,7 @@ const s4: Shot = { id: "s4", drift: [1.0, 1.1, 40, 0],
   under: (g) => heroProp("s4", g, 0, rowW(3), 1),
   back: (g, t) => { const top = P("s4", [AX - 43, 26, 6.5]); windsock(new Pen(g), top, 1.4 * pxm("s4", [AX - 43, 26, 6.5]), t, 1); },
   actors: ROWX.slice(0, 4).flatMap((x, i) => [person(crew(2 * i), 1.62 + (i % 2) * 0.04, 60 + 2 * i, Z0, still(x - 0.3, i % 2 ? 17.7 : 18.5), (t) => stand({ facing: (i === 1 && t > 0.8) || (i === 0 && t > 0.3) ? -1 : (i === 3 && t > 1.2) || (i === 2 && t > 1.5) ? 1 : 0, expr: i === 3 ? "smile" : "neutral" }), { hold: withFeats("nav", (t) => ({ facing: (i === 1 && t > 0.8) || (i === 0 && t > 0.3) ? -1 : (i === 3 && t > 1.2) || (i === 2 && t > 1.5) ? 1 : 0 })) }),
-    person(crew(2 * i + 1), 1.64, 61 + 2 * i, Z0, still(x + 0.3, i % 2 ? 18.8 : 19.6), (t) => stand({ facing: i === 1 && t > 0.9 ? -1 : i === 3 && t > 1.3 ? 1 : 0, expr: "neutral" }), { hold: withFeats("pilot", (t) => ({ facing: i === 1 && t > 0.9 ? -1 : i === 3 && t > 1.3 ? 1 : 0 })) })]) };
+    person(crew(2 * i + 1), 1.64, 61 + 2 * i, Z0, still(x + 0.3, i % 2 ? 18.8 : 19.6), (t) => stand({ facing: (i === 1 && t > 0.9) || (i === 3 && t > 1.3) ? -1 : 0, expr: "neutral" }), { hold: withFeats("pilot", (t) => ({ facing: (i === 1 && t > 0.9) || (i === 3 && t > 1.3) ? -1 : 0 })) }      /* (a pilot only turns toward her braid's side: it stays where it is) */)]) };
 
 // ==== s5 (7.6-9.0): close on the lower wing: the ground-crew woman pats a canvas patch flat with her palm (twice); a little dust; she nods ====
 const CRW5: [number, number] = [AX + 42.0, -5.75], PATCH: V3 = [AX + 42.0, -5.2, 1.82];      // (at the wingtip, side-on: the patch half a metre in front of her at her chest)
@@ -218,7 +221,11 @@ const s12: Shot = { id: "s12", drift: [1.0, 1.0, 0, 0],
   sprites: (t) => [s12plane(t).spr],
   actors: [],
   over: (g, t) => { const pl = s12plane(t), n = pl.map(pl.m.keys.nose), R = 1.1 * pl.k; g.save(); g.strokeStyle = "#000"; g.lineWidth = Math.max(3, R * 0.08); g.lineCap = "round"; g.beginPath(); g.moveTo(n[0] - 4, n[1] - R * 0.9); g.lineTo(n[0] + 4, n[1] + R * 0.9); g.stroke(); g.restore();      // (the stopped blades, edge on, in silhouette)
-    g.save(); g.fillStyle = "#000"; const c = pl.map(pl.m.keys.cockpit_front), k = pl.k; g.beginPath(); g.ellipse(c[0] - 0.02 * k, c[1] - 0.42 * k, 0.15 * k, 0.17 * k, 0, 0, 2 * Math.PI); g.fill(); g.restore(); } };      // (her head in silhouette over the rim)
+    const k = pl.k; for (const ck of ["cockpit_front", "cockpit_rear"] as const) { const c = pl.map(pl.m.keys[ck]), rim = pl.m.rims[ck].map(pl.map), clip = edgeClip(rim.concat([...rim].reverse()), true);
+      g.save(); g.beginPath(); clip.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); g.clip(); g.fillStyle = "#000"; g.beginPath();
+      g.moveTo(c[0] - 0.24 * k, c[1] + 0.1 * k); g.lineTo(c[0] - 0.23 * k, c[1] - 0.12 * k); g.quadraticCurveTo(c[0] - 0.2 * k, c[1] - 0.24 * k, c[0] - 0.06 * k, c[1] - 0.25 * k); g.lineTo(c[0] - 0.06 * k, c[1] - 0.3 * k);
+      g.lineTo(c[0] + 0.06 * k, c[1] - 0.3 * k); g.lineTo(c[0] + 0.06 * k, c[1] - 0.25 * k); g.quadraticCurveTo(c[0] + 0.2 * k, c[1] - 0.24 * k, c[0] + 0.23 * k, c[1] - 0.12 * k); g.lineTo(c[0] + 0.24 * k, c[1] + 0.1 * k); g.closePath(); g.fill();
+      g.beginPath(); g.ellipse(c[0], c[1] - 0.42 * k, 0.12 * k, 0.14 * k, 0, 0, 2 * Math.PI); g.fill(); g.restore(); } } };      // (both women in silhouette: shoulders and neck up from below the rim, clipped at its near edge, the head on the neck)
 
 // ==== s13 (21.75-23.1): close: the sentry looks up, his head tilted: "...Did you hear something?" ====
 const s13: Shot = { id: "s13", drift: [1.0, 1.09, 0, 20], moon: true, capForce: 1720,

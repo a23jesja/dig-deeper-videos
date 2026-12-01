@@ -774,6 +774,9 @@ for jokes, and time every picture to the word.
 ## Pronunciation (Jesper 2026-11-17: "live" was read as in "live broadcast" in the Pompeii Short)
 The voice guesses how to say words that are spelled the same but sound different, and the transcript check
 cannot catch it, because the spelling is the same either way.
+- **Numbers are written as words in the text sent to the voice (Jesper 2026-12-01: the Ghost Army voice said
+  "1,100" wrong):** "eleven hundred", "four hundred and sixty-one", "eighteen fifty-nine". The caption on screen can
+  still show the digits. Every number and year in every script is checked before recording.
 - **Before recording, scan the script for risk words:** live, lives, read, lead, wind, wound, tear, close, bow,
   row, bass, dove, minute, use, house, present, record, object, desert, content, refuse, perfect, separate,
   estimate, graduate, plus every number, year, date, Roman numeral, abbreviation, unit, and foreign or ancient

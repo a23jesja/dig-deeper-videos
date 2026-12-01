@@ -1,84 +1,80 @@
 {
- "line": "In 1944, America formed a secret unit of 1,100 men. Many were artists.",
+ "line": "In nineteen forty-four, America formed a secret unit of eleven hundred men. Many were artists.",
  "take": 1,
- "word_errors": 0.0,
+ "word_errors": 0.3125,
  "words": [
   {
    "w": "In",
    "a": 0.0,
-   "b": 0.18
+   "b": 0.2
   },
   {
    "w": "1944,",
-   "a": 0.18,
-   "b": 0.92
+   "a": 0.2,
+   "b": 0.96
   },
   {
    "w": "America",
-   "a": 1.52,
-   "b": 1.7
+   "a": 1.5,
+   "b": 1.82
   },
   {
    "w": "formed",
-   "a": 1.7,
-   "b": 2.04
+   "a": 1.82,
+   "b": 2.18
   },
   {
    "w": "a",
-   "a": 2.04,
-   "b": 2.2
+   "a": 2.18,
+   "b": 2.34
   },
   {
    "w": "secret",
-   "a": 2.2,
-   "b": 2.46
+   "a": 2.34,
+   "b": 2.6
   },
   {
    "w": "unit",
-   "a": 2.46,
-   "b": 2.8
+   "a": 2.6,
+   "b": 2.96
   },
   {
    "w": "of",
-   "a": 2.8,
-   "b": 2.98
+   "a": 2.96,
+   "b": 3.14
   },
   {
    "w": "1",
-   "a": 2.98,
-   "b": 3.18
-  },
-  {
-   "w": ",000",
-   "a": 3.18,
-   "b": 3.44
+   "a": 3.14,
+   "b": 3.28
   },
   {
    "w": ",100",
-   "a": 3.44,
-   "b": 3.78
+   "a": 3.28,
+   "b": 3.58
   },
   {
    "w": "men.",
-   "a": 3.78,
-   "b": 4.2
+   "a": 3.58,
+   "b": 4.04
   },
   {
    "w": "Many",
-   "a": 4.9,
-   "b": 5.02
+   "a": 4.76,
+   "b": 4.92
   },
   {
    "w": "were",
-   "a": 5.02,
-   "b": 5.24
+   "a": 4.92,
+   "b": 5.14
   },
   {
    "w": "artists.",
-   "a": 5.24,
-   "b": 5.64
+   "a": 5.14,
+   "b": 5.6
   }
  ],
- "character_count_before": 8314,
- "character_count_after": 8314
+ "character_count_before": 10000,
+ "character_count_after": 10000,
+ "note": "v12b: the numbers written as words in the voice text (DAILY-RULES pronunciation rule); take 1 says 'nineteen forty-four' and 'eleven hundred' (faster-whisper medium.en word timing); the old take said 'one thousand hundred' (kept in n2-v12)"
 }

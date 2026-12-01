@@ -1,0 +1,26 @@
+# The Ghost Army v12b against v12: framemd5 per shot, picture only (a frame counts as changed when its max diff > 100 and > 1000 px differ by more than 40)
+# shot  frames      identical  max diff  pixels>40 (worst frame)  v12b md5 of the shot's framemd5 list  verdict
+s1       0-  61   41/ 62   36       0  809b48b8d583  encoder noise only
+s2      62- 112    0/ 51  255   46527  49e84e64f796  content changed  (changed frames 63-112, 41; the changed area's box over them: x 68-1001, y 1491-1581)
+s3     113- 178    0/ 66  255   51318  0b9873889ee4  content changed  (changed frames 113-175, 30; the changed area's box over them: x 68-1001, y 605-1602)
+s4     179- 245    0/ 67  255   39569  76e04eaa601d  content changed  (changed frames 191-238, 14; the changed area's box over them: x 227-858, y 841-1602)
+s5     246- 327   81/ 82   32       0  416d867158e8  encoder noise only
+s6     328- 392   65/ 65    0       0  7732445bcbb8  bit-identical
+s7     393- 477   54/ 85   46       1  320ddf3e92f8  encoder noise only
+s8     478- 541    9/ 64   34       0  c1d15c538d32  encoder noise only
+s9     542- 605   63/ 64   18       0  896b33f150ba  encoder noise only
+s10    606- 675   70/ 70    0       0  5aeaa51c319e  bit-identical
+s11    676- 738   63/ 63    0       0  c9e8b6654435  bit-identical
+s12    739- 799   61/ 61    0       0  f553469e2866  bit-identical
+s13    800- 895   96/ 96    0       0  8f160109f7a2  bit-identical
+s14    896- 963   68/ 68    0       0  993da3741eee  bit-identical
+s15    964-1031   67/ 68    7       0  5e9020aec537  encoder noise only
+s16   1032-1081   50/ 50    0       0  fecac0b4b16e  bit-identical
+s17   1082-1135   54/ 54    0       0  bdcf31a252e8  bit-identical
+s18   1136-1189   54/ 54    0       0  d0e9bbd3ba60  bit-identical
+s19   1190-1247   58/ 58    0       0  8edeb8b4ad67  bit-identical
+s20   1248-1307   60/ 60    0       0  5b5cf6bab4cb  bit-identical
+s21   1308-1351   44/ 44    0       0  59a210437cb2  bit-identical
+s22   1352-1410   59/ 59    0       0  d99f98eb7090  bit-identical
+s23   1411-1489   79/ 79    0       0  b782a7ff64d3  bit-identical
+s24   1490-1556   67/ 67    0       0  8c5d3216e4e8  bit-identical

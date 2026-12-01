@@ -29,7 +29,7 @@ def ga_haze(m, near, far, amt, col):
 # ---- materials ----
 GA_GRASS = ga_haze(pbr("aerial_grass_rock", 0.08, "#c8dc98"), 60, 1500, 0.45, "#b8c8d4")
 GA_GRASS2 = ga_haze(pbr("aerial_grass_rock", 0.08, "#b4cc84"), 60, 1500, 0.45, "#b8c8d4")
-GA_DIRT = pbr("stony_dirt_path", 0.35, "#c8a884"); GA_STONE = pbr("castle_wall_slates", 0.6, "#d8ccb8"); GA_TILE = flat("ga roof tile", "#9a4a32", 0.85)
+GA_DIRT = pbr("stony_dirt_path", 0.35, "#c8a884"); GA_STONE = pbr("castle_wall_slates", 0.6, "#d8ccb8"); GA_TILE = pbr("clay_roof_tiles_02", 0.6, "#c8805a")
 GA_SHUT = flat("ga shutter", "#4a6a5a", 0.8); GA_PANE = flat("ga pane", "#1e2228", 0.3); GA_DOOR = flat("ga door", "#4a3426", 0.8); GA_WOOD = pbr("rough_wood", 0.7, "#9a7652")
 GA_HEDGE = ga_haze(flat("ga hedge", "#3a5a30", 0.9), 40, 1500, 0.5, "#a8bccb"); GA_POPLAR = ga_haze(flat("ga poplar", "#4a6a38", 0.9), 40, 1500, 0.5, "#a8bccb"); GA_TRUNK = flat("ga trunk", "#4a3a2a", 0.9)
 GA_TENT = flat("ga tent", "#7a7a52", 0.85); GA_HILL = ga_haze(flat("ga hill", "#6a8250", 0.9), 300, 4000, 0.7, "#b0c0d0")
@@ -90,7 +90,7 @@ def ga_room(name, ox, oy, w, d, hgt, wall, floor):
 def ga_area(name, loc, e, size, col, rot=(0, 0, 0)):
     L = bpy.data.lights.new(name, "AREA"); L.energy = e; L.size = size; L.color = hexc(col)[:3]; o = bpy.data.objects.new(name, L); sc.collection.objects.link(o); o.location = loc; o.rotation_euler = rot; return o
 # the cafe (shot 13), at x = 8000: plastered walls, a wooden counter across the room, shelves of bottles behind it, a warm lamp
-CFX, CFY = X0 + 1000.0, 0.0; PLASTER = pbr("painted_plaster_wall", 1.0, "#e8d8b8")
+CFX, CFY = X0 + 1000.0, 0.0; PLASTER = pbr("plastered_wall_02", 1.0, "#e8d8b8")
 ga_room("ga cafe", CFX, CFY, 6.0, 5.0, 3.0, PLASTER, pbr("old_wooden_floor_02", 0.8, "#b08e6a"))
 box("ga cafe counter", CFX - 2.6, CFX + 2.6, CFY + 0.6, CFY + 1.2, 0.0, 1.05, pbr("dark_wooden_planks", 1.0, "#8a6444"), "wall")
 box("ga cafe counter top", CFX - 2.7, CFX + 2.7, CFY + 0.55, CFY + 1.25, 1.05, 1.1, flat("ga zinc", "#9aa0a4", 0.35), "wall")

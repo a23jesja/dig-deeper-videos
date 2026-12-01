@@ -93,7 +93,7 @@ export const radio = (p: Pen, c: P2, w: number, t: number, turn: number): P2 => 
   p.poly([[X(-50), Y(-60)], [X(50), Y(-60)], [X(50), Y(10)], [X(-50), Y(10)]], "#5a6044", Math.max(2, 2 * k));
   for (const [dx, ph] of [[-28, 0], [0, 1.7], [28, 3.1]]) { p.ell(X(dx), Y(-40), 11 * k, 11 * k, "#ece6d0", Math.max(1, 1.2 * k)); const a = -Math.PI / 2 + 0.7 * Math.sin(t * 9 + ph) + 0.25 * Math.sin(t * 23 + ph); p.stroke([[X(dx), Y(-40)], [X(dx) + Math.cos(a) * 9 * k, Y(-40) + Math.sin(a) * 9 * k]], Math.max(1, 1.2 * k), "#b8262c"); }
   const kc: P2 = [X(-25), Y(-12)]; p.ell(kc[0], kc[1], 12 * k, 12 * k, "#2a2a26", Math.max(1, 1.5 * k)); p.stroke([kc, [kc[0] + Math.cos(turn - Math.PI / 2) * 10 * k, kc[1] + Math.sin(turn - Math.PI / 2) * 10 * k]], Math.max(1, 1.5 * k), "#d8d0b8");
-  p.stroke([[X(25), Y(-60)], [X(25), Y(-95)]], Math.max(2, 1.6 * k), "#2a2a26"); p.ell(X(25), Y(-104), 7 * k, 11 * k, "#3a3a36", Math.max(1, 1.4 * k));      // (the microphone on its stand)
+  p.stroke([[X(-40), Y(-60)], [X(-40), Y(-150)], [X(-58), Y(-176)]], Math.max(2, 1.6 * k), "#2a2a26"); p.ell(X(-62), Y(-184), 7 * k, 11 * k, "#3a3a36", Math.max(1, 1.4 * k));      // (the microphone on its stand at the set's near end, bent up to his mouth)
   return kc; };
 /** a board on a post (its top centre at c, w wide): TOP SECRET and a calendar page reading 1944 */
 export const secretBoard = (p: Pen, c: P2, w: number) => { const g = p.g, k = w / 100; p.stroke([[c[0], c[1]], [c[0], c[1] + 160 * k]], 9 * k, "#5a3e28");
@@ -119,7 +119,9 @@ export const drawer = (p: Pen, c: P2, w: number, out: number, label: string, glo
 export const newspaper = (p: Pen, c: P2, w: number) => { const k = w / 100; p.poly([[c[0] - 50 * k, c[1] - 36 * k], [c[0] + 50 * k, c[1] - 36 * k], [c[0] + 50 * k, c[1] + 36 * k], [c[0] - 50 * k, c[1] + 36 * k]], "#efeadc", 2 * k);
   p.stroke([[c[0], c[1] - 36 * k], [c[0], c[1] + 36 * k]], 1.2 * k, "#b8b2a2"); for (let r = 0; r < 6; r++) for (const sx of [-1, 1]) p.stroke([[c[0] + sx * 8 * k, c[1] - 24 * k + r * 9 * k], [c[0] + sx * 44 * k, c[1] - 24 * k + r * 9 * k]], (r === 0 ? 4 : 1.6) * k, "#8a8478"); };
 /** a stencil plate held flat against a door (picture px, w wide) with a round badge cut out of it */
-export const stencil = (p: Pen, c: P2, w: number) => { const k = w / 100; p.poly([[c[0] - 50 * k, c[1] - 40 * k], [c[0] + 50 * k, c[1] - 40 * k], [c[0] + 50 * k, c[1] + 40 * k], [c[0] - 50 * k, c[1] + 40 * k]], "#c8b88a", 2 * k); p.ell(c[0], c[1], 26 * k, 26 * k, "#2a2a26", 1.5 * k); };
+export const stencil = (p: Pen, c: P2, w: number) => { const k = w / 100, g = p.g, r = 38 * k; g.save(); g.beginPath(); g.rect(c[0] - 50 * k, c[1] - 50 * k, 100 * k, 100 * k);
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.42 : r; const x = c[0] + rr * Math.cos(a), y = c[1] + rr * Math.sin(a); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); } g.closePath();
+  g.fillStyle = "#c8b88a"; g.fill("evenodd"); g.strokeStyle = INK; g.lineWidth = Math.max(1.5, 2 * k); g.stroke(); g.restore(); };      // (a plate with a star cut out of it: the door shows through the cut)
 /** an assault boat on the water, side on (6 m), with `n` soldiers standing in it as small helmeted figures */
 export const boat = (p: Pen, c: P2, s: number, f: 1 | -1, n: number) => { const lw = Math.max(1.5, s * 0.05), X = (x: number) => c[0] + f * x * s, Y = (y: number) => c[1] - y * s;
   for (let i = 0; i < n; i++) { const x = -2.0 + i * (4.0 / Math.max(1, n - 1)); p.poly([[X(x - 0.22), Y(0.6)], [X(x + 0.22), Y(0.6)], [X(x + 0.2), Y(1.45)], [X(x - 0.2), Y(1.45)]], OLIVE, lw); p.ell(X(x), Y(1.62), s * 0.17, s * 0.17, "#e8b898", lw); p.ell(X(x), Y(1.72), s * 0.24, s * 0.12, OLIVE_D, lw); }

@@ -1,0 +1,26 @@
+# The Ghost Army v10 against v8 (the last version checked whole): framemd5 per shot, video only
+# shot  frames      identical  max diff  pixels>40 (worst frame)  v10 md5 of the shot's framemd5 list  verdict
+s1       0-  61    0/ 62  238  225804  8dd678da1b67  content changed
+s2      62- 112   20/ 51   51      75  3bcd300b596d  encoder noise only
+s3     113- 178    0/ 66  240  844928  c45fe3d7dfcb  content changed
+s4     179- 245   49/ 67  235  851729  26fb8b3a5ba7  content changed
+s5     246- 327    0/ 82  121   25393  1bf46880e2db  content changed
+s6     328- 392   64/ 65   94   19189  f8ff28cc34dd  encoder noise only
+s7     393- 477   46/ 85   49       6  fbd130c2bda4  encoder noise only
+s8     478- 541    5/ 64   31       0  f49b8023ac0b  encoder noise only
+s9     542- 605   63/ 64   16       0  896b33f150ba  encoder noise only
+s10    606- 675   70/ 70    0       0  5aeaa51c319e  bit-identical
+s11    676- 738   63/ 63    0       0  10ddca70a965  bit-identical
+s12    739- 799    1/ 61  238    6533  2b393f00b2d9  content changed
+s13    800- 895   95/ 96  224    6581  f1c7d3ff6b59  content changed
+s14    896- 963   68/ 68    0       0  4faa4e9dde7d  bit-identical
+s15    964-1031   62/ 68   23       0  2603d6d3f3e1  encoder noise only
+s16   1032-1081    0/ 50  182   86844  1b173fad11cc  content changed
+s17   1082-1135    0/ 54  234  300734  ec3c9cf3cbd8  content changed
+s18   1136-1189   37/ 54  235  302487  f2c83b60e09e  content changed
+s19   1190-1247    0/ 58  255  224496  54cd7e54525f  content changed
+s20   1248-1307   59/ 60   52    1036  cef21c25d8e6  encoder noise only
+s21   1308-1351   44/ 44    0       0  59a210437cb2  bit-identical
+s22   1352-1410   46/ 59   23       0  835bc75d8feb  encoder noise only
+s23   1411-1489    0/ 79  248    8743  4f325a1856da  content changed
+s24   1490-1556    0/ 67  239  252329  32793b3475df  content changed

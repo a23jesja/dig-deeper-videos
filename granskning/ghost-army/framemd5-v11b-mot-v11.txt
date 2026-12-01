@@ -1,0 +1,27 @@
+# The Ghost Army v11b against v11: framemd5 per shot, video only (a shot counts as changed when its max diff > 100 and > 1000 px differ by more than 40)
+# shot  frames      identical  max diff  pixels>40 (worst frame)  v11b md5 of the shot's framemd5 list  verdict
+s1       0-  61    0/ 62  239  345347  3d46f13bb705  content changed
+s2      62- 112    0/ 51  221  115258  06eb68fd238e  content changed
+s3     113- 178    0/ 66   61     426  2c40a9b12c84  encoder noise only
+s4     179- 245   66/ 67   36       0  950e817f5fd5  encoder noise only
+s5     246- 327   82/ 82    0       0  235a8a12d8e2  bit-identical
+s6     328- 392   65/ 65    0       0  2ea9427b27f5  bit-identical
+s7     393- 477   50/ 85   53       6  364a0f2310a5  encoder noise only
+s8     478- 541    5/ 64   31       0  e22c6e0b4f04  encoder noise only
+s9     542- 605   63/ 64   17       0  d19c60edc8f3  encoder noise only
+s10    606- 675   70/ 70    0       0  5aeaa51c319e  bit-identical
+s11    676- 738   62/ 63   23       0  c9e8b6654435  encoder noise only
+s12    739- 799    0/ 61  235   10877  f553469e2866  content changed
+s13    800- 895   95/ 96  218   10677  8f160109f7a2  content changed
+s14    896- 963   68/ 68    0       0  4faa4e9dde7d  bit-identical
+s15    964-1031   30/ 68   44       6  8e5891c2d458  encoder noise only
+s16   1032-1081   33/ 50   33       0  113e8b50c048  encoder noise only
+s17   1082-1135    0/ 54  222   18711  547308ec1d44  content changed
+s18   1136-1189    0/ 54  207   30278  f3fa4bb53f06  content changed
+s19   1190-1247   53/ 58   16       0  8edeb8b4ad67  encoder noise only
+s20   1248-1307    0/ 60  210  578969  5b5cf6bab4cb  content changed
+s21   1308-1351   44/ 44    0       0  59a210437cb2  bit-identical
+s22   1352-1410   59/ 59    0       0  835bc75d8feb  bit-identical
+s23   1411-1489   72/ 79   33       0  22a59b4ae119  encoder noise only
+s24   1490-1556    0/ 67  241  370764  ad921ada6051  content changed
+# shots 2 (frame 62) and 13 (frame 800): one frame each, the last frame of shots 1 and 12 one frame past the rounded cut time

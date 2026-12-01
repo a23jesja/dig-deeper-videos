@@ -11,7 +11,7 @@ const easeOutBack = (u: number) => { const x = Math.max(0, Math.min(1, u)), c1 =
 /** how a rubber thing is drawn this frame: wob = the shear of its wobble (signed, about -1..1, from a poke or a pat); infl = 0 a flat heap
  *  of rubber, 1 full (it overshoots a little as it fills); sag = 0 full, 1 collapsed (deflating); dent = a dent at x metres along its side,
  *  0-1 deep; star = 0-1 of the white star painted (left to right, the brush's edge); nets = camouflage nets over it */
-export type Rubber = { wob?: number; infl?: number; sag?: number; dent?: [number, number]; star?: number; starX?: number; starY?: number; starR?: number; paint?: { path: P2[]; w: number }; nets?: boolean; col?: string; badge?: number };
+export type Rubber = { wob?: number; infl?: number; sag?: number; dent?: [number, number]; star?: number; starX?: number; starY?: number; starR?: number; paint?: { path: P2[]; w: number }; nets?: boolean; col?: string; badge?: number; hatchFit?: boolean };
 /** the rubber thing's map from its own metres (x along, y up) to the picture: height from inflation and sag, the sag dipping its middle,
  *  the wobble shearing it about its base (the ground line never moves) */
 const rubberMap = (c: P2, s: number, f: number, o: Rubber, half: number) => {
@@ -29,8 +29,8 @@ export const tank = (p: Pen, c: P2, s: number, f: 1 | -1, o: Rubber = {}) => {
   p.poly(pts([[-2.9, 0.35], [-2.7, 0.0], [2.7, 0.0], [2.95, 0.35], [2.7, 0.92], [-2.7, 0.92]]), OLIVE_D, lw);      // (the track)
   for (let k = 0; k < 5; k++) { const q = M(-2.1 + k * 1.05, 0.42); p.ell(q[0], q[1], s * 0.32 * (0.6 + 0.4 * Math.min(1, u)), s * 0.32 * (0.2 + 0.8 * Math.min(1, u)) * (1 - 0.6 * sag), "#3a3a2a", lw); }      // (road wheels)
   p.poly(pts([[-2.75, 0.9], [2.55, 0.9], [2.95, 1.35], [2.2, 1.95], [-2.45, 1.95], [-2.9, 1.42]]), col, lw);      // (the hull)
-  p.poly(pts([[-1.3, 1.95], [1.0, 1.95], [0.95, 2.4], [0.4, 2.65], [-1.0, 2.65], [-1.45, 2.35]]), col, lw);      // (the turret)
-  p.poly(pts([[-0.75, 2.64], [-0.15, 2.64], [-0.25, 2.84], [-0.65, 2.84]]), OLIVE_L, lw);      // (the hatch, on the turret roof through the same map: it never floats)
+  p.poly(pts(o.hatchFit ? [[-1.3, 1.95], [1.0, 1.95], [0.95, 2.4], [0.4, 2.65], [-0.15, 2.65], [-0.75, 2.65], [-1.0, 2.65], [-1.45, 2.35]] : [[-1.3, 1.95], [1.0, 1.95], [0.95, 2.4], [0.4, 2.65], [-1.0, 2.65], [-1.45, 2.35]]), col, lw);      // (the turret; hatchFit: its roof bends through the hatch's own points while it swells (shot 18))
+  p.poly(pts(o.hatchFit ? [[-0.75, 2.65], [-0.15, 2.65], [-0.25, 2.84], [-0.65, 2.84]] : [[-0.75, 2.64], [-0.15, 2.64], [-0.25, 2.84], [-0.65, 2.84]]), OLIVE_L, lw);      // (the hatch, on the turret roof through the same map: it never floats)
   if ((o.star ?? 0) > 0) {      // (the white star on the hull, painted left to right: shown only behind the brush's edge)
     const sc = M(o.starX ?? -0.9, o.starY ?? 1.42), r = s * (o.starR ?? 0.42) * Math.min(1, u) * (1 - 0.85 * sag), g = p.g, star: P2[] = Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.42 : r; return [sc[0] + rr * Math.cos(a), sc[1] + rr * Math.sin(a)] as P2; });
     g.save(); g.beginPath(); if (o.paint) { for (const q of o.paint.path) { g.moveTo(q[0] + o.paint.w, q[1]); g.arc(q[0], q[1], o.paint.w, 0, 7); } } else { const x0 = sc[0] - r * 1.1 * f, x1 = x0 + f * 2.2 * r * (o.star ?? 0); g.rect(Math.min(x0, x1), sc[1] - r * 1.2, Math.abs(x1 - x0), r * 2.4); } g.clip(); /* (painted: only inside the bristle tip's own path) */ p.poly(star, WHITE, Math.max(1.5, lw * 0.6)); g.restore(); }
@@ -89,11 +89,11 @@ export const rings = (g: CanvasRenderingContext2D, m: P2, dir: number, t: number
     g.save(); g.strokeStyle = `rgba(255,248,220,${(0.85 * (1 - k)).toFixed(3)})`; g.lineWidth = Math.max(2, 9 * (1 - k)); g.beginPath(); g.arc(m[0], m[1], r, dir - 0.7, dir + 0.7); g.stroke(); g.restore(); } };
 /** the radio set (picture px, w wide): a box of dials with flickering needles, a big tuning knob turned by `turn` (radians), the microphone
  *  on its own stand on the set; returns the knob's centre (the hand's place) */
-export const radio = (p: Pen, c: P2, w: number, t: number, turn: number): P2 => { const k = w / 100, X = (x: number) => c[0] + x * k, Y = (y: number) => c[1] + y * k;
+export const radio = (p: Pen, c: P2, w: number, t: number, turn: number, mic = true): P2 => { const k = w / 100, X = (x: number) => c[0] + x * k, Y = (y: number) => c[1] + y * k;
   p.poly([[X(-50), Y(-60)], [X(50), Y(-60)], [X(50), Y(10)], [X(-50), Y(10)]], "#5a6044", Math.max(2, 2 * k));
   for (const [dx, ph] of [[-28, 0], [0, 1.7], [28, 3.1]]) { p.ell(X(dx), Y(-40), 11 * k, 11 * k, "#ece6d0", Math.max(1, 1.2 * k)); const a = -Math.PI / 2 + 0.7 * Math.sin(t * 9 + ph) + 0.25 * Math.sin(t * 23 + ph); p.stroke([[X(dx), Y(-40)], [X(dx) + Math.cos(a) * 9 * k, Y(-40) + Math.sin(a) * 9 * k]], Math.max(1, 1.2 * k), "#b8262c"); }
   const kc: P2 = [X(-25), Y(-12)]; p.ell(kc[0], kc[1], 12 * k, 12 * k, "#2a2a26", Math.max(1, 1.5 * k)); p.stroke([kc, [kc[0] + Math.cos(turn - Math.PI / 2) * 10 * k, kc[1] + Math.sin(turn - Math.PI / 2) * 10 * k]], Math.max(1, 1.5 * k), "#d8d0b8");
-  p.stroke([[X(-40), Y(-60)], [X(-40), Y(-150)], [X(-58), Y(-176)]], Math.max(2, 1.6 * k), "#2a2a26"); p.ell(X(-62), Y(-184), 7 * k, 11 * k, "#3a3a36", Math.max(1, 1.4 * k));      // (the microphone on its stand at the set's near end, bent up to his mouth)
+  if (mic) { p.stroke([[X(-40), Y(-60)], [X(-40), Y(-150)], [X(-58), Y(-176)]], Math.max(2, 1.6 * k), "#2a2a26"); p.ell(X(-62), Y(-184), 7 * k, 11 * k, "#3a3a36", Math.max(1, 1.4 * k)); }      // (the microphone on its stand at the set's near end, bent up to his mouth)
   return kc; };
 /** a board on a post (its top centre at c, w wide): TOP SECRET and a calendar page reading 1944 */
 export const secretBoard = (p: Pen, c: P2, w: number) => { const g = p.g, k = w / 100; p.stroke([[c[0], c[1]], [c[0], c[1] + 160 * k]], 9 * k, "#5a3e28");
@@ -134,7 +134,7 @@ export const unitToken = (p: Pen, q: P2, s: number, kind: "unit" | "balloon" | "
   else { p.poly([[-16, -11], [16, -11], [16, 11], [-16, 11]], kind === "unit" ? "#3a5aa0" : "#7a7a7a", 2.5); p.stroke([[-16, -11], [16, 11]], 2, "#f2efe4"); p.stroke([[16, -11], [-16, 11]], 2, "#f2efe4"); p.stroke([[16, 0], [24, 0]], 3, INK); }
   g.restore(); };
 /** a rubber thing's wobble after a poke or a pat at t0 (signed shear): a damped bounce, about 2.4 a second, gone within about 1.3 s */
-export const wobAt = (t: number, t0: number, A = 0.8) => (t < t0 ? 0 : A * Math.exp(-2.8 * (t - t0)) * Math.sin(2 * Math.PI * 2.4 * (t - t0)));
+export const wobAt = (t: number, t0: number, A = 0.8, easeIn = false) => (t < t0 ? 0 : A * Math.exp(-2.8 * (t - t0)) * Math.sin(2 * Math.PI * 2.4 * (t - t0)) * (easeIn ? Math.min(1, ((t - t0) / 0.3) ** 2) : 1));      // (easeIn: no jolt from rest; used by the poke in shots 1 and 24 only, so the other shots stay as approved)
 /** hiss lines from a hole at h (picture px) while k (0-1) runs: short white strokes streaming out along `dir` */
 export const hiss = (g: CanvasRenderingContext2D, h: P2, dir: number, k: number, s: number) => { if (k <= 0 || k >= 1) return; g.save(); g.strokeStyle = `rgba(255,255,255,${(0.8 * (1 - k)).toFixed(3)})`; g.lineWidth = Math.max(1.5, s * 0.03);
   for (let i = 0; i < 4; i++) { const a = dir + (i - 1.5) * 0.25, r0 = s * (0.15 + ((k * 3 + i * 0.27) % 1) * 0.6); g.beginPath(); g.moveTo(h[0] + Math.cos(a) * r0, h[1] + Math.sin(a) * r0); g.lineTo(h[0] + Math.cos(a) * (r0 + s * 0.25), h[1] + Math.sin(a) * (r0 + s * 0.25)); g.stroke(); } g.restore(); };

@@ -105,3 +105,43 @@
 - **What to send:** with the three faults fixed, I would send it to Jesper.
 
 I cannot judge sound. Nothing is published without Jesper's own yes.
+
+---
+
+# v6b (36a4064), decision (1 Dec)
+
+**GODKÄND from my side.** It goes to Jesper with the soft notes above and below. This was the last round.
+
+## What was checked
+
+- **Commit and files:**
+  - 36a4064 is on origin/main.
+  - The key scan of 6d65a26..36a4064 found 0 hits.
+  - The phone copy is `leverans/night-witches/night-witches-v6b-telefon.mp4`, md5 `01f8a1c4f06bab73442d89ad34c14bc4`, as in the note, 1173 frames.
+- **The picture against v6 (my own PSNR):** under 40 dB only in frames 117-167 (shot 3), 207-227 (shot 4) and 608-645 (shot 12). Everything else is at 40 dB or higher. This matches the note's framemd5.
+- **The sound against v6:** the decoded audio is bit-identical.
+- **My own look at full size:**
+  - Shot 3, frames 117, 140 and 166, at full size and at phone size (frame 140). The pilot's arm runs in front of the map, her hand rests on the paper, and her arm is clear of the navigator's.
+  - Shot 4, every 3rd frame of 200-227. The braid stays on the same side.
+  - Shot 12, frames 612, 624 and 640. Both women are head, neck and shoulders rising from their rims, with no gap.
+- **An independent fresh agent (mine), every frame of shots 3, 4 and 12 plus the cuts:**
+  - Shot 3: CLEAN. The hand is on the paper in all 51 frames, two hands each, nothing crosses, and you can tell whose arm is whose at phone size.
+  - Shot 4: clean within the shot.
+  - Shot 12: CLEAN, with no gap in any frame and clean cuts.
+  - It flagged one more thing (below). I judge it soft.
+
+## Soft notes added (to Jesper)
+
+1. **The cut 3→4 (frames 167→168):**
+   - The pilot's braid hangs over her right shoulder in shot 3 (the viewer's left) and over her left in shot 4.
+   - The two shots are different places and moments, and nothing jumps within a shot. So it is a continuity slip, not an impossible thing.
+   - It was in v6 too (shot 4 opened with the braid on the viewer's right).
+2. **Shot 3:**
+   - Her "point" is a round hand with no finger.
+   - It sits about 30 px from the navigator's hand, so on a phone it can read as both holding the map.
+3. **Shot 12:**
+   - The plane passes just under the moon's disc.
+   - The two silhouettes are the same shape, and the braid does not show.
+4. **Shot 4:** her head covers half of a background woman's face from frame 208.
+
+I cannot judge sound. Nothing is published without Jesper's own yes.

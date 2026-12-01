@@ -1,0 +1,18 @@
+
+  "1942: Their Bombers Were Wood and Canvas"
+  40 chars   score 100/100
+    ok              40 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1942)
+
+  "Their Bombers Were Wood and Canvas: The Night Witches"
+  53 chars   score 76/100
+    x  mobile       a mobile feed shows about "Their Bombers Were Wood and Canvas: The..." - check the subject survives
+    x  no-number    no number, date or name - the most reliable single fix
+    ok              53 characters, inside the 60-character desktop cut
+
+  "The Night Witches Bombed in Wooden Planes"
+  41 chars   score 76/100
+    x  mobile       a mobile feed shows about "The Night Witches Bombed in Wooden..." - check the subject survives
+    x  no-number    no number, date or name - the most reliable single fix
+    ok              41 characters, inside the 60-character desktop cut
+

@@ -30,14 +30,14 @@ export const dummyHead = (g: G, c: P2, s: number, o: { ang?: number; hair: strin
   // (the coat of flesh paint, stopping short in ragged patches: the plaster shows at the brow's left, the right cheek and the chin)
   const pt = smooth([[X(0.0), Y(-0.07)], [X(0.06), Y(-0.075)], [X(0.075), Y(-0.02)], [X(0.06), Y(0.02)], [X(0.035), Y(0.045)], [X(0.02), Y(0.04)], [X(0.005), Y(0.075)], [X(-0.03), Y(0.05)], [X(-0.04), Y(0.02)], [X(-0.025), Y(-0.005)], [X(-0.045), Y(-0.03)], [X(-0.02), Y(-0.05)]], 3);      // (the paint covers only the middle of the face: the temple, a cheek and the chin are bare white plaster)
   path(g, pt); g.fillStyle = paint; g.fill();
-  g.strokeStyle = "#5a4a3a"; g.lineWidth = Math.max(2, 0.006 * m); g.beginPath(); g.moveTo(X(-0.07), Y(-0.04)); g.lineTo(X(-0.055), Y(-0.02)); g.lineTo(X(-0.064), Y(0.0)); g.lineTo(X(-0.048), Y(0.02)); g.lineTo(X(-0.056), Y(0.04)); g.stroke();      // (a crack running through the bare plaster at the temple)
+  g.strokeStyle = "#5a4a3a"; g.lineWidth = Math.max(2, 0.006 * m); g.beginPath(); g.moveTo(X(-0.074), Y(-0.05)); g.lineTo(X(-0.058), Y(-0.036)); g.lineTo(X(-0.067), Y(-0.02)); g.lineTo(X(-0.052), Y(-0.006)); g.stroke();      // (a short crack in the bare plaster at the temple only)
   g.fillStyle = o.hair; path(g, [[X(-0.1), Y(-0.12)], [X(0.1), Y(-0.12)], [X(0.1), Y(-0.07)], [X(-0.1), Y(-0.07)]]); g.fill();      // (the hair glued on over the brow)
   g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = Math.max(1.5, 0.004 * m); for (let i = 0; i < 3; i++) { const yy = Y(-0.105 + i * 0.013); g.beginPath(); g.moveTo(X(-0.1), yy); g.lineTo(X(0.1), yy + Y(0.003)); g.stroke(); }      // (the hair glued on in rows: dark seams between them)
   g.fillStyle = "rgba(255,252,240,0.4)"; g.beginPath(); g.ellipse(X(0.03), Y(-0.05), X(0.022), Y(0.007), -0.15, 0, 7); g.fill();      // (one small shine on the paint)
   g.restore();
   g.lineCap = "round"; g.strokeStyle = "#1e1612"; g.lineWidth = Math.max(2.5, 0.009 * m);
   g.beginPath(); g.moveTo(X(-0.05), Y(-0.016)); g.lineTo(X(-0.016), Y(-0.013)); g.stroke(); g.beginPath(); g.moveTo(X(0.016), Y(-0.009)); g.lineTo(X(0.05), Y(-0.004)); g.stroke();      // (the eyes: two straight painted lines, not level)
-  g.strokeStyle = "#3a2618"; g.lineWidth = Math.max(3, 0.011 * m); g.beginPath(); g.moveTo(X(-0.052), Y(-0.04)); g.lineTo(X(-0.016), Y(-0.042)); g.stroke(); g.beginPath(); g.moveTo(X(0.016), Y(-0.036)); g.lineTo(X(0.052), Y(-0.03)); g.stroke();      // (two flat brow strokes)
+  g.strokeStyle = "#5a3e2a"; g.lineWidth = Math.max(2, 0.005 * m); g.beginPath(); g.moveTo(X(-0.048), Y(-0.036)); g.lineTo(X(-0.02), Y(-0.038)); g.stroke(); g.beginPath(); g.moveTo(X(0.02), Y(-0.032)); g.lineTo(X(0.048), Y(-0.027)); g.stroke();      // (two thin brow strokes)
   g.strokeStyle = "rgba(90,50,40,0.8)"; g.lineWidth = w; g.beginPath(); g.moveTo(X(0.0), Y(-0.002)); g.lineTo(X(0.008), Y(0.03)); g.lineTo(X(-0.006), Y(0.032)); g.stroke();      // (the nose)
   g.fillStyle = "#9a5048"; path(g, [[X(-0.018), Y(0.046)], [X(0.02), Y(0.049)], [X(0.02), Y(0.056)], [X(-0.018), Y(0.053)]]); g.fill();      // (a dull stripe for lips, well inside the face)
   g.fillStyle = plaster; path(g, [[X(-0.002), Y(0.024)], [X(0.014), Y(0.02)], [X(0.018), Y(0.033)], [X(0.006), Y(0.04)], [X(-0.006), Y(0.034)]]); g.fill();      // (the nose's tip chipped to white plaster, no outline)
@@ -70,6 +70,10 @@ export const blanketMound = (g: G, outline: P2[], ridge: [P2, P2], fold: [P2[], 
   sh.addColorStop(0, "rgba(10,14,30,0.3)"); sh.addColorStop(0.5, "rgba(255,255,255,0.07)"); sh.addColorStop(1, "rgba(10,14,30,0.3)"); g.fillStyle = sh; g.fillRect(-1e4, -1e4, 2e4, 2e4);      // (shade down both sides of the ridge)
   if (lit > 0) { g.fillStyle = `rgba(255,226,170,${0.07 * lit})`; g.fillRect(-1e4, -1e4, 2e4, 2e4); } g.restore();
   fillInk(g, [...fold[0], ...fold[1].slice().reverse()], "#666c76", w); };      // (the turned-down fold across the chin)
+/** the near face of a blanket mound seen from the bed's head end: from the mattress up to the mound's arch (picture points along the arch,
+ *  left to right), behind the head */
+export const blanketFace = (g: G, arch: P2[], lit = 0) => { g.save(); g.beginPath(); arch.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); g.fillStyle = "#565b64"; g.fill();
+  if (lit > 0) { g.fillStyle = `rgba(255,226,170,${0.14 * lit})`; g.fill(); } g.restore(); };
 /** the blanket seen from the bed's side: from the jaw (picture px) to the right along the mattress for len px, s px per metre, its lower edge
  *  hanging over the bed's near side down to baseY; a hump of rolled clothes for the shoulder, a turned-down fold at the jaw */
 export const blanketSide = (g: G, jaw: P2, s: number, len: number, baseY: number, lit = 0) => { const w = Math.max(1.5, 0.006 * s), x0 = jaw[0] - 0.05 * s, topY = (u: number) => baseY - s * (0.36 + 0.1 * Math.sin(Math.PI * Math.min(1, u * 2.2)) - 0.08 * u);
@@ -99,16 +103,19 @@ export const beam = (g: G, a: P2, b: P2, ra: number, rb: number, k: number, col 
  *  hides their hips and legs). c the waterline's middle, s px per metre, the raft's own tilt rock (radians). The back half (the far tube) is
  *  drawn first by raftBack. */
 export const RAFT = { len: 4.3, tube: 0.3, floorTop: 0.2 };      // (low tubes: the sitters show from the waist up)
-export const raftBack = (g: G, s: number) => { const L = RAFT.len * s / 2, T = RAFT.tube * s; fillInk(g, smooth([[-L, -T * 0.9], [0, -T * 1.05], [L, -T * 0.9], [L, -T * 0.6], [-L, -T * 0.6]], 5), "#34372e", Math.max(2, s * 0.012)); };
-export const raftFront = (g: G, s: number) => { const L = RAFT.len * s / 2, T = RAFT.tube * s, w = Math.max(2, s * 0.014);
-  const tube = smooth([[-L - T * 0.3, -T * 0.55], [-L + T * 0.2, -T * 1.0], [0, -T * 1.02], [L - T * 0.2, -T * 1.0], [L + T * 0.3, -T * 0.55], [L - T * 0.1, T * 0.0], [0, T * 0.05], [-L + T * 0.1, T * 0.0]], 6);
-  fillInk(g, tube, "#4a4d40", w); g.save(); path(g, tube); g.clip(); g.fillStyle = "rgba(255,255,240,0.08)"; g.fillRect(-L * 1.2, -T * 1.0, L * 2.4, T * 0.25); g.fillStyle = "rgba(0,0,10,0.25)"; g.fillRect(-L * 1.2, -T * 0.25, L * 2.4, T * 0.4);
-  g.strokeStyle = "rgba(220,210,170,0.55)"; g.lineWidth = Math.max(1, s * 0.006); g.setLineDash([s * 0.03, s * 0.025]);      // (the raincoats' stitched seams across the tube)
-  for (let i = -5; i <= 5; i++) { const x = (i / 5.6) * L; g.beginPath(); g.moveTo(x, -T * 1.0); g.lineTo(x + T * 0.08, T * 0.02); g.stroke(); }
-  g.beginPath(); g.moveTo(-L, -T * 0.5); g.lineTo(L, -T * 0.5); g.stroke(); g.setLineDash([]); g.restore(); };
+export const raftBack = (g: G, s: number) => { const L = RAFT.len * s / 2, T = RAFT.tube * s; fillInk(g, smooth([[-L, -T * 0.9], [0, -T * 1.05], [L, -T * 0.9], [L, -T * 0.6], [-L, -T * 0.6]], 5), "#565e4c", Math.max(2, s * 0.012)); };
+export const raftFront = (g: G, s: number) => { const L = RAFT.len * s / 2, T = RAFT.tube * s, w = Math.max(2, s * 0.014), m = s;
+  // (its top line dips a little between the seats: soft rubber, not a hull)
+  const tube = smooth([[-L - T * 0.3, -T * 0.55], [-L + T * 0.2, -T * 1.0], [-1.35 * m, -T * 1.06], [-0.675 * m, -T * 0.86], [0, -T * 1.06], [0.675 * m, -T * 0.86], [1.35 * m, -T * 1.06], [L - T * 0.2, -T * 1.0], [L + T * 0.3, -T * 0.55], [L - T * 0.1, T * 0.0], [0, T * 0.05], [-L + T * 0.1, T * 0.0]], 5);
+  fillInk(g, tube, "#7c866e", w); g.save(); path(g, tube); g.clip();
+  for (let i = -6; i < 6; i += 2) { g.fillStyle = "rgba(30,40,20,0.14)"; g.fillRect((i / 5.6) * L, -T * 1.2, L / 5.6, T * 1.4); }      // (the raincoats' panels: every other one a shade darker)
+  g.fillStyle = "rgba(255,255,240,0.12)"; g.fillRect(-L * 1.2, -T * 1.1, L * 2.4, T * 0.3); g.fillStyle = "rgba(0,0,10,0.22)"; g.fillRect(-L * 1.2, -T * 0.25, L * 2.4, T * 0.4);
+  g.strokeStyle = "rgba(236,228,190,0.85)"; g.lineWidth = Math.max(1.5, s * 0.01); g.setLineDash([s * 0.03, s * 0.022]);      // (the stitched seams across the tube, pale thread)
+  for (let i = -6; i <= 6; i++) { const x = (i / 5.6) * L; g.beginPath(); g.moveTo(x, -T * 1.1); g.lineTo(x + T * 0.06, T * 0.05); g.stroke(); }
+  g.beginPath(); g.moveTo(-L, -T * 0.48); g.lineTo(L, -T * 0.48); g.stroke(); g.setLineDash([]); g.restore(); };
 
 /** a wooden paddle along the line from grip to blade end (picture px): a shaft and a broad blade at the far end */
-export const paddle = (g: G, grip: P2, end: P2, s: number) => { const d = Math.hypot(end[0] - grip[0], end[1] - grip[1]) || 1, u: P2 = [(end[0] - grip[0]) / d, (end[1] - grip[1]) / d], n: P2 = [-u[1], u[0]], r = s * 0.022, bl = d * 0.32, bw = s * 0.08, w = Math.max(1.5, s * 0.01);
+export const paddle = (g: G, grip: P2, end: P2, s: number, long = false) => { const d = Math.hypot(end[0] - grip[0], end[1] - grip[1]) || 1, u: P2 = [(end[0] - grip[0]) / d, (end[1] - grip[1]) / d], n: P2 = [-u[1], u[0]], r = s * 0.022, bl = d * (long ? 0.44 : 0.32), bw = s * (long ? 0.062 : 0.08), w = Math.max(1.5, s * 0.01);      // (long: a board-like blade, as a paddle cut from a plank)
   const b0: P2 = [end[0] - u[0] * bl, end[1] - u[1] * bl];
   fillInk(g, [[grip[0] + n[0] * r, grip[1] + n[1] * r], [b0[0] + n[0] * r, b0[1] + n[1] * r], [b0[0] - n[0] * r, b0[1] - n[1] * r], [grip[0] - n[0] * r, grip[1] - n[1] * r]], "#9a7046", w);
   fillInk(g, smooth([[b0[0] + n[0] * r, b0[1] + n[1] * r], [b0[0] + u[0] * bl * 0.3 + n[0] * bw, b0[1] + u[1] * bl * 0.3 + n[1] * bw], [end[0] + n[0] * bw * 0.8, end[1] + n[1] * bw * 0.8], [end[0] - n[0] * bw * 0.8, end[1] - n[1] * bw * 0.8], [b0[0] + u[0] * bl * 0.3 - n[0] * bw, b0[1] + u[1] * bl * 0.3 - n[1] * bw], [b0[0] - n[0] * r, b0[1] - n[1] * r]], 4), "#a87c50", w); };

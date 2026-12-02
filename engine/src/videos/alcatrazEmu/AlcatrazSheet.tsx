@@ -17,7 +17,7 @@ import { UNITS_PER_M } from "../../craft/locomotion/walk";
 import { seated, mouthOf, mitten } from "../marathon1904/CarSheet";
 import { ShotView, proj, ease, lerp, type Shot, type ShotSpec, type P2 } from "./engine";
 import { MORRIS, JOHN, CLARENCE, GUARD, GH, HAIR } from "./cast";
-import { pillow, dummyHead, blanketMound, blanketSide, torch, beam, RAFT, raftBack, raftFront, paddle, waterline } from "./props";
+import { pillow, dummyHead, blanketMound, blanketFace, blanketSide, torch, beam, RAFT, raftBack, raftFront, paddle, waterline } from "./props";
 
 export const ALCASHEET_S = 14;
 const LOG = (() => { try { return !!(getInputProps() as { armlog?: boolean }).armlog; } catch { return false; } })();
@@ -34,9 +34,9 @@ export const HS = 2.0;
 export const bed = (g: CanvasRenderingContext2D, id: string, x0: number, hair: string, lit: number) => {
   const s = ppm(id, [x0 + 0.42, 0.36, 0.47]), hs = s * HS, Q = (x: number, y: number, z: number): P2 => P2of(proj(id, [x0 + x, y, z])), pc = Q(0.42, 0.32, 0.5), hc = Q(0.42, 0.38, 0.66);
   const b0 = Q(0.42, 0.4, 0.6), b1 = Q(0.42, 1.9, 0.6), bl = Math.hypot(b1[0] - b0[0], b1[1] - b0[1]) || 1, dir: P2 = [(b1[0] - b0[0]) / bl, (b1[1] - b0[1]) / bl];      // (the bed's own direction in the picture, from the plate's camera)
-  pillow(g, pc, 0.72 * s, 0.26 * s);
+  pillow(g, pc, 0.72 * s, 0.26 * s); const YJ = 0.58; blanketFace(g, [Q(0.03, YJ, 0.47), Q(0.18, YJ, 0.72), Q(0.42, YJ, 0.8), Q(0.66, YJ, 0.72), Q(0.81, YJ, 0.47)], lit);      // (the mound's near face behind the head: blanket, not the bare cot)
   g.save(); g.translate(hc[0], hc[1]); g.rotate(Math.atan2(-dir[0], dir[1])); g.scale(1, 0.66); dummyHead(g, [0, 0], hs, { hair, lit, ang: 0 }); g.restore();      // (its crown to us, its chin along the bed)
-  const YJ = 0.58, mound = [Q(0.03, YJ, 0.47), Q(0.03, 2.0, 0.47), Q(0.42, 2.03, 0.64), Q(0.81, 2.0, 0.47), Q(0.81, YJ, 0.47), Q(0.66, YJ, 0.72), Q(0.42, YJ, 0.8), Q(0.18, YJ, 0.72)];
+  const mound = [Q(0.03, YJ, 0.47), Q(0.03, 2.0, 0.47), Q(0.42, 2.03, 0.64), Q(0.81, 2.0, 0.47), Q(0.81, YJ, 0.47), Q(0.66, YJ, 0.72), Q(0.42, YJ, 0.8), Q(0.18, YJ, 0.72)];
   blanketMound(g, mound, [Q(0.42, YJ, 0.8), Q(0.42, 2.03, 0.64)], [[Q(0.03, YJ, 0.47), Q(0.18, YJ, 0.72), Q(0.42, YJ, 0.8), Q(0.66, YJ, 0.72), Q(0.81, YJ, 0.47)], [Q(0.03, YJ + 0.16, 0.47), Q(0.18, YJ + 0.16, 0.71), Q(0.42, YJ + 0.16, 0.79), Q(0.66, YJ + 0.16, 0.71), Q(0.81, YJ + 0.16, 0.47)]], s, lit);
   return { hc, s }; };
 /** the hero bed seen from its side, inside the cell (plate "pillow": the camera at the cell's other wall, the bars out of the frame to the

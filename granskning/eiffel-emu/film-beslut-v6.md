@@ -81,3 +81,47 @@
 9. **"One dealer won."** is heard as "one dealer, one". The captions spell "won". I cannot judge sound, so Jesper hears it.
 
 I cannot judge sound. Nothing is published without Jesper's own yes.
+
+---
+
+# v7 (3c67fac), decision (2 Dec)
+
+**GODKÄND from my side.** It goes to Jesper with the soft notes above and below. This was the last round.
+
+## What was checked
+- **Commit and files:**
+  - 3c67fac is on origin/main.
+  - The key scan of 671ff93..3c67fac found 0 hits.
+  - The phone copy is `leverans/eiffel-emu/eiffel-1925-v7-telefon.mp4`, md5 `49c6fe31a8aa846365715da54bc31cde`, both on disk and in the commit. It is 995 frames.
+- **The picture against v6 (my own PSNR):** under 40 dB only in 352-367 and 535-591. That matches the note; 307-351 and 369-396 are encoding noise.
+- **The sound:** the decoded audio is bit-identical to v6.
+- **My own look:** every frame of 350-371 and every 2nd frame of 560-593 at full size, and every 6th frame of 534-592 at phone size.
+- **An independent fresh agent (mine):** every frame of 345-400 and 530-597 at full size, plus the cuts 351/352, 396/397, 534/535 and 591/592. Verdict: PASS.
+
+## The two v6 faults: fixed
+- **s8:** the plan starts low at the cut and swings out toward the tower. It stays below his chin and away from his face in every frame, held in both hands, with one length.
+- **s12:** the top-hat man's hand covers the envelope on the table, lifts it (576-582), carries it to his coat and slides it into the pocket slit (584-591). It always touches a hand, the table or the pocket, and keeps one size.
+
+## Soft notes added (to Jesper)
+1. **s12, the envelope:**
+   - At 566-567 it slides on about 10-12 px after the dealer's hand has lifted.
+   - At 590-591 it sinks into the slit below the still hand.
+2. **s12, the dealer's hand:** at 576 it is hidden behind the lifted envelope for one frame, and at 571-575 it is mostly covered by the con man's hand.
+3. **s12, the pocket:** it is a slit at belly height, not a breast pocket.
+4. **s12, the coat:** at 585-588 a coat button shows at the envelope's right edge.
+5. **The stamp's knob at frame 0 and the loop:** 1.02 head radii from the mouth. It is at the limit but within it, held at the chest.
+
+## My viewer judgement
+- **What carries it:**
+  - the SOLD stamp in frame 0;
+  - the rusting plan;
+  - the dealer's "Do you deliver?";
+  - the bribe;
+  - the getaway car;
+  - the torn deed;
+  - doing it all again;
+  - the loop on "Any offers?".
+- **The weak point:** the steamer (s17).
+- **What to send:** I would send it.
+
+I cannot judge sound. Nothing is published without Jesper's own yes.

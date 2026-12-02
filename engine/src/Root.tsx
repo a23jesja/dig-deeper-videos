@@ -39,6 +39,7 @@ import { HannibalSheet, HANNIBAL_SHEET_S } from "./videos/hannibal/HannibalSheet
 import { HannibalFilm, HANNIBAL_S } from "./videos/hannibal/film";
 import { CarSheet, CARSHEET_S } from "./videos/marathon1904/CarSheet";
 import { MarathonFilm, MARATHON_S } from "./videos/marathon1904/film";
+import { EiffelSheet, EIFFELSHEET_S } from "./videos/eiffelEmu/EiffelSheet";
 import { PipesSheet, PIPESHEET_S } from "./videos/madJack/PipesSheet";
 import { SleeveSweep, SWW, SWH, SW_N } from "./craft/roberts3d/SleeveSweep";
 import { Alcatraz3D, PROV_S, Alcatraz3DFilm, FILM_S as FILM3D_S, DummyCard } from "./craft/alcatraz3d/Alcatraz3D";
@@ -60,6 +61,7 @@ export const Root: React.FC = () => (
     <Composition id="MadJackFilm" component={MadJackFilm} durationInFrames={Math.round(MADJACK_S * 30)} fps={30} width={1080} height={1920} defaultProps={{ muted: true }} />
     <Composition id="HannibalSheet" component={HannibalSheet} durationInFrames={HANNIBAL_SHEET_S * 30} fps={30} width={1080} height={1920} />
     <Composition id="CarSheet1904" component={CarSheet} durationInFrames={CARSHEET_S * 30} fps={30} width={1080} height={1920} />
+    <Composition id="EiffelSheet" component={EiffelSheet} durationInFrames={EIFFELSHEET_S * 30} fps={30} width={1080} height={1920} />
     <Composition id="MarathonFilm" component={MarathonFilm} durationInFrames={Math.round(MARATHON_S * 30)} fps={30} width={1080} height={1920} defaultProps={{ muted: true }} />
     <Composition id="HannibalFilm" component={HannibalFilm} durationInFrames={Math.round(HANNIBAL_S * 30)} fps={30} width={1080} height={1920} defaultProps={{ muted: true }} />
     <Composition id="NightWitchesFilm" component={NightWitchesFilm} durationInFrames={Math.round(NIGHTW_S * 30)} fps={30} width={1080} height={1920} defaultProps={{ muted: true }} />

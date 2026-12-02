@@ -27,6 +27,7 @@ export const car25WithDriver = (g: CanvasRenderingContext2D, s: number, t: numbe
   const m = mouthOf(d.Pb), mouth = d.toPic(m.at), rPic = m.r * K, hm = Math.min(...LAST_SIDE.hands.map((h) => { const q = d.toPic(h); return Math.hypot(q[0] - mouth[0], q[1] - mouth[1]) / rPic; }));
   car25Front(g, s, { spin: o.spin, bump: o.bump, smoke: o.smoke, t, wheel: wc });
   g.save(); g.lineWidth = Math.max(3, s * 0.03); g.strokeStyle = "#1e1e1e"; g.beginPath(); g.ellipse(wc[0], wc[1], wr * 0.32, wr, turn, 0, Math.PI * 2); g.stroke(); g.restore();      // (the steering wheel, nearly edge-on, over the hands' far side)
+  for (const q of [rim(-Math.PI / 2 + 0.3), rim(Math.PI / 2 - 0.6)]) { g.save(); g.fillStyle = "#f2ead8"; g.strokeStyle = "#1b1420"; g.lineWidth = Math.max(2.5, s * 0.014); g.beginPath(); g.ellipse(q[0], q[1], s * 0.05, s * 0.04, 0.3, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore(); }      // (white driving gloves on the rim: his hands on the wheel read on a phone)
   return hm; };
 
 export const EiffelSheet: React.FC = () => {

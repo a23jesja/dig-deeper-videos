@@ -1,0 +1,108 @@
+{
+ "voices": [
+  {
+   "id": "g19",
+   "start": 0.0,
+   "onset": 0.0,
+   "line": "This man sold the Eiffel Tower."
+  },
+  {
+   "id": "g02",
+   "start": 2.27,
+   "onset": 2.27,
+   "line": "It was never his.\r"
+  },
+  {
+   "id": "g03",
+   "start": 3.83,
+   "onset": 3.83,
+   "line": "A newspaper said the tower cost too much to fix.\r"
+  },
+  {
+   "id": "g04",
+   "start": 6.83,
+   "onset": 6.83,
+   "line": "He was a con man.\r"
+  },
+  {
+   "id": "g05",
+   "start": 8.33,
+   "onset": 8.33,
+   "line": "He pretended to be a government official.\r"
+  },
+  {
+   "id": "g06",
+   "start": 10.38,
+   "onset": 10.38,
+   "line": "He told scrap dealers to bid for the tower's iron.\r"
+  },
+  {
+   "id": "d01",
+   "start": 13.38,
+   "onset": 13.38,
+   "line": "Do you deliver?"
+  },
+  {
+   "id": "g07",
+   "start": 14.83,
+   "onset": 14.83,
+   "line": "One dealer won.\r"
+  },
+  {
+   "id": "g08",
+   "start": 16.33,
+   "onset": 16.33,
+   "line": "The dealer paid for the tower.\r"
+  },
+  {
+   "id": "g09",
+   "start": 17.93,
+   "onset": 17.93,
+   "line": "The con man got a bribe too.\r"
+  },
+  {
+   "id": "g10",
+   "start": 19.83,
+   "onset": 19.83,
+   "line": "Then he vanished with the money.\r"
+  },
+  {
+   "id": "g11",
+   "start": 21.63,
+   "onset": 21.63,
+   "line": "The dealer was too embarrassed to tell the police.\r"
+  },
+  {
+   "id": "g12",
+   "start": 24.23,
+   "onset": 24.23,
+   "line": "Later, the con man tried again.\r"
+  },
+  {
+   "id": "g13",
+   "start": 26.43,
+   "onset": 26.43,
+   "line": "This time, another dealer told the police.\r"
+  },
+  {
+   "id": "g14",
+   "start": 28.83,
+   "onset": 28.83,
+   "line": "The con man fled to America.\r"
+  },
+  {
+   "id": "g15b",
+   "start": 30.83,
+   "onset": 30.83,
+   "line": "Or so, the story goes."
+  },
+  {
+   "id": "g16",
+   "start": 32.48,
+   "onset": 32.48,
+   "line": "Any offers?"
+  }
+ ],
+ "end": 33.16,
+ "note": "the Emu Eiffel film's voice: the 23 Nov takes, each placed so its first word starts at the first film's onset (src/craft/eiffel/timeline.ts LINES)"
+}

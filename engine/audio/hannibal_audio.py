@@ -38,7 +38,7 @@ CUES = [("whoosh", 0.0, 0.35, -0.2),                                            
         ("tap", 2.1, 0.5, 0.0), ("tap", 3.0, 0.4, 0.1),                                                                 # s2 the tokens set off, cross the Alps
         ("flap", 4.55, 0.6, 0.2), ("flap", 5.4, 0.45, 0.2),                                                            # s3 his cloak as his arm sweeps out
         ("crack", 10.6, 0.35, -0.1), ("fall", 10.65, 0.5, -0.1, 1.2), ("thud", 11.3, 0.4, 0.0), ("crack", 11.3, 0.35, 0.2), ("fall", 11.35, 0.5, 0.2, 1.0),      # s6 the stones levered over, falling
-        ("rattle", 12.95, 0.4, 0.1, 0.5), ("fall", 13.2, 0.45, 0.1, 0.6), ("thud", 13.72, 0.5, 0.0), ("smash", 13.76, 0.35, 0.0),      # s7 the packs slipping, the mule gone, the packs bursting below
+        ("rattle", 12.3, 0.35, 0.1, 0.5), ("fall", 13.05, 0.45, 0.1, 0.9),      # s7 the packs slipping, the mule falling away (no landing heard)
         ("smash", 16.45, 0.45, -0.2), ("fall", 16.4, 0.5, 0.0, 1.2), ("smash", 16.85, 0.45, 0.2), ("thud", 17.2, 0.5, 0.0),      # s9 the stones bursting down
         ("flap", 21.25, 0.5, 0.0), ("flap", 21.7, 0.4, -0.2),                                                         # s12 the hood pulled up, the cloak flapping
         ("rope", 22.5, 0.5, 0.2), ("flap", 23.1, 0.4, 0.2),                                                            # s13 the banner hoisted, catching the wind

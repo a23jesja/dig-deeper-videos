@@ -128,7 +128,7 @@ export const boulder = (p: Pen, c: P2, r: number, crack: number, split: number, 
   const half = (s: number): P2[] => s < 0 ? [...crackPts, ...arc(Math.PI / 2, 1.5 * Math.PI)] : [...crackPts, ...arc(Math.PI / 2, -Math.PI / 2)];      // (left: down the crack, round the left side back to the top; right: the same on the right)
   if (split <= 0) { const ring: P2[] = []; for (const s of [-1, 1]) for (let i = 0; i <= 10; i++) { const an = Math.PI / 2 + s * (Math.PI * i / 10), rr = r * (0.94 + 0.08 * rnd(i * 3 + (s > 0 ? 1 : 2))); ring.push([c[0] + Math.cos(an) * rr * 1.05, c[1] - r + Math.sin(an) * -rr]); }
     const ord = [...ring.slice(0, 11), ...ring.slice(11).reverse()]; p.poly(ord, col, Math.max(3, r * 0.045)); rockSkin(g, ord, c, r); }      // (whole: no seam before it cracks)
-  else for (const s of [-1, 1]) { g.save(); g.translate(c[0] + s * (split * r * 0.3 + r * 0.04), c[1]); g.rotate(s * split * 0.2); const hp = half(s); p.poly(hp, col, Math.max(3, r * 0.045)); rockSkin(g, hp, [0, 0], r); p.poly(hp, null, Math.max(3, r * 0.045)); g.restore(); }      // (each half tips outward about its own foot)
+  else for (const s of [-1, 1]) { g.save(); const pv = s * r * 1.02; g.translate(c[0] + s * r * 0.03 + pv, c[1]); g.rotate(s * split * 0.22); g.translate(-pv, 0); const hp = half(s); p.poly(hp, col, Math.max(3, r * 0.045)); rockSkin(g, hp, [0, 0], r); p.poly(hp, null, Math.max(3, r * 0.045)); g.restore(); }      // (each half tips outward on its own outer foot)
   if (crack > 0 && split <= 0) { g.save(); g.strokeStyle = INK; g.lineWidth = Math.max(3, r * 0.04); g.beginPath(); for (let i = 0; i <= 6 * crack; i++) { const x = c[0] + (rnd(i + 40) - 0.5) * r * 0.16, y = c[1] - 2 * r + i * r / 3; if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); g.restore(); } };
 
 // ---- the scroll (shot 19) ----
@@ -149,11 +149,20 @@ export const standard = (p: Pen, a: P2, L: number, lean: number) => { const g = 
   p.line([[0, 0], [0, -L]], "#6a4a2a", w); p.line([[-L * 0.16, -L * 0.8], [L * 0.16, -L * 0.8]], "#c49a44", w * 0.9); p.poly([[-L * 0.14, -L * 0.8], [L * 0.14, -L * 0.8], [L * 0.14, -L * 0.56], [0, -L * 0.6], [-L * 0.14, -L * 0.56]], "#a8241e", Math.max(1.5, w * 0.6));
   p.ell(0, -L * 0.94, L * 0.06, L * 0.06, null, Math.max(2, w * 0.8)); g.strokeStyle = "#e0b84a"; g.lineWidth = Math.max(1.5, w * 0.5); g.beginPath(); g.arc(0, -L * 0.94, L * 0.06, 0, 7); g.stroke(); g.restore(); };
 /** a banner on a pole: the pole from foot a to top b; the cloth hoisted up the pole to height up (0..1 of its length), waving */
-export const banner = (p: Pen, a: P2, b: P2, up: number, t: number, w: number) => { const g = p.g, L = Math.hypot(b[0] - a[0], b[1] - a[1]); p.line([a, b], "#6a4a2a", Math.max(3, L * 0.02));
+export const banner = (p: Pen, a: P2, b: P2, up: number, t: number, w: number, rope = true) => { const g = p.g, L = Math.hypot(b[0] - a[0], b[1] - a[1]); p.line([a, b], "#6a4a2a", Math.max(3, L * 0.02));
   const y0 = lerp(a[1] - L * 0.12, b[1] + L * 0.04, up), x0 = lerp(a[0], b[0], (a[1] - y0) / (a[1] - b[1])), H = w * 0.62, pts: P2[] = [[x0, y0]];
   for (let i = 1; i <= 6; i++) pts.push([x0 + (w * i) / 6, y0 + Math.sin(t * 6 - i * 0.9) * w * 0.05 * i / 6]); for (let i = 6; i >= 1; i--) pts.push([x0 + (w * i) / 6, y0 + H + Math.sin(t * 6 - i * 0.9) * w * 0.05 * i / 6]); pts.push([x0, y0 + H]);
   p.poly(pts, "#9a2a22", Math.max(2, w * 0.03)); const cx = x0 + w * 0.5, cy = y0 + H * 0.5 + Math.sin(t * 6 - 3) * w * 0.03; p.ell(cx, cy, w * 0.13, w * 0.13, "#e0b84a", Math.max(1.5, w * 0.02));
-  g.strokeStyle = "#d8c8a0"; g.lineWidth = Math.max(1.5, L * 0.006); g.beginPath(); g.moveTo(b[0] + 3, b[1]); g.lineTo(a[0] + L * 0.03, a[1] - L * 0.35); g.stroke(); };
+  if (rope) { g.strokeStyle = "#d8c8a0"; g.lineWidth = Math.max(1.5, L * 0.006); g.beginPath(); g.moveTo(b[0] + 3, b[1]); g.lineTo(a[0] + L * 0.03, a[1] - L * 0.35); g.stroke(); } };
 export const sled = (p: Pen, c: P2, s: number, rot: number) => { const g = p.g; g.save(); g.translate(c[0], c[1]); g.rotate(rot);
   p.line([[-s, 0], [s * 0.9, 0], [s * 1.05, -s * 0.15]], "#5a4028", Math.max(3, s * 0.07)); for (const x of [-0.7, 0, 0.7]) p.line([[x * s, 0], [x * s, -s * 0.18]], "#5a4028", Math.max(2, s * 0.05));
   p.poly([[-s * 0.95, -s * 0.18], [s * 0.9, -s * 0.18], [s * 0.8, -s * 0.5], [-s * 0.85, -s * 0.52]], "#b8a070", Math.max(2, s * 0.05)); p.line([[-s * 0.6, -s * 0.52], [s * 0.4, -s * 0.18]], "#5a4028", Math.max(2, s * 0.03), false); g.restore(); };
+/** a sword in a hand (design units): its grip at h, the blade pointing along ang (radians, canvas), len its blade's length */
+export const sword = (p: Pen, h: P2, ang: number, len: number, col = "#c8ccd2") => { const c = Math.cos(ang), s = Math.sin(ang), n: P2 = [-s, c], w = len * 0.045;
+  const b0: P2 = [h[0] + c * len * 0.12, h[1] + s * len * 0.12], tip: P2 = [h[0] + c * len * 1.12, h[1] + s * len * 1.12];
+  p.line([[h[0] - c * len * 0.12, h[1] - s * len * 0.12], b0], "#5a3e26", w * 1.6);      // (the grip)
+  p.poly([[b0[0] + n[0] * w, b0[1] + n[1] * w], [tip[0] - c * w * 3 + n[0] * w * 0.6, tip[1] - s * w * 3 + n[1] * w * 0.6], tip, [tip[0] - c * w * 3 - n[0] * w * 0.6, tip[1] - s * w * 3 - n[1] * w * 0.6], [b0[0] - n[0] * w, b0[1] - n[1] * w]], col, Math.max(3, w * 0.45));      // (the blade)
+  p.line([[b0[0] + n[0] * w * 2.6, b0[1] + n[1] * w * 2.6], [b0[0] - n[0] * w * 2.6, b0[1] - n[1] * w * 2.6]], "#c49a44", w * 1.1);      // (the guard)
+  p.dot(h[0], h[1], 15); };
+/** an iron crowbar in a hand, pointing along ang */
+export const crowbar = (p: Pen, h: P2, ang: number, len: number) => { const c = Math.cos(ang), s = Math.sin(ang); p.line([[h[0] - c * len * 0.25, h[1] - s * len * 0.25], [h[0] + c * len, h[1] + s * len]], "#4a4c50", 12); p.dot(h[0], h[1], 15); };

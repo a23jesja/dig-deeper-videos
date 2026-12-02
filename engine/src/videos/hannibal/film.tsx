@@ -10,7 +10,7 @@ import { Audio, staticFile } from "remotion";
 import { Pen, LAST_HEAD, type FrontOpts, type Outfit } from "../emu/toon";
 import { ShotView, SPECS, proj, clamp, ease, lerp, useT, type Shot, type Actor, type P2, type V3 } from "./engine";
 import { WORDS, END, talkOf, HANNIBAL, ELDER, TRIBESMAN, YOUNG, SAPPER_A, SAPPER_B, SOLDIER, TRIBE, HH, EH, TH, YH, SAH, SBH, SOH } from "./cast";
-import { crest, cloak, cloakFront, fur, braids, shield, spear, bowl, jar, jarMouth, mule, mapPaper, routeAt, token, yearStone, stone, dust, snowfall, steam, blast, boulder, scroll, helmetDown, sun, standard, banner, staff9, sled } from "./props";
+import { sword, crowbar, crest, cloak, cloakFront, fur, braids, shield, spear, bowl, jar, jarMouth, mule, mapPaper, routeAt, token, yearStone, stone, dust, snowfall, steam, blast, boulder, scroll, helmetDown, sun, standard, banner, staff9, sled } from "./props";
 import { elephant, trunkTip, type EleOpts } from "./elephant";
 import { fire, smoke } from "../nightWitches/props";
 import PLACES from "./places.json";
@@ -73,11 +73,12 @@ const s2: Shot = { id: "s2", drift: [1.0, 1.07, 0, 0], capForce: 1720,
 
 // ==== s3 (4.2-6.6): the valley: Hannibal (red cloak, crested helmet, curly beard) sweeps his arm out toward the mountains; his cloak flaps ====
 const HAN3: [number, number] = [VX + 1.8, VY - 3.2];
-const s3reach = (t: number): P2 => { const u = ease((t - 0.25) / 1.0); return [lerp(228, 82, u), lerp(690, 652, u)] as P2; };      // (his near arm swept out wide toward the mountains, the elbow keeping its side)
+const s3u = (t: number) => ease((t - 0.25) / 0.9);
+const s3reach = (t: number): P2 => { const u = s3u(t); return [lerp(372, 268, u), lerp(690, 478, u)] as P2; };      // (his right hand up from his side to his chest; the sword in it swings up to point at the mountains)      // (his near arm swept out wide toward the mountains, the elbow keeping its side)
 const hanHold = (fOf: (t: number) => number, extra?: (p: Pen, hands: P2[], t: number, toD: (q: P2) => P2) => void): Actor["hold"] => (p, hands, t, toD) => { const h = LAST_HEAD; cloakFront(p, h, fOf(t)); crest(p, h, fOf(t), t); extra?.(p, hands, t, toD); };
 const s3: Shot = { id: "s3", drift: [1.0, 1.12, -40, 0],
-  actors: [person(HANNIBAL, HH, 31, VZ, still(...HAN3), (t) => stand({ facing: -1, expr: t < 0.9 ? "stern" : "grin", look: -0.5, reachL: s3reach(t), headTilt: -3 * ease((t - 0.8) / 0.4) + 2 * Math.sin(t * 2.6) }),
-    { behind: (p, t, h) => cloak(p, h, -1, t, "#a82a24", 0.75), hold: hanHold(() => -1) })] };
+  actors: [person(HANNIBAL, HH, 31, VZ, still(...HAN3), (t) => stand({ facing: 0, expr: t < 0.9 ? "stern" : "grin", look: -0.6, reachR: s3reach(t), headTilt: -3 * ease((t - 0.8) / 0.4) + 2 * Math.sin(t * 2.6) }),
+    { behind: (p, t, h) => cloak(p, h, 0, t, "#a82a24", 0.75), hold: hanHold(() => 0, (p, hh, t) => sword(p, hh[1], lerp(Math.PI / 2 - 0.15, Math.PI + 0.3, s3u(t)), 330)) })] };
 
 // ==== s4 (6.6-8.4): wide: the column goes along the valley behind a rock band: heads, spear tips and the elephants' backs bob along above it;
 //      far off, the column winds up the slope ====
@@ -118,24 +119,18 @@ const s6: Shot = { id: "s6", drift: [1.0, 1.1, 0, 30],
     { clip: () => above("s6", CAP), behind: (p, t, h) => fur(p, h, ["#7a5a3a", "#6a5040", "#8a6a48", "#5e4a36"][i], false, t), hold: (p, h, t, toD) => { const k = i - 1; fur(p, LAST_HEAD, ["#7a5a3a", "#6a5040", "#8a6a48", "#5e4a36"][i], true); if (k !== 0 && k !== 1) return;
       const tip = toD(P("s6", leverTip(k, t))), mid: P2 = [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2];
       p.line([[mid[0] - (tip[0] - mid[0]) * 0.3, mid[1] - (tip[1] - mid[1]) * 0.3], tip], "#7a5a3a", 13); p.dot(h[0][0], h[0][1], 15); p.dot(h[1][0], h[1][1], 15); } })),      // (both hands on the lever from first frame to last)
-  under: (g, t) => { const p = new Pen(g); for (const k of [0, 1]) { const r = rock6(k, t); if (!r.on) continue; const c = P("s6", r.q), m = pxm("s6", r.q); g.save(); clipTo(g, above("s6", CAP)); stone(p, c, 0.42 * m, r.rot, 3 + k, "#8a8278"); g.restore(); } },
   over: (g, t) => { const p = new Pen(g); for (let i = 0; i < 14; i++) { const d = t + 0.6 - i * 0.18; if (d < 0) continue; const q: V3 = [CX - 3 + rnd(i) * 6, CY - 1.7 - 2 * d, CZ + 60 - 4.9 * d * d]; const c = P("s6", q), m = pxm("s6", q); stone(p, c, (0.08 + 0.08 * rnd(i + 9)) * m, d * 9 + i, 20 + i, "#7a7268"); }      // (grit rattling down the face all along)
-    for (const k of [0, 1]) { const r = rock6(k, t); if (r.on) continue; const c = P("s6", r.q), m = pxm("s6", r.q), d = t - LEV6[k] - 0.4;
-      dust(g, P("s6", [r.q[0], CY - 1.7, CZ + 60.8]), 1.0 * m, clamp(d / 0.8), "200,185,160"); stone(p, c, 0.42 * m, r.rot, 3 + k, "#8a8278"); } } };      // (a puff where it left the edge; the stone itself the same as on the edge, in front of it)
+    for (const k of [0, 1]) { const r = rock6(k, t), c = P("s6", r.q), m = pxm("s6", r.q), d = t - LEV6[k] - 0.4; if (!r.on) dust(g, P("s6", [r.q[0], CY - 1.7, CZ + 60.8]), 1.0 * m, clamp(d / 0.8), "200,185,160"); stone(p, c, 0.42 * m, r.rot, 3 + k, "#8a8278"); } } };      // (one drawing of each stone, on the edge and falling)      // (a puff where it left the edge; the stone itself the same as on the edge, in front of it)
 
 // ==== s7 (12.2-14.5): far and quick, from across the chasm: a loaded mule at the path's bare edge stumbles, its packs slide, it tips over
 //      and drops out of the picture below; its handler starts back; dust and grain come up from below. No landing is shown ====
 const M7: V3 = [CX + 39.4, CY - 2.6, CZ];
 const MPM = 130 / 1.35;
-const s7mule = (t: number) => { const s = ease((t - 0.3) / 0.5), tip = ease((t - 0.85) / 0.25), d = Math.max(0, t - 1.05);
-  return { q: [M7[0] - 0.15 * s, M7[1] - 0.35 * s - 0.6 * tip - 1.2 * d, CZ - 4.9 * d * d] as V3, rot: -0.12 * s + 1.4 * tip + 2.5 * d, packs: 0.25 * s, d }; };
-const s7: Shot = { id: "s7", drift: [1.0, 1.06, 0, 20],
-  actors: [person(SOLDIER(5), SOH, 75, CZ, still(M7[0] + 2.6, CY - 1.4), (t) => stand({ facing: -1, expr: t < 0.85 ? "neutral" : "shock", look: -0.4, headTilt: -5 * ease((t - 1.0) / 0.3) }))],
-  under: (g, t) => { const m = s7mule(t), c = P("s7", m.q), k = pxm("s7", m.q) / MPM; if (c[1] < 2300) { g.save(); g.translate(c[0], c[1]); g.rotate(m.rot); g.scale(-k, k); mule(g, { packs: m.packs, legs: "stand", head: 12 * m.packs + 25 * Math.min(1, m.d * 3), ear: m.packs * 3 }); g.restore(); }
-    const p = new Pen(g); for (let j = 0; j < 2; j++) { const d = t - 1.0 - j * 0.08; if (d < 0) continue; const q: V3 = [M7[0] - 0.4 + j * 0.7, M7[1] - 0.9 - 1.6 * d, CZ + 1.3 + 0.8 * d - 4.9 * d * d], c2 = P("s7", q), kk = pxm("s7", q); if (c2[1] > 2100) continue; g.save(); g.translate(c2[0], c2[1]); g.rotate(d * 7 + j); p.poly([[-0.32 * kk, -0.2 * kk], [0.32 * kk, -0.2 * kk], [0.34 * kk, 0.22 * kk], [-0.32 * kk, 0.24 * kk]], j ? "#9a7a4a" : "#b8a070", 4); g.restore(); } },      // (the two packs come off as it goes and fall after it)
-  over: (g, t) => { const d = t - 1.75; if (d < 0) return; const p = new Pen(g);
-    for (let i = 0; i < 3; i++) dust(g, [430 + i * 120, 1960 - 260 * Math.min(1, d * 1.6)], 220, clamp((d - i * 0.07) / 0.75), "200,185,160");
-    for (let i = 0; i < 12; i++) { const dd = d - (i % 4) * 0.04; if (dd < 0) continue; const x = 380 + rnd(i) * 360, y = 1990 - (700 + 400 * rnd(i + 3)) * dd + 900 * dd * dd; if (y > 1990) continue; stone(p, [x, y], 9 + 8 * rnd(i + 5), dd * 7 + i, 30 + i, i % 2 ? "#b8a070" : "#d8c890"); } } };      // (the packs burst on the rocks below, out of the picture: dust and grain thrown up into it)
+const s7mule = (t: number) => { const s = ease((t - 0.05) / 0.5), tip = ease((t - 0.6) / 0.3), d = Math.max(0, t - 0.85);
+  return { q: [M7[0] - 0.15 * s, M7[1] - 0.35 * s - 0.5 * tip - 1.0 * d, CZ - 4.9 * d * d] as V3, rot: -0.1 * s - 0.25 * tip - 0.5 * d, packs: 0.25 * s, d }; };      // (it slips at the bare edge, its hind end going first, and drops; seen far off)
+const s7: Shot = { id: "s7", drift: [1.0, 1.06, 0, 20], capForce: 300,
+  actors: [],
+  under: (g, t) => { const m = s7mule(t), c = P("s7", m.q), k = pxm("s7", m.q) / MPM; if (c[1] < 2300) { g.save(); g.translate(c[0], c[1]); g.rotate(m.rot); g.scale(-k, k); mule(g, { packs: m.packs, legs: "stand", head: 12 * m.packs + 25 * Math.min(1, m.d * 3), ear: m.packs * 3 }); g.restore(); } } };
 
 // ==== s8 (14.5-16.2): in the gorge: the tribal elder holds up a bronze gift bowl at chest height; Hannibal eyes him, brows lowered ====
 const ELD8: [number, number] = [GX - 0.45, GY - 1.9], HAN8: [number, number] = [GX + 0.42, GY - 1.75];
@@ -149,15 +144,15 @@ const s8: Shot = { id: "s8", drift: [1.0, 1.06, 0, 0],
 // ==== s9 (16.2-17.6): the ambush: in the gorge, soldiers lean back and stare up as stones and dust come crashing down the wall from the
 //      top, landing behind them ====
 const GCAP: V3[] = EDGE("gcap");
-const SOL9: [number, number][] = [[GX - 1.0, GY - 1.0], [GX + 1.2, GY + 0.5], [GX + 2.7, GY - 2.2]];
+const SOL9: [number, number][] = [[GX - 1.0, GY - 1.0], [GX + 1.2, GY + 0.5], [GX + 2.7, GY - 2.2], [GX - 2.4, GY - 5.3]];      // (the last near us: big in the picture)
 /** stone i's place at shot time t (already falling when the shot opens; each lands behind the soldiers and bursts into dust) */
 const s9rock = (i: number, t: number): { q: V3; landed: number } => { const d = t + 2.0 - i * 0.16, x0 = GX - 4 + ((i * 3.1) % 10), y0 = GY + 10.4, T = Math.sqrt(46 / 4.9);
   if (d < T) return { q: [x0 + 0.3 * d, y0 - 1.6 * d, 46 - 4.9 * d * d], landed: -1 }; return { q: [x0 + 0.3 * T, y0 - 1.6 * T, 0.35], landed: d - T }; };
-const soldiers9 = (shock: (t: number) => number) => SOL9.map((at, i) => person(SOLDIER(i + 1), SOH, 140 + i, 0, still(...at), (t) => stand({ facing: i === 2 ? -1 : 0, back: false, expr: shock(t) > 0.3 ? "shock" : "stern", look: 0.1, headTilt: -8 * shock(t) }),
-  { rot: (t) => -5 * shock(t) * (i % 2 ? 1 : -1), hold: (p, h) => spearUp(p, h, i === 2 ? -1 : 1) }));
+const soldiers9 = (shock: (t: number) => number) => SOL9.map((at, i) => person(SOLDIER(i + 1), SOH, 140 + i, 0, still(...at), (t) => stand({ facing: i === 2 || i === 3 ? -1 : 0, back: false, expr: shock(t) > 0.3 ? "shock" : "stern", look: 0.1, headTilt: -8 * shock(t) }),
+  { rot: (t) => -5 * shock(t) * (i % 2 ? 1 : -1) }));
 const rocks9 = (g: CanvasRenderingContext2D, id: string, t: number) => { const p = new Pen(g); for (let i = 0; i < 11; i++) { const r = s9rock(i, t), c = P(id, r.q), m = pxm(id, r.q);
-  if (r.landed < 0) { stone(p, c, (0.55 + 0.35 * rnd(i)) * m, t * 5 + i, 40 + i, i % 3 ? "#8a8278" : "#7a7066"); dust(g, [c[0], c[1] - 0.8 * m], 1.6 * m, 0.35); }
-  else { dust(g, [c[0], c[1] - 0.5 * m], 3.2 * m, clamp(r.landed / 1.2), "200,185,160"); stone(p, c, (0.55 + 0.35 * rnd(i)) * m, i, 40 + i, i % 3 ? "#8a8278" : "#7a7066"); } } };
+  if (r.landed < 0) { dust(g, [c[0], c[1] - 1.1 * m], 0.9 * m, 0.55, "170,160,150"); stone(p, c, (0.7 + 0.4 * rnd(i)) * m, t * 5 + i, 40 + i, i % 3 ? "#6e665e" : "#5e564e"); }      // (dark stones, a thin trail of grit above each)
+  else { dust(g, [c[0], c[1] - 0.5 * m], 3.2 * m, clamp(r.landed / 1.2), "200,185,160"); stone(p, c, (0.7 + 0.4 * rnd(i)) * m, i, 40 + i, i % 3 ? "#6e665e" : "#5e564e"); } } };
 const s9: Shot = { id: "s9", drift: [1.0, 1.08, 0, 30], shake: (t) => [6 * Math.sin(t * 61) * clamp((t - 0.2) / 0.2) * (1 - clamp((t - 1.2) / 0.2)), 4 * Math.sin(t * 47) * clamp((t - 0.2) / 0.2) * (1 - clamp((t - 1.2) / 0.2))],
   under: (g, t) => rocks9(g, "s9", t),
   actors: soldiers9((t) => ease((t - 0.15) / 0.3)) };
@@ -171,9 +166,9 @@ const s10: Shot = { id: "s10", drift: [1.08, 1.12, 0, 30],
   actors: soldiers9(() => 1) } as Shot;
 
 // ==== s10b (18.6-19.4): on the gorge's top: the tribesmen back away from the edge, staring down at it ====
-const TRB10: [number, number, number][] = [[GX + 4.2, GY + 14.4, 0], [GX + 5.8, GY + 15.4, 0.1], [GX + 7.4, GY + 14.2, 0.05]];
+const TRB10: [number, number, number][] = [[GX + 4.6, GY + 14.0, 0], [GX + 6.0, GY + 14.9, 0.1], [GX + 7.6, GY + 13.6, 0.05]];
 const s10b: Shot = { id: "s10b", drift: [1.0, 1.06, 0, 0],
-  actors: TRB10.map(([x, y, d], i) => person(TRIBE(i), TH, 150 + i, 45.8, (t) => [x, y + 1.3 * ease((t - d) / 0.6)], (t) => stand({ facing: 1, expr: "shock", look: 0.5, headTilt: 4 * Math.sin(t * 9 + i) }),
+  actors: TRB10.map(([x, y, d], i) => person(TRIBE(i), TH, 150 + i, 45.8, (t) => [x, y + 0.5 * ease((t - d) / 0.6)], (t) => stand({ facing: 1, expr: "shock", look: 0.5, headTilt: 4 * Math.sin(t * 9 + i) }),
     { behind: (p, t, h) => fur(p, h, ["#7a5a3a", "#6a5040", "#8a6a48"][i], false, t), hold: (p) => fur(p, LAST_HEAD, ["#7a5a3a", "#6a5040", "#8a6a48"][i], true) })) };      // (their feet below the frame's edge: walking backwards, no feet shown)
 
 // ==== s11 (19.4-20.8): close: the tribesman (fur cloak, fair braids), brows up: "...What is that?" ====
@@ -198,21 +193,28 @@ const s12: Shot = { id: "s12", drift: [1.0, 1.06, 0, 0],
   over: (g, t) => snowfall(g, t + 27.8, Math.round(10 + 20 * clamp(t / 0.8)), 520, 1, true) };
 
 // ==== s13 (22.4-23.9): the summit camp: a banner runs up a pole in the snow beside a staff with nine notches ====
+/** the banner's hauling, hand over hand: three pulls, each hand by turns pulling down from his shoulder to his waist while the other goes up */
+const haul13 = (t: number) => { const u = clamp((t - 0.1) / 1.05) * 3, k = Math.min(2, Math.floor(u)), f = ease(u - k), down = (x: number): P2 => [x, lerp(430, 620, f)], up = (x: number): P2 => [x, lerp(620, 430, f)];
+  const rPulls = k % 2 === 0, done = t > 1.15; return { up: clamp((t - 0.1) / 1.05), gripR: done ? true : rPulls, R: (done ? [330, 620] : rPulls ? down(330) : up(330)) as P2, L: (done ? [272, 470] : rPulls ? up(272) : down(272)) as P2 }; };
 const POLE13: V3 = [SX - 0.1, SY + 1.2, gS(SX - 0.1, SY + 1.2)], STAFF13: V3 = [SX - 1.05, SY + 0.35, gS(SX - 1.05, SY + 0.35)];
 const s13: Shot = { id: "s13", drift: [1.0, 1.07, 0, 0],
   under: (g, t) => { snowfall(g, t + 22.4, 50, 260); const p = new Pen(g), a = P("s13", POLE13), b = P("s13", [POLE13[0], POLE13[1], POLE13[2] + 4.2]);
-    banner(p, a, b, ease((t - 0.1) / 1.0), t, pxm("s13", POLE13) * 0.8);
+    banner(p, a, b, haul13(t).up, t, pxm("s13", POLE13) * 0.8, false);
     const sa = P("s13", STAFF13), sb = P("s13", [STAFF13[0], STAFF13[1], STAFF13[2] + 1.6]); staff9(p, sa, sb, Math.max(12, 0.07 * pxm("s13", STAFF13))); },
-  actors: [] };
+  actors: [person(SOLDIER(4), SOH, 165, gS(SX + 0.25, SY + 0.9), still(SX + 0.25, SY + 0.9), (t) => { const h = haul13(t); return stand({ facing: -1, expr: "stern", look: -0.5, headTilt: -5, reachR: h.R, reachL: h.L }); },
+    { hold: (p, hands, t, toD) => { const h = haul13(t), top = toD(P("s13", [POLE13[0], POLE13[1], POLE13[2] + 4.2])), grip = h.gripR ? hands[1] : hands[0], other = h.gripR ? hands[0] : hands[1];
+      p.g.save(); p.g.strokeStyle = "#d8c8a0"; p.g.lineWidth = 7; p.g.lineCap = "round"; p.g.beginPath(); p.g.moveTo(top[0] + 6, top[1]); p.g.lineTo(grip[0], grip[1]); p.g.lineTo(other[0] + 4, other[1] + 6); p.g.lineTo(other[0] + 14, other[1] + 220); p.g.stroke(); p.g.restore();
+      p.dot(hands[0][0], hands[0][1], 15); p.dot(hands[1][0], hands[1][1], 15); } })] };      // (the rope from the pole's top through his pulling hand, past the other, its end hanging)
 
 // ==== s14 (23.9-25.8): Hannibal on a rock at the crest's edge points down at the green plains far below, then looks back at his men ====
 const ROCK14 = PL.places.rocktop;
-const s14reach = (t: number): P2 => { const u = ease((t - 0.25) / 0.7); return [lerp(228, 62, u), lerp(690, 692, u)]; };      // (his left arm swung out and down at the plains: the elbow keeps its side)
+const s14u = (t: number) => ease((t - 0.25) / 0.7);
+const s14reach = (t: number): P2 => { const u = s14u(t); return [lerp(372, 270, u), lerp(690, 500, u)]; };      // (his left arm swung out and down at the plains: the elbow keeps its side)
 const haze = (g: CanvasRenderingContext2D, y0: number, y1: number, a = 0.45) => { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, `rgba(226,230,224,${a})`); gr.addColorStop(1, "rgba(226,230,224,0)"); g.fillStyle = gr; g.fillRect(0, y0, 1080, y1 - y0); };
 const s14: Shot = { id: "s14", drift: [1.0, 1.05, 0, 0],
   under: (g) => { const hz = P("s14", [SX + 400, SY - 8000, 60]); haze(g, hz[1] - 30, hz[1] + 260, 0.3); },
-  actors: [person(HANNIBAL, HH, 31, ROCK14[2], still(ROCK14[0], ROCK14[1]), (t) => stand({ facing: -1, expr: t < 1.3 ? "stern" : "grin", look: t < 1.3 ? -0.6 : 0.35, reachL: s14reach(t), headTilt: 4 * ease((t - 1.3) / 0.3) }),
-    { behind: (p, t, h) => cloak(p, h, -1, t, "#a82a24", 0.9), hold: hanHold(() => -1) }),
+  actors: [person(HANNIBAL, HH, 31, ROCK14[2], still(ROCK14[0], ROCK14[1]), (t) => stand({ facing: 0, expr: t < 1.3 ? "stern" : "grin", look: t < 1.3 ? -0.7 : 0.1, reachR: s14reach(t), headTilt: 4 * ease((t - 1.3) / 0.3) }),
+    { behind: (p, t, h) => cloak(p, h, 0, t, "#a82a24", 0.9), hold: hanHold(() => 0, (p, hh, t) => sword(p, hh[1], lerp(Math.PI / 2 - 0.15, Math.PI - 0.45, s14u(t)), 330)) }),
     ...[[SX + 1.5, SY - 31.6], [SX + 2.4, SY - 32.4]].map(([x, y], i) => person(SOLDIER(i + 1), SOH, 170 + i, gS(x, y), still(x, y), () => stand({ back: true, facing: 0 }), { behind: (p, t, h) => cloak(p, h, 0, t, ["#6a5a44", "#7a6a50"][i], 0.6, 1.1) }))] };
 
 // ==== s15 (25.8-27.0): close: the young soldier, eyes wide: "Is that Italy?"; behind him the column passes, its legs hidden by the drift ====
@@ -231,22 +233,23 @@ const spray = (g: CanvasRenderingContext2D, c: P2, s: number, t: number, dir: nu
 const s16: Shot = { id: "s16", drift: [1.0, 1.1, -30, 0],
   under: (g, t) => { const p = new Pen(g);
     const at = (o: V3) => { const c = P("s16", o), n = P("s16", [o[0], o[1] - 0.5, iceZ(o[1] - 0.5)]); return { c, m: pxm("s16", o), ang: Math.atan2(n[1] - c[1], n[0] - c[0]) + Math.PI }; };      // (the slope's own line in the picture where it is)
-    const trail = (x0: number, t0: number) => { const d = Math.max(0, t - t0); if (d <= 0) return; const q0 = P("s16", sl16(t0, t0, x0)), q1 = P("s16", sl16(t, t0, x0)), m = pxm("s16", sl16(t, t0, x0)); g.save(); g.strokeStyle = "rgba(150,165,185,0.55)"; g.lineWidth = 0.5 * m; g.lineCap = "round"; g.beginPath(); g.moveTo(q0[0], q0[1]); g.lineTo(q1[0], q1[1]); g.stroke();
+    const trail = (x0: number, t0: number) => { const d = Math.max(0, t - t0); if (d <= 0) return; const q0 = P("s16", sl16(t0, t0, x0)), q1 = P("s16", sl16(t, t0, x0)), m = pxm("s16", sl16(t, t0, x0)); g.save(); g.strokeStyle = "rgba(150,165,185,0.35)"; g.lineWidth = 0.12 * m; g.lineCap = "round"; g.beginPath(); g.moveTo(q0[0], q0[1]); g.lineTo(q1[0], q1[1]); g.stroke();
       const gr = g.createRadialGradient(q1[0], q1[1], 0, q1[0], q1[1], 1.1 * m); gr.addColorStop(0, "rgba(60,70,90,0.35)"); gr.addColorStop(1, "rgba(60,70,90,0)"); g.fillStyle = gr; g.save(); g.translate(q1[0], q1[1]); g.scale(1, 0.35); g.beginPath(); g.arc(0, 0, 1.1 * m, 0, 7); g.fill(); g.restore(); g.restore(); };      // (the groove it cuts in the snow, and its shadow on it)
-    trail(IX - 1, -1.3); trail(IX + 1.5, 0.5);
-    { const a = at(sl16(t, -1.3, IX - 1)); if (a.c[0] > -300) { g.save(); g.translate(a.c[0], a.c[1]); g.rotate(a.ang); g.scale(-1, 1); sled(p, [0, 0], 1.0 * a.m, 0); g.restore();      /* (front downhill) */ spray(g, [a.c[0] + 0.9 * a.m, a.c[1]], 0.9 * a.m, t, -1); } }
-    { const b = at(sl16(t, 0.5, IX + 1.5)); if (b.c[0] > -300) { g.save(); g.translate(b.c[0], b.c[1]); g.rotate(b.ang); g.scale(-b.m / 96, b.m / 96); mule(g, { legs: "brace", packs: 0.15, head: 18, ear: 0.8 }); g.restore(); if (t > 0.7) spray(g, [b.c[0] + 0.6 * b.m, b.c[1]], 1.0 * b.m, t + 0.3, -1); } } },
+    trail(IX + 3.5, -1.3); trail(IX + 5.5, 0.5);
+    { const a = at(sl16(t, -1.3, IX + 3.5)); if (a.c[0] > -300) { g.save(); g.translate(a.c[0], a.c[1]); g.rotate(a.ang); g.scale(-1, 1); sled(p, [0, 0], 1.0 * a.m, 0); g.restore();      /* (front downhill) */ spray(g, [a.c[0] + 0.9 * a.m, a.c[1]], 0.9 * a.m, t, -1); } }
+    { const b = at(sl16(t, 0.5, IX + 5.5)); if (b.c[0] > -300) { g.save(); g.translate(b.c[0], b.c[1]); g.rotate(b.ang); g.scale(-b.m / 96, b.m / 96); mule(g, { legs: "stand", packs: 0.15, head: 22, ear: 0.8 }); g.restore(); if (t > 0.7) spray(g, [b.c[0] + 0.6 * b.m, b.c[1]], 1.0 * b.m, t + 0.3, -1); } } },
   actors: [] };
 
 // ==== s17 (30.4-32.6): a huge boulder blocks the narrow path; two sappers stand before it: one points at it, one scratches his helmet; they
 //      look at each other ====
 const BLD: V3 = [IX + 3.6, IY - 0.8, IZ], BR = 1.6;
+const s17u = (t: number) => ease((t - 0.1) / 0.45) * (1 - ease((t - 1.45) / 0.45));
 const SAPA: [number, number] = [IX - 2.0, IY - 1.6], SAPB: [number, number] = [IX - 0.6, IY - 0.2];
 const s17: Shot = { id: "s17", drift: [1.0, 1.12, 0, 0],
   over: (g, t) => snowfall(g, t + 30.4, 45, 220),
   under: (g) => { const c = P("s17", BLD), p = new Pen(g); boulder(p, c, BR * pxm("s17", BLD), 0, 0); },
-  actors: [person(SAPPER_A, SAH, 121, IZ, still(...SAPA), (t) => stand({ facing: -1, expr: t < 1.3 ? "stern" : "doubt", look: t < 1.3 ? -0.5 : 0.5, reachL: t < 1.3 ? ([lerp(226, 112, ease((t - 0.15) / 0.5)), lerp(690, 790, ease((t - 0.15) / 0.5))] as P2) : ([lerp(112, 226, ease((t - 1.3) / 0.4)), lerp(790, 690, ease((t - 1.3) / 0.4))] as P2) })),      // (his near arm out and down at the boulder's foot)
-    person(SAPPER_B, SBH, 123, IZ, still(...SAPB), (t) => { const u = ease((t - 0.5) / 0.45); return stand({ facing: 1, expr: "doubt", look: t < 1.2 ? 0.4 : 0.1, headTilt: t > 1.2 ? 9 * Math.sin((t - 1.2) * 12) * (1 - ease((t - 1.95) / 0.2)) : 0, reachL: [lerp(270, 285, u), lerp(560, 650, u)] as P2, reachR: [lerp(330, 315, u), lerp(560, 650, u)] as P2 }); },
+  actors: [person(SAPPER_A, SAH, 121, IZ, still(...SAPA), (t) => stand({ facing: 0, expr: t < 1.3 ? "stern" : "doubt", look: t < 1.3 ? -0.7 : -0.2, reachR: [lerp(372, 272, s17u(t)), lerp(690, 500, s17u(t))] as P2 }), { hold: (p, hh, t) => crowbar(p, hh[1], lerp(Math.PI / 2 - 0.2, Math.PI + 0.75, s17u(t)), 330) }),      // (he points his crowbar at the rock)      // (his near arm out and down at the boulder's foot)
+    person(SAPPER_B, SBH, 123, IZ, still(...SAPB), (t) => { const u = ease((t - 0.5) / 0.45); return stand({ facing: 1, expr: "doubt", look: t < 1.2 ? 0.4 : 0.1, headTilt: t > 1.1 ? 14 * Math.sin((t - 1.1) * 13) * (1 - ease((t - 2.0) / 0.15)) : 0, reachL: [lerp(270, 285, u), lerp(560, 650, u)] as P2, reachR: [lerp(330, 315, u), lerp(560, 650, u)] as P2 }); },
       { hold: (p, h, t, toD) => { const u = ease((t - 0.5) / 0.45), mid: P2 = [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2], foot = toD(P("s17", [SAPB[0] + 0.55, SAPB[1] - 0.1, IZ])), head: P2 = [lerp(mid[0] + 150, foot[0], u), lerp(mid[1] - 260, foot[1], u)];
         p.line([[mid[0] - (head[0] - mid[0]) * 0.15, mid[1] - (head[1] - mid[1]) * 0.15], head], "#7a5a3a", 13); const d = Math.atan2(head[1] - mid[1], head[0] - mid[0]); p.poly([[head[0] - Math.sin(d) * 70, head[1] + Math.cos(d) * 70], [head[0] + Math.cos(d) * 14, head[1] + Math.sin(d) * 14], [head[0] + Math.sin(d) * 60, head[1] - Math.cos(d) * 60]], "#8a8a90", 6);
         p.dot(h[0][0], h[0][1], 15); p.dot(h[1][0], h[1][1], 15); } })] };      // (he lets his pick's head down to the snow and shakes his head: hopeless)
@@ -254,7 +257,7 @@ const s17: Shot = { id: "s17", drift: [1.0, 1.12, 0, 0],
 // ==== s18 (32.6-35.0): bonfires roar against the boulder; a sapper tips a jar held at chest height over it; steam bursts, then the rock
 //      cracks in two (the cause first) ====
 const SAP18: [number, number] = [IX + 1.85, IY + 0.35];
-const WINE18: V3 = [BLD[0] - 1.45, BLD[1] + 0.85, IZ + 0.95];      // (where the wine lands: the rock's near flank, below the jar)
+const WINE18: V3 = [BLD[0] - 1.25, BLD[1] + 0.75, IZ + 0.75];      // (where the wine lands: the rock's near flank, below the jar)
 const jarT = (t: number) => ease((t - 0.7) / 0.4) * (1 - ease((t - 1.75) / 0.4));
 const s18: Shot = { id: "s18", drift: [1.0, 1.08, 0, 0],
   under: (g, t) => { const c = P("s18", BLD), r = BR * pxm("s18", BLD), p = new Pen(g), heat = 0.25 + 0.3 * clamp(t / 0.8), crack = ease((t - 1.45) / 0.35), split = ease((t - 1.85) / 0.4);
@@ -263,8 +266,9 @@ const s18: Shot = { id: "s18", drift: [1.0, 1.08, 0, 0],
     const st = clamp((t - 1.0) / 1.2); if (st > 0) { const w = P("s18", WINE18); steam(g, w, r * 0.45, st * (1 - 0.4 * split)); }
     void p; },
   actors: [person(SAPPER_A, SAH, 121, IZ, still(...SAP18), (t) => { const a = jarT(t); return stand({ facing: 1, expr: t < 1.4 ? "stern" : "shock", look: 0.3, reachL: [lerp(330, 360, a), lerp(560, 525, a)] as P2, reachR: [lerp(400, 425, a), lerp(575, 560, a)] as P2 }); },
-    { hold: (p, h, t, toD) => { const a = jarT(t), c: P2 = [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2 - 20], ang = 1.6 * a; jar(p, c, ang, 120); p.dot(h[0][0], h[0][1], 15); p.dot(h[1][0], h[1][1], 15);
-      if (a > 0.6) { const m = jarMouth(c, ang, 120), tgt = toD(P("s18", WINE18)); p.g.save(); p.g.strokeStyle = "rgba(110,20,30,0.9)"; p.g.lineWidth = 14; p.g.lineCap = "round"; p.g.beginPath(); p.g.moveTo(m[0], m[1]); p.g.quadraticCurveTo(m[0] + 30, Math.max(m[1], tgt[1]) - 10, tgt[0], tgt[1]); p.g.stroke(); p.g.restore(); } } })] };
+    { hold: (p, h, t, toD) => { const a = jarT(t), c: P2 = [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2 - 20], ang = 1.6 * a; jar(p, c, ang, 170); p.dot(h[0][0], h[0][1], 15); p.dot(h[1][0], h[1][1], 15);
+      if (a > 0.6) { const m = jarMouth(c, ang, 170), tgt = toD(P("s18", WINE18)); p.g.save(); p.g.strokeStyle = "rgba(120,18,34,0.95)"; p.g.lineWidth = 26; p.g.lineCap = "round"; p.g.beginPath(); p.g.moveTo(m[0], m[1]); p.g.quadraticCurveTo(m[0] + (tgt[0] - m[0]) * 0.8, m[1] - 10, tgt[0], tgt[1]);
+        for (let i = 0; i < 6; i++) { const a2 = -Math.PI / 2 + (i - 2.5) * 0.4, rr = 30 + 18 * Math.abs(Math.sin(t * 20 + i)); p.g.moveTo(tgt[0], tgt[1]); p.g.lineTo(tgt[0] + Math.cos(a2) * rr, tgt[1] + Math.sin(a2) * rr); } p.g.stroke(); p.g.restore(); } } })] };
 
 // ==== s19 (35.0-36.5): hands unroll a scroll marked LIVIUS on the table, then roll it up again ("It may be legend") ====
 const hand = (p: Pen, c: P2, side: number, sk = "#d8a27a") => { const bx = c[0] - side * 160; p.poly([[bx - 75, 2100], [bx + 75, 2100], [c[0] + 48, c[1] + 40], [c[0] - 48, c[1] + 40]], "#7a5a3a", 8);      // (the sleeve up from below the frame)
@@ -291,21 +295,22 @@ const s21: Shot = { id: "s21", drift: [1.0, 1.0, 0, 0], mix: { id: "s21", k: (t)
 //      trumpets at them. (Their legs are hidden in the dust bank rolling before them: the march's method.) ====
 const E22: V3 = [VX + 5.5, VY - 40, VZ];
 const ROMAN = (i: number): Outfit => ({ jacket: "#a8241e", pants: "#e0b090", boots: "#4a3422", hat: "helmet", cap: ["#a8a8b0", "#9a9aa2", "#b4b4bc"][i % 3], build: i % 3 === 2 ? "stout" : "adult", skin: ["#e0b088", "#c89068", "#d8a27a"][i % 3] });
-const RY = VY - 30, DUSTY = VY - 31.6;
+const RY = VY - 35, DUSTY = VY - 36.6;
 const dustTop = (x: number, t: number) => VZ + 1.05 + 0.18 * Math.sin(x * 1.7 + t * 2.2) + 0.1 * Math.sin(x * 4.1 - t * 3.1);
 const DUSTLINE = (t: number): V3[] => { const o: V3[] = []; for (let x = VX - 12; x <= VX + 12; x += 0.25) o.push([x, DUSTY, dustTop(x, t)]); return o; };
 const back22 = (i: number, t: number) => 1.6 * ease((t - 0.7 - i * 0.12) / 1.2);      // (each man backing off, a little after the one before)
-const STD22: [number, number, number][] = [[VX - 1.9, RY + 0.9, 0.95], [VX + 0.6, RY + 0.9, 1.5], [VX + 2.6, RY + 0.9, 2.05]];
+const STD22: [number, number, number][] = [[VX - 1.0, DUSTY - 1.2, 0.95], [VX + 1.1, DUSTY - 1.4, 1.5], [VX + 2.9, DUSTY - 1.1, 2.05]];      // (planted in front of the dust bank: they fall in full view)
 const s22: Shot = { id: "s22", drift: [1.0, 1.06, 0, 0],
-  under: (g, t) => { const p = new Pen(g); const hz = P("s22", [VX, VY + 3000, VZ]); haze(g, hz[1] - 120, hz[1] + 160, 0.35);
-    STD22.forEach(([x, y, at], i) => { const q: V3 = [x, y + back22(i * 2, t), VZ], a = P("s22", q), m = pxm("s22", q), d = t - at, lean = d > 0 ? Math.min(1.45, 2.4 * d * d) * (i % 2 ? 1 : -1) : 0.05 * Math.sin(t * 2 + i);
-      standard(p, a, 3.4 * m, lean); }); },
-  actors: Array.from({ length: 6 }, (_, i) => person(ROMAN(i), 1.76, 180 + i, VZ, (t) => [VX - 3.0 + i * 1.15, RY + (i % 2) * 0.5 + back22(i, t)], (t) => stand({ facing: 0, expr: t < 0.6 ? "stern" : "shock", look: 0.4, headTilt: 3 * Math.sin(t * 5 + i) }),
+  under: (g) => { const hz = P("s22", [VX, VY + 3000, VZ]); haze(g, hz[1] - 120, hz[1] + 160, 0.35); },
+  actors: Array.from({ length: 6 }, (_, i) => person(ROMAN(i), 1.76, 180 + i, VZ, (t) => [VX - 1.5 + i * 1.0 - 0.3 * back22(i, t), RY + (i % 2) * 0.5 + back22(i, t)], (t) => stand({ facing: 0, expr: t < 0.6 ? "stern" : "shock", look: 0.4, headTilt: 3 * Math.sin(t * 5 + i), reachL: [250, 540] as P2, reachR: [350, 540] as P2 }),
     { rot: (t) => sway(t, i), clip: (t) => above("s22", DUSTLINE(t)),
-      hold: (p, h) => { const c: P2 = [(h[0][0] + h[1][0]) / 2 + 40, (h[0][1] + h[1][1]) / 2 - 40]; p.poly([[c[0] - 70, c[1] - 120], [c[0] + 70, c[1] - 120], [c[0] + 74, c[1] + 140], [c[0] - 74, c[1] + 140]], "#9a2a22", 8); p.ell(c[0], c[1], 20, 20, "#c49a44", 5); } })),      // (a tall red shield before him)
+      hold: (p, h) => { const c: P2 = [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2 + 30]; p.poly([[c[0] - 62, c[1] - 110], [c[0] + 62, c[1] - 110], [c[0] + 66, c[1] + 150], [c[0] - 66, c[1] + 150]], "#9a2a22", 8); p.ell(c[0], c[1], 18, 18, "#c49a44", 5); p.dot(h[0][0], h[0][1], 15); p.dot(h[1][0], h[1][1], 15); } })),      // (a tall red shield held up before him, a hand on each side)      // (a tall red shield before him)
   over: (g, t) => { const top = DUSTLINE(t).map((v) => P("s22", v)), bot = DUSTLINE(t).map((v) => P("s22", [v[0], v[1], VZ - 0.3] as V3)); g.save(); g.fillStyle = "rgb(206,186,148)"; g.beginPath(); top.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); bot.slice().reverse().forEach((q) => g.lineTo(q[0], q[1])); g.closePath(); g.fill(); g.restore();      // (the dust bank before them, solid where it hides them)
     for (let i = 0; i < 9; i++) { const x = VX - 9 + i * 2.2, c = P("s22", [x, DUSTY - 0.2, dustTop(x, t) + 0.2]), m = pxm("s22", [x, DUSTY, VZ]); dust(g, c, (1.2 + 0.4 * Math.sin(i)) * m, 0.35 + 0.25 * Math.sin(t * 1.3 + i), "206,186,148"); }      // (its rolling top)
     for (let i = 0; i < 5; i++) { const at = 0.2 + i * 0.45, k = (t - at) / 0.25; if (k < 0 || k > 1) continue; const q: V3 = [VX - 4 + i * 1.6, RY, VZ + 1.4], c = P("s22", q); g.save(); g.globalCompositeOperation = "screen"; const r = 0.8 * pxm("s22", q) * (1 - k); const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); gr.addColorStop(0, "rgba(255,250,220,0.95)"); gr.addColorStop(1, "rgba(255,240,200,0)"); g.fillStyle = gr; g.beginPath(); g.arc(c[0], c[1], r, 0, 7); g.fill(); g.restore(); }      // (sun flashing on bronze and iron)
+    { const p = new Pen(g);
+    STD22.forEach(([x, y, at], i) => { const q: V3 = [x, y, VZ], a = P("s22", q), m = pxm("s22", q), d = t - at, lean = d > 0 ? Math.min(1.45, 2.4 * d * d) * (i % 2 ? 1 : -1) : 0.05 * Math.sin(t * 2 + i);
+      standard(p, a, 3.4 * m, lean); }); }
     const o: EleOpts = { trunk: 0.2 + 0.72 * ease((t - 0.3) / 0.5) * (1 - ease((t - 1.9) / 0.5)), mouth: ease((t - 0.6) / 0.3) * (1 - ease((t - 1.8) / 0.3)), ear: 0.5 + 0.5 * Math.sin(t * 12), head: 6 * ease((t - 0.3) / 0.5) };
     ele(g, "s22", E22, -1, o); if (t > 0.75 && t < 1.8) blast(g, eleTip("s22", E22, -1, o), -2.0, 170, ((t - 0.75) * 2.2) % 1); } };
 

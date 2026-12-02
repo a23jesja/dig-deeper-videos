@@ -146,13 +146,18 @@ const s8: Shot = { id: "s8", drift: [1.0, 1.06, 0, 0],
 const GCAP: V3[] = EDGE("gcap");
 const SOL9: [number, number][] = [[GX - 1.0, GY - 1.0], [GX + 1.2, GY + 0.5], [GX + 2.7, GY - 2.2], [GX - 2.4, GY - 5.3]];      // (the last near us: big in the picture)
 /** stone i's place at shot time t (already falling when the shot opens; each lands behind the soldiers and bursts into dust) */
-const s9rock = (i: number, t: number): { q: V3; landed: number } => { const d = t + 2.0 - i * 0.16, x0 = GX + 0.2 + ((i * 3.1) % 7.5), y0 = GY + 10.4, T = Math.sqrt(46 / 4.9);
-  if (d < T) return { q: [x0 + 0.3 * d, y0 - 1.6 * d, 46 - 4.9 * d * d], landed: -1 }; return { q: [x0 + 0.3 * T, y0 - 1.6 * T, 0.35], landed: d - T }; };
+/** (every stone falls and lands in a band left of all the soldiers in the picture: a stone landing behind a soldier showed its outline either side of him, read as arms (decision v5e)) */
+const S9T = Math.sqrt(46 / 4.9);      // (a stone's fall from the top: 3.06 s)
+const S9N = 7;
+const s9rock = (i: number, t: number): { q: V3; landed: number; rot: number } => { const d = t + 2.0 - i * 0.2, x0 = GX - 3.3 + i * 0.52, vy = 1.9, y0 = GY + 10.4;
+  if (d < S9T) return { q: [x0, y0 - vy * d, Math.max(0.3, 46 - 4.9 * d * d)], landed: -1, rot: t * 5 + i };
+  return { q: [x0, y0 - vy * S9T, 0.3], landed: d - S9T, rot: (S9T - 2.0 + i * 0.2) * 5 + i }; };      // (each lands beside the one before, in a row left of the soldiers: none on another; its turn kept as it landed)
 const soldiers9 = (shock: (t: number) => number) => SOL9.map((at, i) => person(SOLDIER(i + 1), SOH, 140 + i, 0, still(...at), (t) => stand({ facing: i === 2 || i === 3 ? -1 : 0, back: false, expr: shock(t) > 0.3 ? "shock" : "stern", look: 0.1, headTilt: -8 * shock(t) }),
   { rot: (t) => -5 * shock(t) * (i % 2 ? 1 : -1) }));
-const rocks9 = (g: CanvasRenderingContext2D, id: string, t: number, dk = 0.6) => { const p = new Pen(g); for (let i = 0; i < 11; i++) { const r = s9rock(i, t), c = P(id, r.q), m = pxm(id, r.q);
-  if (r.landed < 0) { dust(g, [c[0], c[1] - 1.1 * m], 0.9 * m, 0.55, "170,160,150"); stone(p, c, (0.7 + 0.4 * rnd(i)) * m, t * 5 + i, 40 + i, i % 3 ? "#6e665e" : "#5e564e"); }      // (dark stones, a thin trail of grit above each)
-  else { dust(g, [c[0], c[1] - 0.5 * m], 3.2 * m * dk, clamp(r.landed / 1.2), "200,185,160"); stone(p, c, (0.7 + 0.4 * rnd(i)) * m, i, 40 + i, i % 3 ? "#6e665e" : "#5e564e"); } } };
+const rocks9 = (g: CanvasRenderingContext2D, id: string, t: number, dk = 0.4) => { const p = new Pen(g), R = Array.from({ length: S9N }, (_, i) => ({ i, ...s9rock(i, t) })).map((r) => ({ ...r, c: P(id, r.q), m: pxm(id, r.q) }));
+  for (const r of R) { if (r.landed < 0) dust(g, [r.c[0], r.c[1] - 1.1 * r.m], 0.9 * r.m, 0.55, "170,160,150"); else dust(g, [r.c[0], r.c[1] - 0.5 * r.m], 3.2 * r.m * dk, clamp(r.landed / 1.2), "200,185,160"); }      // (all the dust first)
+  for (const r of R.filter((r) => r.landed >= 0)) stone(p, r.c, (0.4 + 0.12 * rnd(r.i)) * r.m, r.rot, 40 + r.i, r.i % 3 ? "#6e665e" : "#5e564e");      // (then the stones on the ground in the order they landed, far to near: solid, they stay)
+  for (const r of R.filter((r) => r.landed < 0)) stone(p, r.c, (0.4 + 0.12 * rnd(r.i)) * r.m, r.rot, 40 + r.i, r.i % 3 ? "#6e665e" : "#5e564e"); };
 const s9: Shot = { id: "s9", drift: [1.0, 1.08, 0, 30], capForce: 1720, shake: (t) => [6 * Math.sin(t * 61) * clamp((t - 0.2) / 0.2) * (1 - clamp((t - 1.2) / 0.2)), 4 * Math.sin(t * 47) * clamp((t - 0.2) / 0.2) * (1 - clamp((t - 1.2) / 0.2))],
   under: (g, t) => { ele(g, "s9", E10, 1, e10(0)); rocks9(g, "s9", t); },      // (the elephant already there at the back, standing in the dust: shot 10 opens on the same picture)
   actors: soldiers9((t) => ease((t - 0.15) / 0.3)) };

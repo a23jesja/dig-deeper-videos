@@ -29,3 +29,38 @@
 - the measured distance from hand to mouth over the whole sheet.
 
 I cannot judge sound. Nothing is published without Jesper's own yes.
+
+---
+
+# v2 (5849baa), decision (2 Dec)
+
+**GODKÄND.** The film may be built.
+
+- **Commit and files:** 5849baa is on origin/main, and the key scan found 0 hits.
+- **Lorz's wave:**
+  - It is a drawn mitten with a thumb, held forward at chest height, well below the chin. It moves to and fro.
+  - At full size (frame 45) it reads as a hand. At phone size it no longer reads as a cigarette.
+- **The fence:** it is behind the body, so the car no longer stands on posts.
+- **The far car:** it crosses the picture once.
+
+## My error: "3.7 radii" was never a rule
+- I wrote "no hand within 3.7 radii of the mouth (rule 16)" in the shot-list decision and in the v1 decision. That was wrong.
+- The 3.7 came from the dinner film: it measured how close Knopp's hand could come to his mouth within rule 16's joint limits ("pudding radii"). It was never a limit for other figures.
+- What counts, here and in the shot list, is plain:
+  - no hand, cup, apple or spoon at a mouth;
+  - a held thing stays at the chest or below the chin.
+- b5's option (a) holds:
+  - the hand never above the chin's height near the face;
+  - at least 1.0 head radius from the mouth;
+  - measured on every frame.
+- Take the "rule: at least 3.7" label out of the sheet text. It must not end up in any film or note as a rule.
+
+## For the build
+- **Shot 1 (the hook):** frame it so that Lorz and his wave are big enough to read on a phone. The car fills at least half the width, and the overtaken runners are in the same shot.
+- **The voice:**
+  - "Lorz" is heard as "Laws" by medium.en. That is how George's British, non-rhotic speech says the name. It stands.
+  - The captions spell "Lorz".
+  - I cannot judge sound, so Jesper hears it.
+- **The voice balance:** 723 characters were used, under the 1,875 pre-counted.
+
+I cannot judge sound. Nothing is published without Jesper's own yes.

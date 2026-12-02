@@ -1,0 +1,34 @@
+{
+ "line": "Mister, you're in a race!",
+ "take": 0,
+ "word_errors": 0.2,
+ "words": [
+  {
+   "w": "Mr.",
+   "a": 0.0,
+   "b": 0.34
+  },
+  {
+   "w": "You're",
+   "a": 0.52,
+   "b": 0.68
+  },
+  {
+   "w": "in",
+   "a": 0.68,
+   "b": 0.76
+  },
+  {
+   "w": "a",
+   "a": 0.76,
+   "b": 0.88
+  },
+  {
+   "w": "race.",
+   "a": 0.88,
+   "b": 1.12
+  }
+ ],
+ "character_count_before": 12616,
+ "character_count_after": 12616
+}

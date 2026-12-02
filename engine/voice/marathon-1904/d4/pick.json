@@ -1,0 +1,24 @@
+{
+ "line": "Going my way?",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "going",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "my",
+   "a": 0.28,
+   "b": 0.5
+  },
+  {
+   "w": "way.",
+   "a": 0.5,
+   "b": 0.78
+  }
+ ],
+ "character_count_before": 12223,
+ "character_count_after": 12223
+}

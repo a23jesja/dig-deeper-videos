@@ -1,0 +1,39 @@
+{
+ "line": "Then the truth came out. Disqualified.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Then",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "the",
+   "a": 0.22,
+   "b": 0.36
+  },
+  {
+   "w": "truth",
+   "a": 0.36,
+   "b": 0.54
+  },
+  {
+   "w": "came",
+   "a": 0.54,
+   "b": 0.78
+  },
+  {
+   "w": "out,",
+   "a": 0.78,
+   "b": 1.1
+  },
+  {
+   "w": "disqualified.",
+   "a": 1.38,
+   "b": 1.76
+  }
+ ],
+ "character_count_before": 12295,
+ "character_count_after": 12295
+}

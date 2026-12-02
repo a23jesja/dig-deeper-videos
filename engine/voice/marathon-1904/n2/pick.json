@@ -1,0 +1,29 @@
+{
+ "line": "The nineteen-oh-four Olympic marathon.",
+ "take": 0,
+ "word_errors": 0.5,
+ "words": [
+  {
+   "w": "the",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "1904",
+   "a": 0.18,
+   "b": 0.96
+  },
+  {
+   "w": "Olympic",
+   "a": 0.96,
+   "b": 1.5
+  },
+  {
+   "w": "Marathon.",
+   "a": 1.5,
+   "b": 1.98
+  }
+ ],
+ "character_count_before": 12142,
+ "character_count_after": 12142
+}

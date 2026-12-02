@@ -1,0 +1,54 @@
+{
+ "line": "Cuba's Felix Carvajal stopped to eat apples. Stomach cramps.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Cuba's",
+   "a": 0.0,
+   "b": 0.52
+  },
+  {
+   "w": "Felix",
+   "a": 0.52,
+   "b": 0.84
+  },
+  {
+   "w": "Carvajal",
+   "a": 0.84,
+   "b": 1.44
+  },
+  {
+   "w": "stopped",
+   "a": 1.44,
+   "b": 1.76
+  },
+  {
+   "w": "to",
+   "a": 1.76,
+   "b": 1.98
+  },
+  {
+   "w": "eat",
+   "a": 1.98,
+   "b": 2.14
+  },
+  {
+   "w": "apples.",
+   "a": 2.14,
+   "b": 2.58
+  },
+  {
+   "w": "Stomach",
+   "a": 3.5,
+   "b": 3.64
+  },
+  {
+   "w": "cramps.",
+   "a": 3.64,
+   "b": 4.08
+  }
+ ],
+ "character_count_before": 12616,
+ "character_count_after": 12616
+}

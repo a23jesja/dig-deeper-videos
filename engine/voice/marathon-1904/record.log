@@ -1,0 +1,99 @@
+pre-count: 31 characters x 3 takes = 93 (cap 93)
+character_count before: 12142 of 40000
+character_count after: 12142 (used 0)
+take0: 'The first finisher came by car.' word errors 0.00
+take1: 'The first finisher came by car.' word errors 0.00
+take2: 'The first finisher came by car.' word errors 0.00
+picked take0
+pre-count: 38 characters x 3 takes = 114 (cap 114)
+character_count before: 12142 of 40000
+character_count after: 12142 (used 0)
+take0: 'the 1904 Olympic Marathon.' word errors 0.50
+take1: 'the 1904 Olympic Marathon.' word errors 0.50
+take2: 'the 1904 Olympic Marathon.' word errors 0.50
+picked take0
+pre-count: 48 characters x 3 takes = 144 (cap 144)
+character_count before: 12223 of 40000
+character_count after: 12223 (used 0)
+take0: "After nine miles, Fred Law's got a lift in a car." word errors 0.09
+take1: "After nine miles, Fred Law's got a lift in a car." word errors 0.09
+take2: "After nine miles, Fred Law's got a lift in a car." word errors 0.09
+picked take0
+pre-count: 13 characters x 3 takes = 39 (cap 39)
+character_count before: 12223 of 40000
+character_count after: 12223 (used 0)
+take0: 'going my way.' word errors 0.00
+take1: 'Going my way?' word errors 0.00
+take2: 'going my way?' word errors 0.00
+picked take0
+pre-count: 81 characters x 3 takes = 243 (cap 243)
+character_count before: 12295 of 40000
+character_count after: 12295 (used 0)
+take0: 'Ten miles later, the car broke down. He ran the rest and crossed the line first.' word errors 0.00
+take1: 'Ten miles later the car broke down. He ran the rest and crossed the line first.' word errors 0.00
+take2: 'Ten miles later, the car broke down. He ran the rest and crossed the line first.' word errors 0.00
+picked take0
+pre-count: 38 characters x 3 takes = 114 (cap 114)
+character_count before: 12295 of 40000
+character_count after: 12295 (used 0)
+take0: 'Then the truth came out, disqualified.' word errors 0.00
+take1: 'Then the truth came out, disqualified.' word errors 0.00
+take2: 'Then the truth came out. Disqualified.' word errors 0.00
+picked take0
+pre-count: 83 characters x 3 takes = 249 (cap 249)
+character_count before: 12436 of 40000
+character_count after: 12436 (used 0)
+take0: 'Thomas Hicks was fading. His trainers gave him strychnine, a poison in egg whites.' word errors 0.00
+take1: 'Thomas Hicks was fading. His trainers gave him strychnine a poison in egg whites.' word errors 0.00
+take2: 'Thomas Hicks was fading. His trainers gave him strychnine a poison in egg whites.' word errors 0.00
+picked take0
+pre-count: 37 characters x 3 takes = 111 (cap 111)
+character_count before: 12436 of 40000
+character_count after: 12436 (used 0)
+take0: 'Back then, it was used as a medicine.' word errors 0.00
+take1: 'Back then, it was used as a medicine.' word errors 0.00
+take2: 'Back then, it was used as a medicine.' word errors 0.00
+picked take0
+pre-count: 31 characters x 3 takes = 93 (cap 93)
+character_count before: 12580 of 40000
+character_count after: 12580 (used 0)
+take0: 'Then another dose with Brandy.' word errors 0.00
+take1: 'Then another dose with Brandy.' word errors 0.00
+take2: 'Then another dose with brandy.' word errors 0.00
+picked take0
+pre-count: 60 characters x 3 takes = 180 (cap 180)
+character_count before: 12616 of 40000
+character_count after: 12616 (used 0)
+take0: "Cuba's Felix Carvajal stopped to eat apples. Stomach cramps." word errors 0.00
+take1: "Cuba's Felix Carvajal stopped to eat apples, stomach cramps." word errors 0.00
+take2: "Cuba's Felix Carvajal stopped to eat apples, stomach cramps." word errors 0.00
+picked take0
+pre-count: 25 characters x 3 takes = 75 (cap 75)
+character_count before: 12616 of 40000
+character_count after: 12616 (used 0)
+take0: "Mr. You're in a race." word errors 0.20
+take1: "Mr. You're in a race." word errors 0.20
+take2: "Mr. You're in a Race" word errors 0.20
+picked take0
+pre-count: 52 characters x 3 takes = 156 (cap 156)
+character_count before: 12718 of 40000
+character_count after: 12718 (used 0)
+take0: 'Hicks crossed the line barely able to stand, he won.' word errors 0.00
+take1: 'Hicks crossed the line barely able to stand. He won.' word errors 0.00
+take2: 'Hicks crossed the line barely able to stand, he won.' word errors 0.00
+picked take0
+pre-count: 70 characters x 3 takes = 210 (cap 210)
+character_count before: 12718 of 40000
+character_count after: 12718 (used 0)
+take0: 'Laws. Banned for life. Briefly, next year he won the Boston Marathon.' word errors 0.08
+take1: 'Laws. Banned for life. Briefly. Next year he won the Boston Marathon.' word errors 0.08
+take2: 'Laws, banned for life. Briefly, next year he won the Boston Marathon.' word errors 0.08
+picked take0
+pre-count: 18 characters x 3 takes = 54 (cap 54)
+character_count before: 12865 of 40000
+character_count after: 12865 (used 0)
+take0: 'hopefully on foot.' word errors 0.00
+take1: 'hopefully on foot.' word errors 0.00
+take2: 'hopefully on foot.' word errors 0.00
+picked take0
+all done

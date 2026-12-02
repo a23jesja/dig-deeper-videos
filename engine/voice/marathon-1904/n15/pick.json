@@ -1,0 +1,24 @@
+{
+ "line": "Hopefully on foot.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "hopefully",
+   "a": 0.0,
+   "b": 0.4
+  },
+  {
+   "w": "on",
+   "a": 0.4,
+   "b": 0.66
+  },
+  {
+   "w": "foot.",
+   "a": 0.66,
+   "b": 0.92
+  }
+ ],
+ "character_count_before": 12865,
+ "character_count_after": 12865
+}

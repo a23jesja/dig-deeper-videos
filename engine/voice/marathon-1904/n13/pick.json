@@ -1,0 +1,59 @@
+{
+ "line": "Hicks crossed the line barely able to stand. He won.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Hicks",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "crossed",
+   "a": 0.28,
+   "b": 0.54
+  },
+  {
+   "w": "the",
+   "a": 0.54,
+   "b": 0.74
+  },
+  {
+   "w": "line",
+   "a": 0.74,
+   "b": 1.0
+  },
+  {
+   "w": "barely",
+   "a": 1.0,
+   "b": 1.26
+  },
+  {
+   "w": "able",
+   "a": 1.26,
+   "b": 1.52
+  },
+  {
+   "w": "to",
+   "a": 1.52,
+   "b": 1.72
+  },
+  {
+   "w": "stand,",
+   "a": 1.72,
+   "b": 2.06
+  },
+  {
+   "w": "he",
+   "a": 2.34,
+   "b": 2.44
+  },
+  {
+   "w": "won.",
+   "a": 2.44,
+   "b": 2.7
+  }
+ ],
+ "character_count_before": 12718,
+ "character_count_after": 12718
+}

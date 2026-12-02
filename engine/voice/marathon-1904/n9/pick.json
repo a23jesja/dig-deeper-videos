@@ -1,0 +1,34 @@
+{
+ "line": "Then another dose, with brandy.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Then",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "another",
+   "a": 0.22,
+   "b": 0.52
+  },
+  {
+   "w": "dose",
+   "a": 0.52,
+   "b": 0.82
+  },
+  {
+   "w": "with",
+   "a": 0.82,
+   "b": 1.04
+  },
+  {
+   "w": "Brandy.",
+   "a": 1.04,
+   "b": 1.44
+  }
+ ],
+ "character_count_before": 12580,
+ "character_count_after": 12580
+}

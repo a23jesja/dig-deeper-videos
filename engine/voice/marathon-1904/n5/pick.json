@@ -1,0 +1,89 @@
+{
+ "line": "Ten miles later, the car broke down. He ran the rest, and crossed the line first.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Ten",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "miles",
+   "a": 0.26,
+   "b": 0.56
+  },
+  {
+   "w": "later,",
+   "a": 0.56,
+   "b": 0.96
+  },
+  {
+   "w": "the",
+   "a": 1.14,
+   "b": 1.24
+  },
+  {
+   "w": "car",
+   "a": 1.24,
+   "b": 1.5
+  },
+  {
+   "w": "broke",
+   "a": 1.5,
+   "b": 1.72
+  },
+  {
+   "w": "down.",
+   "a": 1.72,
+   "b": 2.1
+  },
+  {
+   "w": "He",
+   "a": 2.5,
+   "b": 2.6
+  },
+  {
+   "w": "ran",
+   "a": 2.6,
+   "b": 2.8
+  },
+  {
+   "w": "the",
+   "a": 2.8,
+   "b": 2.98
+  },
+  {
+   "w": "rest",
+   "a": 2.98,
+   "b": 3.22
+  },
+  {
+   "w": "and",
+   "a": 3.22,
+   "b": 3.44
+  },
+  {
+   "w": "crossed",
+   "a": 3.44,
+   "b": 3.62
+  },
+  {
+   "w": "the",
+   "a": 3.62,
+   "b": 3.82
+  },
+  {
+   "w": "line",
+   "a": 3.82,
+   "b": 4.02
+  },
+  {
+   "w": "first.",
+   "a": 4.02,
+   "b": 4.42
+  }
+ ],
+ "character_count_before": 12295,
+ "character_count_after": 12295
+}

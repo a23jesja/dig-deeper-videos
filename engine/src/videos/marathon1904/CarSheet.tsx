@@ -26,14 +26,28 @@ export const seated = (g: CanvasRenderingContext2D, o: Outfit, seed: number, s: 
   g.save(); g.translate(px, py); g.scale(K, K); g.translate(-300, -975); bodySide(new Pen(g), o, { mode: "sit", seed, sitHands: hs }); g.restore();
   return { toPic, Pb }; };
 /** the whole car with its two passengers at time t: spin (metres rolled), bump, smoke; the steering wheel where the driver's arms reach it (rig step 3: S + 1.25 arm parts forward) */
-export const carWithCrew = (g: CanvasRenderingContext2D, s: number, t: number, o: { spin: number; bump: number; smoke: number; cough: boolean; dust: number; wave: boolean }) => {
+export const carWithCrew = (g: CanvasRenderingContext2D, s: number, t: number, o: { spin: number; bump: number; smoke: number; cough: boolean; dust: number; wave: boolean }): { handMouth: number } => {
   carBack(g, s, { bump: o.bump });
   const Pd = probe(DRIVER, 41), K = s / UNITS_PER_M, dpx = CAR.seatF.x * s, dpy = -(CAR.seatF.top + o.bump) * s - (Pd.hipY + Pd.legW / 2 - 975) * K, dPic = (q: P2): P2 => [dpx + (q[0] - 300) * K, dpy + (q[1] - 975) * K];
   const wc = dPic([Pd.S[0] + Pd.aSeg * 1.25, Pd.S[1] + Pd.aSeg * 0.55]), wr = Pd.aSeg * 0.42 * K, turn = 0.25 * Math.sin(t * 2.2), rim = (a: number): P2 => [wc[0] + Math.cos(a + turn) * wr * 0.32, wc[1] + Math.sin(a + turn) * wr];
   seated(g, DRIVER, 41, s, CAR.seatF, o.bump, [rim(-Math.PI / 2 + 0.3), rim(Math.PI / 2 - 0.6)]);      // (the driver: both hands on the wheel's rim, turning with it)
-  seated(g, LORZ, 52, s, CAR.seatR, o.bump, [o.wave ? (Pb, toPic) => { const h = toPic([Pb.S[0] + Pb.aSeg * 1.8, Pb.crown + 0.62 * (Pb.S[1] - Pb.crown)]); return [h[0] + 0.05 * s * Math.sin(t * 14), h[1]] as P2; } : null, null]);      // (Lorz: his near hand waving at head height in front of his face, the far one on his knee)
+  const lz = seated(g, LORZ, 52, s, CAR.seatR, o.bump, [o.wave ? (Pb, toPic) => toPic(waveTarget(Pb, t)) : null, null]);      // (Lorz: his near hand held out forward at chest height, waving to and fro, far from his face; the far one on his knee)
+  const hand = lz.toPic(LAST_SIDE.hands[0]), m = mouthOf(lz.Pb), mouth = lz.toPic(m.at), rPic = m.r * (s / UNITS_PER_M);
+  if (o.wave) mitten(g, hand, 0.075 * s, Math.sin(t * 9) * 0.35);      // (his hand drawn open, a mitten with its thumb, over the rig's hand point)
+  const ratio = Math.hypot(hand[0] - mouth[0], hand[1] - mouth[1]) / rPic;
   carFront(g, s, { spin: o.spin, bump: o.bump, smoke: o.smoke, cough: o.cough, dust: o.dust, t, wheel: [wc[0] / s, -wc[1] / s - 0 * o.bump] });
-  g.save(); g.lineWidth = Math.max(3, s * 0.03); g.strokeStyle = "#1e1e1e"; g.beginPath(); g.ellipse(wc[0], wc[1], wr * 0.32, wr, turn, 0, Math.PI * 2); g.stroke(); g.restore(); };      // (the wheel itself, as rig step 3 draws it, over the hands' far side)
+  g.save(); g.lineWidth = Math.max(3, s * 0.03); g.strokeStyle = "#1e1e1e"; g.beginPath(); g.ellipse(wc[0], wc[1], wr * 0.32, wr, turn, 0, Math.PI * 2); g.stroke(); g.restore();
+  return { handMouth: ratio }; };
+/** the side-view head's mouth and radius in design units, estimated from the rig's own shoulder and crown (the head's radius taken large, so
+ *  the distance rule errs safe): the head's height is 0.84 of crown-to-shoulder, its centre a radius below the crown, the mouth a radius
+ *  forward and 0.45 radius below the centre */
+export const mouthOf = (Pb: { S: P2; crown: number }) => { const r = 0.5 * (Pb.S[1] - Pb.crown); return { r, at: [300 + 0.7 * r, Pb.crown + r * 1.45] as P2 }; };
+/** where Lorz's waving hand goes: forward and a little below his shoulder (chest height), moving to and fro 0.07 m */
+export const waveTarget = (Pb: { S: P2; aSeg: number }, t: number): P2 => [Pb.S[0] + Pb.aSeg * 1.75 + 0.24 * Pb.aSeg * Math.sin(t * 9), Pb.S[1] + Pb.aSeg * 0.35];
+/** an open hand seen from the side: a mitten with its thumb up, tipped by ang */
+export const mitten = (g: CanvasRenderingContext2D, c: P2, r: number, ang: number) => { g.save(); g.translate(c[0], c[1]); g.rotate(ang - 0.25); const p = new Pen(g);
+  p.poly([[-0.55 * r, 0.55 * r], [-0.6 * r, -0.5 * r], [-0.3 * r, -1.05 * r], [0.2 * r, -1.0 * r], [0.45 * r, -0.4 * r], [0.5 * r, 0.5 * r]], "#f0c8a8", Math.max(2.5, r * 0.18));
+  p.poly([[0.42 * r, -0.05 * r], [0.95 * r, -0.45 * r], [1.05 * r, -0.2 * r], [0.5 * r, 0.25 * r]], "#f0c8a8", Math.max(2, r * 0.15)); g.restore(); };      // (the wheel itself, as rig step 3 draws it, over the hands' far side)
 
 export const CarSheet: React.FC = () => {
   const t = useCurrentFrame() / 30;
@@ -43,9 +57,9 @@ export const CarSheet: React.FC = () => {
   return <AbsoluteFill style={{ background: "#e8dcc0" }}><AbsoluteFill><canvas width={1080} height={1920} ref={(cv) => { if (!cv) return; const g = cv.getContext("2d")!; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
     const sky = g.createLinearGradient(0, 0, 0, 900); sky.addColorStop(0, "#a8c4dc"); sky.addColorStop(1, "#e8dcc0"); g.fillStyle = sky; g.fillRect(0, 0, 1080, 900);
     g.fillStyle = "#c8b08a"; g.fillRect(0, 900, 1080, 260); g.fillStyle = "#b89a72"; g.fillRect(0, 1060, 1080, 40);      // (the dusty road)
-    const s = 250, gy = 1080; for (let i = -2; i < 8; i++) { const px = ((i * 2.4 - x) % 19.2 + 19.2) % 19.2 * s / 2.4 * 0.5 - 100; g.fillStyle = "#8a6a44"; g.fillRect(px, gy - 0.9 * s, 0.08 * s, 0.9 * s); g.strokeStyle = "#1b1420"; g.lineWidth = 5; g.strokeRect(px, gy - 0.9 * s, 0.08 * s, 0.9 * s); }      // (posts sliding past: the car moves)
+    const s = 250, gy = 1080; for (let i = -2; i < 8; i++) { const px = ((i * 2.4 - x) % 19.2 + 19.2) % 19.2 * s / 2.4 * 0.5 - 100; g.fillStyle = "#8a6a44"; g.fillRect(px, gy - 1.05 * s, 0.06 * s, 0.5 * s); g.strokeStyle = "#1b1420"; g.lineWidth = 4; g.strokeRect(px, gy - 1.05 * s, 0.06 * s, 0.5 * s); }      // (the fence back along the field: its posts stand above the car's chassis line, hidden by its body, never between the wheels)      // (posts sliding past: the car moves)
     g.fillStyle = "#1b1420"; g.font = "900 40px Arial"; g.fillText(t < 3.3 ? "1904 car: driving, bump" : moving ? "coughs, slows" : "stopped", 40, 70);
-    g.save(); g.translate(560, gy); carWithCrew(g, s, t, { spin: x, bump, smoke: moving ? 1 : 0.4, cough, dust: moving ? 0.8 * Math.min(1, v(t) / 9) : 0, wave: t > 0.4 && t < 3.0 }); g.restore();
+    g.save(); g.translate(560, gy); const hm = carWithCrew(g, s, t, { spin: x, bump, smoke: moving ? 1 : 0.4, cough, dust: moving ? 0.8 * Math.min(1, v(t) / 9) : 0, wave: t > 0.4 && t < 3.0 }); g.restore(); console.log("HANDMOUTH " + JSON.stringify({ f: Math.round(t * 30), r: +hm.handMouth.toFixed(2), wave: t > 0.4 && t < 3.0 })); g.fillStyle = "#1b1420"; g.font = "700 34px Arial"; g.fillText(t > 0.4 && t < 3.0 ? `hand to mouth: ${hm.handMouth.toFixed(1)} head radii (rule: at least 3.7)` : "", 40, 130);
     g.fillStyle = "#c8b08a"; g.fillRect(0, 1500, 1080, 200); g.fillStyle = "#1b1420"; g.fillText("far, as in a wide shot", 40, 1450);
-    g.save(); g.translate(((140 + x * 60) % 1300) - 100, 1640); carWithCrew(g, 70, t, { spin: x, bump: 0, smoke: 1, cough: false, dust: 0.8, wave: true }); g.restore();
+    g.save(); g.translate(-200 + x * 42, 1640);      /* (once across the picture, no wrap) */ carWithCrew(g, 70, t, { spin: x, bump: 0, smoke: 1, cough: false, dust: 0.8, wave: true }); g.restore();
   }} /></AbsoluteFill></AbsoluteFill>; };

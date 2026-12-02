@@ -1,0 +1,49 @@
+{
+ "line": "Back then, it was used as a medicine.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Back",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "then,",
+   "a": 0.24,
+   "b": 0.54
+  },
+  {
+   "w": "it",
+   "a": 0.54,
+   "b": 0.72
+  },
+  {
+   "w": "was",
+   "a": 0.72,
+   "b": 0.84
+  },
+  {
+   "w": "used",
+   "a": 0.84,
+   "b": 1.08
+  },
+  {
+   "w": "as",
+   "a": 1.08,
+   "b": 1.24
+  },
+  {
+   "w": "a",
+   "a": 1.24,
+   "b": 1.36
+  },
+  {
+   "w": "medicine.",
+   "a": 1.36,
+   "b": 1.66
+  }
+ ],
+ "character_count_before": 12436,
+ "character_count_after": 12436
+}

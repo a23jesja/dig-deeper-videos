@@ -166,9 +166,9 @@ const s10: Shot = { id: "s10", drift: [1.08, 1.12, 0, 30],
   actors: soldiers9(() => 1) } as Shot;
 
 // ==== s10b (18.6-19.4): on the gorge's top: the tribesmen back away from the edge, staring down at it ====
-const TRB10: [number, number, number][] = [[GX + 4.6, GY + 14.0, 0], [GX + 6.0, GY + 14.9, 0.1], [GX + 7.6, GY + 13.6, 0.05]];
+const TRB10: [number, number, number][] = [[GX + 4.6, GY + 14.3, 0], [GX + 6.2, GY + 15.1, 0.1]];
 const s10b: Shot = { id: "s10b", drift: [1.0, 1.06, 0, 0],
-  actors: TRB10.map(([x, y, d], i) => person(TRIBE(i), TH, 150 + i, 45.8, (t) => [x, y + 0.5 * ease((t - d) / 0.6)], (t) => stand({ facing: 1, expr: "shock", look: 0.5, headTilt: 4 * Math.sin(t * 9 + i) }),
+  actors: TRB10.map(([x, y, d], i) => person(TRIBE(i), TH, 150 + i, 45.8, (t) => [x, y + 0.3 * ease((t - d) / 0.6)], (t) => stand({ facing: 1, expr: "shock", look: 0.5, headTilt: 4 * Math.sin(t * 9 + i) }),
     { behind: (p, t, h) => fur(p, h, ["#7a5a3a", "#6a5040", "#8a6a48"][i], false, t), hold: (p) => fur(p, LAST_HEAD, ["#7a5a3a", "#6a5040", "#8a6a48"][i], true) })) };      // (their feet below the frame's edge: walking backwards, no feet shown)
 
 // ==== s11 (19.4-20.8): close: the tribesman (fur cloak, fair braids), brows up: "...What is that?" ====
@@ -194,16 +194,20 @@ const s12: Shot = { id: "s12", drift: [1.0, 1.06, 0, 0],
 
 // ==== s13 (22.4-23.9): the summit camp: a banner runs up a pole in the snow beside a staff with nine notches ====
 /** the banner's hauling, hand over hand: three pulls, each hand by turns pulling down from his shoulder to his waist while the other goes up */
-const haul13 = (t: number) => { const u = clamp((t - 0.1) / 1.05) * 3, k = Math.min(2, Math.floor(u)), f = ease(u - k), down = (x: number): P2 => [x, lerp(430, 620, f)], up = (x: number): P2 => [x, lerp(620, 430, f)];
-  const rPulls = k % 2 === 0, done = t > 1.15; return { up: clamp((t - 0.1) / 1.05), gripR: done ? true : rPulls, R: (done ? [330, 620] : rPulls ? down(330) : up(330)) as P2, L: (done ? [272, 470] : rPulls ? up(272) : down(272)) as P2 }; };
+const HAULER: [number, number] = [SX + 0.25, SY + 0.9];
+/** the pole's top in the hauler's own design space (his feet and height on the picture, as the engine places him) */
+const haulTop = (): P2 => { const z = gS(...HAULER), ft = proj("s13", [HAULER[0], HAULER[1], z]), hd = proj("s13", [HAULER[0], HAULER[1], z + SOH]), k = (ft[1] - hd[1]) / 835, q = P("s13", [POLE13[0], POLE13[1], POLE13[2] + 4.2]); return [(q[0] - ft[0]) / k + 300, (q[1] - ft[1]) / k + 985]; };
+const haul13 = (t: number) => { const u = clamp((t - 0.1) / 1.05) * 3, k = Math.min(2, Math.floor(u)), f = ease(u - k), down = (x: number): P2 => [x, lerp(505, 650, f)], up = (x: number): P2 => [x, lerp(650, 505, f)];
+  const rPulls = k % 2 === 0, done = t > 1.15; return { up: clamp((t - 0.1) / 1.05), gripR: done ? true : rPulls, R: (done ? [330, 650] : rPulls ? down(330) : up(330)) as P2, L: (done ? [272, 520] : rPulls ? up(272) : down(272)) as P2 }; };
 const POLE13: V3 = [SX - 0.1, SY + 1.2, gS(SX - 0.1, SY + 1.2)], STAFF13: V3 = [SX - 1.05, SY + 0.35, gS(SX - 1.05, SY + 0.35)];
 const s13: Shot = { id: "s13", drift: [1.0, 1.07, 0, 0],
   under: (g, t) => { snowfall(g, t + 22.4, 50, 260); const p = new Pen(g), a = P("s13", POLE13), b = P("s13", [POLE13[0], POLE13[1], POLE13[2] + 4.2]);
     banner(p, a, b, haul13(t).up, t, pxm("s13", POLE13) * 0.8, false);
     const sa = P("s13", STAFF13), sb = P("s13", [STAFF13[0], STAFF13[1], STAFF13[2] + 1.6]); staff9(p, sa, sb, Math.max(12, 0.07 * pxm("s13", STAFF13))); },
   actors: [person(SOLDIER(4), SOH, 165, gS(SX + 0.25, SY + 0.9), still(SX + 0.25, SY + 0.9), (t) => { const h = haul13(t); return stand({ facing: -1, expr: "stern", look: -0.5, headTilt: -5, reachR: h.R, reachL: h.L }); },
-    { hold: (p, hands, t, toD) => { const h = haul13(t), top = toD(P("s13", [POLE13[0], POLE13[1], POLE13[2] + 4.2])), grip = h.gripR ? hands[1] : hands[0], other = h.gripR ? hands[0] : hands[1];
-      p.g.save(); p.g.strokeStyle = "#d8c8a0"; p.g.lineWidth = 7; p.g.lineCap = "round"; p.g.beginPath(); p.g.moveTo(top[0] + 6, top[1]); p.g.lineTo(grip[0], grip[1]); p.g.lineTo(other[0] + 4, other[1] + 6); p.g.lineTo(other[0] + 14, other[1] + 220); p.g.stroke(); p.g.restore();
+    { behind: (p, t, _h, hands) => { const h = haul13(t), top: P2 = haulTop(), grip = h.gripR ? hands[1] : hands[0], other = h.gripR ? hands[0] : hands[1];
+      p.g.save(); p.g.strokeStyle = "#d8c8a0"; p.g.lineWidth = 7; p.g.lineCap = "round"; p.g.beginPath(); p.g.moveTo(top[0] + 6, top[1]); p.g.lineTo(grip[0], grip[1]); p.g.lineTo(other[0] + 4, other[1] + 6); p.g.lineTo(other[0] + 14, other[1] + 220); p.g.stroke(); p.g.restore(); },      // (the rope behind his head and shoulders, down to his hands)
+    hold: (p, hands) => {
       p.dot(hands[0][0], hands[0][1], 15); p.dot(hands[1][0], hands[1][1], 15); } })] };      // (the rope from the pole's top through his pulling hand, past the other, its end hanging)
 
 // ==== s14 (23.9-25.8): Hannibal on a rock at the crest's edge points down at the green plains far below, then looks back at his men ====
@@ -248,7 +252,7 @@ const SAPA: [number, number] = [IX - 2.0, IY - 1.6], SAPB: [number, number] = [I
 const s17: Shot = { id: "s17", drift: [1.0, 1.12, 0, 0],
   over: (g, t) => snowfall(g, t + 30.4, 45, 220),
   under: (g) => { const c = P("s17", BLD), p = new Pen(g); boulder(p, c, BR * pxm("s17", BLD), 0, 0); },
-  actors: [person(SAPPER_A, SAH, 121, IZ, still(...SAPA), (t) => stand({ facing: 0, expr: t < 1.3 ? "stern" : "doubt", look: t < 1.3 ? -0.7 : -0.2, reachR: [lerp(372, 272, s17u(t)), lerp(690, 500, s17u(t))] as P2 }), { hold: (p, hh, t) => crowbar(p, hh[1], lerp(Math.PI / 2 - 0.2, Math.PI + 0.75, s17u(t)), 330) }),      // (he points his crowbar at the rock)      // (his near arm out and down at the boulder's foot)
+  actors: [person(SAPPER_A, SAH, 121, IZ, still(...SAPA), (t) => stand({ facing: 0, expr: t < 1.3 ? "stern" : "doubt", look: t < 1.3 ? -0.7 : -0.2, reachR: [lerp(372, 415, s17u(t)), lerp(690, 575, s17u(t))] as P2 }), { hold: (p, hh, t) => crowbar(p, hh[1], lerp(Math.PI / 2 - 0.2, -0.95, s17u(t)), 330) }),      // (he points his crowbar at the rock)      // (his near arm out and down at the boulder's foot)
     person(SAPPER_B, SBH, 123, IZ, still(...SAPB), (t) => { const u = ease((t - 0.5) / 0.45); return stand({ facing: 1, expr: "doubt", look: t < 1.2 ? 0.4 : 0.1, headTilt: t > 1.1 ? 14 * Math.sin((t - 1.1) * 13) * (1 - ease((t - 2.0) / 0.15)) : 0, reachL: [lerp(270, 285, u), lerp(560, 650, u)] as P2, reachR: [lerp(330, 315, u), lerp(560, 650, u)] as P2 }); },
       { hold: (p, h, t, toD) => { const u = ease((t - 0.5) / 0.45), mid: P2 = [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2], foot = toD(P("s17", [SAPB[0] + 0.55, SAPB[1] - 0.1, IZ])), head: P2 = [lerp(mid[0] + 150, foot[0], u), lerp(mid[1] - 260, foot[1], u)];
         p.line([[mid[0] - (head[0] - mid[0]) * 0.15, mid[1] - (head[1] - mid[1]) * 0.15], head], "#7a5a3a", 13); const d = Math.atan2(head[1] - mid[1], head[0] - mid[0]); p.poly([[head[0] - Math.sin(d) * 70, head[1] + Math.cos(d) * 70], [head[0] + Math.cos(d) * 14, head[1] + Math.sin(d) * 14], [head[0] + Math.sin(d) * 60, head[1] - Math.cos(d) * 60]], "#8a8a90", 6);
@@ -267,8 +271,9 @@ const s18: Shot = { id: "s18", drift: [1.0, 1.08, 0, 0],
     void p; },
   actors: [person(SAPPER_A, SAH, 121, IZ, still(...SAP18), (t) => { const a = jarT(t); return stand({ facing: 1, expr: t < 1.4 ? "stern" : "shock", look: 0.3, reachL: [lerp(330, 360, a), lerp(560, 525, a)] as P2, reachR: [lerp(400, 425, a), lerp(575, 560, a)] as P2 }); },
     { hold: (p, h, t, toD) => { const a = jarT(t), c: P2 = [(h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2 - 20], ang = 1.6 * a; jar(p, c, ang, 170); p.dot(h[0][0], h[0][1], 15); p.dot(h[1][0], h[1][1], 15);
-      if (a > 0.6) { const m = jarMouth(c, ang, 170), tgt = toD(P("s18", WINE18)); p.g.save(); p.g.strokeStyle = "rgba(120,18,34,0.95)"; p.g.lineWidth = 26; p.g.lineCap = "round"; p.g.beginPath(); p.g.moveTo(m[0], m[1]); p.g.quadraticCurveTo(m[0] + (tgt[0] - m[0]) * 0.8, m[1] - 10, tgt[0], tgt[1]);
-        for (let i = 0; i < 6; i++) { const a2 = -Math.PI / 2 + (i - 2.5) * 0.4, rr = 30 + 18 * Math.abs(Math.sin(t * 20 + i)); p.g.moveTo(tgt[0], tgt[1]); p.g.lineTo(tgt[0] + Math.cos(a2) * rr, tgt[1] + Math.sin(a2) * rr); } p.g.stroke(); p.g.restore(); } } })] };
+      const hd = clamp((t - 0.93) / 0.15), tl = clamp((t - 1.82) / 0.15); if (hd > 0 && tl < 1) { const m = jarMouth(c, ang, 170), tgt = toD(P("s18", WINE18)), cq: P2 = [m[0] + (tgt[0] - m[0]) * 0.8, m[1] - 10], bz = (u: number): P2 => [(1 - u) * (1 - u) * m[0] + 2 * u * (1 - u) * cq[0] + u * u * tgt[0], (1 - u) * (1 - u) * m[1] + 2 * u * (1 - u) * cq[1] + u * u * tgt[1]];
+        p.g.save(); p.g.strokeStyle = "rgba(120,18,34,0.95)"; p.g.lineWidth = 26; p.g.lineCap = "round"; p.g.beginPath(); for (let k = 0; k <= 16; k++) { const q = bz(lerp(tl, hd, k / 16)); if (k) p.g.lineTo(q[0], q[1]); else p.g.moveTo(q[0], q[1]); }      // (the stream runs out of the jar and, at the end, leaves it)
+        if (hd >= 1) for (let i = 0; i < 6; i++) { const a2 = -Math.PI / 2 + (i - 2.5) * 0.4, rr = 30 + 18 * Math.abs(Math.sin(t * 20 + i)); p.g.moveTo(tgt[0], tgt[1]); p.g.lineTo(tgt[0] + Math.cos(a2) * rr, tgt[1] + Math.sin(a2) * rr); } p.g.stroke(); p.g.restore(); } } })] };
 
 // ==== s19 (35.0-36.5): hands unroll a scroll marked LIVIUS on the table, then roll it up again ("It may be legend") ====
 const hand = (p: Pen, c: P2, side: number, sk = "#d8a27a") => { const bx = c[0] - side * 160; p.poly([[bx - 75, 2100], [bx + 75, 2100], [c[0] + 48, c[1] + 40], [c[0] - 48, c[1] + 40]], "#7a5a3a", 8);      // (the sleeve up from below the frame)
@@ -309,7 +314,7 @@ const s22: Shot = { id: "s22", drift: [1.0, 1.06, 0, 0],
     for (let i = 0; i < 9; i++) { const x = VX - 9 + i * 2.2, c = P("s22", [x, DUSTY - 0.2, dustTop(x, t) + 0.2]), m = pxm("s22", [x, DUSTY, VZ]); dust(g, c, (1.2 + 0.4 * Math.sin(i)) * m, 0.35 + 0.25 * Math.sin(t * 1.3 + i), "206,186,148"); }      // (its rolling top)
     for (let i = 0; i < 5; i++) { const at = 0.2 + i * 0.45, k = (t - at) / 0.25; if (k < 0 || k > 1) continue; const q: V3 = [VX - 4 + i * 1.6, RY, VZ + 1.4], c = P("s22", q); g.save(); g.globalCompositeOperation = "screen"; const r = 0.8 * pxm("s22", q) * (1 - k); const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); gr.addColorStop(0, "rgba(255,250,220,0.95)"); gr.addColorStop(1, "rgba(255,240,200,0)"); g.fillStyle = gr; g.beginPath(); g.arc(c[0], c[1], r, 0, 7); g.fill(); g.restore(); }      // (sun flashing on bronze and iron)
     { const p = new Pen(g);
-    STD22.forEach(([x, y, at], i) => { const q: V3 = [x, y, VZ], a = P("s22", q), m = pxm("s22", q), d = t - at, lean = d > 0 ? Math.min(1.45, 2.4 * d * d) * (i % 2 ? 1 : -1) : 0.05 * Math.sin(t * 2 + i);
+    STD22.forEach(([x, y, at], i) => { const q: V3 = [x, y, VZ], a = P("s22", q), m = pxm("s22", q), d = t - at, lean = d > 0 ? -Math.min(1.45, 2.4 * d * d) : 0.05 * Math.sin(t * 2 + i);      // (all fall away from the elephant)
       standard(p, a, 3.4 * m, lean); }); }
     const o: EleOpts = { trunk: 0.2 + 0.72 * ease((t - 0.3) / 0.5) * (1 - ease((t - 1.9) / 0.5)), mouth: ease((t - 0.6) / 0.3) * (1 - ease((t - 1.8) / 0.3)), ear: 0.5 + 0.5 * Math.sin(t * 12), head: 6 * ease((t - 0.3) / 0.5) };
     ele(g, "s22", E22, -1, o); if (t > 0.75 && t < 1.8) blast(g, eleTip("s22", E22, -1, o), -2.0, 170, ((t - 0.75) * 2.2) % 1); } };

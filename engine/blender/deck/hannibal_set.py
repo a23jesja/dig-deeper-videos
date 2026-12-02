@@ -84,8 +84,8 @@ box("hn far plain", HX - 20000, HX + 24000, -20000, -2900, -40.0, 59.5, mt, "flo
 SX, SY = HX - 2080, -1420.0      # (a peak: everything within 60 m lower than it, nothing to the south higher)
 SZ = hh(SX - HX, SY - HY) + 1.0      # (the mound sits on the peak; seen from its top its rim hides the slopes under it)
 mound("hn summit", (SX, SY, SZ - 10), (60, 40, 12), HN_SNOW)      # (its top at SZ + 2, gently rounded: the film stands people on it by ground())
-mound("hn drift", (SX, SY + 4, SZ + 0.85), (12, 1.6, 2.4), HN_SNOW)      # (the drift the column passes behind, shot 15: its crest 1.25 m over the snow)
-HN_EDGES["drift"] = [(SX + 12 * math.cos(math.pi * k / 12), SY + 4 - 1.6, SZ + 0.85 + 2.4 * math.sin(math.pi * k / 12) ** 0.5) for k in range(13)]
+mound("hn drift", (SX, SY + 4, SZ + 0.65), (12, 1.6, 2.4), HN_SNOW)      # (the drift the column passes behind, shot 15: its crest 1.05 m over the snow)
+HN_EDGES["drift"] = [(SX + 12 * math.cos(math.pi * k / 12), SY + 4, SZ + 0.65 + 2.4 * math.sin(math.pi * k / 12) ** 0.5) for k in range(13)]
 _rz = SZ + 2 - 12 * (1 - math.sqrt(1 - (33 / 40) ** 2))      # (the snow's height under the lookout rock)
 box("hn rock", SX - 1.2, SX + 1.2, SY - 34.0, SY - 32.0, _rz - 3.0, _rz + 0.9, HN_ROCK, "floor")      # (the rock Hannibal stands on at the crest's south edge, shot 14: its top at _rz + 0.9)
 HN_PLACES["summit"] = (SX, SY, SZ + 2.0); HN_PLACES["summit_mound"] = (SX, SY, SZ - 10, 60, 40, 12); HN_PLACES["rocktop"] = (SX, SY - 33.0, _rz + 0.9)
@@ -93,7 +93,7 @@ HN_PLACES["summit"] = (SX, SY, SZ + 2.0); HN_PLACES["summit_mound"] = (SX, SY, S
 CX, CY, CZ = HX + 4200, 0.0, 300.0
 box("hn cliff", CX - 60, CX + 60, CY, CY + 40, 0, CZ + 60, HN_ROCK, "wall")      # (the face at y = CY, its top at CZ + 60)
 box("hn ledge", CX - 60, CX + 60, CY - 3.2, CY, CZ - 0.6, CZ, HN_STONE, "floor")      # (the path: 3.2 m deep at height CZ)
-box("hn ledge lip", CX - 60, CX + 60, CY - 3.4, CY - 3.0, CZ, CZ + 1.4, HN_STONE, "wall")      # (a low lip along its outer edge, 1.4 m: it hides the elephants' legs from below)
+box("hn ledge lip", CX - 60, CX + 35, CY - 3.4, CY - 3.0, CZ, CZ + 1.4, HN_STONE, "wall"); box("hn ledge lip2", CX + 45, CX + 60, CY - 3.4, CY - 3.0, CZ, CZ + 1.4, HN_STONE, "wall")      # (a gap in it at CX + 35..45: shot 7's mule stands at the bare edge)      # (a low lip along its outer edge, 1.4 m: it hides the elephants' legs from below)
 HN_EDGES["lip"] = [(CX - 60 + k * 10, CY - 3.4, CZ + 1.4) for k in range(13)]
 box("hn cliff cap", CX - 60, CX + 60, CY - 1.6, CY + 40, CZ + 60, CZ + 61.0, HN_STONE, "floor")      # (a flat stone top over the rough face: its front edge hides the tribesmen's feet, shot 6)
 HN_EDGES["cap"] = [(CX - 60 + k * 10, CY - 1.6, CZ + 61.0) for k in range(13)]
@@ -103,21 +103,21 @@ HN_PLACES["ledge"] = (CX, CY - 1.6, CZ); HN_PLACES["clifftop"] = (CX, CY + 6, CZ
 # ---- the gorge (shots 8-11): two rock walls 24 m apart along x, a stony floor ----
 GX, GY = HX + 4200, -900.0
 box("hn gorge floor", GX - 80, GX + 80, GY - 30, GY + 30, -1.0, 0.0, HN_STONE, "floor")
-box("hn gorge north", GX - 80, GX + 80, GY + 12, GY + 40, 0, 45, HN_ROCK, "wall"); box("hn gorge cap", GX - 80, GX + 80, GY + 10.5, GY + 40, 45, 45.8, HN_STONE, "floor")
-HN_EDGES["gcap"] = [(GX - 80 + k * 10, GY + 10.5, 45.8) for k in range(17)]; box("hn gorge south", GX - 80, GX + 80, GY - 40, GY - 12, 0, 38, HN_ROCK, "wall")
+box("hn gorge north", GX - 80, GX + 80, GY + 12, GY + 40, -3, 45, HN_ROCK, "wall"); box("hn gorge cap", GX - 80, GX + 80, GY + 10.5, GY + 40, 45, 45.8, HN_STONE, "floor")
+HN_EDGES["gcap"] = [(GX - 80 + k * 10, GY + 10.5, 45.8) for k in range(17)]; box("hn gorge south", GX - 80, GX + 80, GY - 40, GY - 12, -3, 38, HN_ROCK, "wall")
 for k in range(10): imp("rock_09" if k % 2 else "boulder_01", (GX - 60 + k * 13, GY + rh.uniform(-9, 9), 0.0), rh.uniform(0, 360), rh.uniform(0.6, 1.4))
 HN_PLACES["gorge"] = (GX, GY, 0.0); HN_PLACES["gorgetop"] = (GX, GY + 14, 45.8)
 # ---- the icy path (shots 16-19): a steep icy slope down to the south, a narrow path cut across it, a rock wall above ----
 IX, IY, IZ = HX + 4200, -2200.0, 500.0
 bpy.ops.mesh.primitive_cube_add(size=1, location=(IX, IY - 2.5 - 30 * math.cos(math.radians(28)), IZ - 0.5 - 30 * math.sin(math.radians(28)))); o = bpy.context.active_object; o.name = "hn ice slope"; o.scale = (120, 60, 1.0); o.rotation_euler = (math.radians(28), 0, 0); o.data.materials.append(HN_ICE); OBJ["hn ice slope"] = "floor"
 box("hn ice path", IX - 60, IX + 60, IY - 2.5, IY + 1.0, IZ - 0.5, IZ, HN_SNOW, "floor")
-box("hn ice wall", IX - 60, IX + 60, IY + 1.0, IY + 20, IZ, IZ + 40, HN_ROCK, "wall")
+box("hn ice wall", IX - 60, IX + 60, IY + 1.0, IY + 20, IZ - 3, IZ + 40, HN_ROCK, "wall")
 HN_PLACES["ice"] = (IX, IY - 0.8, IZ)
 # ---- the valley floor (shots 3, 4, 21, 22): at the mountains' south foot; a rocky band to hide the column's legs (shot 4) ----
 VX, VY, VZ = HX, -2600.0, 60.0
 # (no floor box: the terrain itself lies dead flat at 60 m round the stage, hh's w)
-box("hn valley band", VX - 120, VX + 120, VY + 39.0, VY + 41.0, VZ, VZ + 1.3, HN_ROCK, "wall")      # (its top at VZ + 1.3 along y = VY + 39)
-HN_EDGES["band"] = [(VX - 120 + k * 20, VY + 39.0, VZ + 1.3) for k in range(13)]
+box("hn valley band", VX - 120, VX + 120, VY + 39.0, VY + 41.0, VZ, VZ + 1.1, HN_ROCK, "wall")      # (its top at VZ + 1.1 along y = VY + 39: the marchers show from the waist up)
+HN_EDGES["band"] = [(VX - 120 + k * 20, VY + 39.0, VZ + 1.1) for k in range(13)]
 HN_PLACES["valley"] = (VX, VY, VZ)
 # ---- the map table (shot 2) ----
 TX0 = HX + 6000.0

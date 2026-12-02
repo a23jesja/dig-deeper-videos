@@ -12,27 +12,27 @@ const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 // ---- the cast's features ----
 /** Hannibal's helmet crest: red horsehair standing in a ridge over the bronze helmet, front to back (seen from the side as an arc, from the
  *  front as a narrow fan); its tips stir in the wind (w) */
-export const crest = (p: Pen, h: Head, f: number, w = 0) => { const u = h.a / 50, g = p.g, top = h.y - h.b * 1.02, side = Math.abs(f), dir = f >= 0 ? 1 : -1;
-  const half = (14 + 36 * side) * u, cx = h.x - dir * 8 * u * side, H = 40 * u, pts: P2[] = [];
+export const crest = (p: Pen, h: Head, f: number, w = 0) => { const u = h.a / 50, g = p.g, top = h.y - h.b * 1.12, side = Math.abs(f), dir = f >= 0 ? 1 : -1;
+  const half = (16 + 14 * side) * u, cx = h.x - dir * 6 * u * side, H = 30 * u, pts: P2[] = [];
   for (let i = 0; i <= 12; i++) { const s = i / 12, x = cx + (s - 0.5) * 2 * half, y = top - Math.sin(Math.PI * s) * H - (s > 0.5 ? (s - 0.5) * 8 * u * side : 0) + Math.sin(w * 3 + i) * 1.5 * u; pts.push([x, y]); }
   const base: P2[] = [[cx + half, top + 4 * u], [cx - half, top + 4 * u]];
   p.poly([...pts, ...base], "#b8282a", 4 * u); g.save(); g.strokeStyle = "#7e1416"; g.lineWidth = 1.6 * u;
   for (let i = 1; i < 12; i += 2) { const q = pts[i]; g.beginPath(); g.moveTo(q[0], q[1] + 3 * u); g.lineTo(q[0] - dir * 2 * u, top + 2 * u); g.stroke(); } g.restore();
   p.poly([[cx - half * 0.9, top + 5 * u], [cx + half * 0.9, top + 5 * u], [cx + half * 0.8, top - 1 * u], [cx - half * 0.8, top - 1 * u]], "#c49a44", 2.5 * u); };
 /** a cloak hanging behind a figure from its shoulders (drawn before the body), the hem stirring in the wind; k: how far the wind lifts it */
-export const cloak = (p: Pen, h: Head, f: number, t: number, col = "#a82a24", k = 0.4, len = 1) => { const u = h.a / 50, sy = h.y + h.b * 1.25, sw = 64 * u, hem = sy + 360 * u * len, dir = f >= 0 ? 1 : -1, g = p.g;
-  const L: P2 = [h.x - sw, sy], R: P2 = [h.x + sw, sy], pts: P2[] = [L, [h.x - sw * 1.25 - dir * 10 * u, lerp(sy, hem, 0.5)]];
-  for (let i = 0; i <= 8; i++) { const s = i / 8, x = lerp(h.x - sw * 1.45, h.x + sw * 1.45, s) - dir * k * 46 * u * (0.5 + 0.5 * Math.sin(t * 4.2 + s * 5)), y = hem + Math.sin(t * 5.3 + s * 7) * 10 * u * (0.4 + k) + (i % 2 ? 6 * u : 0); pts.push([x, y]); }
-  pts.push([h.x + sw * 1.25 - dir * 10 * u, lerp(sy, hem, 0.5)], R);
+export const cloak = (p: Pen, h: Head, f: number, t: number, col = "#a82a24", k = 0.4, len = 1) => { const u = h.a / 50, sy = h.y + h.b * 1.25, sw = 58 * u, hem = Math.min(790, sy + 280 * u * len), dir = f >= 0 ? 1 : -1, g = p.g;      // (to the knees: his legs and feet below its hem)
+  const L: P2 = [h.x - sw, sy], R: P2 = [h.x + sw, sy], pts: P2[] = [L, [h.x - sw * 1.12 - dir * 8 * u, lerp(sy, hem, 0.5)]];
+  for (let i = 0; i <= 8; i++) { const s = i / 8, x = lerp(h.x - sw * 1.22, h.x + sw * 1.22, s) - dir * k * 30 * u * (0.5 + 0.5 * Math.sin(t * 4.2 + s * 5)), y = hem + Math.sin(t * 5.3 + s * 7) * 10 * u * (0.4 + k) + (i % 2 ? 6 * u : 0); pts.push([x, y]); }
+  pts.push([h.x + sw * 1.12 - dir * 8 * u, lerp(sy, hem, 0.5)], R);
   p.poly(pts, col, 4.5 * u); g.save(); g.strokeStyle = "rgba(60,10,10,0.45)"; g.lineWidth = 3 * u;
-  for (const s of [0.3, 0.55, 0.78]) { g.beginPath(); g.moveTo(lerp(L[0], R[0], s), sy + 20 * u); g.lineTo(lerp(h.x - sw * 1.45, h.x + sw * 1.45, s) - dir * k * 30 * u * Math.sin(t * 4.2 + s * 5), hem - 12 * u); g.stroke(); } g.restore(); };
+  for (const s of [0.3, 0.55, 0.78]) { g.beginPath(); g.moveTo(lerp(L[0], R[0], s), sy + 20 * u); g.lineTo(lerp(h.x - sw * 1.22, h.x + sw * 1.22, s) - dir * k * 20 * u * Math.sin(t * 4.2 + s * 5), hem - 12 * u); g.stroke(); } g.restore(); };
 /** the cloak's front: its two edges over the shoulders and a gold brooch at the throat (drawn after the body) */
 export const cloakFront = (p: Pen, h: Head, f: number, col = "#a82a24") => { const u = h.a / 50, sy = h.y + h.b * 1.22, dir = f >= 0 ? 1 : -1;
-  for (const s of [-1, 1]) { const x0 = h.x + s * 60 * u; p.poly([[x0 - s * 8 * u, sy - 6 * u], [h.x + s * 22 * u + dir * 6 * u, sy + 8 * u], [x0 + s * 6 * u, sy + 44 * u], [x0 + s * 16 * u, sy + 6 * u]], col, 3.5 * u); }
+  void col;
   p.ell(h.x + dir * 6 * u, sy + 10 * u, 8 * u, 8 * u, "#e0b84a", 2.5 * u); };
 /** a fur over the shoulders: shaggy, behind the body (back) or as a collar in front */
 export const fur = (p: Pen, h: Head, col: string, front: boolean, t = 0) => { const u = h.a / 50, sy = h.y + h.b * 1.25, g = p.g;
-  if (!front) { const pts: P2[] = [[h.x - 66 * u, sy]]; for (let i = 0; i <= 12; i++) { const s = i / 12; pts.push([lerp(h.x - 92 * u, h.x + 92 * u, s), sy + 250 * u + (i % 2 ? 18 * u : 0) + Math.sin(t * 3 + i) * 3 * u]); } pts.push([h.x + 66 * u, sy]); p.poly(pts, col, 4 * u); return; }
+  if (!front) { const pts: P2[] = [[h.x - 66 * u, sy]]; for (let i = 0; i <= 12; i++) { const s = i / 12; pts.push([lerp(h.x - 80 * u, h.x + 80 * u, s), Math.min(720, sy + 190 * u) + (i % 2 ? 14 * u : 0) + Math.sin(t * 3 + i) * 3 * u]); } pts.push([h.x + 66 * u, sy]); p.poly(pts, col, 4 * u); return; }
   const pts: P2[] = []; for (let i = 0; i <= 14; i++) { const s = i / 14, a = Math.PI * (1.05 - 1.1 * s), r = (i % 2 ? 78 : 66) * u; pts.push([h.x + Math.cos(a) * r, sy + 10 * u + Math.sin(a) * r * 0.45 + (i % 2 ? 10 * u : 0)]); }
   for (let i = 14; i >= 0; i--) { const s = i / 14, a = Math.PI * (1.05 - 1.1 * s); pts.push([h.x + Math.cos(a) * 46 * u, sy - 4 * u + Math.sin(a) * 18 * u]); }
   p.poly(pts, col, 3.5 * u); g.save(); g.strokeStyle = "rgba(30,20,10,0.4)"; g.lineWidth = 2 * u; for (let i = 0; i < 9; i++) { const x = h.x + (i - 4) * 15 * u; g.beginPath(); g.moveTo(x, sy + 8 * u); g.lineTo(x + 3 * u, sy + 22 * u); g.stroke(); } g.restore(); };
@@ -85,13 +85,12 @@ export const mapPaper = (g: CanvasRenderingContext2D, f: (q: P2) => P2) => { con
   p.poly([[0, 0], [100, 0], [100, 160], [0, 160]].map((q) => f(q as P2)), "#e8d6aa", 8);
   const land = (pts: P2[], col = "#c8b07a") => { const q = pts.map(f); g.save(); g.beginPath(); q.forEach((v, i) => (i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.fillStyle = col; g.fill(); g.lineWidth = 5; g.strokeStyle = "#5a3e26"; g.stroke(); g.restore(); };
   g.save(); const sea = [[0, 0], [100, 0], [100, 160], [0, 160]].map((q) => f(q as P2)); g.beginPath(); sea.forEach((v, i) => (i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1]))); g.closePath(); g.fillStyle = "#a8c4c8"; g.fill(); g.restore();
-  land([[0, 160], [0, 96], [10, 92], [26, 98], [36, 108], [40, 122], [34, 136], [24, 146], [14, 160]]);      // (Spain, lower left)
-  land([[0, 96], [0, 0], [100, 0], [100, 30], [86, 44], [70, 50], [58, 60], [48, 72], [40, 82], [30, 88], [12, 90]]);      // (Gaul and the land north, across the top)
+  land([[14, 160], [24, 146], [34, 136], [40, 122], [36, 108], [28, 94], [30, 88], [40, 82], [48, 72], [58, 60], [70, 50], [86, 44], [100, 30], [100, 0], [0, 0], [0, 160]]);      // (Spain and Gaul: one coast round the sea, joined by land)
   land([[70, 50], [80, 52], [86, 66], [92, 84], [100, 98], [100, 114], [92, 108], [84, 96], [76, 82], [70, 66], [64, 56]]);      // (Italy, a boot down the right)
   for (let i = 0; i < 6; i++) { const x = 52 + i * 4.6, y = 52 - Math.sin(i) * 3; const a = f([x - 3, y + 3]), b = f([x, y - 4]), c = f([x + 3, y + 3]); p.poly([a, b, c], i % 2 ? "#f2f2f2" : "#d8d8d8", 4); }      // (the Alps)
-  const sp = f([18, 124]), it = f([80, 86]); g.save(); g.fillStyle = "#5a3e26"; g.font = `900 ${Math.round(Math.abs(f([10, 0])[0] - f([0, 0])[0]) * 0.9)}px Georgia`; g.textAlign = "center"; g.fillText("SPAIN", sp[0], sp[1]); g.fillText("ITALY", it[0], it[1]); g.restore(); };
+  const sp = f([18, 130]), it = f([90, 96]), fs = Math.abs(f([10, 0])[0] - f([0, 0])[0]); g.save(); g.fillStyle = "#5a3e26"; g.font = `900 ${Math.round(fs * 0.9)}px Georgia`; g.textAlign = "center"; g.fillText("SPAIN", sp[0], sp[1]); g.font = `900 ${Math.round(fs * 0.55)}px Georgia`; g.translate(it[0], it[1]); g.rotate(1.0); g.fillText("ITALY", 0, 0); g.restore(); };      // (along the boot)
 /** the route the tokens go: Spain, along the coast, over the Alps into Italy (map units), and where along it at u 0..1 */
-export const ROUTE: P2[] = [[22, 128], [26, 104], [36, 88], [50, 72], [58, 56], [66, 50], [76, 62], [84, 80]];
+export const ROUTE: P2[] = [[24, 114], [16, 100], [18, 86], [30, 76], [44, 64], [56, 52], [64, 46], [74, 56], [80, 70]];
 export const routeAt = (u: number): P2 => { const n = ROUTE.length - 1, x = clamp(u) * n, i = Math.min(n - 1, Math.floor(x)), f = x - i; return [lerp(ROUTE[i][0], ROUTE[i + 1][0], f), lerp(ROUTE[i][1], ROUTE[i + 1][1], f)]; };
 /** a carved wooden token: a disc with an elephant or a spear on it */
 export const token = (p: Pen, c: P2, r: number, kind: "ele" | "men") => { p.ell(c[0], c[1] + r * 0.18, r, r * 0.92, "#5a3a22", Math.max(2, r * 0.1)); p.ell(c[0], c[1], r, r * 0.92, kind === "ele" ? "#8a2c22" : "#c49a44", Math.max(2, r * 0.1));
@@ -117,20 +116,26 @@ export const blast = (g: CanvasRenderingContext2D, tip: P2, dir: number, s: numb
   for (let i = 0; i < 3; i++) { const d = s * (0.3 + 0.35 * i + 0.5 * k), a0 = dir - 0.45, a1 = dir + 0.45; g.lineWidth = Math.max(3, s * 0.06) * (1 - k * 0.6); g.beginPath(); g.arc(tip[0], tip[1], d, a0, a1); g.stroke(); } g.restore(); };
 
 // ---- the boulder that splits (shots 17, 18) ----
+/** a rock's skin inside its outline: a shaded lower side, a lit upper side, pits and a few cracks */
+const rockSkin = (g: CanvasRenderingContext2D, pts: P2[], c: P2, r: number) => { g.save(); g.beginPath(); pts.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); g.clip();
+  const gr = g.createLinearGradient(c[0] - r, c[1] - 2 * r, c[0] + r * 0.6, c[1]); gr.addColorStop(0, "rgba(255,250,235,0.28)"); gr.addColorStop(0.55, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(20,14,10,0.42)"); g.fillStyle = gr; g.fillRect(c[0] - 2 * r, c[1] - 3 * r, 4 * r, 4 * r);
+  for (let i = 0; i < 14; i++) { const x = c[0] + (rnd(i + 70) - 0.5) * 1.7 * r, y = c[1] - r + (rnd(i + 90) - 0.5) * 1.7 * r; g.fillStyle = "rgba(40,30,24,0.28)"; g.beginPath(); g.ellipse(x, y, r * (0.04 + 0.05 * rnd(i + 3)), r * (0.03 + 0.03 * rnd(i + 5)), rnd(i) * 3, 0, 7); g.fill(); }
+  g.strokeStyle = "rgba(30,22,18,0.55)"; g.lineWidth = Math.max(2, r * 0.018); for (let i = 0; i < 4; i++) { const x = c[0] + (rnd(i + 30) - 0.5) * 1.2 * r, y = c[1] - r * (0.6 + 1.0 * rnd(i + 33)); g.beginPath(); g.moveTo(x, y); g.lineTo(x + r * 0.18 * (rnd(i + 2) - 0.5), y + r * 0.2); g.lineTo(x + r * 0.08, y + r * 0.36); g.stroke(); } g.restore(); };
 /** a huge rounded boulder at its foot's centre c, radius r (px); crack 0..1 the crack running down it, split 0..1 the halves falling apart */
 export const boulder = (p: Pen, c: P2, r: number, crack: number, split: number, heat = 0) => { const g = p.g, col = heat > 0 ? `rgb(${Math.round(130 + 60 * heat)},${Math.round(122 - 30 * heat)},${Math.round(112 - 40 * heat)})` : "#827a70";
-  const half = (s: number) => { const pts: P2[] = []; for (let i = 0; i <= 10; i++) { const a = Math.PI / 2 + s * (Math.PI * i / 10), rr = r * (0.94 + 0.08 * rnd(i * 3 + (s > 0 ? 1 : 2))); pts.push([Math.cos(a) * rr * 1.05, -r + Math.sin(a) * -rr]); }
-    const cr: P2[] = []; for (let i = 0; i <= 6; i++) cr.push([(rnd(i + 40) - 0.5) * r * 0.16, -2 * r + i * r / 3]); return s > 0 ? [...pts, ...cr.slice().reverse()] : [...pts, ...cr.slice().reverse()]; };
+  const crackPts: P2[] = []; for (let i = 0; i <= 6; i++) crackPts.push([(rnd(i + 40) - 0.5) * r * 0.16, -2 * r + i * r / 3]);
+  const arc = (a0: number, a1: number): P2[] => { const o: P2[] = []; for (let i = 0; i <= 12; i++) { const a = a0 + (a1 - a0) * i / 12, rr = r * (0.94 + 0.08 * rnd(Math.round(a * 7) + 300)); o.push([Math.cos(a) * rr * 1.05, -r + Math.sin(a) * rr]); } return o; };
+  const half = (s: number): P2[] => s < 0 ? [...crackPts, ...arc(Math.PI / 2, 1.5 * Math.PI)] : [...crackPts, ...arc(Math.PI / 2, -Math.PI / 2)];      // (left: down the crack, round the left side back to the top; right: the same on the right)
   if (split <= 0) { const ring: P2[] = []; for (const s of [-1, 1]) for (let i = 0; i <= 10; i++) { const an = Math.PI / 2 + s * (Math.PI * i / 10), rr = r * (0.94 + 0.08 * rnd(i * 3 + (s > 0 ? 1 : 2))); ring.push([c[0] + Math.cos(an) * rr * 1.05, c[1] - r + Math.sin(an) * -rr]); }
-    const ord = [...ring.slice(0, 11), ...ring.slice(11).reverse()]; p.poly(ord, col, Math.max(3, r * 0.045)); }      // (whole: no seam before it cracks)
-  else for (const s of [-1, 1]) { g.save(); g.translate(c[0] + s * split * r * 0.35, c[1]); g.rotate(s * split * 0.22); p.poly(half(s), col, Math.max(3, r * 0.045)); g.restore(); }
+    const ord = [...ring.slice(0, 11), ...ring.slice(11).reverse()]; p.poly(ord, col, Math.max(3, r * 0.045)); rockSkin(g, ord, c, r); }      // (whole: no seam before it cracks)
+  else for (const s of [-1, 1]) { g.save(); g.translate(c[0] + s * (split * r * 0.3 + r * 0.04), c[1]); g.rotate(s * split * 0.2); const hp = half(s); p.poly(hp, col, Math.max(3, r * 0.045)); rockSkin(g, hp, [0, 0], r); p.poly(hp, null, Math.max(3, r * 0.045)); g.restore(); }      // (each half tips outward about its own foot)
   if (crack > 0 && split <= 0) { g.save(); g.strokeStyle = INK; g.lineWidth = Math.max(3, r * 0.04); g.beginPath(); for (let i = 0; i <= 6 * crack; i++) { const x = c[0] + (rnd(i + 40) - 0.5) * r * 0.16, y = c[1] - 2 * r + i * r / 3; if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); g.restore(); } };
 
 // ---- the scroll (shot 19) ----
 /** a parchment scroll seen from above between its two rollers at L and R (px), the sheet's height hgt; its words show as it opens */
 export const scroll = (g: CanvasRenderingContext2D, L: P2, R: P2, hgt: number) => { const p = new Pen(g), w = R[0] - L[0], cy = (L[1] + R[1]) / 2;
   if (w > 10) { p.poly([[L[0], cy - hgt / 2], [R[0], cy - hgt / 2], [R[0], cy + hgt / 2], [L[0], cy + hgt / 2]], "#ecdcae", 6);
-    g.save(); g.beginPath(); g.rect(L[0], cy - hgt / 2, w, hgt); g.clip(); g.fillStyle = "#4a3020"; g.font = `900 ${Math.round(hgt * 0.16)}px Georgia`; g.textAlign = "center"; g.fillText("LIVIUS", (L[0] + R[0]) / 2, cy - hgt * 0.22);
+    g.save(); g.beginPath(); g.rect(L[0], cy - hgt / 2, w, hgt); g.clip(); g.fillStyle = "#4a3020"; g.font = `900 ${Math.round(hgt * 0.16)}px Georgia`; g.textAlign = "center"; g.fillText("LIVY", (L[0] + R[0]) / 2, cy - hgt * 0.22);
     g.strokeStyle = "#7a6048"; g.lineWidth = 4; for (let i = 0; i < 5; i++) { const y = cy - hgt * 0.02 + i * hgt * 0.1; g.beginPath(); g.moveTo(L[0] + w * 0.12, y); g.lineTo(R[0] - w * (0.12 + 0.1 * rnd(i)), y); g.stroke(); } g.restore(); }
   for (const q of [L, R]) { p.poly([[q[0] - 14, cy - hgt / 2 - 8], [q[0] + 14, cy - hgt / 2 - 8], [q[0] + 14, cy + hgt / 2 + 8], [q[0] - 14, cy + hgt / 2 + 8]], "#d8c490", 5); p.ell(q[0], cy - hgt / 2 - 14, 9, 9, "#6a4a2a", 4); p.ell(q[0], cy + hgt / 2 + 14, 9, 9, "#6a4a2a", 4); } };
 

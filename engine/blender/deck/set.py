@@ -444,6 +444,9 @@ NW_OBJS = set(bpy.data.objects.keys()) - NW_BEFORE
 HANNIBAL = "hannibal" in SPEC_DIR.replace("\\", "/"); HN_BEFORE = set(bpy.data.objects.keys())
 if HANNIBAL: exec(open(os.path.join(HERE, "hannibal_set.py"), encoding="utf8").read(), globals())
 HN_OBJS = set(bpy.data.objects.keys()) - HN_BEFORE
+MARATHON = "marathon1904" in SPEC_DIR.replace("\\", "/"); M4_BEFORE = set(bpy.data.objects.keys())
+if MARATHON: exec(open(os.path.join(HERE, "marathon_set.py"), encoding="utf8").read(), globals())
+M4_OBJS = set(bpy.data.objects.keys()) - M4_BEFORE
 LAMPS = []
 BARREL_LAMP = (-0.34, -1.74, 0.9)      # (Roberts' lantern on the barrel, shots 1 and 21: the barrel's lid at 0.9 m; its pool offset toward the deck)
 for k, xyz in enumerate(((-4.2, Y0), (-1.8, Y0), (1.2, Y0), (3.6, Y0), (-3.0, Y1), (0.0, Y1), (3.0, Y1), BARREL_LAMP)):      # the lanterns along both rails and on the barrel (night: lit)
@@ -503,6 +506,7 @@ def build_town(T):
 camd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", camd); sc.collection.objects.link(cam); sc.camera = cam; camd.sensor_fit = "VERTICAL"; camd.sensor_height = 24.0; camd.lens = 18
 if ITTER: camd.clip_end = 8000.0
 if HANNIBAL: camd.clip_end = 20000.0      # (Hannibal: the far peaks)
+if MARATHON: camd.clip_end = 5000.0      # (the 1904 marathon: the far hills)
 if NIGHTW: camd.clip_end = 50000.0      # (the Night Witches: the moon's disc 30 km off)
 if PIGWAR or GHOST or MADJACK: camd.clip_end = 12000.0      # (the Pig War: the Olympic range 5 km off, Mount Baker 7 km)      # (Short 4: the far peaks lie 1.5-1.9 km off, past the default clip distance)
 cam.location = (-5.2, -1.3, 1.6); tg = bpy.data.objects.new("tg", None); sc.collection.objects.link(tg); tg.location = (1.2, 0.5, 1.5)
@@ -555,6 +559,7 @@ if SHOTS_MODE:
         if GHOST: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in GA_OBJS and o not in hidden]      # (the Ghost Army: nothing of the ship or the other films' sets)      # (the Pig War: nothing of the ship or the other films' sets)
         if MADJACK: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in MJ_OBJS and o not in hidden]
         if NIGHTW: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in NW_OBJS and o not in hidden]
+        if MARATHON: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in M4_OBJS and o not in hidden]      # (the 1904 marathon: only its own road, orchard and stadium)
         if HANNIBAL: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in HN_OBJS and o not in hidden]      # (Hannibal: only its own Alps)      # (the Night Witches: only its own places)      # (Mad Jack: only the two reused worlds and its own places)
         for o in hidden: o.hide_render = True
         def lamps_out(ks):
@@ -568,6 +573,12 @@ if SHOTS_MODE:
         saved = [(lp, [L.energy for L in lp["lights"]], [gm.node_tree.nodes.get("Principled BSDF").inputs["Emission Strength"].default_value for gm in lp["glows"]]) for lp in LAMPS]
         lamps_out(shot.get("dark", []))
         sc.render.filepath = os.path.join(outp, "0001.jpg"); bpy.ops.render.render(write_still=True)
+        if "track" in shot:      # (the 1904 marathon's tracking shots: one plate per frame, the camera and its target moved along x by track[k] metres, so the set slides past at the subject's speed; the film plays plate k+1 on the shot's frame k)
+            c0, a0 = Vector(C["from"][0]), Vector(C["at"])
+            for k, dx in enumerate(shot["track"][1:], start=1):
+                cam.location = c0 + Vector((dx, 0, 0)); tg.location = a0 + Vector((dx, 0, 0)); bpy.context.view_layer.update()
+                sc.render.filepath = os.path.join(outp, f"{k + 1:04d}.jpg"); bpy.ops.render.render(write_still=True)
+            cam.location = c0; tg.location = a0; bpy.context.view_layer.update()
         if "suns" in shot and LOOK == "day":      # (Short 3's whole day: every plate of the shot from its own sun, morning to evening, 0001 included; the sky dimmer and warmer toward evening)
             sunObj = sc.objects.get("sun"); keep = sunObj.rotation_euler.copy(); keepE = sunObj.data.energy; keepC = tuple(sunObj.data.color); keepS = bg.inputs[1].default_value
             for j, sd in enumerate(shot["suns"]):

@@ -1,0 +1,13 @@
+s1 side60 frames 0-59: first 1.15, last 1.28, nearest 0.36, arm to mouth/nose min 0.36
+s1 side61 frames 0-59: first 1.22, last 1.28, nearest 0.36, arm to mouth/nose min 0.36
+s2 side70 frames 60-131: first 1.11, last 1.25, nearest 0.36, arm to mouth/nose min 0.36
+s2 side71 frames 60-131: first 1.09, last 1.28, nearest 0.36, arm to mouth/nose min 0.36
+s2 side72 frames 60-131: first 1.26, last 1.28, nearest 0.36, arm to mouth/nose min 0.36
+s2 side73 frames 60-131: first 1.23, last 1.27, nearest 0.36, arm to mouth/nose min 0.36
+s2 side74 frames 60-131: first 1.19, last 1.24, nearest 0.36, arm to mouth/nose min 0.36
+s2 side75 frames 60-131: first 1.23, last 1.29, nearest 0.36, arm to mouth/nose min 0.36
+s3 side52 frames 132-173: first 1.29, last 1.29, nearest 0.36, arm to mouth/nose min 0.36
+s7b side52 frames 342-370: first 1.28, last 1.25, nearest 0.36, arm to mouth/nose min 0.36
+s8 side52 frames 371-413: first 1.28, last 1.24, nearest 0.36, arm to mouth/nose min 0.36
+s18b side71 frames 914-926: first 1.08, last 1.10, nearest 0.36, arm to mouth/nose min 0.36
+s22 side52 frames 1119-1178: first 1.28, last 1.28, nearest 0.36, arm to mouth/nose min 0.36

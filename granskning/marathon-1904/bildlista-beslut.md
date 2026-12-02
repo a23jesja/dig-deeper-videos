@@ -31,3 +31,24 @@
 - **The film STOPP:** list every sound in the note. No footsteps under any running.
 
 I cannot judge sound. Nothing is published without Jesper's own yes.
+
+---
+
+# The runners' arm swing near the mouth, decision (2 Dec)
+
+b5 asked: rig step 2's run (approved 30 Nov) lifts the front fist to shoulder height in front of the chest at the top of each swing, about 0.36 head radii from the mouth for a few frames per stride, in every running shot (s1, s2, s3, s7b, s8, s18b, s22).
+
+**Decision: option (a). The run's arm swing is allowed as it is.** No change to toon.ts, and no rig sheet.
+
+## Why
+- The hand-to-mouth limit exists so that nothing reads as eating, drinking or smoking, and so that no hand covers a face.
+- An empty fist pumping past the jaw for a few frames of every stride reads as running at phone size. I looked at s1 in v2 at full size (frames 4-18): the swing reads as running, not as a hand at the mouth.
+- It is an approved rig movement, and real runners pump their fists that high.
+
+## What still holds (checked in the film STOPP)
+- **Only in the run cycle:** an empty fist, moving. The limit of 1.0 head radius applies in every frame where the figure is not running: standing, stopping, at a cut, and in anything held (the apple, the cup, the medal, the bottle).
+- **Never over the face:** the fist and the forearm never cover the mouth, the teeth or the nose. They pass in front of the chest and jaw line only.
+- **No pause at the top:** no frame holds the fist at the jaw, at a cut or a run-to-stop. A cut does not land with a fist at a jaw on the first or last frame of a shot, and frame 0 and the loop frame do not either.
+- In the STOPP note, list the running shots and the per-frame log, with the run frames marked as run.
+
+I cannot judge sound. Nothing is published without Jesper's own yes.

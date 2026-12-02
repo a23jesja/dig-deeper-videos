@@ -64,3 +64,52 @@
 All the soft notes in film-beslut-v5d.md still stand.
 
 I cannot judge sound. Nothing is published without Jesper's own yes.
+
+---
+
+# v5f (b08dfcd), decision (2 Dec)
+
+**GODKÄND from my side.** It goes to Jesper with the soft notes in film-beslut-v5d.md, the ones above, and the ones below. This was the last round.
+
+## What was checked
+
+- **Commit and files:**
+  - b08dfcd is on origin/main.
+  - The key scan of ec78fef..b08dfcd found 0 hits.
+  - The phone copy is `leverans/hannibal/hannibal-v5f-telefon.mp4`, md5 `45b3ee4b5e6222bb3de722f95c4aa049`, as in the note. It is 1080x1920, 30 fps, 1381 frames.
+- **The picture against v5e (my own PSNR):** under 40 dB only in 486-557. Everything else is identical, which matches the note.
+- **The sound:** the decoded audio is bit-identical to v5d and v5e.
+- **The v5e fault:** b5 traced the "arm" at 526-528 to a stone's outline falling behind his head. Now no stone passes near any soldier. Their arms hang still, with hand steps of at most 3 px.
+- **My own look:** every 4th frame of 486-557 at phone size, and every 3rd frame of 518-545 at full size. Nothing blocking.
+- **An independent fresh agent (mine):** every frame at phone size and at full size around the soldiers and the elephant, plus the cuts.
+  - The soldiers each have two arms and two hands in every frame, with no pops.
+  - The depth order is one order: stones and dust are in front of the elephant throughout.
+  - The landed stones keep their place, size and turn.
+  - The elephant never pops, the caption holds, and the cut 557/558 is clean.
+
+## The agent's one blocking point, which I judge soft
+
+- **What happens:** at 528, 534, 540, 546 and 552, a falling stone crosses the elephant's head (ear, cheek, mouth, trunk root) for one frame each. I have seen all five in its crop.
+- **Why I judge it soft:**
+  - The depth is consistent. The stones land in front of the elephant, so falling past its head is possible.
+  - Each is a single frame (33 ms) of a moving stone, not a prop resting over a face.
+  - It reads as stones falling on the elephant, which is what the voice says.
+  - Under the Emu mode, only impossible things, limb faults and shots unreadable at phone size block after the fix round. This is none of them.
+
+## Soft notes added (to Jesper)
+
+1. **Shot 10, the stones and the elephant's head:**
+   - Five falling stones cross the elephant's head for one frame each (528-552).
+   - Dust puffs ghost over its back and head for about a frame per stone.
+2. **Shot 10, the dust in front of the elephant:**
+   - It hides its front legs from about 530.
+   - It makes its lower half pale. At 524-527 it looks most like a lit box.
+3. **Shot 10, the landed stones:** they overlap each other by 30-40 % with level bases, so they read as a pile.
+4. **Shot 10, the camera push (544-557):** it puts the near soldier's feet below the frame and his arm along the right edge.
+5. **Shot 10, the story:** the ambush now lands only on the elephant. The soldiers stand still, out of harm's way.
+
+## My viewer judgement
+
+The stones, the boulder split by fire and the elephant knocking the standards down carry it. The weak stretch is still 14-27 s. I would send it.
+
+I cannot judge sound. Nothing is published without Jesper's own yes.

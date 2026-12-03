@@ -146,7 +146,7 @@ export const ShotView: React.FC<{ shot: Shot; spec: ShotSpec; t: number; words: 
       {(shot.spritesOver?.(t) ?? []).map((s, i) => <Img key={"so" + i} src={staticFile(`moonHoax/sprites/${s.name}.png`)} style={{ position: "absolute", left: 0, top: 0, width: s.w, height: s.h, opacity: s.op ?? 1,
         transformOrigin: "0 0", transform: `translate(${s.at[0]}px, ${s.at[1]}px) rotate(${s.rot ?? 0}deg) scale(${(s.flip ? -1 : 1) * s.s}, ${s.s}) translate(${-s.anchor[0]}px, ${-s.anchor[1]}px)`, filter: s.black ? "brightness(0)" : undefined }} />)}
     </AbsoluteFill>
-    {word ? <div style={{ position: "absolute", left: 0, right: 0, top: capY, textAlign: "center", fontFamily: "'Arial Black', Arial, sans-serif", fontWeight: 900, fontSize: 104, color: "#ffffff", WebkitTextStroke: "14px #1b1420", paintOrder: "stroke fill", letterSpacing: 1 }}>{(/^([A-Z]\.)+$/.test(word.w) ? word.w : word.w.replace(/[.,!?]+$/, ""))}</div> : null}
+    {word ? <div style={{ position: "absolute", left: 0, right: 0, top: capY, textAlign: "center", fontFamily: "'Arial Black', Arial, sans-serif", fontWeight: 900, fontSize: 104, color: "#ffffff", WebkitTextStroke: "14px #1b1420", paintOrder: "stroke fill", letterSpacing: 1 }}>{(/^([A-Z]\.)+$/.test(word.w) ? word.w : word.w.replace(/[.,!]+$/, ""))}</div> : null}
   </AbsoluteFill>; };
 
 let OFF: HTMLCanvasElement | null = null, RIMC: HTMLCanvasElement | null = null, SCR: HTMLCanvasElement | null = null;

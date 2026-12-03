@@ -52,19 +52,20 @@ const one = (): Shot => story({ id: "moonA", actors: [batman(BATMAN, 81, 0.42, B
   under: (g, t) => goatAt(g, "moonA", [M0 - 1.25, 3.8, 0], t, 1.3) });
 // ---- part 2: shot 11 ----
 export const RX = M0 + 40, RY = 2.9, RZ = 0.7;
-export const ROW: [number, Outfit, number][] = [[-1.42, BATMAN2, 82], [-0.7, BATMAN3, 83], [1.42, BATMAN2, 85]], SPREADER = 0.4;
+/** (after the sheet decision: three in the row, nearer, so that their faces read; the sheet showed four from further off) */
+export const ROW: [number, Outfit, number][] = [[-1.0, BATMAN2, 82], [1.0, BATMAN3, 85]], SPREADER = 0;
 /** the row's shot: the spreader opens both wings from t0; each of the others turns his head to him a few frames after the last one */
-export const rowActors = (t0: number): Actor[] => [
-  ...ROW.map(([dx, o, seed], i) => { const at = t0 + 0.42 + i * 0.1, side = dx < SPREADER ? 1 : -1; return batman(o, seed, RZ, [RX + dx, RY], (t) => stand({ facing: t < at ? 0 : (side as -1 | 1), look: t < at ? 0 : side * 0.9, expr: t > at + 0.12 ? "shock" : "neutral", headTilt: -5 * ease((t - at - 0.1) / 0.3) }), () => [0, 0], "row" + seed, { rot: (t) => -side * 1.2 * ease((t - at - 0.15) / 0.35) }); }),
-  batman(BATMAN, 84, RZ, [RX + SPREADER, RY], (t) => stand({ facing: 0, look: 0, expr: t > t0 + 0.45 ? "grin" : "smile", headTilt: 3 * Math.sin((t - t0) * 2.2) * ease((t - t0 - 0.5) / 0.3) }),
-    (t) => { const u = ease((t - t0) / 0.5) - 0.12 * pulse(t, t0 + 1.25, 0.5); return [u, u]; }, "spreader")];
-const two = (): Shot => story({ id: "ridge", actors: rowActors(0.5) }, [820, 420, 100]);
+export const rowActors = (t0: number): Actor[] => [      // (each neighbour turns to him, then to us, then back to him; he looks at each in turn and shakes his wings out twice)
+  ...ROW.map(([dx, o, seed], i) => { const at = t0 + 0.42 + i * 0.1, side = dx < SPREADER ? 1 : -1, us = (t: number) => t > t0 + 0.98 + i * 0.08 && t < t0 + 1.36 + i * 0.08; return batman(o, seed, RZ, [RX + dx, RY], (t) => stand({ facing: t < at || us(t) ? 0 : (side as -1 | 1), look: t < at || us(t) ? 0 : side * 0.9, expr: t < at + 0.12 ? "neutral" : us(t) ? "startled" : "shock", blink: t > t0 + 1.7 + i * 0.1 && t < t0 + 1.82 + i * 0.1 ? 1 : undefined, headTilt: -5 * ease((t - at - 0.1) / 0.3) }), () => [0, 0], "row" + seed, { rot: (t) => -side * 1.2 * ease((t - at - 0.15) / 0.35) }); }),
+  batman(BATMAN, 84, RZ, [RX + SPREADER, RY], (t) => { const d = t - t0; return stand({ facing: d > 0.7 && d < 1.1 ? -1 : d > 1.1 && d < 1.5 ? 1 : 0, look: d > 0.7 && d < 1.1 ? -0.8 : d > 1.1 && d < 1.5 ? 0.8 : 0, expr: d > 0.45 ? "grin" : "smile", headTilt: 3 * Math.sin(d * 2.2) * ease((d - 0.5) / 0.3) }); },
+    (t) => { const u = ease((t - t0) / 0.5) - 0.24 * pulse(t, t0 + 0.95, 0.4) - 0.24 * pulse(t, t0 + 1.6, 0.4); return [u, u]; }, "spreader")];
+const two = (): Shot => story({ id: "ridge", actors: rowActors(0.5) }, [836, 330, 100]);
 // ---- parts 3 and 4: shots 9 and 10, each as the film frames it ----
 export const GOAT9: V3 = [M0 - 0.2, 0.0, 0.42];
 const three = (): Shot => story({ id: "moonA", actors: [], under: (g, t) => goatAt(g, "moonA", GOAT9, t, 0.3, true) });
 /** the two beavers of shot 10, turning to each other at their own moments and shrugging from t0 */
-export const beavers = (t0: number): Actor[] => ([[-0.34, BEAVER, 91, 1, t0 - 0.5], [0.34, BEAVER2, 92, -1, t0 - 0.4]] as [number, Outfit, number, -1 | 1, number][]).map(([dx, o, seed, fc, at]) => beaver(o, seed, 0.42, [M0 + dx, -0.4], (t) => { const k = ease((t - t0) / 0.22) * (1 - ease((t - t0 - 0.7) / 0.22));
-  return stand({ facing: t > at ? fc : 0, look: t > at ? fc * 0.8 : 0, expr: k > 0.5 ? "doubt" : "neutral", blink: (t > at - 0.32 && t < at - 0.2) || (t > t0 + 0.38 + 0.1 * seed % 2 && t < t0 + 0.5 + 0.1 * seed % 2) ? 1 : undefined, headTilt: 3 * fc * ease((t - at) / 0.2) + 5 * fc * k + 1.6 * Math.sin(t * 3.1 + seed), ...palms(k, true) }); }, (t) => 2 * fc * ease((t - at) / 0.25) + 0.5 * Math.sin(t * 2.3 + seed)));
+export const beavers = (t0: number): Actor[] => ([[-0.34, BEAVER, 91, 1, t0 - 0.5, 0], [0.34, BEAVER2, 92, -1, t0 - 0.4, 0.3]] as [number, Outfit, number, -1 | 1, number, number][]).map(([dx, o, seed, fc, at, late]) => beaver(o, seed, 0.42, [M0 + dx, -0.56], (t) => { const k = ease((t - t0 - late) / 0.22) * (1 - ease((t - t0 - late - 0.55) / 0.22)), us = t > t0 + 0.5 + late * 0.6;      /* (the second shrugs 0.3 s after the first; each turns to us while it holds the shrug) */
+  return stand({ facing: t > at && !us ? fc : 0, look: t > at && !us ? fc * 0.8 : 0, expr: k > 0.5 ? "doubt" : "neutral", blink: (t > at - 0.32 && t < at - 0.2) || (t > t0 + 0.38 + 0.1 * seed % 2 && t < t0 + 0.5 + 0.1 * seed % 2) ? 1 : undefined, headTilt: 3 * fc * ease((t - at) / 0.2) + 5 * fc * k + 1.6 * Math.sin(t * 3.1 + seed), ...palms(k, true) }); }, (t) => 2 * fc * ease((t - at) / 0.25) + 0.5 * Math.sin(t * 2.3 + seed)));
 const four = (): Shot => story({ id: "moonA", actors: beavers(0.95) });
 
 const PARTS: { t0: number; t1: number; label: string; spec: ShotSpec; shot: () => Shot }[] = [

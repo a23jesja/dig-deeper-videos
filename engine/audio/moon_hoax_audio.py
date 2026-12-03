@@ -44,26 +44,26 @@ def bleat(dur=0.42, f0=310.0):
 MADE = [(at("s7", 0.06), lambda: squeak(1500, 1), -6), (at("s7", 0.51), lambda: squeak(1150, 2), -6), (at("s7", 0.96), lambda: squeak(1500, 3), -6), (at("s7", 1.41), lambda: squeak(1150, 4), -6),      # s7 the two bat-men, turn about
         (at("s9", 0.24), lambda: bleat(), -4)]                                                                                    # s9 the goat, as its head goes up
 CUES = [("flap", at("s1", 0.0), 0.7, 0.2),                                                                                       # s1 frame 1: the wing snaps open
-        ("paper", at("s2", 0.15), 0.6, 0.0), ("paper", at("s2", 0.95), 0.5, 0.0),                                               # s2 the paper thrust up, twice
+        ("paper", at("s2", 0.1), 0.6, 0.0), ("paper", at("s2", 0.65), 0.5, 0.0), ("paper", at("s2", 1.2), 0.5, 0.0),             # s2 the paper thrust up, three times
         ("paper", at("s4", 0.05), 0.6, 0.0),                                                                                     # s4 the page lifted into view
         ("tap", at("s5", 0.6), 0.4, 0.2), ("tap", at("s5", 0.95), 0.4, 0.2),                                                    # s5 her finger on the engraving, twice
         ("shing", at("s8", 0.1), 0.6, 0.2), ("ting", at("s8", 0.32), 0.5, 0.3), ("shing", at("s8", 0.52), 0.45, -0.3),           # s8 the crystals: the near ones, then the far
         ("sniff", at("s9", 0.52), 0.7, 0.3),                                                                                     # s9 the snort
-        ("flap", at("s11", 0.3), 0.7, 0.1), ("flap", at("s11", 1.55), 0.35, 0.1),                                               # s11 both wings open; a small settle
+        ("flap", at("s11", 0.3), 0.7, 0.1), ("flap", at("s11", 0.98), 0.35, 0.1), ("flap", at("s11", 1.63), 0.35, 0.1),          # s11 both wings open; he shakes them out twice
         ("coin", at("s12", 0.75), 0.6, -0.6), ("coin", at("s12", 1.15), 0.6, 0.6), ("coin", at("s12", 1.6), 0.6, -0.6),          # s12 each penny held in at the edge
         ("ting", at("s13", 0.55), 0.6, 0.3),                                                                                     # s13 the penny's glint
         ("paper", at("s14", 0.2), 0.7, -0.2), ("paper", at("s14", 0.36), 0.7, 0.2), ("paper", at("s14", 0.5), 0.6, 0.0), ("whoosh", at("s14", 0.62), 0.5, 0.0, 0.5),      # s14 the page creases, then drops
         ("scratch", at("s15", 0.05), 0.5, 0.2, 0.2), ("scratch", at("s15", 0.5), 0.5, 0.2, 0.2), ("scratch", at("s15", 0.98), 0.5, 0.2, 0.2), ("scratch", at("s15", 2.9), 0.45, 0.2, 0.2),      # s15 the quill marking the chart
-        ("tap", at("s16", 0.28), 0.5, 0.1), ("tap", at("s16", 0.58), 0.5, 0.1),                                                 # s16 his finger on the chart
+        ("tap", at("s16", 0.25), 0.5, 0.1), ("tap", at("s16", 0.55), 0.5, 0.1), ("tap", at("s16", 0.85), 0.5, 0.1),              # s16 his finger on the chart, three times
         ("scratch", at("s17", 0.05), 0.5, -0.2, 0.25), ("scratch", at("s17", 0.4), 0.5, -0.2, 0.25), ("scratch", at("s17", 0.75), 0.5, -0.2, 0.25),      # s17 the quill scratching
-        ("tap", at("s17", 0.97), 0.7, 0.5), ("rattle", at("s17", 1.1), 0.4, 0.5, 0.3),                                           # s17 the handle goes down
-        ("thud", at("s17", 1.75), 0.3, 0.0), ("thud", at("s17", 1.98), 0.22, 0.0), ("thud", at("s17", 2.4), 0.34, 0.0), ("thud", at("s17", 2.63), 0.25, 0.0),      # s17 a heartbeat as the door opens (no creak)
-        ("paper", at("s18", 0.18), 0.7, 0.5), ("thunk", at("s18", 0.37), 0.6, -0.3), ("pour", at("s18", 0.46), 0.5, -0.2, 0.5), ("drip", at("s18", 1.15), 0.5, -0.1), ("drip", at("s18", 1.45), 0.4, -0.1),      # s18 the paper held in; the ink knocked over, running, dripping
+        ("tap", at("s17", 0.87), 0.7, 0.5), ("rattle", at("s17", 1.0), 0.4, 0.5, 0.3),                                           # s17 the handle goes down
+        ("thud", at("s17", 1.6), 0.3, 0.0), ("thud", at("s17", 1.83), 0.22, 0.0), ("thud", at("s17", 2.25), 0.34, 0.0), ("thud", at("s17", 2.48), 0.25, 0.0),      # s17 a heartbeat as the door opens (no creak)
+        ("paper", at("s18", 0.03), 0.7, 0.5), ("thunk", at("s18", 0.33), 0.6, -0.3), ("pour", at("s18", 0.42), 0.5, -0.2, 0.5), ("drip", at("s18", 1.1), 0.5, -0.1), ("drip", at("s18", 1.4), 0.4, -0.1),      # s18 the newsboy thrusts the paper up; the ink knocked over, running, dripping
         ("paper", at("s19", 0.1), 0.5, 0.0),                                                                                     # s19 the paper lowered
         ("thunk", at("s21", 0.3), 0.8, 0.3), ("thunk", at("s21", 1.06), 0.8, 0.3),                                              # s21 the press comes down, twice
         ("paper", at("s22", 0.37), 0.6, 0.3), ("thud", at("s22", 0.42), 0.35, 0.3), ("paper", at("s22", 0.51), 0.6, 0.3), ("paper", at("s22", 0.65), 0.5, 0.3),      # s22 the letters land
         ("whoosh", at("s24", 1.84), 0.3, 0.2, 0.5),                                                                              # s24 his sigh
-        ("flap", at("s25", 0.95), 0.3, 0.2)]                                                                                     # s25 the wing begins to open again
+        ("flap", at("s25", 0.1), 0.3, 0.2), ("flap", at("s25", 0.82), 0.3, 0.2)]                                                                                      # s25 the wing folds down and opens again
 CUES += [("scratch", round(w["a"], 3), 0.5, 0.2, 0.22) for w in [v for v in TL if v["id"] == "n17"][0]["words"][4:]]             # s23 the quill, a stroke on each word it writes
 BEDS = [("street", at("s2", 0.0), at("s6", 0.0), 0.6), ("crowd", at("s3", 0.0), at("s4", 0.0), 0.5), ("wind", at("s6", 0.0), at("s7", 0.0), 0.5), ("rumble", at("s8", 0.05), at("s8", 0.9), 0.5),
         ("crowd", at("s12", 0.0), at("s14", 0.0), 0.55), ("street", at("s12", 0.0), at("s14", 0.0), 0.5), ("wind", at("s15", 0.0), at("s17", 0.0), 0.35), ("birds", at("s15", 0.0), at("s17", 0.0), 0.5),
@@ -91,7 +91,7 @@ def main():
     if m.shape[1] < N: m = np.pad(m, ((0, 0), (0, N - m.shape[1])))
     mg = dbg(-16 - integrated(m) - 19)
     # (the music steps back for the door: from the handle to the end of shot 17, 8 dB lower, so the heartbeat is heard)
-    duck = np.ones(N); a0, a1 = ns(at("s17", 0.95)), ns(at("s18", 0.2)); ramp = ns(0.25); duck[a0:a1] = dbg(-8); duck[a0 - ramp:a0] = np.linspace(1, dbg(-8), ramp); duck[a1:a1 + ramp] = np.linspace(dbg(-8), 1, ramp)
+    duck = np.ones(N); a0, a1 = ns(at("s17", 0.85)), ns(at("s18", 0.05)); ramp = ns(0.25); duck[a0:a1] = dbg(-8); duck[a0 - ramp:a0] = np.linspace(1, dbg(-8), ramp); duck[a1:a1 + ramp] = np.linspace(dbg(-8), 1, ramp)
     eng = st(made) * dbg(-16 - integrated(st(made)) - 6)
     x = bus * dbg(-11) + m * mg * duck + eng + st(voice)
     for _ in range(3):

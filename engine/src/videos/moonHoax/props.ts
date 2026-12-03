@@ -32,7 +32,7 @@ export const pageFrame = (g: G, seed = 3) => { const { x0, x1, y0, y1 } = PAGE, 
 export const WING = { sy: 472, sx: 60, hipY: 692, hipX: 44 };
 /** one wing behind the figure: side -1 (screen left) or 1, u 0 folded .. 1 spread, hinged at the shoulder joint S (design units; default the
  *  rig's standing shoulder); its inner edge runs down to the waist behind the body. Returns its tip: never above S (the lowest angle 0.16). */
-export const wing = (p: Pen, side: number, u: number, col = "#6a4a3a", S0?: P2): P2 => { const g = p.g, e = ease(u), S: P2 = S0 ?? [300 + side * WING.sx, WING.sy], th = lerp(1.36, 0.16, e), L = lerp(196, 290, e), d = lerp(0.06, 0.36, e);      /* (folded, it ends above the hanging hand) */
+export const wing = (p: Pen, side: number, u: number, col = "#6a4a3a", S0?: P2): P2 => { const g = p.g, e = ease(u), S: P2 = S0 ?? [300 + side * WING.sx, WING.sy], th = lerp(1.2, 0.16, e), L = lerp(206, 290, e), d = lerp(0.1, 0.36, e);      /* (folded, it ends above the hanging hand) */
   const at = (a: number, r: number): P2 => [S[0] + side * Math.cos(a) * r, S[1] + Math.sin(a) * r], tip = at(th, L), f = [at(th + d, L * 0.86), at(th + 2 * d, L * 0.72), at(th + 3 * d, L * 0.6)], waist: P2 = [S[0] - side * 30, S[1] + 196];
   const mid = (a: P2, b: P2): P2 => [(a[0] + b[0]) / 2 * 0.86 + S[0] * 0.14, (a[1] + b[1]) / 2 * 0.86 + S[1] * 0.14];      // (the membrane's scallops between its fingers)
   const pts: P2[] = [S, tip, mid(tip, f[0]), f[0], mid(f[0], f[1]), f[1], mid(f[1], f[2]), f[2], mid(f[2], waist), waist];
@@ -63,7 +63,9 @@ export const goat = (g: G, c: P2, s: number, toss: number, t: number, col = "#7f
 /** a beaver's round ears behind its head (no tail: the Sun's beavers had none) */
 export const beaverBack = (p: Pen, hd: { x: number; y: number; a: number; b: number }) => { const g = p.g; for (const s of [-1, 1]) { g.beginPath(); g.arc(hd.x + s * hd.a * 0.72, hd.y - hd.b * 0.78, hd.a * 0.24, 0, 7); g.fillStyle = "#6a4c34"; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); } };
 /** its two front teeth, under the mouth */
-export const beaverTeeth = (p: Pen, hd: { x: number; y: number; a: number; b: number }, fc = 0) => { const x = hd.x + 7 * (hd.a / 50) * fc, y = hd.y + 0.56 * hd.b; fillInk(p.g, [[x - 13, y], [x + 13, y], [x + 12, y + 24], [x - 12, y + 24]], "#f6f2e4", 4); p.g.beginPath(); p.g.moveTo(x, y); p.g.lineTo(x, y + 24); p.g.lineWidth = 3; p.g.strokeStyle = INK; p.g.stroke(); };
+export const beaverTeeth = (p: Pen, hd: { x: number; y: number; a: number; b: number }, fc = 0) => { const g = p.g, x = hd.x + 7 * (hd.a / 50) * fc, y = hd.y + 0.56 * hd.b;      /* (the reviewer's sheet decision: big white teeth and a broad flat nose, so it reads as a beaver and not a small bear) */
+  fillInk(g, [[x - 19, y], [x + 19, y], [x + 17, y + 36], [x - 17, y + 36]], "#ffffff", 4); g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 36); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+  g.beginPath(); g.ellipse(x, hd.y + 0.2 * hd.b, 30, 15, 0, 0, 7); g.fillStyle = "#33241c"; g.fill(); g.lineWidth = 3.5; g.strokeStyle = INK; g.stroke(); g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.ellipse(x - 9, hd.y + 0.2 * hd.b - 5, 9, 4, 0, 0, 7); g.fill(); };
 
 // ---- crystals rising out of the ground (rigid shapes scaling up from their feet) ----
 /** a cluster at ground point c, s px per metre, grown 0..1 (height up to hgt metres) */
@@ -150,4 +152,4 @@ export const inkPool = (g: G, c: P2, rx: number, ry: number, k: number, dir = 1)
   for (let i = 0; i <= 28; i++) { const a = (i / 28) * Math.PI * 2, wob = 1 + 0.16 * Math.sin(a * 3 + 1) + 0.1 * Math.sin(a * 5), x = c[0] + (Math.cos(a) * wob + 0.75 * dir) * rx * e, y = c[1] + Math.sin(a) * wob * ry * e; if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.closePath(); g.fill();
   g.fillStyle = "rgba(255,255,255,0.22)"; g.beginPath(); g.ellipse(c[0] + 0.5 * dir * rx * e, c[1] - 0.3 * ry * e, 0.3 * rx * e, 0.12 * ry * e, 0, 0, 7); g.fill(); g.restore(); };
 /** a caption for a place or a name: white capitals with an ink edge, centred at (540, y) */
-export const placeTag = (g: G, text: string, y: number, size = 56) => { g.save(); g.font = `900 ${size}px 'Arial Black', Arial, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = size * 0.22; g.strokeStyle = INK; g.strokeText(text, 540, y); g.fillStyle = "#ffffff"; g.fillText(text, 540, y); g.restore(); };
+export const placeTag = (g: G, text: string, y: number, size = 56, x = 540) => { g.save(); g.font = `900 ${size}px 'Arial Black', Arial, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = size * 0.22; g.strokeStyle = INK; g.strokeText(text, x, y); g.fillStyle = "#ffffff"; g.fillText(text, x, y); g.restore(); };

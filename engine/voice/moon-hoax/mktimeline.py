@@ -14,7 +14,7 @@ for i, vf, text in L:
     assert len(sw) == len(ws), (i, sw, [w["w"] for w in ws])
     o = on - 0.004
     voices.append({"id": i, "voice": vf.replace(".json", ""), "start": round(t, 3), "end": round(t + off - on + 0.124, 3), "take": p["take"], "on": on, "off": off, "text": text,
-                   "words": [{"w": sw[k], "a": round(t + max(0, w["a"] - o), 3), "b": round(t + max(0, w["b"] - o), 3)} for k, w in enumerate(ws)]})
+                   "words": [{"w": sw[k], "a": 0.0 if t == 0 and k == 0 else round(t + max(0, w["a"] - o), 3), "b": round(t + max(0, w["b"] - o), 3)} for k, w in enumerate(ws)]})      # (the film's first word is on frame 0)
     t += off - on + 0.124 + GAP.get(i, 0.0)
 end = 46.6      # (after the last word (45.31 s): Herschel's sigh, then the bat-man of frame 1 blinks for 1.25 s and the film loops)
 json.dump({"end": end, "voices": voices}, open(f"{D}/timeline.json", "w", encoding="utf8"), indent=1, ensure_ascii=False)

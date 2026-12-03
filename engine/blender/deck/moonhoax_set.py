@@ -133,7 +133,7 @@ if NIGHT:
 table("study table", SX_ - 0.15, 1.4, 0.8, 0.8, 0.4)
 for k in range(3): box(f"mh shelf {k}", SX_ - 2.75, SX_ - 1.15, 2.7, 3.0, 1.0 + k * 0.62, 1.05 + k * 0.62, TIMBER, "prop")
 for k in range(21): bx = SX_ - 2.7 + (k % 7) * 0.22; bz = 1.05 + (k // 7) * 0.62; box(f"mh book {k}", bx, bx + 0.17, 2.74, 2.98, bz, bz + rm.uniform(0.34, 0.5), flat(f"mh book mat {k}", rm.choice(["#7a2c24", "#2c4a6a", "#4a5a2c", "#6a4a2c", "#3a3a52"]), 0.8), "prop")
-lamp("mh study candle", "POINT", (SX_ - 0.8, 1.3, 1.25), 90, "#ffc27a", 0.08); lamp("mh study moonlight", "AREA", (SX_ + 1.2, 3.6, 1.9), 420, "#a8bcf0", 1.2, (SX_ - 0.3, 0.0, 0.9))
+lamp("mh study candle", "POINT", (SX_ - 0.8, 1.3, 1.25), 90, "#ffc27a", 0.08); lamp("mh study moonlight", "AREA", (SX_ + 1.2, 3.6, 1.9), 420, "#a8bcf0", 1.2, (SX_ - 0.3, 0.0, 0.9)); lamp("mh study fill", "AREA", (SX_ + 0.2, -3.6, 2.5), 170, "#b8c4e8", 3.0, (SX_, 1.2, 0.6))
 M_PLACES["study"] = [SX_, 0.0, 0.0]; M_PLACES["study table"] = [SX_ - 0.15, 1.4, 0.8]; M_PLACES["study window"] = [SX_ + 1.2, 3.0, 1.75]
 # the Sun's office at (M0 + 900, 0): a writing desk (0.8 m), a door in the back wall, an oil lamp
 OXm = M0 + 900; WALLO = flat("mh office wall", "#9a8468", 0.85)

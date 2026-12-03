@@ -103,7 +103,7 @@ const s4: Shot = { id: "s4", drift: [1.0, 1.06, 0, 0], capForce: 1500, under: st
       { glasses: WIRE, rot: (t) => -3 * ease((t - 0.3) / 0.4) + 3 * ease((t - 1.2) / 0.3), hold: (_p, h, t) => ends("hands", t, h) })] };      // (he leans to look into the file, then straightens and looks at the older man)
 
 // ==== s5 (7.1-9.6): a London street at night, rain: an empty doorway, a worn flat cap on its step; the street lamp flickers. No figure ====
-const flick = (t: number) => (Math.sin(t * 37) > 0.55 && Math.sin(t * 5.3 + 1) > 0.1 ? 0.4 : 1) * (0.9 + 0.1 * Math.sin(t * 61));
+const flick = (_t: number) => 1;      // (v2: a steady lamp; the faltering lamp of v1 read as a render fault)
 const s5: Shot = { id: "s5", actors: [], drift: [1.0, 1.08, 0, 0], capForce: 1640, blur: 1.5,
   over: start("s5", (g, t) => { const c = P("s5", [STR, 0.5, 0.18]), s = pxm("s5", [STR, 0.5, 0.18]), k = flick(t), fy = P("s5", [STR, -0.1, 0])[1];
     K.glow(g, [c[0] - 0.3 * s, c[1] - 0.1 * s], 1.3 * s, 0.6 * s, 0.34 * k);      // (the lamp's light on the step)
@@ -278,7 +278,7 @@ const s19: Shot = { id: "s19", actors: [], drift: [1.22, 1.3, 0, 0, 60, 0], capF
 
 // ==== s20 (40.9-42.3): the hilltop: two hands haul the halyard and the flag runs up the pole; the sun crosses the sky twice: weeks ====
 /** shot 20's time lapse: the day's phase v (0..1 across the sky), whether it is day, and the daylight 0..1 (each change a ramp) */
-const day20 = (t: number) => { const c = 0.15 + (t / 1.4) * 2.2, f = c % 1, isDay = f < 0.5, v = f * 2; return { isDay, v, day: isDay ? clamp(1.5 * Math.sin(Math.PI * v)) : 0 }; }, NIGHT20 = 0.42;
+const day20 = (t: number) => { const c = 0.15 + (t / 1.4) * 1.25, f = c % 1, isDay = f < 0.5, v = f * 2; return { isDay, v, day: isDay ? clamp(1.15 * Math.sin(Math.PI * v)) : 0 }; }, NIGHT20 = 0.42;      // (v2: day, one night, day)
 const s20: Shot = { id: "s20", actors: [], drift: [1.0, 1.04, 0, 0], capForce: 1640, blur: 1.5,
   under: start("s20", (g, t) => { const { isDay, v, day } = day20(t), x = lerp(-140, 1220, v), y = 400 - 270 * Math.sin(Math.PI * v), n = 1 - day;      /* (the sun is up at the cut; it sets, and two more days pass: each change a ramp) */
     g.save(); g.fillStyle = `rgba(10,16,48,${(1 - (1 - 0.6 * n) / (1 - NIGHT20 * n)).toFixed(3)})`; g.fillRect(-60, -60, 1200, 2040); if (day < 0.5) { g.globalAlpha = 1 - day * 2; g.fillStyle = "#ffffff"; for (let i = 0; i < 30; i++) { const sx = (i * 337) % 1080; if (sx > 490 && sx < 590) continue; g.fillRect(sx, 30 + ((i * 191) % 430), 5, 5); } g.globalAlpha = 1; }      /* (no star on the pole, its ball or the halyard) */      /* (the stars only in the open sky above the plate's clouds; the rest of the night's dark is laid over the whole picture at the end of the over layer) */

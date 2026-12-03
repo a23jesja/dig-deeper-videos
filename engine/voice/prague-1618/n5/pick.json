@@ -1,0 +1,39 @@
+{
+ "line": "And out the window they went.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "out",
+   "a": 0.16,
+   "b": 0.32
+  },
+  {
+   "w": "the",
+   "a": 0.32,
+   "b": 0.48
+  },
+  {
+   "w": "window",
+   "a": 0.48,
+   "b": 0.7
+  },
+  {
+   "w": "they",
+   "a": 0.7,
+   "b": 0.94
+  },
+  {
+   "w": "went.",
+   "a": 0.94,
+   "b": 1.2
+  }
+ ],
+ "character_count_before": 17191,
+ "character_count_after": 17191
+}

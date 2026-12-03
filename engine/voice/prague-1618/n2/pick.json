@@ -1,0 +1,24 @@
+{
+ "line": "Prague Castle, sixteen eighteen.",
+ "take": 0,
+ "word_errors": 0.5,
+ "words": [
+  {
+   "w": "Prague",
+   "a": 0.0,
+   "b": 0.36
+  },
+  {
+   "w": "Castle,",
+   "a": 0.36,
+   "b": 0.82
+  },
+  {
+   "w": "1618.",
+   "a": 1.08,
+   "b": 2.02
+  }
+ ],
+ "character_count_before": 17086,
+ "character_count_after": 17086
+}

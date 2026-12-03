@@ -1,0 +1,29 @@
+{
+ "line": "...Wait. Are they moving?",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Wait,",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "are",
+   "a": 0.44,
+   "b": 0.52
+  },
+  {
+   "w": "they",
+   "a": 0.52,
+   "b": 0.62
+  },
+  {
+   "w": "moving?",
+   "a": 0.62,
+   "b": 0.84
+  }
+ ],
+ "character_count_before": 17311,
+ "character_count_after": 17311
+}

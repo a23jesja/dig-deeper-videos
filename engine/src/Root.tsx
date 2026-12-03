@@ -45,6 +45,7 @@ import { AlcatrazSheet, ALCASHEET_S } from "./videos/alcatrazEmu/AlcatrazSheet";
 import { AlcatrazEmuFilm, ALCATRAZ_EMU_S } from "./videos/alcatrazEmu/film";
 import { MoonSheet, MOONSHEET_S } from "./videos/moonHoax/MoonSheet";
 import { MoonHoaxFilm, MOON_HOAX_S } from "./videos/moonHoax/film";
+import { PragueSheet, PRAGUESHEET_S } from "./videos/prague1618/PragueSheet";
 import { PipesSheet, PIPESHEET_S } from "./videos/madJack/PipesSheet";
 import { SleeveSweep, SWW, SWH, SW_N } from "./craft/roberts3d/SleeveSweep";
 import { Alcatraz3D, PROV_S, Alcatraz3DFilm, FILM_S as FILM3D_S, DummyCard } from "./craft/alcatraz3d/Alcatraz3D";
@@ -67,6 +68,7 @@ export const Root: React.FC = () => (
     <Composition id="HannibalSheet" component={HannibalSheet} durationInFrames={HANNIBAL_SHEET_S * 30} fps={30} width={1080} height={1920} />
     <Composition id="CarSheet1904" component={CarSheet} durationInFrames={CARSHEET_S * 30} fps={30} width={1080} height={1920} />
     <Composition id="EiffelEmuFilm" component={EiffelEmuFilm} durationInFrames={Math.round(EIFFEL_EMU_S * 30)} fps={30} width={1080} height={1920} defaultProps={{ muted: true }} />
+    <Composition id="PragueSheet" component={PragueSheet} durationInFrames={Math.round(PRAGUESHEET_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="MoonHoaxFilm" component={MoonHoaxFilm} durationInFrames={Math.round(MOON_HOAX_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="MoonSheet" component={MoonSheet} durationInFrames={Math.round(MOONSHEET_S * 30)} fps={30} width={1080} height={1920} />
     <Composition id="AlcatrazEmuFilm" component={AlcatrazEmuFilm} durationInFrames={Math.round(ALCATRAZ_EMU_S * 30)} fps={30} width={1080} height={1920} defaultProps={{ muted: true }} />

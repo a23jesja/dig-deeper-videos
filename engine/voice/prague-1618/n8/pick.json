@@ -1,0 +1,24 @@
+{
+ "line": "All three survived.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "All",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "three",
+   "a": 0.22,
+   "b": 0.46
+  },
+  {
+   "w": "survived.",
+   "a": 0.46,
+   "b": 0.88
+  }
+ ],
+ "character_count_before": 17311,
+ "character_count_after": 17311
+}

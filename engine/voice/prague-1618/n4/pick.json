@@ -1,0 +1,54 @@
+{
+ "line": "They stormed in on two of his top officials.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "stormed",
+   "a": 0.22,
+   "b": 0.56
+  },
+  {
+   "w": "in",
+   "a": 0.56,
+   "b": 0.84
+  },
+  {
+   "w": "on",
+   "a": 0.84,
+   "b": 1.04
+  },
+  {
+   "w": "two",
+   "a": 1.04,
+   "b": 1.22
+  },
+  {
+   "w": "of",
+   "a": 1.22,
+   "b": 1.36
+  },
+  {
+   "w": "his",
+   "a": 1.36,
+   "b": 1.48
+  },
+  {
+   "w": "top",
+   "a": 1.48,
+   "b": 1.7
+  },
+  {
+   "w": "officials.",
+   "a": 1.7,
+   "b": 2.12
+  }
+ ],
+ "character_count_before": 17191,
+ "character_count_after": 17191
+}

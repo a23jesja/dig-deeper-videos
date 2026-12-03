@@ -1,0 +1,39 @@
+{
+ "line": "Catholics said heaven had saved them.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Catholics",
+   "a": 0.0,
+   "b": 0.46
+  },
+  {
+   "w": "said",
+   "a": 0.46,
+   "b": 0.76
+  },
+  {
+   "w": "heaven",
+   "a": 0.76,
+   "b": 1.06
+  },
+  {
+   "w": "had",
+   "a": 1.06,
+   "b": 1.24
+  },
+  {
+   "w": "saved",
+   "a": 1.24,
+   "b": 1.5
+  },
+  {
+   "w": "them.",
+   "a": 1.5,
+   "b": 1.76
+  }
+ ],
+ "character_count_before": 17365,
+ "character_count_after": 17365
+}

@@ -1,0 +1,49 @@
+{
+ "line": "Its last big fight? Back at Prague Castle.",
+ "take": 2,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Its",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "last",
+   "a": 0.2,
+   "b": 0.48
+  },
+  {
+   "w": "big",
+   "a": 0.48,
+   "b": 0.76
+  },
+  {
+   "w": "fight,",
+   "a": 0.76,
+   "b": 1.12
+  },
+  {
+   "w": "back",
+   "a": 1.48,
+   "b": 1.6
+  },
+  {
+   "w": "at",
+   "a": 1.6,
+   "b": 1.86
+  },
+  {
+   "w": "Prague",
+   "a": 1.86,
+   "b": 2.0
+  },
+  {
+   "w": "Castle.",
+   "a": 2.0,
+   "b": 2.48
+  }
+ ],
+ "character_count_before": 17686,
+ "character_count_after": 17686
+}

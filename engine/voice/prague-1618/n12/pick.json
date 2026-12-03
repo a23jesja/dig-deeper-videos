@@ -1,0 +1,49 @@
+{
+ "line": "Either way, Bohemia was now in open revolt.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Either",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "way,",
+   "a": 0.24,
+   "b": 0.56
+  },
+  {
+   "w": "Bohemia",
+   "a": 0.78,
+   "b": 1.14
+  },
+  {
+   "w": "was",
+   "a": 1.14,
+   "b": 1.26
+  },
+  {
+   "w": "now",
+   "a": 1.26,
+   "b": 1.5
+  },
+  {
+   "w": "in",
+   "a": 1.5,
+   "b": 1.64
+  },
+  {
+   "w": "open",
+   "a": 1.64,
+   "b": 1.92
+  },
+  {
+   "w": "revolt.",
+   "a": 1.92,
+   "b": 2.28
+  }
+ ],
+ "character_count_before": 17482,
+ "character_count_after": 17482
+}

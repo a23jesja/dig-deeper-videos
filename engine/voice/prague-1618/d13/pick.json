@@ -1,0 +1,24 @@
+{
+ "line": "...So. Now what?",
+ "take": 1,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "now",
+   "a": 0.32,
+   "b": 0.56
+  },
+  {
+   "w": "what?",
+   "a": 0.56,
+   "b": 0.82
+  }
+ ],
+ "character_count_before": 17533,
+ "character_count_after": 17533
+}

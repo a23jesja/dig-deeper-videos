@@ -1,0 +1,49 @@
+{
+ "line": "Soon, armies from all over Europe joined in.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Soon,",
+   "a": 0.0,
+   "b": 0.34
+  },
+  {
+   "w": "armies",
+   "a": 0.56,
+   "b": 0.82
+  },
+  {
+   "w": "from",
+   "a": 0.82,
+   "b": 1.06
+  },
+  {
+   "w": "all",
+   "a": 1.06,
+   "b": 1.3
+  },
+  {
+   "w": "over",
+   "a": 1.3,
+   "b": 1.52
+  },
+  {
+   "w": "Europe",
+   "a": 1.52,
+   "b": 1.82
+  },
+  {
+   "w": "joined",
+   "a": 1.82,
+   "b": 2.14
+  },
+  {
+   "w": "in.",
+   "a": 2.14,
+   "b": 2.44
+  }
+ ],
+ "character_count_before": 17551,
+ "character_count_after": 17551
+}

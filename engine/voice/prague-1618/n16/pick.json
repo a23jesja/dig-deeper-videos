@@ -1,0 +1,39 @@
+{
+ "line": "War, hunger and disease killed millions.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "War,",
+   "a": 0.0,
+   "b": 0.34
+  },
+  {
+   "w": "hunger",
+   "a": 0.52,
+   "b": 0.62
+  },
+  {
+   "w": "and",
+   "a": 0.62,
+   "b": 0.88
+  },
+  {
+   "w": "disease",
+   "a": 0.88,
+   "b": 1.22
+  },
+  {
+   "w": "killed",
+   "a": 1.22,
+   "b": 1.58
+  },
+  {
+   "w": "millions.",
+   "a": 1.58,
+   "b": 1.98
+  }
+ ],
+ "character_count_before": 17605,
+ "character_count_after": 17605
+}

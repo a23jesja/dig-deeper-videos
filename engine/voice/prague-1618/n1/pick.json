@@ -1,0 +1,54 @@
+{
+ "line": "They threw the king's men out of a window.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "threw",
+   "a": 0.24,
+   "b": 0.46
+  },
+  {
+   "w": "the",
+   "a": 0.46,
+   "b": 0.64
+  },
+  {
+   "w": "king's",
+   "a": 0.64,
+   "b": 0.92
+  },
+  {
+   "w": "men",
+   "a": 0.92,
+   "b": 1.1
+  },
+  {
+   "w": "out",
+   "a": 1.1,
+   "b": 1.34
+  },
+  {
+   "w": "of",
+   "a": 1.34,
+   "b": 1.46
+  },
+  {
+   "w": "a",
+   "a": 1.46,
+   "b": 1.56
+  },
+  {
+   "w": "window.",
+   "a": 1.56,
+   "b": 1.86
+  }
+ ],
+ "character_count_before": 17035,
+ "character_count_after": 17035
+}

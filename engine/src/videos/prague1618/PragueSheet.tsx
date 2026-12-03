@@ -23,11 +23,11 @@ export const PR0 = 160000, WZ0 = 20.0, WZ1 = 22.6, WW = 0.75;
 type G = CanvasRenderingContext2D;
 const P = (id: string, q: V3): P2 => { const v = proj(id, q); return [v[0], v[1]]; };
 /** px per metre across the wall at a height (the picture's sideways scale there: the camera looks steeply up, so heights are foreshortened) */
-const pxmX = (id: string, z: number) => proj(id, [PR0 + 0.5, -0.6, z])[0] - proj(id, [PR0 - 0.5, -0.6, z])[0];
+export const pxmX = (id: string, z: number) => proj(id, [PR0 + 0.5, -0.6, z])[0] - proj(id, [PR0 - 0.5, -0.6, z])[0];
 /** where a thing coming out of the window may show: the lower opening (under the stone transom, between the jambs) and everything below the
  *  sill. So a man or a paper comes out from under the transom, never in front of the stone cross or the wall above. */
-const TRZ = WZ1 - 0.86;      // (the transom's underside)
-const outOfWindow = (g: G, id: string) => { const a = P(id, [PR0 - WW, 0, TRZ]), b = P(id, [PR0 + WW, 0, TRZ]), c = P(id, [PR0 + WW, 0, WZ0]), d = P(id, [PR0 - WW, 0, WZ0]), y = Math.min(c[1], d[1]) - 2;
+export const TRZ = WZ1 - 0.86;      // (the transom's underside)
+export const outOfWindow = (g: G, id: string) => { const a = P(id, [PR0 - WW, 0, TRZ]), b = P(id, [PR0 + WW, 0, TRZ]), c = P(id, [PR0 + WW, 0, WZ0]), d = P(id, [PR0 - WW, 0, WZ0]), y = Math.min(c[1], d[1]) - 2;
   g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); g.rect(-20, y, 1120, 2000 - y); g.clip(); };
 /** a fall: he comes down out of the dark from under the transom, already moving, and is out of the frame's bottom (near 11.5 m) about ten
  *  frames after his feet first show. The height of his middle t seconds after that. */
@@ -46,7 +46,7 @@ export const papers = (g: G, id: string, t: number, t0: number, n: number, seed:
     g.save(); if (z > WZ0 - 0.5) outOfWindow(g, id); sheet(g, c, 0.24 * s, u, seed + i); g.restore(); } };
 /** the open window's two shutters, each swung out from the wall by its own angle (0 flat against the wall, about 1.5 across the opening) */
 export const shutters = (g: G, id: string, aL: number, aR: number) => { for (const [sx, a] of [[-1, aL], [1, aR]] as [number, number][]) { const hx = PR0 + sx * (WW + 0.02), L = 0.74, fx = hx + sx * L * Math.cos(a), fy = -0.06 - L * Math.sin(a); shutter(g, P(id, [hx, -0.06, WZ0]), P(id, [hx, -0.06, WZ1]), P(id, [fx, fy, WZ0]), P(id, [fx, fy, WZ1])); } };
-const bang = (t: number, t0: number) => (t < t0 ? 0 : 0.95 * Math.exp(-(t - t0) * 4) * Math.sin((t - t0) * 10) ** 2);      // (it swings out over four frames from rest, then back and forth, smaller each time)
+export const bang = (t: number, t0: number) => (t < t0 ? 0 : 0.95 * Math.exp(-(t - t0) * 4) * Math.sin((t - t0) * 10) ** 2);      // (it swings out over four frames from rest, then back and forth, smaller each time)
 
 const one = (): Shot => ({ id: "wall", drift: [1.0, 1.03, 0, 0], actors: [], capForce: 1640, over: (g, t) => { papers(g, "wall", t, 0.72, 7, 3); drop(g, "wall", t, 0.5, 0.0, TALL_MAN, "s2 tall"); shutters(g, "wall", 0.25 + bang(t, 0.56), 0.2 + bang(t, 0.6)); } });
 const two = (): Shot => ({ id: "wall", drift: [1.0, 1.03, 0, 0], actors: [], capForce: 1640, over: (g, t) => { drop(g, "wall", t, 0.3, 0.0, ROUND_MAN, "s8 round"); drop(g, "wall", t, 0.9, 0.05, TALL_MAN, "s8 tall"); shutters(g, "wall", 0.25 + bang(t, 0.36) + bang(t, 0.96), 0.2 + bang(t, 0.4) + bang(t, 1.0)); } });

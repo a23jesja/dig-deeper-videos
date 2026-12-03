@@ -1,0 +1,29 @@
+{
+ "line": "...Greece! I knew it!",
+ "take": 1,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Greece",
+   "a": 0.0,
+   "b": 0.52
+  },
+  {
+   "w": "I",
+   "a": 0.52,
+   "b": 0.74
+  },
+  {
+   "w": "knew",
+   "a": 0.74,
+   "b": 0.9
+  },
+  {
+   "w": "it",
+   "a": 0.9,
+   "b": 1.08
+  }
+ ],
+ "character_count_before": 14245,
+ "character_count_after": 14245
+}

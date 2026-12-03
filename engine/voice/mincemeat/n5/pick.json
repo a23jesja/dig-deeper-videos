@@ -1,0 +1,49 @@
+{
+ "line": "They made him Major William Martin, Royal Marines.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "made",
+   "a": 0.2,
+   "b": 0.38
+  },
+  {
+   "w": "him",
+   "a": 0.38,
+   "b": 0.58
+  },
+  {
+   "w": "Major",
+   "a": 0.58,
+   "b": 0.84
+  },
+  {
+   "w": "William",
+   "a": 0.84,
+   "b": 1.18
+  },
+  {
+   "w": "Martin,",
+   "a": 1.18,
+   "b": 1.54
+  },
+  {
+   "w": "Royal",
+   "a": 1.92,
+   "b": 2.06
+  },
+  {
+   "w": "Marines.",
+   "a": 2.06,
+   "b": 2.44
+  }
+ ],
+ "character_count_before": 13816,
+ "character_count_after": 13915
+}

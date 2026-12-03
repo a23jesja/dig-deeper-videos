@@ -1,0 +1,39 @@
+{
+ "line": "Nineteen forty-three. The Allies' next target: Sicily.",
+ "take": 0,
+ "word_errors": 0.375,
+ "words": [
+  {
+   "w": "1943,",
+   "a": 0.0,
+   "b": 0.94
+  },
+  {
+   "w": "the",
+   "a": 1.46,
+   "b": 1.5
+  },
+  {
+   "w": "Allies'",
+   "a": 1.5,
+   "b": 1.76
+  },
+  {
+   "w": "next",
+   "a": 2.02,
+   "b": 2.1
+  },
+  {
+   "w": "target,",
+   "a": 2.1,
+   "b": 2.48
+  },
+  {
+   "w": "Sicily.",
+   "a": 2.68,
+   "b": 2.9
+  }
+ ],
+ "character_count_before": 13750,
+ "character_count_after": 13750
+}

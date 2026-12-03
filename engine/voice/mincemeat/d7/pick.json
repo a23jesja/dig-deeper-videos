@@ -1,0 +1,34 @@
+{
+ "line": "...Every spy needs a sweetheart.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Every",
+   "a": 0.0,
+   "b": 0.4
+  },
+  {
+   "w": "spy",
+   "a": 0.4,
+   "b": 0.86
+  },
+  {
+   "w": "needs",
+   "a": 0.86,
+   "b": 1.2
+  },
+  {
+   "w": "a",
+   "a": 1.2,
+   "b": 1.42
+  },
+  {
+   "w": "sweetheart.",
+   "a": 1.42,
+   "b": 1.96
+  }
+ ],
+ "character_count_before": 14035,
+ "character_count_after": 14035
+}

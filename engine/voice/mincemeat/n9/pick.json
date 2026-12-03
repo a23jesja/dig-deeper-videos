@@ -1,0 +1,44 @@
+{
+ "line": "They said Greece and Sardinia. Not Sicily.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "said",
+   "a": 0.22,
+   "b": 0.44
+  },
+  {
+   "w": "Greece",
+   "a": 0.44,
+   "b": 0.68
+  },
+  {
+   "w": "and",
+   "a": 0.68,
+   "b": 0.88
+  },
+  {
+   "w": "Sardinia,",
+   "a": 0.88,
+   "b": 1.32
+  },
+  {
+   "w": "not",
+   "a": 1.74,
+   "b": 1.84
+  },
+  {
+   "w": "Sicily.",
+   "a": 1.84,
+   "b": 2.16
+  }
+ ],
+ "character_count_before": 14074,
+ "character_count_after": 14074
+}

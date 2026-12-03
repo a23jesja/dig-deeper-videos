@@ -1,0 +1,121 @@
+pre-count: George 640 x 3 = 1920, Daniel 32 x 3 = 96, Will 21 x 3 = 63, sum 2079
+pre-count: 25 characters x 3 takes = 75 (cap 75)
+character_count before: 13720 of 40000
+character_count after: 13720 (used 0)
+take0: 'A dead man fooled Hitler.' word errors 0.00
+take1: 'A dead man fooled Hitler.' word errors 0.00
+take2: 'A dead man fooled Hitler.' word errors 0.00
+picked take0
+pre-count: 54 characters x 3 takes = 162 (cap 162)
+character_count before: 13750 of 40000
+character_count after: 13750 (used 0)
+take0: "1943, the Allies' next target, Sicily." word errors 0.38
+take1: "1943. The Allies' next target, Sicily." word errors 0.38
+take2: '1943. The Allies next target, Sicily.' word errors 0.50
+picked take0
+pre-count: 28 characters x 3 takes = 84 (cap 84)
+character_count before: 13816 of 40000
+character_count after: 13816 (used 0)
+take0: 'British spies needed a body.' word errors 0.00
+take1: 'British spies needed a body.' word errors 0.00
+take2: 'British spies needed a body.' word errors 0.00
+picked take0
+pre-count: 54 characters x 3 takes = 162 (cap 162)
+character_count before: 13816 of 40000
+character_count after: 13816 (used 0)
+take0: 'Glindor Michael, a homeless man, had died in London.' word errors 0.20
+take1: 'Glindor Michael, a homeless man, had died in London.' word errors 0.20
+take2: 'Glindor Michael, a homeless man, had died in London.' word errors 0.20
+picked take0
+pre-count: 50 characters x 3 takes = 150 (cap 150)
+character_count before: 13816 of 40000
+character_count after: 13915 (used 99)
+take0: 'They made him Major William Martin, Royal Marines.' word errors 0.00
+take1: 'They made him Major William Martin, Royal Marines.' word errors 0.00
+take2: 'They made him Major William Martin, Royal Marines.' word errors 0.00
+picked take0
+pre-count: 49 characters x 3 takes = 147 (cap 147)
+character_count before: 13915 of 40000
+character_count after: 13915 (used 0)
+take0: "Love letters, a fiancé's photo, theatre tickets." word errors 0.29
+take1: "love letters, a fiancé's photo, theatre tickets" word errors 0.29
+take2: "Love letters, a fiancé's photo, theatre tickets." word errors 0.29
+picked take0
+pre-count: 32 characters x 3 takes = 96 (cap 96)
+character_count before: 14035 of 40000
+character_count after: 14035 (used 0)
+take0: 'Every spy needs a sweetheart.' word errors 0.00
+take1: 'Every spy needs a sweetheart.' word errors 0.00
+take2: 'Every spy needs a sweetheart.' word errors 0.00
+picked take0
+pre-count: 53 characters x 3 takes = 159 (cap 159)
+character_count before: 14074 of 40000
+character_count after: 14074 (used 0)
+take0: 'and a briefcase of fake secret plans chained to him.' word errors 0.00
+take1: 'and a briefcase of fake secret plans chained to him.' word errors 0.00
+take2: 'and a briefcase of fake secret plans chained to him.' word errors 0.00
+picked take0
+pre-count: 42 characters x 3 takes = 126 (cap 126)
+character_count before: 14074 of 40000
+character_count after: 14074 (used 0)
+take0: 'They said Greece and Sardinia, not Sicily.' word errors 0.00
+take1: 'They said Greece and Sardinia, not Sicily.' word errors 0.00
+take2: 'They said Greece and Sardinia, not Sicily.' word errors 0.00
+picked take0
+pre-count: 47 characters x 3 takes = 141 (cap 141)
+character_count before: 14188 of 40000
+character_count after: 14188 (used 0)
+take0: 'A submarine slipped him into the sea of Spain.' word errors 0.11
+take1: 'A submarine slipped him into the sea off Spain.' word errors 0.00
+take2: 'A submarine slipped him into the sea of Spain.' word errors 0.11
+picked take1
+pre-count: 38 characters x 3 takes = 114 (cap 114)
+character_count before: 14245 of 40000
+character_count after: 14245 (used 0)
+take0: 'In Spain, German spies got the papers.' word errors 0.00
+take1: 'In Spain, German spies got the papers.' word errors 0.00
+take2: 'In Spain, German spies got the papers.' word errors 0.00
+picked take0
+pre-count: 41 characters x 3 takes = 123 (cap 123)
+character_count before: 14245 of 40000
+character_count after: 14245 (used 0)
+take0: 'Britain begged for them back on purpose.' word errors 0.00
+take1: 'Britain begged for them back, on purpose.' word errors 0.00
+take2: 'Britain begged for them back on purpose.' word errors 0.00
+picked take0
+pre-count: 21 characters x 3 takes = 63 (cap 63)
+character_count before: 14245 of 40000
+character_count after: 14245 (used 0)
+take0: 'Grease, I knew it.' word errors 0.25
+take1: 'Greece I knew it' word errors 0.00
+take2: 'Greeth, I knew it.' word errors 0.25
+picked take1
+pre-count: 58 characters x 3 takes = 174 (cap 174)
+character_count before: 14362 of 40000
+character_count after: 14362 (used 0)
+take0: 'Hitler believed it. He sent troops to Greece and Sardinia.' word errors 0.00
+take1: 'Hitler believed it. He sent troops to Greece and Sardinia.' word errors 0.00
+take2: 'Hitler believed it. He sent troops to Greece and Sardinia.' word errors 0.00
+picked take0
+pre-count: 44 characters x 3 takes = 132 (cap 132)
+character_count before: 14431 of 40000
+character_count after: 14431 (used 0)
+take0: 'The Allies hit Sicily and took it in weeks.' word errors 0.00
+take1: 'The Allies hit Sicily and took it in weeks.' word errors 0.00
+take2: 'The Allies hit Sicily and took it in weeks.' word errors 0.00
+picked take0
+pre-count: 31 characters x 3 takes = 93 (cap 93)
+character_count before: 14431 of 40000
+character_count after: 14431 (used 0)
+take0: 'His name was Glindor Michael.' word errors 0.33
+take1: 'His name was Glendor Michael.' word errors 0.33
+take2: 'His name was Glindor Michael.' word errors 0.33
+picked take0
+pre-count: 26 characters x 3 takes = 78 (cap 78)
+character_count before: 14521 of 40000
+character_count after: 14521 (used 0)
+take0: 'The man who fooled Hitler.' word errors 0.00
+take1: 'the man who fooled Hitler.' word errors 0.00
+take2: 'The man who fooled Hitler.' word errors 0.00
+picked take0
+all done

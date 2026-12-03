@@ -1,0 +1,34 @@
+{
+ "line": "His name was Glyn-door Michael.",
+ "take": 0,
+ "word_errors": 0.3333333333333333,
+ "words": [
+  {
+   "w": "His",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "name",
+   "a": 0.2,
+   "b": 0.4
+  },
+  {
+   "w": "was",
+   "a": 0.4,
+   "b": 0.6
+  },
+  {
+   "w": "Glindor",
+   "a": 0.6,
+   "b": 1.12
+  },
+  {
+   "w": "Michael.",
+   "a": 1.12,
+   "b": 1.4
+  }
+ ],
+ "character_count_before": 14431,
+ "character_count_after": 14431
+}

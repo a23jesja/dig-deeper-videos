@@ -1,0 +1,34 @@
+{
+ "line": "British spies needed a body.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "British",
+   "a": 0.0,
+   "b": 0.34
+  },
+  {
+   "w": "spies",
+   "a": 0.34,
+   "b": 0.76
+  },
+  {
+   "w": "needed",
+   "a": 0.76,
+   "b": 1.1
+  },
+  {
+   "w": "a",
+   "a": 1.1,
+   "b": 1.3
+  },
+  {
+   "w": "body.",
+   "a": 1.3,
+   "b": 1.5
+  }
+ ],
+ "character_count_before": 13816,
+ "character_count_after": 13816
+}

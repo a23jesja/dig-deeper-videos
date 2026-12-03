@@ -1,0 +1,44 @@
+{
+ "line": "Love letters. A fiancee's photo. Theatre tickets.",
+ "take": 0,
+ "word_errors": 0.2857142857142857,
+ "words": [
+  {
+   "w": "Love",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "letters,",
+   "a": 0.26,
+   "b": 0.66
+  },
+  {
+   "w": "a",
+   "a": 1.04,
+   "b": 1.06
+  },
+  {
+   "w": "fianc\u00e9's",
+   "a": 1.06,
+   "b": 1.64
+  },
+  {
+   "w": "photo,",
+   "a": 1.64,
+   "b": 2.02
+  },
+  {
+   "w": "theatre",
+   "a": 2.56,
+   "b": 2.72
+  },
+  {
+   "w": "tickets.",
+   "a": 2.72,
+   "b": 3.22
+  }
+ ],
+ "character_count_before": 13915,
+ "character_count_after": 13915
+}

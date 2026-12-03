@@ -1,0 +1,44 @@
+{
+ "line": "In Spain, German spies got the papers.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Spain,",
+   "a": 0.18,
+   "b": 0.56
+  },
+  {
+   "w": "German",
+   "a": 0.82,
+   "b": 0.98
+  },
+  {
+   "w": "spies",
+   "a": 0.98,
+   "b": 1.4
+  },
+  {
+   "w": "got",
+   "a": 1.4,
+   "b": 1.68
+  },
+  {
+   "w": "the",
+   "a": 1.68,
+   "b": 1.82
+  },
+  {
+   "w": "papers.",
+   "a": 1.82,
+   "b": 2.16
+  }
+ ],
+ "character_count_before": 14245,
+ "character_count_after": 14245
+}

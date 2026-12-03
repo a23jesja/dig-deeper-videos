@@ -1,0 +1,16 @@
+
+  "1943: A Dead Man Fooled Hitler"
+  30 chars   score 100/100
+    ok              30 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1943)
+
+  "1943: The Dead Man Who Fooled Hitler"
+  36 chars   score 100/100
+    ok              36 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1943)
+
+  "A Dead Man Fooled Hitler"
+  24 chars   score 90/100
+    x  no-number    no number, date or name - the most reliable single fix
+    ok              24 characters, inside the 60-character desktop cut
+

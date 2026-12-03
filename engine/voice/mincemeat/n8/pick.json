@@ -1,0 +1,59 @@
+{
+ "line": "And a briefcase of fake secret plans, chained to him.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "a",
+   "a": 0.16,
+   "b": 0.3
+  },
+  {
+   "w": "briefcase",
+   "a": 0.3,
+   "b": 0.78
+  },
+  {
+   "w": "of",
+   "a": 0.78,
+   "b": 0.98
+  },
+  {
+   "w": "fake",
+   "a": 0.98,
+   "b": 1.2
+  },
+  {
+   "w": "secret",
+   "a": 1.2,
+   "b": 1.6
+  },
+  {
+   "w": "plans",
+   "a": 1.6,
+   "b": 2.14
+  },
+  {
+   "w": "chained",
+   "a": 2.14,
+   "b": 2.48
+  },
+  {
+   "w": "to",
+   "a": 2.48,
+   "b": 2.74
+  },
+  {
+   "w": "him.",
+   "a": 2.74,
+   "b": 2.9
+  }
+ ],
+ "character_count_before": 14074,
+ "character_count_after": 14074
+}

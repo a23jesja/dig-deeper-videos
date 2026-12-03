@@ -1,0 +1,54 @@
+{
+ "line": "The Allies hit Sicily, and took it in weeks.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "Allies",
+   "a": 0.2,
+   "b": 0.46
+  },
+  {
+   "w": "hit",
+   "a": 0.46,
+   "b": 0.72
+  },
+  {
+   "w": "Sicily",
+   "a": 0.72,
+   "b": 1.1
+  },
+  {
+   "w": "and",
+   "a": 1.1,
+   "b": 1.36
+  },
+  {
+   "w": "took",
+   "a": 1.36,
+   "b": 1.52
+  },
+  {
+   "w": "it",
+   "a": 1.52,
+   "b": 1.66
+  },
+  {
+   "w": "in",
+   "a": 1.66,
+   "b": 1.8
+  },
+  {
+   "w": "weeks.",
+   "a": 1.8,
+   "b": 2.06
+  }
+ ],
+ "character_count_before": 14431,
+ "character_count_after": 14431
+}

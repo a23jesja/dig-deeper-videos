@@ -1,0 +1,34 @@
+{
+ "line": "The man who fooled Hitler.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "man",
+   "a": 0.18,
+   "b": 0.34
+  },
+  {
+   "w": "who",
+   "a": 0.34,
+   "b": 0.54
+  },
+  {
+   "w": "fooled",
+   "a": 0.54,
+   "b": 0.78
+  },
+  {
+   "w": "Hitler.",
+   "a": 0.78,
+   "b": 1.14
+  }
+ ],
+ "character_count_before": 14521,
+ "character_count_after": 14521
+}

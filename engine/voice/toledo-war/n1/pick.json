@@ -1,0 +1,54 @@
+{
+ "line": "Ohio and Michigan nearly went to war. Over Toledo.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Ohio",
+   "a": 0.0,
+   "b": 0.38
+  },
+  {
+   "w": "and",
+   "a": 0.38,
+   "b": 0.6
+  },
+  {
+   "w": "Michigan",
+   "a": 0.6,
+   "b": 0.96
+  },
+  {
+   "w": "nearly",
+   "a": 0.96,
+   "b": 1.36
+  },
+  {
+   "w": "went",
+   "a": 1.36,
+   "b": 1.62
+  },
+  {
+   "w": "to",
+   "a": 1.62,
+   "b": 1.8
+  },
+  {
+   "w": "war",
+   "a": 1.8,
+   "b": 2.14
+  },
+  {
+   "w": "over",
+   "a": 2.14,
+   "b": 3.02
+  },
+  {
+   "w": "Toledo.",
+   "a": 3.02,
+   "b": 3.36
+  }
+ ],
+ "character_count_before": 16255,
+ "character_count_after": 16255
+}

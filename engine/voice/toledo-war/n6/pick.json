@@ -1,0 +1,54 @@
+{
+ "line": "Shots were fired. Michigan men arrested nine Ohio surveyors.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Shots",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "were",
+   "a": 0.3,
+   "b": 0.5
+  },
+  {
+   "w": "fired.",
+   "a": 0.5,
+   "b": 0.9
+  },
+  {
+   "w": "Michigan",
+   "a": 1.48,
+   "b": 1.72
+  },
+  {
+   "w": "men",
+   "a": 1.72,
+   "b": 2.02
+  },
+  {
+   "w": "arrested",
+   "a": 2.02,
+   "b": 2.4
+  },
+  {
+   "w": "nine",
+   "a": 2.4,
+   "b": 2.76
+  },
+  {
+   "w": "Ohio",
+   "a": 2.76,
+   "b": 3.14
+  },
+  {
+   "w": "surveyors.",
+   "a": 3.14,
+   "b": 3.7
+  }
+ ],
+ "character_count_before": 16483,
+ "character_count_after": 16483
+}

@@ -1,0 +1,114 @@
+pre-count: George 608 x 3 = 1824, Daniel 26 x 3 = 78, Will 17 x 3 = 51, sum 1953
+pre-count: 50 characters x 3 takes = 150 (cap 150)
+character_count before: 16255 of 40000
+character_count after: 16255 (used 0)
+take0: 'Ohio and Michigan nearly went to war over Toledo.' word errors 0.00
+take1: 'Ohio and Michigan nearly went to war.  Over to Lido.' word errors 0.22
+take2: 'Ohio and Michigan nearly went to war, over Toledo.' word errors 0.00
+picked take0
+pre-count: 51 characters x 3 takes = 153 (cap 153)
+character_count before: 16255 of 40000
+character_count after: 16255 (used 0)
+take0: '1835. Two old surveys, two borders.' word errors 0.38
+take1: '1835. Two old surveys, two borders.' word errors 0.38
+take2: '1835. Two old surveys, two borders.' word errors 0.38
+picked take0
+pre-count: 46 characters x 3 takes = 138 (cap 138)
+character_count before: 16255 of 40000
+character_count after: 16375 (used 120)
+take0: "Michigan's governor was in his early twenties." word errors 0.00
+take1: "Michigan's governor was in his early 20s." word errors 0.14
+take2: "Michigan's governor was in his early 20s." word errors 0.14
+picked take0
+pre-count: 17 characters x 3 takes = 51 (cap 51)
+character_count before: 16375 of 40000
+character_count after: 16375 (used 0)
+take0: "Toledo's ours" word errors 0.00
+take1: "Toledo's ours." word errors 0.00
+take2: "So Toledo's ours?" word errors 0.50
+picked take0
+pre-count: 27 characters x 3 takes = 81 (cap 81)
+character_count before: 16375 of 40000
+character_count after: 16375 (used 0)
+take0: 'Both sides raised militias.' word errors 0.00
+take1: 'both sides raised militias.' word errors 0.00
+take2: 'Both sides raised militias.' word errors 0.00
+picked take0
+pre-count: 60 characters x 3 takes = 180 (cap 180)
+character_count before: 16483 of 40000
+character_count after: 16483 (used 0)
+take0: 'Shots were fired. Michigan men arrested nine Ohio surveyors.' word errors 0.00
+take1: 'Shots were fired. Michigan men arrested nine Ohio surveyors.' word errors 0.00
+take2: 'Shots were fired. Michigan men arrested nine Ohio surveyors.' word errors 0.00
+picked take0
+pre-count: 26 characters x 3 takes = 78 (cap 78)
+character_count before: 16483 of 40000
+character_count after: 16483 (used 0)
+take0: 'We were only measuring.' word errors 0.00
+take1: 'We were only measuring.' word errors 0.00
+take2: 'Um, we were only measuring.' word errors 0.25
+picked take0
+pre-count: 46 characters x 3 takes = 138 (cap 138)
+character_count before: 16585 of 40000
+character_count after: 16585 (used 0)
+take0: 'A Michigan deputy came to arrest a Toledo man.' word errors 0.00
+take1: 'A Michigan deputy came to arrest a Toledo man.' word errors 0.00
+take2: 'A Michigan deputy came to arrest a Toledo man.' word errors 0.00
+picked take0
+pre-count: 54 characters x 3 takes = 162 (cap 162)
+character_count before: 16639 of 40000
+character_count after: 16639 (used 0)
+take0: 'His name was Two Stickney, his brother was called One.' word errors 0.00
+take1: 'His name was Too Stickney, his brother was called One.' word errors 0.10
+take2: 'His name was Two Stickney, his brother was called One.' word errors 0.00
+picked take0
+pre-count: 23 characters x 3 takes = 69 (cap 69)
+character_count before: 16639 of 40000
+character_count after: 16639 (used 0)
+take0: 'two stabbed the deputy.' word errors 0.00
+take1: 'to stab the deputy.' word errors 0.50
+take2: 'to stab the deputy.' word errors 0.50
+picked take0
+pre-count: 52 characters x 3 takes = 156 (cap 156)
+character_count before: 16732 of 40000
+character_count after: 16732 (used 0)
+take0: "The deputy survived. He was the war's only casualty." word errors 0.00
+take1: "The deputy survived. He was the war's only casualty." word errors 0.00
+take2: "The deputy survived. He was the war's only casualty." word errors 0.00
+picked take0
+pre-count: 43 characters x 3 takes = 129 (cap 129)
+character_count before: 16795 of 40000
+character_count after: 16795 (used 0)
+take0: 'President Jackson removed the boy governor.' word errors 0.00
+take1: 'President Jackson removed the boy governor.' word errors 0.00
+take2: 'President Jackson removed the boy governor.' word errors 0.00
+picked take0
+pre-count: 44 characters x 3 takes = 132 (cap 132)
+character_count before: 16795 of 40000
+character_count after: 16795 (used 0)
+take0: 'Michigan gave up Toledo and became a state.' word errors 0.00
+take1: 'Michigan gave up Toledo and became a state.' word errors 0.00
+take2: 'Michigan gave up Toledo and became a state.' word errors 0.00
+picked take0
+pre-count: 43 characters x 3 takes = 129 (cap 129)
+character_count before: 16900 of 40000
+character_count after: 16900 (used 0)
+take0: 'It got most of the Upper Peninsula instead.' word errors 0.00
+take1: 'It got most of the Upper Peninsula instead.' word errors 0.00
+take2: 'It got most of the Upper Peninsula instead.' word errors 0.00
+picked take0
+pre-count: 37 characters x 3 takes = 111 (cap 111)
+character_count before: 16900 of 40000
+character_count after: 16951 (used 51)
+take0: 'It turned out to be full of minerals.' word errors 0.00
+take1: 'It turned out to be full of minerals.' word errors 0.00
+take2: 'It turned out to be full of minerals.' word errors 0.00
+picked take0
+pre-count: 32 characters x 3 takes = 96 (cap 96)
+character_count before: 16951 of 40000
+character_count after: 16951 (used 0)
+take0: "and Toledo.  Ohio's to this day." word errors 0.00
+take1: "and Toledo, Ohio's to this day." word errors 0.00
+take2: "and Toledo, Ohio's to this day." word errors 0.00
+picked take0
+all done

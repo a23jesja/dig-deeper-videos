@@ -1,0 +1,44 @@
+{
+ "line": "Michigan's governor was in his early twenties.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Michigan's",
+   "a": 0.0,
+   "b": 0.54
+  },
+  {
+   "w": "governor",
+   "a": 0.54,
+   "b": 0.74
+  },
+  {
+   "w": "was",
+   "a": 0.74,
+   "b": 0.96
+  },
+  {
+   "w": "in",
+   "a": 0.96,
+   "b": 1.1
+  },
+  {
+   "w": "his",
+   "a": 1.1,
+   "b": 1.2
+  },
+  {
+   "w": "early",
+   "a": 1.2,
+   "b": 1.52
+  },
+  {
+   "w": "twenties.",
+   "a": 1.52,
+   "b": 1.94
+  }
+ ],
+ "character_count_before": 16255,
+ "character_count_after": 16375
+}

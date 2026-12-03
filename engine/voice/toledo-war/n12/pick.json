@@ -1,0 +1,39 @@
+{
+ "line": "President Jackson removed the boy governor.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "President",
+   "a": 0.0,
+   "b": 0.44
+  },
+  {
+   "w": "Jackson",
+   "a": 0.44,
+   "b": 0.8
+  },
+  {
+   "w": "removed",
+   "a": 0.8,
+   "b": 1.22
+  },
+  {
+   "w": "the",
+   "a": 1.22,
+   "b": 1.44
+  },
+  {
+   "w": "boy",
+   "a": 1.44,
+   "b": 1.62
+  },
+  {
+   "w": "governor.",
+   "a": 1.62,
+   "b": 1.94
+  }
+ ],
+ "character_count_before": 16795,
+ "character_count_after": 16795
+}

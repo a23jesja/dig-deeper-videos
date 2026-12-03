@@ -1,0 +1,49 @@
+{
+ "line": "It got most of the Upper Peninsula instead.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "It",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "got",
+   "a": 0.16,
+   "b": 0.32
+  },
+  {
+   "w": "most",
+   "a": 0.32,
+   "b": 0.6
+  },
+  {
+   "w": "of",
+   "a": 0.6,
+   "b": 0.8
+  },
+  {
+   "w": "the",
+   "a": 0.8,
+   "b": 0.88
+  },
+  {
+   "w": "Upper",
+   "a": 0.88,
+   "b": 1.04
+  },
+  {
+   "w": "Peninsula",
+   "a": 1.04,
+   "b": 1.54
+  },
+  {
+   "w": "instead.",
+   "a": 1.54,
+   "b": 2.06
+  }
+ ],
+ "character_count_before": 16900,
+ "character_count_after": 16900
+}

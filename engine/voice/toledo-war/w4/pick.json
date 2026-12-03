@@ -1,0 +1,19 @@
+{
+ "line": "...Toledo's ours!",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Toledo's",
+   "a": 0.0,
+   "b": 0.58
+  },
+  {
+   "w": "ours",
+   "a": 0.58,
+   "b": 0.78
+  }
+ ],
+ "character_count_before": 16375,
+ "character_count_after": 16375
+}

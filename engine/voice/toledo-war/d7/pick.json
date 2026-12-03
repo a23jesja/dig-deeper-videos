@@ -1,0 +1,29 @@
+{
+ "line": "...We were only measuring!",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "We",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "were",
+   "a": 0.32,
+   "b": 0.46
+  },
+  {
+   "w": "only",
+   "a": 0.46,
+   "b": 0.74
+  },
+  {
+   "w": "measuring.",
+   "a": 0.74,
+   "b": 1.16
+  }
+ ],
+ "character_count_before": 16483,
+ "character_count_after": 16483
+}

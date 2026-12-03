@@ -1,0 +1,49 @@
+{
+ "line": "Michigan gave up Toledo, and became a state.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Michigan",
+   "a": 0.0,
+   "b": 0.36
+  },
+  {
+   "w": "gave",
+   "a": 0.36,
+   "b": 0.64
+  },
+  {
+   "w": "up",
+   "a": 0.64,
+   "b": 0.84
+  },
+  {
+   "w": "Toledo",
+   "a": 0.84,
+   "b": 1.12
+  },
+  {
+   "w": "and",
+   "a": 1.12,
+   "b": 1.5
+  },
+  {
+   "w": "became",
+   "a": 1.5,
+   "b": 1.72
+  },
+  {
+   "w": "a",
+   "a": 1.72,
+   "b": 1.88
+  },
+  {
+   "w": "state.",
+   "a": 1.88,
+   "b": 2.18
+  }
+ ],
+ "character_count_before": 16795,
+ "character_count_after": 16795
+}

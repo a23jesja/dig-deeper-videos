@@ -1,0 +1,49 @@
+{
+ "line": "It turned out to be full of minerals.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "It",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "turned",
+   "a": 0.18,
+   "b": 0.38
+  },
+  {
+   "w": "out",
+   "a": 0.38,
+   "b": 0.62
+  },
+  {
+   "w": "to",
+   "a": 0.62,
+   "b": 0.74
+  },
+  {
+   "w": "be",
+   "a": 0.74,
+   "b": 0.92
+  },
+  {
+   "w": "full",
+   "a": 0.92,
+   "b": 1.08
+  },
+  {
+   "w": "of",
+   "a": 1.08,
+   "b": 1.28
+  },
+  {
+   "w": "minerals.",
+   "a": 1.28,
+   "b": 1.56
+  }
+ ],
+ "character_count_before": 16900,
+ "character_count_after": 16951
+}

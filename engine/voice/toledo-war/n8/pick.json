@@ -1,0 +1,54 @@
+{
+ "line": "A Michigan deputy came to arrest a Toledo man.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "A",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "Michigan",
+   "a": 0.16,
+   "b": 0.46
+  },
+  {
+   "w": "deputy",
+   "a": 0.46,
+   "b": 0.88
+  },
+  {
+   "w": "came",
+   "a": 0.88,
+   "b": 1.22
+  },
+  {
+   "w": "to",
+   "a": 1.22,
+   "b": 1.42
+  },
+  {
+   "w": "arrest",
+   "a": 1.42,
+   "b": 1.72
+  },
+  {
+   "w": "a",
+   "a": 1.72,
+   "b": 1.88
+  },
+  {
+   "w": "Toledo",
+   "a": 1.88,
+   "b": 2.14
+  },
+  {
+   "w": "man.",
+   "a": 2.14,
+   "b": 2.54
+  }
+ ],
+ "character_count_before": 16585,
+ "character_count_after": 16585
+}

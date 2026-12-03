@@ -1,0 +1,29 @@
+{
+ "line": "Two stabbed the deputy.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "two",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "stabbed",
+   "a": 0.26,
+   "b": 0.62
+  },
+  {
+   "w": "the",
+   "a": 0.62,
+   "b": 0.82
+  },
+  {
+   "w": "deputy.",
+   "a": 0.82,
+   "b": 1.12
+  }
+ ],
+ "character_count_before": 16639,
+ "character_count_after": 16639
+}

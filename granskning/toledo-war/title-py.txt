@@ -1,0 +1,18 @@
+
+  "1835: Ohio and Michigan Nearly Fought Over Toledo"
+  49 chars   score 94/100
+    x  mobile       a mobile feed shows about "1835: Ohio and Michigan Nearly Fought..." - check the subject survives
+    ok              49 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1835)
+
+  "1835: Two States Nearly Went to War Over Toledo"
+  47 chars   score 94/100
+    x  mobile       a mobile feed shows about "1835: Two States Nearly Went to War..." - check the subject survives
+    ok              47 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1835)
+
+  "The War Over Toledo Had One Casualty"
+  36 chars   score 90/100
+    x  no-number    no number, date or name - the most reliable single fix
+    ok              36 characters, inside the 60-character desktop cut
+

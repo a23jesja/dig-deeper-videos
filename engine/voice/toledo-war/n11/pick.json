@@ -1,0 +1,54 @@
+{
+ "line": "The deputy survived. He was the war's only casualty.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "deputy",
+   "a": 0.18,
+   "b": 0.46
+  },
+  {
+   "w": "survived.",
+   "a": 0.46,
+   "b": 0.98
+  },
+  {
+   "w": "He",
+   "a": 1.46,
+   "b": 1.54
+  },
+  {
+   "w": "was",
+   "a": 1.54,
+   "b": 1.66
+  },
+  {
+   "w": "the",
+   "a": 1.66,
+   "b": 1.82
+  },
+  {
+   "w": "war's",
+   "a": 1.82,
+   "b": 2.18
+  },
+  {
+   "w": "only",
+   "a": 2.18,
+   "b": 2.36
+  },
+  {
+   "w": "casualty.",
+   "a": 2.36,
+   "b": 2.8
+  }
+ ],
+ "character_count_before": 16732,
+ "character_count_after": 16732
+}

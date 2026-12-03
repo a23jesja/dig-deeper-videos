@@ -126,7 +126,7 @@ const s13: Shot = { id: "s13", drift: [1.08, 1.12, 0, 0, 0, 60], capForce: 1660,
     { rot: (t) => 1.6 * Math.sin(t * 6) * ease((t - 0.3) / 0.3), hold: (p, h, t) => { const c: P2 = [h[1][0] + 2, h[1][1] - 30]; penny(p.g, c, 17, pulse(t, 0.55, 0.5) + pulse(t, 1.0, 0.3)); p.dot(h[1][0], h[1][1], 13); p.g.save(); p.g.translate(h[0][0] - 50, h[0][1] - 84); foldedPage(p.g, 62); p.g.restore(); armsOver(NEWSBOY, [true, false])(p);
       ends("penny", t, [...h, [c[0], c[1] - 17], [c[0] - 17, c[1]], [h[0][0] - 50, h[0][1] - 84], [h[0][0] + 12, h[0][1] - 84]]); } })] };
 // ==== s14 (22.48-23.85): insert. The story-world's page creases, its bat-man's eyes go wide, and it drops out of the frame ====
-const drop = (t: number) => Math.max(0, t - 0.72);
+const drop = (t: number) => 1.0744 * Math.max(0, t - 0.95);      // (v9: the page tips 0.23 s later, after the caption "true" has gone, and is still falling at the cut: no empty frame before shot 15)
 const crumple = (g: G, k: number) => { if (k <= 0) return; const a = 250 * k, c = "#d9cfb2"; poly(g, [[0, 0], [a * 1.3, 0], [0, a]], c, 5); poly(g, [[1080, 0], [1080 - a, 0], [1080, a * 1.4]], c, 5); poly(g, [[0, 1920], [a * 1.1, 1920], [0, 1920 - a * 1.5]], c, 5); poly(g, [[1080, 1920], [1080 - a * 1.4, 1920], [1080, 1920 - a]], c, 5);
   g.save(); g.strokeStyle = `rgba(40,28,18,${0.42 * k})`; g.lineWidth = 6; g.lineCap = "round"; for (const [x0, y0, x1, y1] of [[0, 520, 1080, 760], [260, 0, 520, 1920], [1080, 1180, 0, 1460], [820, 0, 700, 1920], [0, 1000, 1080, 300]]) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(lerp(x0, x1, k), lerp(y0, y1, k)); g.stroke(); } g.restore(); };
 const s14: Shot = story({ id: "s14", bg: "radial-gradient(circle at 50% 42%, #4a3626 0%, #1c140e 78%)", under: start("s14", (g, t) => goatAt(g, "s14", GOAT, t, 9)),
@@ -230,7 +230,8 @@ const s24: Shot = { id: "s24", drift: [1.0, 1.07, 0, 0], capForce: 1700, under: 
 /** a caption ends at the cut: a word begun before a cut does not run on into the next shot (it would jump to that shot's caption place) */
 const FILM = SPECS.filter((q) => q.t0 < 90);
 const CUTS = FILM.filter((q) => q.t0 > 0).map((q) => q.t0);
-const WORDS_CUT = WORDS.map((w) => { const c = CUTS.find((q) => q > w.a + 0.001 && q < w.b); return c === undefined ? w : c - w.a >= 0.14 ? { ...w, b: c } : { ...w, a: c }; });
+const TRUE_END = T0("s14") + 0.92;      // (v9: the last caption of shot 14 ("true") ends before the page tips, so no word lies over the bat-man's face as the page falls)
+const WORDS_CUT = WORDS.map((w) => { const c = CUTS.find((q) => q > w.a + 0.001 && q < w.b); return c === undefined ? w : c - w.a >= 0.14 ? { ...w, b: c } : { ...w, a: c }; }).map((w) => (w.a > T0("s14") + 0.4 && w.a < TRUE_END ? { ...w, b: Math.min(w.b, TRUE_END) } : w));
 const SHOTS: Shot[] = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25];
 export const MOON_HOAX_S = END;
 const BY_ID = Object.fromEntries(SHOTS.map((s) => [s.id, s]));

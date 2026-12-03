@@ -52,7 +52,7 @@ CUES = [("flap", at("s1", 0.0), 0.7, 0.2),                                      
         ("flap", at("s11", 0.3), 0.7, 0.1), ("flap", at("s11", 0.98), 0.35, 0.1), ("flap", at("s11", 1.63), 0.35, 0.1),          # s11 both wings open; he shakes them out twice
         ("coin", at("s12", 0.75), 0.6, -0.6), ("coin", at("s12", 1.15), 0.6, 0.6), ("coin", at("s12", 1.6), 0.6, -0.6),          # s12 each penny held in at the edge
         ("ting", at("s13", 0.55), 0.6, 0.3),                                                                                     # s13 the penny's glint
-        ("paper", at("s14", 0.2), 0.7, -0.2), ("paper", at("s14", 0.36), 0.7, 0.2), ("paper", at("s14", 0.5), 0.6, 0.0), ("whoosh", at("s14", 0.62), 0.5, 0.0, 0.5),      # s14 the page creases, then drops
+        ("paper", at("s14", 0.2), 0.7, -0.2), ("paper", at("s14", 0.36), 0.7, 0.2), ("paper", at("s14", 0.5), 0.6, 0.0), ("whoosh", at("s14", 0.85), 0.5, 0.0, 0.5),      # s14 the page creases, then drops
         ("scratch", at("s15", 0.05), 0.5, 0.2, 0.2), ("scratch", at("s15", 0.5), 0.5, 0.2, 0.2), ("scratch", at("s15", 0.98), 0.5, 0.2, 0.2), ("scratch", at("s15", 2.9), 0.45, 0.2, 0.2),      # s15 the quill marking the chart
         ("tap", at("s16", 0.25), 0.5, 0.1), ("tap", at("s16", 0.55), 0.5, 0.1), ("tap", at("s16", 0.85), 0.5, 0.1),              # s16 his finger on the chart, three times
         ("scratch", at("s17", 0.05), 0.5, -0.2, 0.25), ("scratch", at("s17", 0.4), 0.5, -0.2, 0.25), ("scratch", at("s17", 0.75), 0.5, -0.2, 0.25),      # s17 the quill scratching

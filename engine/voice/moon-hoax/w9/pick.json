@@ -1,0 +1,49 @@
+{
+ "line": "...Men on the Moon! Read all about it!",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Men",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "on",
+   "a": 0.26,
+   "b": 0.38
+  },
+  {
+   "w": "the",
+   "a": 0.38,
+   "b": 0.46
+  },
+  {
+   "w": "Moon,",
+   "a": 0.46,
+   "b": 0.7
+  },
+  {
+   "w": "read",
+   "a": 1.1,
+   "b": 1.2
+  },
+  {
+   "w": "all",
+   "a": 1.2,
+   "b": 1.36
+  },
+  {
+   "w": "about",
+   "a": 1.36,
+   "b": 1.6
+  },
+  {
+   "w": "it.",
+   "a": 1.6,
+   "b": 1.76
+  }
+ ],
+ "character_count_before": 13237,
+ "character_count_after": 13237
+}

@@ -1,0 +1,34 @@
+{
+ "line": "Ridiculous. Bat-men. On the Moon.",
+ "take": 0,
+ "word_errors": 0.3333333333333333,
+ "words": [
+  {
+   "w": "Ridiculous.",
+   "a": 0.0,
+   "b": 0.6
+  },
+  {
+   "w": "Batman",
+   "a": 1.02,
+   "b": 1.2
+  },
+  {
+   "w": "on",
+   "a": 1.2,
+   "b": 1.62
+  },
+  {
+   "w": "the",
+   "a": 1.62,
+   "b": 1.72
+  },
+  {
+   "w": "Moon.",
+   "a": 1.72,
+   "b": 1.94
+  }
+ ],
+ "character_count_before": 13681,
+ "character_count_after": 13681
+}

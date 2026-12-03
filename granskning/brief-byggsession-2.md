@@ -10,6 +10,14 @@ Jesper starts this session himself on this PC. He pastes this file as its first 
   - The bakers stay paused until the forward bend exists in the rig.
 - **Goal:** as many finished Shorts as possible before Thursday 3 Dec at 16:00, with the bar unchanged.
 
+## Update, 2 Dec at night
+- **All six scripts are approved.** The decisions are `granskning/manus-batch-3/0N-*-beslut.md`, and the scripts are on `origin/claude/emu-short-cloud`. Build from the decision, not the draft. For Toledo, the decision replaces the narration entirely.
+- **The split:** b5 builds Alcatraz, the moon hoax and Prague. You start with **Mincemeat**, then the tulips, Jenkins and Toledo.
+- **Jesper, 2 Dec:** "action, händelser, komedi, spänning!"
+  - Every shot list needs a comic beat: a close reaction, a timed pause before the punchline, or a figure who fails.
+  - It also needs a tense beat: a countdown, something coming closer, or a pause before a decision.
+  - Name both shots in the film STOPP.
+
 ## Read first (in this order)
 1. `DAILY-RULES.md`: the quality gate, impossible things, human bodies, held objects, own lines, the hook lab, the first second, voice and pronunciation.
    - Its "THE LOOK IS FROZEN: Knopp" section is out of date.

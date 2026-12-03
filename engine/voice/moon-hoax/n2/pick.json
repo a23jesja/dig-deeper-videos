@@ -1,0 +1,44 @@
+{
+ "line": "A New York newspaper said so. Eighteen thirty-five.",
+ "take": 0,
+ "word_errors": 0.3333333333333333,
+ "words": [
+  {
+   "w": "A",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "New",
+   "a": 0.14,
+   "b": 0.3
+  },
+  {
+   "w": "York",
+   "a": 0.3,
+   "b": 0.54
+  },
+  {
+   "w": "newspaper",
+   "a": 0.54,
+   "b": 0.9
+  },
+  {
+   "w": "said",
+   "a": 0.9,
+   "b": 1.22
+  },
+  {
+   "w": "so,",
+   "a": 1.22,
+   "b": 1.56
+  },
+  {
+   "w": "1835.",
+   "a": 1.76,
+   "b": 2.68
+  }
+ ],
+ "character_count_before": 12910,
+ "character_count_after": 12910
+}

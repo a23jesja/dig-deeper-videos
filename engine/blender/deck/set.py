@@ -453,6 +453,9 @@ E5_OBJS = set(bpy.data.objects.keys()) - E5_BEFORE
 ALCATRAZ = "alcatrazEmu" in SPEC_DIR.replace("\\", "/"); A6_BEFORE = set(bpy.data.objects.keys())
 if ALCATRAZ: exec(open(os.path.join(HERE, "alcatraz_set.py"), encoding="utf8").read(), globals())
 A6_OBJS = set(bpy.data.objects.keys()) - A6_BEFORE
+MOONHOAX = "moonHoax" in SPEC_DIR.replace("\\", "/"); MH_BEFORE = set(bpy.data.objects.keys())
+if MOONHOAX: exec(open(os.path.join(HERE, "moonhoax_set.py"), encoding="utf8").read(), globals())
+MH_OBJS = set(bpy.data.objects.keys()) - MH_BEFORE
 LAMPS = []
 BARREL_LAMP = (-0.34, -1.74, 0.9)      # (Roberts' lantern on the barrel, shots 1 and 21: the barrel's lid at 0.9 m; its pool offset toward the deck)
 for k, xyz in enumerate(((-4.2, Y0), (-1.8, Y0), (1.2, Y0), (3.6, Y0), (-3.0, Y1), (0.0, Y1), (3.0, Y1), BARREL_LAMP)):      # the lanterns along both rails and on the barrel (night: lit)
@@ -513,6 +516,7 @@ camd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", camd); sc.
 if ITTER: camd.clip_end = 8000.0
 if HANNIBAL: camd.clip_end = 20000.0      # (Hannibal: the far peaks)
 if MARATHON: camd.clip_end = 5000.0      # (the 1904 marathon: the far hills)
+if MOONHOAX: camd.clip_end = 4000.0      # (the Great Moon Hoax: the far peaks and the flat mountain)
 if ALCATRAZ: camd.clip_end = 12000.0      # (Alcatraz 1962: the city across the bay 3 km off)
 if EIFFEL: camd.clip_end = 8000.0      # (Eiffel 1925: the tower 1.6 km from the suite)
 if NIGHTW: camd.clip_end = 50000.0      # (the Night Witches: the moon's disc 30 km off)
@@ -567,6 +571,7 @@ if SHOTS_MODE:
         if GHOST: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in GA_OBJS and o not in hidden]      # (the Ghost Army: nothing of the ship or the other films' sets)      # (the Pig War: nothing of the ship or the other films' sets)
         if MADJACK: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in MJ_OBJS and o not in hidden]
         if NIGHTW: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in NW_OBJS and o not in hidden]
+        if MOONHOAX: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in MH_OBJS and o not in hidden]      # (the Great Moon Hoax: only its own places)
         if ALCATRAZ: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in A6_OBJS and o not in hidden]      # (Alcatraz 1962: only its own cell block, roof and bay)
         if EIFFEL: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in E5_OBJS and o not in hidden]      # (Eiffel 1925: only its own tower, roofs, suite and street)
         if MARATHON: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in M4_OBJS and o not in hidden]      # (the 1904 marathon: only its own road, orchard and stadium)

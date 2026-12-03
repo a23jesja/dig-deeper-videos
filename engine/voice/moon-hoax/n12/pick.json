@@ -1,0 +1,69 @@
+{
+ "line": "Herschel was real, and really in South Africa. The discoveries were not.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Herschel",
+   "a": 0.0,
+   "b": 0.42
+  },
+  {
+   "w": "was",
+   "a": 0.42,
+   "b": 0.58
+  },
+  {
+   "w": "real",
+   "a": 0.58,
+   "b": 0.92
+  },
+  {
+   "w": "and",
+   "a": 0.92,
+   "b": 1.24
+  },
+  {
+   "w": "really",
+   "a": 1.24,
+   "b": 1.48
+  },
+  {
+   "w": "in",
+   "a": 1.48,
+   "b": 1.76
+  },
+  {
+   "w": "South",
+   "a": 1.76,
+   "b": 1.96
+  },
+  {
+   "w": "Africa.",
+   "a": 1.96,
+   "b": 2.4
+  },
+  {
+   "w": "The",
+   "a": 3.16,
+   "b": 3.26
+  },
+  {
+   "w": "discoveries",
+   "a": 3.26,
+   "b": 3.66
+  },
+  {
+   "w": "were",
+   "a": 3.66,
+   "b": 3.94
+  },
+  {
+   "w": "not.",
+   "a": 3.94,
+   "b": 4.22
+  }
+ ],
+ "character_count_before": 13324,
+ "character_count_after": 13324
+}

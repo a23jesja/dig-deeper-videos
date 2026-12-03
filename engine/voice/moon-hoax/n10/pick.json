@@ -1,0 +1,24 @@
+{
+ "line": "Sales shot up.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Sales",
+   "a": 0.0,
+   "b": 0.34
+  },
+  {
+   "w": "shot",
+   "a": 0.34,
+   "b": 0.56
+  },
+  {
+   "w": "up.",
+   "a": 0.56,
+   "b": 0.8
+  }
+ ],
+ "character_count_before": 13282,
+ "character_count_after": 13282
+}

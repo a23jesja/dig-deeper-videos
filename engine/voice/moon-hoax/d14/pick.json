@@ -1,0 +1,29 @@
+{
+ "line": "...So. No bat-men, then?",
+ "take": 0,
+ "word_errors": 0.4,
+ "words": [
+  {
+   "w": "So,",
+   "a": 0.0,
+   "b": 0.44
+  },
+  {
+   "w": "no",
+   "a": 0.76,
+   "b": 0.98
+  },
+  {
+   "w": "Batman",
+   "a": 0.98,
+   "b": 1.28
+  },
+  {
+   "w": "then?",
+   "a": 1.28,
+   "b": 1.58
+  }
+ ],
+ "character_count_before": 13411,
+ "character_count_after": 13411
+}

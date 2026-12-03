@@ -1,0 +1,69 @@
+{
+ "line": "The Sun ran a series: life had been found on the Moon.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "sun",
+   "a": 0.2,
+   "b": 0.42
+  },
+  {
+   "w": "ran",
+   "a": 0.42,
+   "b": 0.64
+  },
+  {
+   "w": "a",
+   "a": 0.64,
+   "b": 0.8
+  },
+  {
+   "w": "series.",
+   "a": 0.8,
+   "b": 1.16
+  },
+  {
+   "w": "Life",
+   "a": 1.62,
+   "b": 1.78
+  },
+  {
+   "w": "had",
+   "a": 1.78,
+   "b": 1.98
+  },
+  {
+   "w": "been",
+   "a": 1.98,
+   "b": 2.14
+  },
+  {
+   "w": "found",
+   "a": 2.14,
+   "b": 2.42
+  },
+  {
+   "w": "on",
+   "a": 2.42,
+   "b": 2.64
+  },
+  {
+   "w": "the",
+   "a": 2.64,
+   "b": 2.74
+  },
+  {
+   "w": "moon.",
+   "a": 2.74,
+   "b": 2.98
+  }
+ ],
+ "character_count_before": 12970,
+ "character_count_after": 12970
+}

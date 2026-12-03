@@ -1,0 +1,19 @@
+{
+ "line": "Then unicorns.",
+ "take": 0,
+ "word_errors": 0.5,
+ "words": [
+  {
+   "w": "than",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "unicorns.",
+   "a": 0.24,
+   "b": 0.86
+  }
+ ],
+ "character_count_before": 12970,
+ "character_count_after": 12970
+}

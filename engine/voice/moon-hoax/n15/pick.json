@@ -1,0 +1,44 @@
+{
+ "line": "How many people believed it? Accounts disagree.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "How",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "many",
+   "a": 0.2,
+   "b": 0.34
+  },
+  {
+   "w": "people",
+   "a": 0.34,
+   "b": 0.64
+  },
+  {
+   "w": "believed",
+   "a": 0.64,
+   "b": 0.94
+  },
+  {
+   "w": "it?",
+   "a": 0.94,
+   "b": 1.28
+  },
+  {
+   "w": "Accounts",
+   "a": 1.74,
+   "b": 1.74
+  },
+  {
+   "w": "disagree.",
+   "a": 1.74,
+   "b": 2.36
+  }
+ ],
+ "character_count_before": 13411,
+ "character_count_after": 13411
+}

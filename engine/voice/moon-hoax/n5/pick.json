@@ -1,0 +1,24 @@
+{
+ "line": "First, giant crystals.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "first",
+   "a": 0.0,
+   "b": 0.38
+  },
+  {
+   "w": "giant",
+   "a": 0.38,
+   "b": 0.74
+  },
+  {
+   "w": "crystals.",
+   "a": 0.74,
+   "b": 1.1
+  }
+ ],
+ "character_count_before": 12970,
+ "character_count_after": 12970
+}

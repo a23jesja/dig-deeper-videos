@@ -1,0 +1,34 @@
+{
+ "line": "Either way, the paper sold.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Either",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "way,",
+   "a": 0.22,
+   "b": 0.46
+  },
+  {
+   "w": "the",
+   "a": 0.54,
+   "b": 0.6
+  },
+  {
+   "w": "paper",
+   "a": 0.6,
+   "b": 0.8
+  },
+  {
+   "w": "sold.",
+   "a": 0.8,
+   "b": 1.16
+  }
+ ],
+ "character_count_before": 13573,
+ "character_count_after": 13573
+}

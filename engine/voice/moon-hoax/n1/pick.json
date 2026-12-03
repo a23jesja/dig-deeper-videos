@@ -1,0 +1,29 @@
+{
+ "line": "Bat-men on the Moon?",
+ "take": 0,
+ "word_errors": 0.4,
+ "words": [
+  {
+   "w": "Batman",
+   "a": 0.0,
+   "b": 0.38
+  },
+  {
+   "w": "on",
+   "a": 0.38,
+   "b": 0.66
+  },
+  {
+   "w": "the",
+   "a": 0.66,
+   "b": 0.76
+  },
+  {
+   "w": "moon",
+   "a": 0.76,
+   "b": 0.98
+  }
+ ],
+ "character_count_before": 12886,
+ "character_count_after": 12886
+}

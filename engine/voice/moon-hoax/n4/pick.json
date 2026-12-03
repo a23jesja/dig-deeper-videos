@@ -1,0 +1,59 @@
+{
+ "line": "The finder? Astronomer John Herschel, with a giant new telescope.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "Finder,",
+   "a": 0.2,
+   "b": 0.54
+  },
+  {
+   "w": "astronomer",
+   "a": 0.96,
+   "b": 1.3
+  },
+  {
+   "w": "John",
+   "a": 1.3,
+   "b": 1.66
+  },
+  {
+   "w": "Herschel",
+   "a": 1.66,
+   "b": 2.1
+  },
+  {
+   "w": "with",
+   "a": 2.1,
+   "b": 2.3
+  },
+  {
+   "w": "a",
+   "a": 2.3,
+   "b": 2.46
+  },
+  {
+   "w": "giant",
+   "a": 2.46,
+   "b": 2.7
+  },
+  {
+   "w": "new",
+   "a": 2.7,
+   "b": 2.98
+  },
+  {
+   "w": "telescope.",
+   "a": 2.98,
+   "b": 3.44
+  }
+ ],
+ "character_count_before": 12970,
+ "character_count_after": 12970
+}

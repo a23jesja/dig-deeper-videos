@@ -1,0 +1,49 @@
+{
+ "line": "This war is named after one man's ear.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "This",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "war",
+   "a": 0.26,
+   "b": 0.54
+  },
+  {
+   "w": "is",
+   "a": 0.54,
+   "b": 0.72
+  },
+  {
+   "w": "named",
+   "a": 0.72,
+   "b": 0.94
+  },
+  {
+   "w": "after",
+   "a": 0.94,
+   "b": 1.26
+  },
+  {
+   "w": "one",
+   "a": 1.26,
+   "b": 1.48
+  },
+  {
+   "w": "man's",
+   "a": 1.48,
+   "b": 1.88
+  },
+  {
+   "w": "ear.",
+   "a": 1.88,
+   "b": 2.18
+  }
+ ],
+ "character_count_before": 15391,
+ "character_count_after": 15391
+}

@@ -1,0 +1,19 @@
+{
+ "line": "Little changed.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Little",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "changed.",
+   "a": 0.24,
+   "b": 0.66
+  }
+ ],
+ "character_count_before": 16198,
+ "character_count_after": 16198
+}

@@ -1,0 +1,39 @@
+{
+ "line": "Still named after an ear, though.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "still",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "named",
+   "a": 0.3,
+   "b": 0.62
+  },
+  {
+   "w": "after",
+   "a": 0.62,
+   "b": 0.98
+  },
+  {
+   "w": "an",
+   "a": 0.98,
+   "b": 1.14
+  },
+  {
+   "w": "ear",
+   "a": 1.14,
+   "b": 1.44
+  },
+  {
+   "w": "though.",
+   "a": 1.44,
+   "b": 1.68
+  }
+ ],
+ "character_count_before": 16216,
+ "character_count_after": 16216
+}

@@ -1,0 +1,59 @@
+{
+ "line": "Seven years later, Britain was angry at Spain over trade.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Seven",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "years",
+   "a": 0.3,
+   "b": 0.52
+  },
+  {
+   "w": "later,",
+   "a": 0.52,
+   "b": 0.96
+  },
+  {
+   "w": "Britain",
+   "a": 1.26,
+   "b": 1.36
+  },
+  {
+   "w": "was",
+   "a": 1.36,
+   "b": 1.62
+  },
+  {
+   "w": "angry",
+   "a": 1.62,
+   "b": 1.96
+  },
+  {
+   "w": "at",
+   "a": 1.96,
+   "b": 2.16
+  },
+  {
+   "w": "Spain",
+   "a": 2.16,
+   "b": 2.44
+  },
+  {
+   "w": "over",
+   "a": 2.44,
+   "b": 2.72
+  },
+  {
+   "w": "trade.",
+   "a": 2.72,
+   "b": 3.06
+  }
+ ],
+ "character_count_before": 15637,
+ "character_count_after": 15637
+}

@@ -1,0 +1,24 @@
+{
+ "line": "Seventeen thirty-one, off Cuba.",
+ "take": 0,
+ "word_errors": 0.6,
+ "words": [
+  {
+   "w": "1731",
+   "a": 0.0,
+   "b": 1.06
+  },
+  {
+   "w": "off",
+   "a": 1.06,
+   "b": 1.46
+  },
+  {
+   "w": "Cuba.",
+   "a": 1.46,
+   "b": 1.72
+  }
+ ],
+ "character_count_before": 15436,
+ "character_count_after": 15436
+}

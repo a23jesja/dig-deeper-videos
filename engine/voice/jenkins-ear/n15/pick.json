@@ -1,0 +1,44 @@
+{
+ "line": "He did not. Spain held the city.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "did",
+   "a": 0.18,
+   "b": 0.34
+  },
+  {
+   "w": "not,",
+   "a": 0.34,
+   "b": 0.62
+  },
+  {
+   "w": "Spain",
+   "a": 0.98,
+   "b": 1.12
+  },
+  {
+   "w": "held",
+   "a": 1.12,
+   "b": 1.42
+  },
+  {
+   "w": "the",
+   "a": 1.42,
+   "b": 1.6
+  },
+  {
+   "w": "city.",
+   "a": 1.6,
+   "b": 1.86
+  }
+ ],
+ "character_count_before": 16042,
+ "character_count_after": 16042
+}

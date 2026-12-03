@@ -1,0 +1,59 @@
+{
+ "line": "The war dragged on and merged into a bigger one.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "war",
+   "a": 0.18,
+   "b": 0.42
+  },
+  {
+   "w": "dragged",
+   "a": 0.42,
+   "b": 0.76
+  },
+  {
+   "w": "on",
+   "a": 0.76,
+   "b": 1.08
+  },
+  {
+   "w": "and",
+   "a": 1.08,
+   "b": 1.4
+  },
+  {
+   "w": "merged",
+   "a": 1.4,
+   "b": 1.7
+  },
+  {
+   "w": "into",
+   "a": 1.7,
+   "b": 1.96
+  },
+  {
+   "w": "a",
+   "a": 1.96,
+   "b": 2.1
+  },
+  {
+   "w": "bigger",
+   "a": 2.1,
+   "b": 2.28
+  },
+  {
+   "w": "one.",
+   "a": 2.28,
+   "b": 2.58
+  }
+ ],
+ "character_count_before": 16081,
+ "character_count_after": 16081
+}

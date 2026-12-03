@@ -1,0 +1,29 @@
+{
+ "line": "...Is that... an ear?",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Is",
+   "a": 0.0,
+   "b": 0.38
+  },
+  {
+   "w": "that",
+   "a": 0.38,
+   "b": 0.62
+  },
+  {
+   "w": "an",
+   "a": 0.62,
+   "b": 0.9
+  },
+  {
+   "w": "ear?",
+   "a": 0.9,
+   "b": 1.08
+  }
+ ],
+ "character_count_before": 15781,
+ "character_count_after": 15781
+}

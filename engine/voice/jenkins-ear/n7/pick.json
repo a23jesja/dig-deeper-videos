@@ -1,0 +1,69 @@
+{
+ "line": "The story goes he showed Parliament the ear. Pickled, in a jar.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "story",
+   "a": 0.18,
+   "b": 0.48
+  },
+  {
+   "w": "goes",
+   "a": 0.48,
+   "b": 0.82
+  },
+  {
+   "w": "he",
+   "a": 0.82,
+   "b": 1.08
+  },
+  {
+   "w": "showed",
+   "a": 1.08,
+   "b": 1.34
+  },
+  {
+   "w": "Parliament",
+   "a": 1.34,
+   "b": 1.72
+  },
+  {
+   "w": "the",
+   "a": 1.72,
+   "b": 1.96
+  },
+  {
+   "w": "ear,",
+   "a": 1.96,
+   "b": 2.38
+  },
+  {
+   "w": "pickled",
+   "a": 3.0,
+   "b": 3.34
+  },
+  {
+   "w": "in",
+   "a": 3.34,
+   "b": 3.56
+  },
+  {
+   "w": "a",
+   "a": 3.56,
+   "b": 3.68
+  },
+  {
+   "w": "jar.",
+   "a": 3.68,
+   "b": 4.0
+  }
+ ],
+ "character_count_before": 15637,
+ "character_count_after": 15637
+}

@@ -1,0 +1,17 @@
+
+  "1739: Britain Fought a War Over One Ear"
+  39 chars   score 100/100
+    ok              39 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1739)
+
+  "1739: The War Named After a Pickled Ear"
+  39 chars   score 100/100
+    ok              39 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1739)
+
+  "Britain Fought a War Named After One Man's Ear"
+  46 chars   score 76/100
+    x  mobile       a mobile feed shows about "Britain Fought a War Named After One..." - check the subject survives
+    x  no-number    no number, date or name - the most reliable single fix
+    ok              46 characters, inside the 60-character desktop cut
+

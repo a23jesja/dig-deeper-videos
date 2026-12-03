@@ -1,0 +1,135 @@
+pre-count: George 692 x 3 = 2076, Daniel 21 x 3 = 63, Will 8 x 3 = 24, sum 2163
+pre-count: 38 characters x 3 takes = 114 (cap 114)
+character_count before: 15391 of 40000
+character_count after: 15391 (used 0)
+take0: "This war is named after one man's ear." word errors 0.00
+take1: "This war is named after one man's ear." word errors 0.00
+take2: "This war is named after one man's ear." word errors 0.00
+picked take0
+pre-count: 31 characters x 3 takes = 93 (cap 93)
+character_count before: 15436 of 40000
+character_count after: 15436 (used 0)
+take0: '1731 off Cuba.' word errors 0.60
+take1: '1731, off Cuba.' word errors 0.60
+take2: '1731, off Cuba.' word errors 0.60
+picked take0
+pre-count: 44 characters x 3 takes = 132 (cap 132)
+character_count before: 15436 of 40000
+character_count after: 15436 (used 0)
+take0: 'Spanish coast guards boarded a British ship.' word errors 0.00
+take1: 'Spanish coast guards boarded a British ship.' word errors 0.00
+take2: 'Spanish coast guards boarded a British ship.' word errors 0.00
+picked take0
+pre-count: 49 characters x 3 takes = 147 (cap 147)
+character_count before: 15526 of 40000
+character_count after: 15526 (used 0)
+take0: 'They accused Captain Robert Jenkins of smuggling.' word errors 0.00
+take1: 'They accused Captain Robert Jenkins of smuggling.' word errors 0.00
+take2: 'They accused Captain Robert Jenkins of smuggling.' word errors 0.00
+picked take0
+pre-count: 43 characters x 3 takes = 129 (cap 129)
+character_count before: 15526 of 40000
+character_count after: 15526 (used 0)
+take0: 'Then their captain cut off one of his ears.' word errors 0.00
+take1: 'Then their captain cut off one of his ears.' word errors 0.00
+take2: 'Then their captain cut off one of his ears.' word errors 0.00
+picked take0
+pre-count: 57 characters x 3 takes = 171 (cap 171)
+character_count before: 15637 of 40000
+character_count after: 15637 (used 0)
+take0: 'Seven years later, Britain was angry at Spain over trade.' word errors 0.00
+take1: 'Seven years later, Britain was angry at Spain over trade.' word errors 0.00
+take2: 'Seven years later, Britain was angry at Spain over trade.' word errors 0.00
+picked take0
+pre-count: 63 characters x 3 takes = 189 (cap 189)
+character_count before: 15637 of 40000
+character_count after: 15637 (used 0)
+take0: 'The story goes he showed Parliament the ear, pickled in a jar.' word errors 0.00
+take1: 'The story goes, he showed Parliament the ear, pickled in a jar.' word errors 0.00
+take2: 'The story goes he showed Parliament the ear, pickled in a jar.' word errors 0.00
+picked take0
+pre-count: 21 characters x 3 takes = 63 (cap 63)
+character_count before: 15781 of 40000
+character_count after: 15781 (used 0)
+take0: 'Is that an ear?' word errors 0.00
+take1: 'Is that an ear?' word errors 0.00
+take2: 'Is that an ear?' word errors 0.00
+picked take0
+pre-count: 25 characters x 3 takes = 75 (cap 75)
+character_count before: 15781 of 40000
+character_count after: 15815 (used 34)
+take0: 'some historians doubted.' word errors 0.50
+take1: 'some historians doubted.' word errors 0.50
+take2: 'some historians doubted.' word errors 0.50
+picked take0
+pre-count: 42 characters x 3 takes = 126 (cap 126)
+character_count before: 15815 of 40000
+character_count after: 15815 (used 0)
+take0: 'Either way, Britain declared war on Spain.' word errors 0.00
+take1: 'Either way, Britain declared war on Spain.' word errors 0.00
+take2: 'Either way, Britain declared war on Spain.' word errors 0.00
+picked take0
+pre-count: 45 characters x 3 takes = 135 (cap 135)
+character_count before: 15886 of 40000
+character_count after: 15886 (used 0)
+take0: 'Admiral Vernon took Portobello with six ships.' word errors 0.14
+take1: 'Admiral Vernon took Portobello with six ships.' word errors 0.14
+take2: 'Admiral Vernon took Portobello with six ships.' word errors 0.14
+picked take0
+pre-count: 8 characters x 3 takes = 24 (cap 24)
+character_count before: 15940 of 40000
+character_count after: 15940 (used 0)
+take0: 'Easy.' word errors 0.00
+take1: 'Easy.' word errors 0.00
+take2: 'Easy!' word errors 0.00
+picked take0
+pre-count: 28 characters x 3 takes = 84 (cap 84)
+character_count before: 15949 of 40000
+character_count after: 15949 (used 0)
+take0: 'Next he attacked Cartagena.' word errors 0.00
+take1: 'Next he attacked Cartagena.' word errors 0.00
+take2: 'Next, he attacked Cartagena.' word errors 0.00
+picked take0
+pre-count: 49 characters x 3 takes = 147 (cap 147)
+character_count before: 15982 of 40000
+character_count after: 15982 (used 0)
+take0: 'Medals in a Greenwich Museum say he conquered it.' word errors 0.00
+take1: 'Medals in a Greenwich Museum say he conquered it.' word errors 0.00
+take2: 'Medals in a Greenwich Museum say he conquered it.' word errors 0.00
+picked take0
+pre-count: 32 characters x 3 takes = 96 (cap 96)
+character_count before: 16042 of 40000
+character_count after: 16042 (used 0)
+take0: 'He did not, Spain held the city.' word errors 0.00
+take1: 'He did not. Spain held the city.' word errors 0.00
+take2: 'He did not, Spain held the city.' word errors 0.00
+picked take0
+pre-count: 50 characters x 3 takes = 150 (cap 150)
+character_count before: 16081 of 40000
+character_count after: 16081 (used 0)
+take0: 'disease killed far more of them than the fighting.' word errors 0.00
+take1: 'disease killed far more of them than the fighting.' word errors 0.00
+take2: 'Disease killed far more of them than the fighting.' word errors 0.00
+picked take0
+pre-count: 48 characters x 3 takes = 144 (cap 144)
+character_count before: 16081 of 40000
+character_count after: 16081 (used 0)
+take0: 'The war dragged on and merged into a bigger one.' word errors 0.00
+take1: 'The war dragged on and merged into a bigger one.' word errors 0.00
+take2: 'The war dragged on and merged into a bigger one.' word errors 0.00
+picked take0
+pre-count: 15 characters x 3 takes = 45 (cap 45)
+character_count before: 16198 of 40000
+character_count after: 16198 (used 0)
+take0: 'Little changed.' word errors 0.00
+take1: 'LITTLE CHANGED' word errors 0.00
+take2: 'Little changed.' word errors 0.00
+picked take0
+pre-count: 33 characters x 3 takes = 99 (cap 99)
+character_count before: 16216 of 40000
+character_count after: 16216 (used 0)
+take0: 'still named after an ear though.' word errors 0.00
+take1: 'Still named after an ear, though.' word errors 0.00
+take2: 'Still named after an ear though.' word errors 0.00
+picked take0
+all done

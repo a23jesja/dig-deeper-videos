@@ -1,0 +1,44 @@
+{
+ "line": "Either way, Britain declared war on Spain.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Either",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "way,",
+   "a": 0.24,
+   "b": 0.6
+  },
+  {
+   "w": "Britain",
+   "a": 0.84,
+   "b": 0.94
+  },
+  {
+   "w": "declared",
+   "a": 0.94,
+   "b": 1.4
+  },
+  {
+   "w": "war",
+   "a": 1.4,
+   "b": 1.72
+  },
+  {
+   "w": "on",
+   "a": 1.72,
+   "b": 1.98
+  },
+  {
+   "w": "Spain.",
+   "a": 1.98,
+   "b": 2.28
+  }
+ ],
+ "character_count_before": 15815,
+ "character_count_after": 15815
+}

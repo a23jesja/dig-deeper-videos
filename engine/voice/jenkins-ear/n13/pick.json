@@ -1,0 +1,29 @@
+{
+ "line": "Next, he attacked Cartagena.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Next",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "he",
+   "a": 0.32,
+   "b": 0.52
+  },
+  {
+   "w": "attacked",
+   "a": 0.52,
+   "b": 0.8
+  },
+  {
+   "w": "Cartagena.",
+   "a": 0.8,
+   "b": 1.46
+  }
+ ],
+ "character_count_before": 15949,
+ "character_count_after": 15949
+}

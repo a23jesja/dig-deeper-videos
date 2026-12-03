@@ -1,0 +1,54 @@
+{
+ "line": "Medals in a Greenwich museum say he conquered it.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Medals",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "in",
+   "a": 0.3,
+   "b": 0.5
+  },
+  {
+   "w": "a",
+   "a": 0.5,
+   "b": 0.62
+  },
+  {
+   "w": "Greenwich",
+   "a": 0.62,
+   "b": 0.88
+  },
+  {
+   "w": "Museum",
+   "a": 0.88,
+   "b": 1.34
+  },
+  {
+   "w": "say",
+   "a": 1.34,
+   "b": 1.66
+  },
+  {
+   "w": "he",
+   "a": 1.66,
+   "b": 1.82
+  },
+  {
+   "w": "conquered",
+   "a": 1.82,
+   "b": 2.1
+  },
+  {
+   "w": "it.",
+   "a": 2.1,
+   "b": 2.4
+  }
+ ],
+ "character_count_before": 15982,
+ "character_count_after": 15982
+}

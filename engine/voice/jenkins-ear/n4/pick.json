@@ -1,0 +1,44 @@
+{
+ "line": "They accused Captain Robert Jenkins of smuggling.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "accused",
+   "a": 0.22,
+   "b": 0.6
+  },
+  {
+   "w": "Captain",
+   "a": 0.6,
+   "b": 0.98
+  },
+  {
+   "w": "Robert",
+   "a": 0.98,
+   "b": 1.32
+  },
+  {
+   "w": "Jenkins",
+   "a": 1.32,
+   "b": 1.62
+  },
+  {
+   "w": "of",
+   "a": 1.62,
+   "b": 1.96
+  },
+  {
+   "w": "smuggling.",
+   "a": 1.96,
+   "b": 2.28
+  }
+ ],
+ "character_count_before": 15526,
+ "character_count_after": 15526
+}

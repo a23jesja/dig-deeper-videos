@@ -39,3 +39,20 @@ with only these shots redone (voice unchanged, same checks):
 5. "UNTIL 1996" readable on a phone.
 Wait for Jesper's choice; if he has not answered within an hour, go ahead by the one-hour rule. Mad Jack comes after,
 unless it can run alongside without slowing v12.
+
+## 2026-12-03, film decisions taken by the cloud session (the reviewer session was disconnected from about 05:00)
+
+Reviewed from the phone copies on main by the cloud session and by an independent fresh agent at 6 fps, every cut checked.
+Crops are in the cloud session's scratchpad; the frame numbers below are at 30 fps.
+
+- **The War of Jenkins' Ear 1739 v1 (cdcb48d, phone md5 06d7c35b): APPROVED.** No blocking fault. Soft: the empty hammock
+  shot 35.9-38.4 s (2.5 s without a figure) is the weakest stretch. Sent to Jesper.
+- **The Great Moon Hoax 1835 v8 (d501b1e, phone md5 be0fe634): NOT approved, one fix (one splice).** 23.53-23.63 s,
+  frames 706-709: the caption "true" stays on screen during the falling-photo transition and slides across the bat-man's
+  face. Fade the caption out before the photo tilts. Also trim the ~0.2 s empty brown frame at 23.70-23.83 s
+  (f710-715). Nothing else changes.
+- **Operation Mincemeat 1943 v1 (88fe680, phone md5 51a041ff): NOT approved, one fix (one shot).** The rainy doorstep
+  shot 7.1-9.6 s (f213-287): the whole frame drops 25-30 % in brightness for one or two frames, repeatedly (f214-215,
+  219-220, 224, 245, 250, 255, 260, 280-281, 285-286), every five frames around 8.2-8.7 s. It reads as a render glitch.
+  Re-render or deflicker that shot. Soft: the flag time-lapse at 41.0-42.2 s flashes day and night like a strobe; make
+  it smoother if cheap.

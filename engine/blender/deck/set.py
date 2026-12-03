@@ -456,9 +456,6 @@ A6_OBJS = set(bpy.data.objects.keys()) - A6_BEFORE
 MOONHOAX = "moonHoax" in SPEC_DIR.replace("\\", "/"); MH_BEFORE = set(bpy.data.objects.keys())
 if MOONHOAX: exec(open(os.path.join(HERE, "moonhoax_set.py"), encoding="utf8").read(), globals())
 MH_OBJS = set(bpy.data.objects.keys()) - MH_BEFORE
-PRAGUE = "videos/prague1618" in SPEC_DIR.replace("\\", "/"); PG_BEFORE = set(bpy.data.objects.keys())
-if PRAGUE: exec(open(os.path.join(HERE, "prague_set.py"), encoding="utf8").read(), globals())
-PG_OBJS = set(bpy.data.objects.keys()) - PG_BEFORE
 MINCEMEAT = "videos/mincemeat" in SPEC_DIR.replace("\\", "/"); MM_BEFORE = set(bpy.data.objects.keys())
 if MINCEMEAT: exec(open(os.path.join(HERE, "mincemeat_set.py"), encoding="utf8").read(), globals())
 MM_OBJS = set(bpy.data.objects.keys()) - MM_BEFORE
@@ -591,7 +588,6 @@ if SHOTS_MODE:
         if MADJACK: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in MJ_OBJS and o not in hidden]
         if NIGHTW: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in NW_OBJS and o not in hidden]
         if MOONHOAX: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in MH_OBJS and o not in hidden]      # (the Great Moon Hoax: only its own places)
-        if PRAGUE: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in PG_OBJS and o not in hidden]      # (the Defenestration of Prague: only its own places)
         if TULIP: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in TU_OBJS and o not in hidden]      # (the tulip mania: only its own places)
         if JENKINS: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in JK_OBJS and o not in hidden]      # (the War of Jenkins' Ear: only its own places)
         if TOLEDO: hidden += [o for o in sc.objects if o.type in ("MESH", "EMPTY") and o.name not in TW_OBJS and o not in hidden]      # (the Toledo War: only its own places)

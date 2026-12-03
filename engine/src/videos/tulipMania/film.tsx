@@ -150,8 +150,9 @@ const s8: Shot = { id: "s8", actors: [], drift: [1.0, 1.05, 0, 0], capForce: 164
     const hin = ease(t / 0.4), hp: P2 = [c[0] - w * 0.2 - 300 * (1 - hin) - 700 * hout, c[1] + w * 1.2 * Math.cos(fl * Math.PI * 0.94) + (fl < 0.5 ? 30 : -30) * Math.abs(Math.cos(fl * Math.PI * 0.94)) + 260 * hout]; if (hout < 1) K.armHand(g, [-240, hp[1] + 320], hp, "#7a5232", SKIN, null, 0.06 * s); }) };
 
 // ==== s8b (18.6-19.3): the slate again, close: the rope it hangs by parts strand by strand; the slate jerks down a little at each ====
-const s8b: Shot = { id: "s8b", actors: [], drift: [1.08, 1.16, 0, 0, 0, 80], capForce: 1640, blur: 1.5,
-  over: start("s8b", (g, t) => { const fr = Math.min(0.99, 0.26 * (clamp((t - 0.1) / 0.03) + clamp((t - 0.3) / 0.03) + clamp((t - 0.5) / 0.03)) + 0.1 * clamp(t / 0.1)), jerk = 16 * (clamp((t - 0.1) / 0.05) + clamp((t - 0.3) / 0.05) + clamp((t - 0.5) / 0.05)); wallSlate(g, "s8b", 1, jerk, fr, 0.03 * jerk / 16 + 0.012 * Math.sin(t * 30) * Math.exp(-((t % 0.2) * 14)), 1); }) };
+const s8b: Shot = { id: "s8b", actors: [], drift: [1.08, 1.12, 0, 0, 0, 80], capForce: 1640, blur: 1.5,
+  over: start("s8b", (g, t) => { const fr = Math.min(0.99, 0.26 * (clamp((t - 0.1) / 0.03) + clamp((t - 0.3) / 0.03) + clamp((t - 0.5) / 0.03)) + 0.1 * clamp(t / 0.1)), jerk = 16 * (clamp((t - 0.1) / 0.05) + clamp((t - 0.3) / 0.05) + clamp((t - 0.5) / 0.05)); const ws = wallSlate(g, "s8b", 1, jerk, fr, 0.03 * jerk / 16 + 0.012 * Math.sin(t * 30) * Math.exp(-((t % 0.2) * 14)), 1), nl = P("s8b", [TV, 2.52, 2.78]), md: P2 = [(nl[0] + ws.c[0] + ws.w * 0.3) / 2, (nl[1] + ws.c[1] + 0.02 * ws.s) / 2];
+    for (const at of [0.1, 0.3, 0.5]) { const u = (t - at) / 0.13; if (u > 0 && u < 1) for (let i = 0; i < 7; i++) { const a = i * 0.9 + at * 9, r0 = 26 + 40 * u, r1 = r0 + 34 * (1 - u); K.line(g, [[md[0] + Math.cos(a) * r0, md[1] + Math.sin(a) * r0], [md[0] + Math.cos(a) * r1, md[1] + Math.sin(a) * r1]], 7, `rgba(255,244,206,${(1 - u).toFixed(3)})`); } } }) };      /* (v2: a burst of fibres at each strand's parting, so that each of the three snaps is seen) */
 
 // ==== s9 (19.3-21.0): the tavern: the rope parts; the slate drops between the two traders and smashes down behind the table; dust comes up, the
 //      papers on the table fly; the two step back from it, their mouths open ====
@@ -219,14 +220,22 @@ const ledgerCover = (g: G, k: number) => { const [x0, y0, x1, y1] = LG, w = x1 -
   else if (c < -0.015) { g.transform(-c, 0, 0, 1, 0, 0); K.rrect(g, -w - 28, y0 - 14, w + 28, y1 - y0 + 28, 10, "#6a3a2a", 9); K.rrect(g, -w - 6, y0 + 8, w - 16, y1 - y0 - 16, 6, "#d8c6a2", 4); }      // (its inside, the endpaper, once it has passed upright and lies open to the left)
   g.restore(); };      // (hinged at its left edge, like a book: k 0 shut .. 1 open flat)
 const s13b: Shot = { id: "s13b", actors: [], drift: [1.0, 1.015, 0, 0], capForce: 330, blur: 1.5,
-  over: start("s13b", (g, t) => { const op = ease((t - 0.15) / 0.45); K.rrect(g, LG[0] - 14, LG[1] - 14, LG[2] - LG[0] + 28, LG[3] - LG[1] + 28, 10, "#5a3022", 9); K.ledger(g, ...LG, 0); ledgerCover(g, op); K.bankruptStamp(g, STAMP, 170);      /* (no dust puff: it lay over the label and the page's lines as a smear) */
-    const hx = lerp(LG[2] - 50, LG[0] + 330, clamp(op / 0.5)), out = ease((t - 0.56) / 0.34); if (out < 1) K.armHand(g, [hx + 260, 2160], [hx + 60 * out, 1500 + 640 * out], CARD, SKIN, null, 64); }) };      /* (the hand lifts the cover by its free edge to upright and lets it fall open; then it leaves) */
+  over: start("s13b", (g, t) => { const op = ease((t - 0.15) / 0.45); K.rrect(g, LG[0] - 14, LG[1] - 14, LG[2] - LG[0] + 28, LG[3] - LG[1] + 28, 10, "#5a3022", 9); const R13 = K.ledger(g, ...LG, 0); ledgerCover(g, op); K.bankruptStamp(g, STAMP, 170);      /* (no dust puff: it lay over the label and the page's lines as a smear) */
+    const hx = lerp(LG[2] - 50, LG[0] + 330, clamp(op / 0.5)), go = ease((t - 0.56) / 0.36), fp: P2 = [R13[0][0] + 230, R13[0][1] + 20], hd = lerp2([hx, 1500], [fp[0] + 70, fp[1] + 100], go);
+    if (go > 0) { const k0: P2 = [hd[0] - 30, hd[1] - 50], tipq: P2 = [k0[0] - 40 * go, k0[1] - 50 * go]; K.line(g, [k0, tipq], 34, INK); K.line(g, [k0, tipq], 23, SKIN); }      /* (the finger comes out of the hand as it travels) */
+    K.armHand(g, [lerp(hx + 260, fp[0] + 420, go), 2160], hd, CARD, SKIN, null, lerp(64, 62, go)); }) };      /* (v2: the hand that opened the cover goes on to the first name, its finger out; shot 14 begins on the same hand) */      /* (the hand lifts the cover by its free edge to upright and lets it fall open; then it leaves) */
 
 // ==== s14 (31.2-32.7): the ledger's page: a finger runs down the list of names, and a tick appears by each as it passes; the red stamp that
 //      reads BANKRUPT stands unused beside the page; the lamp's light wavers ====
 const s14: Shot = { id: "s14", actors: [], drift: [1.015, 1.03, 0, 0], capForce: 330, blur: 1.5,
-  over: start("s14", (g, t) => { const n = 7 * clamp((t - 0.5) / 0.92), inn = 1 - ease(t / 0.5); K.rrect(g, LG[0] - 14, LG[1] - 14, LG[2] - LG[0] + 28, LG[3] - LG[1] + 28, 10, "#5a3022", 9); const R = K.ledger(g, ...LG, n); ledgerCover(g, 1); K.bankruptStamp(g, STAMP, 170); K.glow(g, [560, 900], 700, 700, 0.14 + 0.08 * Math.sin(t * 23) * Math.sin(t * 7));
+  over: start("s14", (g, t) => { const n = 7 * clamp((t - 0.08) / 1.05), inn = 0;      /* (v2: the hand is already at the first name when the shot begins) */ K.rrect(g, LG[0] - 14, LG[1] - 14, LG[2] - LG[0] + 28, LG[3] - LG[1] + 28, 10, "#5a3022", 9); const R = K.ledger(g, ...LG, n); ledgerCover(g, 1); K.bankruptStamp(g, STAMP, 170);      /* (v2: no wavering pool of lamplight here: it came on at the cut from shot 13b, which has none) */
     const i = Math.min(6, Math.floor(n)), f = lerp2(R[i], R[Math.min(6, i + 1)], n - i), fp: P2 = [f[0] + 230 + 160 * inn, f[1] + 20 + 1100 * inn]; K.line(g, [[fp[0] + 40, fp[1] + 50], [fp[0], fp[1]]], 34, INK); K.line(g, [[fp[0] + 40, fp[1] + 50], [fp[0], fp[1]]], 23, SKIN); K.armHand(g, [fp[0] + 420, 2160], [fp[0] + 70, fp[1] + 100], CARD, SKIN, null, 62); }) };
+
+// ==== s13c (v2, 29.93-30.63): the young trader in the tavern, between the archive's two inserts: he lifts the bulb a little and peers at it, doubtful ====
+const s13c: Shot = { id: "s13c", drift: [1.0, 1.03, 0, 0], capForce: 1730, blur: 2.5, under: start("s13c"), over: (g) => { tavernTable(g, "s13c"); },
+  actors: [person(TRADER, TRH, 41, 0, still(...TC), (t) => stand({ facing: 0, look: 0.8, expr: t < 0.3 ? "neutral" : "doubt", headTilt: 7 * ease((t - 0.1) / 0.3), reachR: [440, 560 - 16 * ease((t - 0.08) / 0.3)] }),
+    { fx: (p, t) => dress((tt) => ({ headTilt: 7 * ease((tt - 0.1) / 0.3) } as FrontOpts), { hat: HAT.trader, collar: 0.06 })(p, t),
+      hold: (p, hands, t) => { const H = hands[1], c: P2 = [H[0] + 2, H[1] - 12]; K.bulb(p.g, c, 56, 0.1 + 0.12 * Math.sin(t * 7)); p.dot(H[0] - 12, H[1] + 4, 11); p.dot(H[0] + 14, H[1] + 2, 11); ends("bulb", t, [...hands, [c[0], c[1] - 60]]); } })] };
 
 // ==== s14b (32.7-33.8): the young trader in the tavern: he looks at the bulb in his hand, shrugs with his free hand, and puts the bulb away
 //      under the table's edge ====
@@ -270,7 +279,7 @@ const s16: Shot = { id: "s16", actors: [], drift: [1.05, 1.0, 0, 0], capForce: 3
 
 const CUTS = SPECS.filter((q) => q.t0 < 90 && q.t0 > 0).map((q) => q.t0);
 const WORDS_CUT = WORDS.map((w) => { const c = CUTS.find((q) => q > w.a + 0.001 && q < w.b); return c === undefined ? w : c - w.a >= 0.14 ? { ...w, b: c } : { ...w, a: c }; });
-const SHOTS: Shot[] = [s1, s2, s3, s4, s5, s6, s7, s7b, s8, s8b, s9, s10, s11, s12, s12b, s13, s13b, s14, s14b, s14c, s14d, s15, s16, s17];
+const SHOTS: Shot[] = [s1, s2, s3, s4, s5, s6, s7, s7b, s8, s8b, s9, s10, s11, s12, s12b, s13, s13c, s13b, s14, s14b, s14c, s14d, s15, s16, s17];
 export const TULIP_S = END;
 const BY_ID = Object.fromEntries(SHOTS.map((s) => [s.id, s]));
 const FILM = SPECS.filter((q) => q.t0 < 90);

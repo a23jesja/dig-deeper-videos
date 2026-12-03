@@ -14,7 +14,8 @@ json.dump({"voices": voices, "end": END}, open(f"{D}/timeline.json", "w"), inden
 # the shots: id, start, plate (24 shots; the cuts on the frame grid, never after their frame's own time)
 CUTS = [("s1", 0.0, "scale"), ("s2", 2.3, "town"), ("s3", 4.3, "garden"), ("s4", 7.3, "petal"), ("s5", 9.6, "tavern"), ("s6", 12.5, "tavernC"), ("s7", 14.3, "slateC"),
         ("s7b", 15.9, "tavernC"), ("s8", 17.0, "window"), ("s8b", 18.6, "slateC"), ("s9", 19.3, "tavern"), ("s10", 21.0, "door"), ("s11", 23.6, "roomM"), ("s12", 25.4, "bookT"),
-        ("s12b", 27.0, "study"), ("s13", 28.3, "shelf"), ("s13b", 30.2, "ledgerT"), ("s14", 31.2, "ledgerT"), ("s14b", 32.7, "tavernC"), ("s14c", 33.8, "ledgerT"), ("s14d", 34.9, "roomM"),
+        ("s12b", 27.0, "study"), ("s13", 28.3, "shelf"), ("s13c", 898 / 30, "tavernC"), ("s13b", 919 / 30, "ledgerT"), ("s14", 949 / 30, "ledgerT"), ("s14b", 985 / 30, "tavernC"), ("s14c", 33.8, "ledgerT"),      # (v2: frames 849, 898, 919, 949, 985, 1014: no stretch without a face over 2.2 s)
+        ("s14d", 34.9, "roomM"),
         ("s15", 36.2, "stall"), ("s16", 38.0, "bookT"), ("s17", 39.5, "scale")]
 fr = lambda t: math.floor(round(t * 30) / 30 * 1e4) / 1e4
 film = [[i, fr(a), fr(CUTS[k + 1][1]) if k + 1 < len(CUTS) else END, p] for k, (i, a, p) in enumerate(CUTS)]

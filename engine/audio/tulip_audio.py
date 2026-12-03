@@ -40,14 +40,14 @@ CUES = [("ting", 0.0, 0.5, 0.1), ("tap", S["s1"] + 0.3, 0.6, 0.2), ("ting", S["s
         ("thud", S["s12"] + 0.26, 0.8, 0.0), ("paper", S["s12"] + 0.6, 0.5, 0.0), ("tap", S["s12"] + 1.12, 0.5, -0.1), ("tap", S["s12"] + 1.36, 0.5, -0.1),      # s12 the book set down; its cover turned; the finger on the woodcut, twice
         ("scratch", S["s13"] + 0.5, 0.5, 0.0, 0.7),                                                                                     # s13 the ledger drawn out of the shelf
         ("book", S["s13b"] + 0.2, 0.6, 0.0),                                                                                            # s13b the ledger opened
-        *[("tap", S["s14"] + 0.1 + (i + 0.6) * 1.2 / 7, 0.3, -0.2) for i in range(7)],                                                  # s14 a tick by each name
+        *[("tap", S["s14"] + 0.08 + (i + 0.6) * 1.05 / 7, 0.3, -0.2) for i in range(7)],                                                  # s14 a tick by each name
         ("book", S["s14c"] + 0.6, 0.6, 0.0),                                                                                            # s14c the ledger shut
         ("pour", S["s14d"] + 0.5, 0.5, 0.3, 0.5),                                                                                       # s14d the watering can
         ("coin", S["s15"] + 0.62, 0.55, 0.3), ("scratch", S["s15"] + 0.9, 0.3, -0.1, 0.35),                                             # s15 the coin on the counter; the fish slid across
         ("book", S["s16"] + 0.48, 0.8, 0.0), ("thud", S["s16"] + 0.5, 0.8, 0.0),                                                        # s16 the book slammed shut
         ("ting", S["s17"] + 0.98, 0.4, 0.1)]                                                                                            # s17 the house lifted off the pan: the beam swings
 BEDS = [("lap", S["s2"], S["s3"], 0.6), ("birds", S["s2"], S["s4"], 0.4), ("crowd", S["s5"], S["s7"], 0.3), ("fire", S["s5"], S["s7"], 0.3), ("crowd", S["s7b"], S["s8"], 0.3), ("wind", S["s8"], S["s8b"], 0.5),
-        ("crowd", S["s9"], S["s9"] + 0.4, 0.3), ("crowd", S["s14b"], S["s14c"], 0.25), ("lap", S["s15"], S["s16"], 0.5), ("birds", S["s15"], S["s16"], 0.3), ("crowd", S["s15"], S["s16"], 0.2)]
+        ("crowd", S["s9"], S["s9"] + 0.4, 0.3), ("crowd", S["s13c"], S["s13b"], 0.25), ("crowd", S["s14b"], S["s14c"], 0.25), ("lap", S["s15"], S["s16"], 0.5), ("birds", S["s15"], S["s16"], 0.3), ("crowd", S["s15"], S["s16"], 0.2)]
 QUIET = [(S["s11"], S["s12"])]      # (the old merchant's line: the music at a third)
 
 def main():

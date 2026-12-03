@@ -1,0 +1,44 @@
+{
+ "line": "She found few traders. And little damage.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "She",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "found",
+   "a": 0.18,
+   "b": 0.42
+  },
+  {
+   "w": "few",
+   "a": 0.42,
+   "b": 0.7
+  },
+  {
+   "w": "traders,",
+   "a": 0.7,
+   "b": 1.12
+  },
+  {
+   "w": "and",
+   "a": 1.52,
+   "b": 1.62
+  },
+  {
+   "w": "little",
+   "a": 1.62,
+   "b": 1.82
+  },
+  {
+   "w": "damage.",
+   "a": 1.82,
+   "b": 2.18
+  }
+ ],
+ "character_count_before": 15241,
+ "character_count_after": 15241
+}

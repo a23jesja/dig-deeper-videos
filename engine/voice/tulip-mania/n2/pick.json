@@ -1,0 +1,24 @@
+{
+ "line": "Holland, the sixteen-thirties.",
+ "take": 0,
+ "word_errors": 0.5,
+ "words": [
+  {
+   "w": "Holland",
+   "a": 0.0,
+   "b": 0.36
+  },
+  {
+   "w": "the",
+   "a": 0.36,
+   "b": 0.58
+  },
+  {
+   "w": "1630s.",
+   "a": 0.58,
+   "b": 1.62
+  }
+ ],
+ "character_count_before": 14593,
+ "character_count_after": 14593
+}

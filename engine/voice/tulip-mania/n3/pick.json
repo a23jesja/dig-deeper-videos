@@ -1,0 +1,49 @@
+{
+ "line": "Dutch collectors went wild for rare striped tulips.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Dutch",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "collectors",
+   "a": 0.3,
+   "b": 0.76
+  },
+  {
+   "w": "went",
+   "a": 0.76,
+   "b": 0.98
+  },
+  {
+   "w": "wild",
+   "a": 0.98,
+   "b": 1.36
+  },
+  {
+   "w": "for",
+   "a": 1.36,
+   "b": 1.64
+  },
+  {
+   "w": "rare",
+   "a": 1.64,
+   "b": 1.88
+  },
+  {
+   "w": "striped",
+   "a": 1.88,
+   "b": 2.28
+  },
+  {
+   "w": "tulips.",
+   "a": 2.28,
+   "b": 2.78
+  }
+ ],
+ "character_count_before": 14593,
+ "character_count_after": 14593
+}

@@ -1,0 +1,59 @@
+{
+ "line": "She could not find a single person who went bankrupt.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "She",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "could",
+   "a": 0.18,
+   "b": 0.3
+  },
+  {
+   "w": "not",
+   "a": 0.3,
+   "b": 0.44
+  },
+  {
+   "w": "find",
+   "a": 0.44,
+   "b": 0.68
+  },
+  {
+   "w": "a",
+   "a": 0.68,
+   "b": 0.84
+  },
+  {
+   "w": "single",
+   "a": 0.84,
+   "b": 1.06
+  },
+  {
+   "w": "person",
+   "a": 1.06,
+   "b": 1.46
+  },
+  {
+   "w": "who",
+   "a": 1.46,
+   "b": 1.72
+  },
+  {
+   "w": "went",
+   "a": 1.72,
+   "b": 1.88
+  },
+  {
+   "w": "bankrupt.",
+   "a": 1.88,
+   "b": 2.34
+  }
+ ],
+ "character_count_before": 15178,
+ "character_count_after": 15178
+}

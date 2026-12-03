@@ -1,0 +1,49 @@
+{
+ "line": "A book in eighteen forty-one said it ruined merchants.",
+ "take": 0,
+ "word_errors": 0.3,
+ "words": [
+  {
+   "w": "A",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "book",
+   "a": 0.16,
+   "b": 0.3
+  },
+  {
+   "w": "in",
+   "a": 0.3,
+   "b": 0.48
+  },
+  {
+   "w": "1841",
+   "a": 0.48,
+   "b": 1.32
+  },
+  {
+   "w": "said",
+   "a": 1.32,
+   "b": 1.76
+  },
+  {
+   "w": "it",
+   "a": 1.76,
+   "b": 1.88
+  },
+  {
+   "w": "ruined",
+   "a": 1.88,
+   "b": 2.16
+  },
+  {
+   "w": "merchants.",
+   "a": 2.16,
+   "b": 2.66
+  }
+ ],
+ "character_count_before": 15019,
+ "character_count_after": 15019
+}

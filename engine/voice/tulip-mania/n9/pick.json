@@ -1,0 +1,49 @@
+{
+ "line": "Buyers refused to pay what they had promised.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Buyers",
+   "a": 0.0,
+   "b": 0.44
+  },
+  {
+   "w": "refused",
+   "a": 0.44,
+   "b": 0.74
+  },
+  {
+   "w": "to",
+   "a": 0.74,
+   "b": 1.0
+  },
+  {
+   "w": "pay",
+   "a": 1.0,
+   "b": 1.2
+  },
+  {
+   "w": "what",
+   "a": 1.2,
+   "b": 1.4
+  },
+  {
+   "w": "they",
+   "a": 1.4,
+   "b": 1.54
+  },
+  {
+   "w": "had",
+   "a": 1.54,
+   "b": 1.68
+  },
+  {
+   "w": "promised.",
+   "a": 1.68,
+   "b": 1.98
+  }
+ ],
+ "character_count_before": 14965,
+ "character_count_after": 14965
+}

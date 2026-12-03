@@ -1,0 +1,64 @@
+{
+ "line": "The crash was real. The great ruin was mostly a story.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "crash",
+   "a": 0.2,
+   "b": 0.42
+  },
+  {
+   "w": "was",
+   "a": 0.42,
+   "b": 0.64
+  },
+  {
+   "w": "real.",
+   "a": 0.64,
+   "b": 1.0
+  },
+  {
+   "w": "The",
+   "a": 1.38,
+   "b": 1.48
+  },
+  {
+   "w": "Great",
+   "a": 1.48,
+   "b": 1.68
+  },
+  {
+   "w": "Ruin",
+   "a": 1.68,
+   "b": 1.98
+  },
+  {
+   "w": "was",
+   "a": 1.98,
+   "b": 2.2
+  },
+  {
+   "w": "mostly",
+   "a": 2.2,
+   "b": 2.52
+  },
+  {
+   "w": "a",
+   "a": 2.52,
+   "b": 2.74
+  },
+  {
+   "w": "story.",
+   "a": 2.74,
+   "b": 3.02
+  }
+ ],
+ "character_count_before": 15241,
+ "character_count_after": 15241
+}

@@ -1,0 +1,54 @@
+{
+ "line": "Some prices jumped more than ten times in weeks.",
+ "take": 0,
+ "word_errors": 0.1111111111111111,
+ "words": [
+  {
+   "w": "Some",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "prices",
+   "a": 0.26,
+   "b": 0.66
+  },
+  {
+   "w": "jumped",
+   "a": 0.66,
+   "b": 0.98
+  },
+  {
+   "w": "more",
+   "a": 0.98,
+   "b": 1.28
+  },
+  {
+   "w": "than",
+   "a": 1.28,
+   "b": 1.48
+  },
+  {
+   "w": "10",
+   "a": 1.48,
+   "b": 1.7
+  },
+  {
+   "w": "times",
+   "a": 1.7,
+   "b": 2.02
+  },
+  {
+   "w": "in",
+   "a": 2.02,
+   "b": 2.24
+  },
+  {
+   "w": "weeks.",
+   "a": 2.24,
+   "b": 2.5
+  }
+ ],
+ "character_count_before": 14836,
+ "character_count_after": 14836
+}

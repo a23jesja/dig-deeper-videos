@@ -1,0 +1,114 @@
+pre-count: George 642 x 3 = 1926, Daniel 25 x 3 = 75, Will 33 x 3 = 99, sum 2100
+pre-count: 36 characters x 3 takes = 108 (cap 108)
+character_count before: 14551 of 40000
+character_count after: 14551 (used 0)
+take0: 'A single tulip priced like a house.' word errors 0.00
+take1: 'A single tulip priced like a house.' word errors 0.00
+take2: 'a single tulip priced like a house.' word errors 0.00
+picked take0
+pre-count: 30 characters x 3 takes = 90 (cap 90)
+character_count before: 14593 of 40000
+character_count after: 14593 (used 0)
+take0: 'Holland the 1630s.' word errors 0.50
+take1: 'Holland, the 1630s.' word errors 0.50
+take2: 'Holland, the 1630s.' word errors 0.50
+picked take0
+pre-count: 51 characters x 3 takes = 153 (cap 153)
+character_count before: 14593 of 40000
+character_count after: 14593 (used 0)
+take0: 'Dutch collectors went wild for rare striped tulips.' word errors 0.00
+take1: 'Dutch collectors went wild for rare striped tulips.' word errors 0.00
+take2: 'Dutch collectors went wild for rare striped tulips.' word errors 0.00
+picked take0
+pre-count: 42 characters x 3 takes = 126 (cap 126)
+character_count before: 14689 of 40000
+character_count after: 14689 (used 0)
+take0: 'We now know the stripes came from a virus.' word errors 0.00
+take1: 'We now know the stripes came from a virus.' word errors 0.00
+take2: 'We now know the stripes came from a virus.' word errors 0.00
+picked take0
+pre-count: 48 characters x 3 takes = 144 (cap 144)
+character_count before: 14740 of 40000
+character_count after: 14740 (used 0)
+take0: 'Soon traders bought and sold bulbs like stocks.' word errors 0.00
+take1: 'Soon traders bought and sold bulbs like stocks.' word errors 0.00
+take2: 'Soon traders bought and sold bulbs like stocks.' word errors 0.00
+picked take0
+pre-count: 33 characters x 3 takes = 99 (cap 99)
+character_count before: 14740 of 40000
+character_count after: 14740 (used 0)
+take0: "Who'll give me a house for it?" word errors 0.00
+take1: "Who'll give me a house for it?" word errors 0.00
+take2: "Who'll give me a house for it?" word errors 0.00
+picked take0
+pre-count: 48 characters x 3 takes = 144 (cap 144)
+character_count before: 14836 of 40000
+character_count after: 14836 (used 0)
+take0: 'Some prices jumped more than 10 times in weeks.' word errors 0.11
+take1: 'Some prices jumped more than 10 times in weeks.' word errors 0.11
+take2: 'Some prices jumped more than 10 times in weeks.' word errors 0.11
+picked take0
+pre-count: 59 characters x 3 takes = 177 (cap 177)
+character_count before: 14836 of 40000
+character_count after: 14836 (used 0)
+take0: 'Then, in February 1637, the market crashed.' word errors 0.33
+take1: 'Then, in February 1637, the market crashed.' word errors 0.33
+take2: 'Then, in February 1637, the market crashed.' word errors 0.33
+picked take0
+pre-count: 45 characters x 3 takes = 135 (cap 135)
+character_count before: 14965 of 40000
+character_count after: 14965 (used 0)
+take0: 'Buyers refused to pay what they had promised.' word errors 0.00
+take1: 'Buyers refused to pay what they had promised.' word errors 0.00
+take2: 'Buyers refused to pay what they had promised.' word errors 0.00
+picked take0
+pre-count: 25 characters x 3 takes = 75 (cap 75)
+character_count before: 15019 of 40000
+character_count after: 15019 (used 0)
+take0: 'Lovely flower though.' word errors 0.00
+take1: "It's a lovely flower though." word errors 0.67
+take2: 'Lovely flower though.' word errors 0.00
+picked take0
+pre-count: 54 characters x 3 takes = 162 (cap 162)
+character_count before: 15019 of 40000
+character_count after: 15019 (used 0)
+take0: 'A book in 1841 said it ruined merchants.' word errors 0.30
+take1: 'A book in 1841 said it ruined merchants.' word errors 0.30
+take2: 'A book in 1841 said it ruined merchants.' word errors 0.30
+picked take0
+pre-count: 52 characters x 3 takes = 156 (cap 156)
+character_count before: 15019 of 40000
+character_count after: 15019 (used 0)
+take0: 'but historian Anne Goldgaard dug through the archives.' word errors 0.12
+take1: 'but historian Anne Goldgaard dug through the archives.' word errors 0.12
+take2: 'but historian Anne Goldgaard dug through the archives.' word errors 0.12
+picked take0
+pre-count: 53 characters x 3 takes = 159 (cap 159)
+character_count before: 15178 of 40000
+character_count after: 15178 (used 0)
+take0: 'She could not find a single person who went bankrupt.' word errors 0.00
+take1: 'She could not find a single person who went bankrupt.' word errors 0.00
+take2: 'She could not find a single person who went bankrupt.' word errors 0.00
+picked take0
+pre-count: 41 characters x 3 takes = 123 (cap 123)
+character_count before: 15241 of 40000
+character_count after: 15241 (used 0)
+take0: 'She found few traders, and little damage.' word errors 0.00
+take1: 'She found few traders, and little damage.' word errors 0.00
+take2: 'She found few traders and little damage.' word errors 0.00
+picked take0
+pre-count: 54 characters x 3 takes = 162 (cap 162)
+character_count before: 15241 of 40000
+character_count after: 15241 (used 0)
+take0: 'The crash was real. The Great Ruin was mostly a story.' word errors 0.00
+take1: 'The crash was real, the great ruin was mostly a story.' word errors 0.00
+take2: 'The crash was real, the great ruin was mostly a story.' word errors 0.00
+picked take0
+pre-count: 29 characters x 3 takes = 87 (cap 87)
+character_count before: 15355 of 40000
+character_count after: 15355 (used 0)
+take0: 'Still, a house for a flower.' word errors 0.00
+take1: 'Still, a house for a flower.' word errors 0.00
+take2: 'Still, a house for a flower.' word errors 0.00
+picked take0
+all done

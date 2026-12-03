@@ -1,0 +1,44 @@
+{
+ "line": "...Who'll give me a house for it?",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Who'll",
+   "a": 0.0,
+   "b": 0.4
+  },
+  {
+   "w": "give",
+   "a": 0.4,
+   "b": 0.5
+  },
+  {
+   "w": "me",
+   "a": 0.5,
+   "b": 0.66
+  },
+  {
+   "w": "a",
+   "a": 0.66,
+   "b": 0.78
+  },
+  {
+   "w": "house",
+   "a": 0.78,
+   "b": 0.96
+  },
+  {
+   "w": "for",
+   "a": 0.96,
+   "b": 1.22
+  },
+  {
+   "w": "it?",
+   "a": 1.22,
+   "b": 1.38
+  }
+ ],
+ "character_count_before": 14740,
+ "character_count_after": 14740
+}

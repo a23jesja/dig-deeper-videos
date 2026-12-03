@@ -1,0 +1,54 @@
+{
+ "line": "We now know the stripes came from a virus.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "We",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "now",
+   "a": 0.18,
+   "b": 0.4
+  },
+  {
+   "w": "know",
+   "a": 0.4,
+   "b": 0.6
+  },
+  {
+   "w": "the",
+   "a": 0.6,
+   "b": 0.78
+  },
+  {
+   "w": "stripes",
+   "a": 0.78,
+   "b": 1.08
+  },
+  {
+   "w": "came",
+   "a": 1.08,
+   "b": 1.36
+  },
+  {
+   "w": "from",
+   "a": 1.36,
+   "b": 1.54
+  },
+  {
+   "w": "a",
+   "a": 1.54,
+   "b": 1.64
+  },
+  {
+   "w": "virus.",
+   "a": 1.64,
+   "b": 1.96
+  }
+ ],
+ "character_count_before": 14689,
+ "character_count_after": 14689
+}

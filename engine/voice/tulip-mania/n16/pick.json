@@ -1,0 +1,39 @@
+{
+ "line": "Still. A house. For a flower.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Still,",
+   "a": 0.0,
+   "b": 0.36
+  },
+  {
+   "w": "a",
+   "a": 0.5,
+   "b": 0.6
+  },
+  {
+   "w": "house",
+   "a": 0.6,
+   "b": 0.86
+  },
+  {
+   "w": "for",
+   "a": 0.86,
+   "b": 1.16
+  },
+  {
+   "w": "a",
+   "a": 1.16,
+   "b": 1.26
+  },
+  {
+   "w": "flower.",
+   "a": 1.26,
+   "b": 1.52
+  }
+ ],
+ "character_count_before": 15355,
+ "character_count_after": 15355
+}

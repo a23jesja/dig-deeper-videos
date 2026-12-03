@@ -1,0 +1,24 @@
+{
+ "line": "...Lovely flower, though.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Lovely",
+   "a": 0.0,
+   "b": 0.48
+  },
+  {
+   "w": "flower",
+   "a": 0.48,
+   "b": 0.82
+  },
+  {
+   "w": "though.",
+   "a": 0.82,
+   "b": 1.14
+  }
+ ],
+ "character_count_before": 15019,
+ "character_count_after": 15019
+}

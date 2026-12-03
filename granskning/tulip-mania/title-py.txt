@@ -1,0 +1,17 @@
+
+  "1637: A Flower Cost as Much as a House"
+  38 chars   score 100/100
+    ok              38 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1637)
+
+  "1637: One Tulip Cost as Much as a House"
+  39 chars   score 100/100
+    ok              39 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1637)
+
+  "The Tulip Crash of 1637 Was Mostly a Story"
+  42 chars   score 94/100
+    x  mobile       a mobile feed shows about "The Tulip Crash of 1637 Was Mostly a..." - check the subject survives
+    ok              42 characters, inside the 60-character desktop cut
+    ok              carries a concrete figure (1637)
+

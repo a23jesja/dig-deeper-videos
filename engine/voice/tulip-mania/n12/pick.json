@@ -1,0 +1,49 @@
+{
+ "line": "But historian Anne Goldgar dug through the archives.",
+ "take": 0,
+ "word_errors": 0.125,
+ "words": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "historian",
+   "a": 0.22,
+   "b": 0.64
+  },
+  {
+   "w": "Anne",
+   "a": 0.64,
+   "b": 0.98
+  },
+  {
+   "w": "Goldgaard",
+   "a": 0.98,
+   "b": 1.54
+  },
+  {
+   "w": "dug",
+   "a": 1.54,
+   "b": 1.82
+  },
+  {
+   "w": "through",
+   "a": 1.82,
+   "b": 2.06
+  },
+  {
+   "w": "the",
+   "a": 2.06,
+   "b": 2.22
+  },
+  {
+   "w": "archives.",
+   "a": 2.22,
+   "b": 2.68
+  }
+ ],
+ "character_count_before": 15019,
+ "character_count_after": 15019
+}

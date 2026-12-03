@@ -1,0 +1,49 @@
+{
+ "line": "Soon, traders bought and sold bulbs like stocks.",
+ "take": 0,
+ "word_errors": 0.0,
+ "words": [
+  {
+   "w": "Soon",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "traders",
+   "a": 0.32,
+   "b": 0.74
+  },
+  {
+   "w": "bought",
+   "a": 0.74,
+   "b": 1.08
+  },
+  {
+   "w": "and",
+   "a": 1.08,
+   "b": 1.28
+  },
+  {
+   "w": "sold",
+   "a": 1.28,
+   "b": 1.62
+  },
+  {
+   "w": "bulbs",
+   "a": 1.62,
+   "b": 2.0
+  },
+  {
+   "w": "like",
+   "a": 2.0,
+   "b": 2.3
+  },
+  {
+   "w": "stocks.",
+   "a": 2.3,
+   "b": 2.68
+  }
+ ],
+ "character_count_before": 14740,
+ "character_count_after": 14740
+}

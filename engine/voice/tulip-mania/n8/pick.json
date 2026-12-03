@@ -1,0 +1,44 @@
+{
+ "line": "Then, in February sixteen thirty-seven, the market crashed.",
+ "take": 0,
+ "word_errors": 0.3333333333333333,
+ "words": [
+  {
+   "w": "Then,",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "in",
+   "a": 0.34,
+   "b": 0.48
+  },
+  {
+   "w": "February",
+   "a": 0.48,
+   "b": 0.72
+  },
+  {
+   "w": "1637,",
+   "a": 0.72,
+   "b": 1.88
+  },
+  {
+   "w": "the",
+   "a": 2.2,
+   "b": 2.26
+  },
+  {
+   "w": "market",
+   "a": 2.26,
+   "b": 2.52
+  },
+  {
+   "w": "crashed.",
+   "a": 2.52,
+   "b": 2.96
+  }
+ ],
+ "character_count_before": 14836,
+ "character_count_after": 14836
+}

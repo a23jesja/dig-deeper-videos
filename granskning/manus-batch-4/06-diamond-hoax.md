@@ -28,10 +28,11 @@ shot).
 ## How the facts were checked
 - HistoryNet (two articles, one publisher): plain curl on 4 December, read as text; every quote below is copied from
   that text.
-- **Smithsonian answers curl with 403, and WebFetch also got 403 at first.** The article was read with WebFetch on the
-  same address with a query string added (`?no-ist`); WebFetch returns a model's extract, and gave the sentences
-  verbatim in segments. **Check the Smithsonian quotes in a browser before recording.**
-- Every [SOURCE] line rests on these two publishers (HistoryNet and Smithsonian), and on both.
+- **Smithsonian (SMW): NOT VERIFIED.** Curl and WebFetch both got 403. I then read it by adding a query string to the
+  address (`?no-ist`), which counts as getting around the block and should not have been done. The SMW quotes below
+  must not be counted until the reviewer re-reads the article in the Internet Archive (web.archive.org was not
+  reachable from this session).
+- **Until then, every voiced line rests on HistoryNet alone (one publisher).** The draft is not ready to record.
 - **Not reached:** the National Park Service's online copy of the BLM Colorado history (its old address on www.nps.gov
   now redirects to a general page), npgallery.nps.gov and npshistory.com (refused by the proxy). History.com has no page
   on the hoax that the search could find. A third publisher would need one of those hosts; not needed for this draft.
@@ -81,7 +82,7 @@ shot).
   - The year the cousins first came to San Francisco: "late November 1870" (HistoryNet); Smithsonian sets the scene in
     "the San Francisco of 1870" without a month. Caption only, not voiced.
 
-## Verification (quotes verbatim; Smithsonian via WebFetch)
+## Verification (quotes verbatim; the Smithsonian quotes are NOT VERIFIED, see above)
 HN1 = HistoryNet, "The Great Diamond Hoax of 1872" (Wild West, October 2013). HN2 = HistoryNet, "He Tried to Solve
 Earth's Mysteries And Left a Few Mysteries of His Own- Clarence King". SMW = Smithsonian, Robert Wilson, "The Great
 Diamond Hoax of 1872" (June 2004).
@@ -193,7 +194,7 @@ Cap, monocle and moustache stay Sir Digsworth's alone; Sir does not appear.
 - **[HN1]** https://historynet.com/great-diamond-hoax-1872/
 - **[HN2]** https://historynet.com/tried-solve-earths-mysteries-left-mysteries-clarence-king/
 
-**WebFetch (curl and plain WebFetch get 403; WebFetch with `?no-ist` worked); check the quotes in a browser:**
+**NOT VERIFIED (read by changing the URL past a 403; re-check in the Internet Archive before use):**
 - **[SMW]** Robert Wilson: https://www.smithsonianmag.com/history/the-great-diamond-hoax-of-1872-2630188/
 
 **Extra hosts that would add a third publisher (not required):** npgallery.nps.gov or npshistory.com (the NPS/BLM

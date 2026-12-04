@@ -632,6 +632,10 @@ Examples: why sailors poured oil on the sea in a storm, why plague doctors wore 
   from 1724 says...", "by the major's count"), at most one such line per Short, flagged in the script STOPP and
   approved by the reviewer. If the popular story is a myth, the Short says so and tells what is true instead. If the
   sources disagree, Sir Digsworth says "probably" or "according to". Sources go in the description.
+- **Reading sources honestly (2026-12-04):** a page is read with a plain request. If a site answers 403 or shows a
+  bot check, nobody changes the URL, adds parameters, fakes a browser or otherwise gets past it. Use the Internet
+  Archive's copy (web.archive.org) or another publisher, or mark the claim NOT VERIFIED. Quotes come from the page
+  text itself, never from a tool's summary of it.
 - **Sir Digsworth** is in the scene as the curious visitor who asks, pokes, gets it wrong and finds out.
 - **Mix the tone:** funny, frightening, clever, disgusting. Record which kind keeps viewers best in GROWTH.md.
 - **Disasters and big events** ("the worst days in history") are an occasional larger video, not the weekly
